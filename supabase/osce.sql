@@ -383,3 +383,11 @@ begin
     alter publication supabase_realtime add table public.osce_rooms;
   end if;
 end $$;
+
+-- ─────────────────────────────────────────────────────────────
+-- 6) Tambahan: daftar room publik "Room Terbuka" (status = waiting saja)
+--    Sudah diterapkan ke project (migrasi: osce_rooms_public_open_list).
+-- ─────────────────────────────────────────────────────────────
+drop policy if exists "osce_rooms select open waiting" on public.osce_rooms;
+create policy "osce_rooms select open waiting" on public.osce_rooms
+  for select using (status = 'waiting');

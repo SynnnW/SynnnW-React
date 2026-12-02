@@ -61,6 +61,18 @@ export async function getRoom(code) {
   return data;
 }
 
+/** Daftar room publik yang masih "waiting" (1 slot kosong) — untuk fitur Room Terbuka. */
+export async function listOpenRooms(limit = 30) {
+  const { data, error } = await supabase
+    .from('osce_rooms')
+    .select('code, case_id, tipe, host_name, host_role, status, created_at')
+    .eq('status', 'waiting')
+    .order('created_at', { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return data || [];
+}
+
 /** Langganan perubahan realtime pada satu room. Mengembalikan fungsi unsubscribe. */
 export function subscribeRoom(code, onChange, onStatus) {
   const ch = supabase.channel(`osce-room-${code}`);
@@ -99,4 +111,44 @@ export async function getFeedback(roomCode) {
   const { data, error } = await supabase.from('osce_feedback').select('*').eq('room_code', roomCode);
   if (error) throw error;
   return data || [];
+}
+
+// ── Chat multiplayer (osce_messages) ──
+export async function sendRoomMessage({ roomCode, senderId, senderRole, text }) {
+  const { data, error } = await supabase
+    .from('osce_messages')
+    .insert({ room_code: roomCode, sender_id: senderId, sender_role: senderRole, text })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function listRoomMessages(roomCode) {
+  const { data, error } = await supabase
+    .from('osce_messages')
+    .select('*')
+    .eq('room_code', roomCode)
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return data || [];
+}
+
+export function subscribeRoomMessages(roomCode, onInsert) {
+  const ch = supabase.channel(`osce-messages-${roomCode}`);
+  ch.on(
+    'postgres_changes',
+    { event: 'INSERT', schema: 'public', table: 'osce_messages', filter: `room_code=eq.${roomCode}` },
+    (payload) => onInsert(payload.new),
+  );
+  ch.subscribe();
+  return () => supabase.removeChannel(ch);
+}
+
+// ── Chat AI solo (Edge Function osce-chat, proxy ke Gemini) ──
+export async function askLawanAI(payload) {
+  const { data, error } = await supabase.functions.invoke('osce-chat', { body: payload });
+  if (error) throw error;
+  if (data?.error) throw new Error(data.error);
+  return data.text;
 }

@@ -1,6 +1,6 @@
 // src/pages/quiziz/osce/OsceHub.jsx — route: /quizizuas/osce
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import QuizShell from '../../../components/quiz/QuizShell';
 import ErrorState from '../../../components/quiz/ErrorState';
 import useQuizAuth from '../../../components/quiz/useQuizAuth';
@@ -8,6 +8,7 @@ import RulesPanel from '../../../components/quiz/osce/RulesPanel';
 import ModePicker from '../../../components/quiz/osce/ModePicker';
 import TipePicker from '../../../components/quiz/osce/TipePicker';
 import CasePicker from '../../../components/quiz/osce/CasePicker';
+import OpenRoomsList from '../../../components/quiz/osce/OpenRoomsList';
 import { osceSoloPath, osceRoomPath } from '../../../data/quiziz/routes';
 import { listTipe, loadCasesByTipe } from '../../../data/quiziz/osce';
 import * as osceApi from '../../../lib/osceApi';
@@ -18,8 +19,17 @@ const ACK_KEY = 'osce_rules_ack';
 
 export default function OsceHub() {
   const navigate = useNavigate();
+  const location = useLocation();
   const user = useQuizAuth();
   const [params, setParams] = useSearchParams();
+
+  // Multiplayer (buat/gabung room) selalu butuh akun -- solo tidak.
+  const requireLogin = useCallback(() => {
+    if (user?.uid) return true;
+    const next = encodeURIComponent(location.pathname + location.search);
+    navigate(`/quiziz/masuk?next=${next}`);
+    return false;
+  }, [user?.uid, location, navigate]);
 
   const [mode, setMode] = useState(null); // 'solo' | 'create' | 'join'
   const [tipeList, setTipeList] = useState(null);
@@ -69,7 +79,7 @@ export default function OsceHub() {
   };
 
   const createRoomAndGo = async (role) => {
-    if (!user?.uid) return;
+    if (!requireLogin()) return;
     setCreating(true);
     setBusyErr('');
     try {
@@ -86,8 +96,14 @@ export default function OsceHub() {
 
   const submitJoin = (e) => {
     e.preventDefault();
+    if (!requireLogin()) return;
     const code = joinCode.trim().toUpperCase();
     if (code.length === 6) navigate(osceRoomPath(code));
+  };
+
+  const joinRoomByCode = (code) => {
+    if (!requireLogin()) return;
+    navigate(osceRoomPath(code));
   };
 
   const tipeLabel = useMemo(() => tipeList?.find((t) => t.id === tipeId)?.label, [tipeList, tipeId]);
@@ -110,7 +126,7 @@ export default function OsceHub() {
           <>
             <ModePicker
               onPickSolo={() => { setMode('solo'); goStep('tipe'); }}
-              onPickCreateRoom={() => { setMode('create'); goStep('tipe'); }}
+              onPickCreateRoom={() => { if (requireLogin()) { setMode('create'); goStep('tipe'); } }}
               onPickJoinRoom={() => setMode('join')}
             />
             {mode === 'join' && (
@@ -127,6 +143,7 @@ export default function OsceHub() {
                 <button type="submit" className="qz-btn qz-btn-primary" disabled={joinCode.length !== 6}>Gabung</button>
               </form>
             )}
+            {mode === 'join' && <OpenRoomsList onJoin={joinRoomByCode} />}
           </>
         )}
 

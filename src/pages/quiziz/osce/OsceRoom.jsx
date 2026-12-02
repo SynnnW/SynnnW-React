@@ -30,16 +30,30 @@ export default function OsceRoom() {
   const [saveState, setSaveState] = useState('idle');
   const savedRef = useRef(false);
   const [feedback, setFeedback] = useState([]);
+  const [chatMessages, setChatMessages] = useState([]);
+  const [chatSending, setChatSending] = useState(false);
   const [partnerLeftAck, setPartnerLeftAck] = useState(false);
   const [guestLeftMidSession, setGuestLeftMidSession] = useState(false);
   const prevGuest = useRef(undefined);
 
   useEffect(() => { document.title = 'Sesi Multiplayer OSCE · Quiziz UAS'; }, []);
 
+  const isParticipant = !!room && !!user?.uid && (room.host_id === user.uid || room.guest_id === user.uid);
+
   useEffect(() => {
     if (!room?.case_id) return;
     loadCase(room.case_id).then(setCaseData).catch(() => setCaseData(null));
   }, [room?.case_id]);
+
+  // Chat antar pemain: muat riwayat + langganan pesan baru selama room ini terbuka
+  useEffect(() => {
+    if (!room?.code || !isParticipant) return undefined;
+    osceApi.listRoomMessages(room.code).then(setChatMessages).catch(() => {});
+    const unsubscribe = osceApi.subscribeRoomMessages(room.code, (msg) => {
+      setChatMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+    });
+    return unsubscribe;
+  }, [room?.code, isParticipant]);
 
   useEffect(() => {
     if (!room) return;
@@ -81,6 +95,16 @@ export default function OsceRoom() {
   const partnerUid = isHost ? room?.guest_id : room?.host_id;
   const myFeedbackToPartner = feedback.find((f) => f.from_user === user?.uid);
   const feedbackForMe = feedback.find((f) => f.to_user === user?.uid && f.from_user === partnerUid);
+
+  const sendChat = async (text) => {
+    if (!room?.code || !user?.uid || !myRole) return;
+    setChatSending(true);
+    try {
+      await osceApi.sendRoomMessage({ roomCode: room.code, senderId: user.uid, senderRole: myRole, text });
+    } catch { /* biarkan user coba kirim lagi */ } finally {
+      setChatSending(false);
+    }
+  };
 
   const sendFeedback = async ({ checklist, note }) => {
     if (!partnerUid) return;
@@ -142,6 +166,14 @@ export default function OsceRoom() {
           onSetPhase={(idx) => { setCompletedPhases((c) => Math.max(c, idx + 1)); actions.setPhase(idx); }}
           onLogHelp={() => actions.logHelp()}
           onFinish={(phasesDone) => { setCompletedPhases((c) => Math.max(c, phasesDone)); actions.finish(); }}
+          chat={{
+            messages: chatMessages.map((m) => ({ id: m.id, text: m.text, mine: m.sender_id === user?.uid })),
+            onSend: sendChat,
+            sending: chatSending,
+            disabled: false,
+            otherLabel: isHost ? room.guest_name || 'Lawan main' : room.host_name || 'Lawan main',
+            placeholder: 'Ketik pesanmu…',
+          }}
         />
       )}
 

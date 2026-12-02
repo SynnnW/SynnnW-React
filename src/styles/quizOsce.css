@@ -144,6 +144,27 @@
 .osce-md-table { border-collapse: collapse; width: 100%; font-size: .86rem; }
 .osce-md-table th, .osce-md-table td { border: 1px solid var(--nm-edge); padding: 6px 10px; text-align: left; }
 
+/* ── Chat (AI solo / antar pemain multiplayer) ── */
+.osce-chat { display: flex; flex-direction: column; padding: var(--qz-s3); gap: var(--qz-s3); max-height: 360px; }
+.osce-chat-list { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; min-height: 120px; }
+.osce-chat-empty { font-size: .82rem; color: var(--qzg-text-dim); text-align: center; padding: var(--qz-s4) 0; }
+.osce-chat-bubble { max-width: 80%; padding: 8px 12px; border-radius: var(--r-m); display: flex; flex-direction: column; gap: 2px; font-size: .88rem; line-height: 1.5; }
+.osce-chat-bubble--me { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+.osce-chat-bubble--them { align-self: flex-start; background: var(--nm-bg); border: 1px solid var(--nm-edge); box-shadow: var(--nm-inset-sm); border-bottom-left-radius: 4px; }
+.osce-chat-bubble-role { font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.osce-chat-bubble--typing .osce-chat-bubble-text { font-size: 1rem; }
+.osce-chat-form { display: flex; gap: 8px; }
+.osce-chat-form input { flex: 1; min-height: 44px; padding: 0 14px; border-radius: var(--r-m); border: 1px solid var(--nm-edge); background: var(--nm-bg); color: var(--text); font-size: .9rem; }
+.osce-chat-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Room terbuka (daftar publik room "waiting") ── */
+.osce-open-rooms { margin-top: var(--qz-s3); padding: var(--qz-s4); display: flex; flex-direction: column; gap: var(--qz-s3); }
+.osce-open-rooms-head { display: flex; align-items: center; justify-content: space-between; gap: var(--qz-s3); }
+.osce-open-rooms-head b { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
+.osce-open-rooms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.osce-open-room-row { display: flex; align-items: center; justify-content: space-between; gap: var(--qz-s3); padding: 10px 14px; }
+.osce-open-room-info { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; }
+
 /* ── Hub ── */
 .osce-hub { display: flex; flex-direction: column; gap: var(--qz-s5); }
 .osce-hub-head { display: flex; align-items: center; justify-content: space-between; gap: var(--qz-s3); flex-wrap: wrap; }

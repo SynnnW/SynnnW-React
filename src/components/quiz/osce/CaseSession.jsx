@@ -5,6 +5,7 @@ import RoleCard from './RoleCard';
 import PhaseStepper from './PhaseStepper';
 import PhaseGuide from './PhaseGuide';
 import ScriptPanel from './ScriptPanel';
+import ChatPanel from './ChatPanel';
 import Timer from './Timer';
 import MarkdownLite from './MarkdownLite';
 
@@ -24,6 +25,7 @@ export default function CaseSession({
   onSetPhase,
   onLogHelp,
   onFinish,
+  chat,
 }) {
   const [scriptOpen, setScriptOpen] = useState(false);
   const [helpedPhases, setHelpedPhases] = useState(() => new Set());
@@ -96,6 +98,18 @@ export default function CaseSession({
 
       <PhaseStepper phases={caseData.phases} activeIdx={phaseIdx} onPick={goPhase} completedSet={completed} />
       <PhaseGuide phase={phase} phaseNumber={phaseIdx + 1} phaseTotal={caseData.phases.length} />
+
+      {chat && (
+        <ChatPanel
+          messages={chat.messages}
+          onSend={chat.onSend}
+          sending={chat.sending}
+          disabled={chat.disabled}
+          myLabel={ROLE_TITLE[myRole]}
+          otherLabel={chat.otherLabel || lawanLabel}
+          placeholder={chat.placeholder}
+        />
+      )}
 
       <div className="osce-phase-nav">
         <button type="button" className="qz-btn" disabled={phaseIdx === 0} onClick={() => goPhase(phaseIdx - 1)}>
