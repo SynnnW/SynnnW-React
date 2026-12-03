@@ -99,6 +99,17 @@ const MateriMatkul           = lazy(() => import('./pages/quiziz/MateriMatkul'))
 
 const MascotMount = lazy(() => import('./components/MascotMount'));
 
+/* ── Anatomy Lab (IBD) — fullscreen seperti halaman quiz, tapi bukan bagian registry Quiziz ── */
+const AnatomyLabHub          = lazy(() => import('./pages/anatomy-lab/AnatomyLabHub'));
+const AnatomyLabSystemList   = lazy(() => import('./pages/anatomy-lab/SystemList'));
+const AnatomyLabSystemPage   = lazy(() => import('./pages/anatomy-lab/SystemPage'));
+const AnatomyLabExplorer     = lazy(() => import('./pages/anatomy-lab/Explorer'));
+const AnatomyLabDictionary   = lazy(() => import('./pages/anatomy-lab/Dictionary'));
+const AnatomyLabFlashcards   = lazy(() => import('./pages/anatomy-lab/Flashcards'));
+const AnatomyLabPractice     = lazy(() => import('./pages/anatomy-lab/IdentificationPractice'));
+const AnatomyLabExam         = lazy(() => import('./pages/anatomy-lab/ExamSimulation'));
+const AnatomyLabProgress     = lazy(() => import('./pages/anatomy-lab/Progress'));
+
 /** Semua path quiz: dipakai untuk isFullscreen & hide FloatingUtils */
 const QUIZ_PATHS = [
   '/quiziz',
@@ -191,6 +202,7 @@ function Layout({ user, loadingAuth }) {
 
   /* ── Halaman fullscreen: tidak pakai Navbar & Footer ── */
   const isMenfess = pathname.startsWith('/26menfess');
+  const isAnatomyLab = pathname.startsWith('/anatomy-lab');
 
   const isFullscreen = isMenfess || [
     '/Dashboard',
@@ -198,10 +210,10 @@ function Layout({ user, loadingAuth }) {
     '/login',
     '/complete-profile',
     '/makrab',
-  ].includes(pathname) || isQuizPath(pathname);
+  ].includes(pathname) || isQuizPath(pathname) || isAnatomyLab;
 
   /* ── Halaman quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
-  const isQuizPage = isMenfess || isQuizPath(pathname) || pathname === '/makrab';
+  const isQuizPage = isMenfess || isQuizPath(pathname) || pathname === '/makrab' || isAnatomyLab;
 
   return (
     <>
@@ -355,6 +367,17 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/ibd/praktikum/:babId?"      element={<MateriMatkul slug="ibd" mode="praktikum" />} />
                 </Route>
                 {/* <Route path="/quiz-farmakologi" element={<FarmakologiQuiz />} /> */}
+
+                {/* ── ANATOMY LAB (IBD) — bebas login, bukan bagian registry Quiziz ── */}
+                <Route path="/anatomy-lab"              element={<AnatomyLabHub />} />
+                <Route path="/anatomy-lab/sistem"       element={<AnatomyLabSystemList />} />
+                <Route path="/anatomy-lab/sistem/:slug" element={<AnatomyLabSystemPage />} />
+                <Route path="/anatomy-lab/explorer"     element={<AnatomyLabExplorer />} />
+                <Route path="/anatomy-lab/kamus"        element={<AnatomyLabDictionary />} />
+                <Route path="/anatomy-lab/flashcard"    element={<AnatomyLabFlashcards />} />
+                <Route path="/anatomy-lab/latihan"      element={<AnatomyLabPractice />} />
+                <Route path="/anatomy-lab/ujian"        element={<AnatomyLabExam />} />
+                <Route path="/anatomy-lab/progress"     element={<AnatomyLabProgress />} />
 
                 {/* ── 26MENFESS — menfess anonim FKEP 2026 ── */}
                 <Route path="/26menfess/*" element={<MenfessApp />} />
