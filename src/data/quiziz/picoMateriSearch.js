@@ -270,7 +270,7 @@ export async function resolveAutoMateri({ query, activeMateri, activeSlug }) {
   const chunks = [];
   const sources = [];
   const addedKeys = new Set();
-  const MAX_TOTAL_CHARS = 18000;
+  const MAX_TOTAL_CHARS = 6000;
   let usedChars = 0;
 
   // 1. Jika sedang buka halaman Materi dan pertanyaan mengacu ke bab tersebut (atau tidak menanyakan matkul lain)
@@ -278,7 +278,7 @@ export async function resolveAutoMateri({ query, activeMateri, activeSlug }) {
     activeMateri?.slug && mentionedSlugs.size > 0 && !mentionedSlugs.has(activeMateri.slug);
 
   if (activeMateri?.text && (!askingOtherSubject || refersToCurrentPage(qNorm))) {
-    const cap = scored.length > 0 ? 9500 : 14000;
+    const cap = scored.length > 0 ? 3200 : 4800;
     const slice = activeMateri.text.slice(0, cap);
     chunks.push(
       `[MATERI YANG SEDANG DIBUKA: ${activeMateri.matkul} — ${activeMateri.bab || 'Ringkasan'}]\n${slice}`
@@ -298,7 +298,7 @@ export async function resolveAutoMateri({ query, activeMateri, activeSlug }) {
     }
   }
 
-  // 2. Muat otomatis 1–2 bab terbaik lintas matkul dari hasil scoring
+  // 2. Muat otomatis 1–2 bab terbaik lintas matkul dari hasil scoring (cuplikan ringkas hemat token)
   const topCandidates = scored.filter((s) => !addedKeys.has(s.entry.key)).slice(0, 2);
   if (topCandidates.length > 0) {
     const loaded = await Promise.all(
@@ -308,8 +308,8 @@ export async function resolveAutoMateri({ query, activeMateri, activeSlug }) {
     for (const { entry, text } of loaded) {
       if (!text || usedChars >= MAX_TOTAL_CHARS) continue;
       const remaining = MAX_TOTAL_CHARS - usedChars;
-      const perBabCap = Math.min(remaining, topCandidates.length > 1 ? 8000 : 12000);
-      if (perBabCap < 600) break;
+      const perBabCap = Math.min(remaining, topCandidates.length > 1 ? 2800 : 4500);
+      if (perBabCap < 400) break;
 
       // Jika teks bab panjang, ambil bagian yang paling banyak mengandung token pertanyaan + pembuka bab
       let excerpt = text;

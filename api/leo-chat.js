@@ -10,9 +10,8 @@
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
-const MIN_INTERVAL_MS = 2500; // jarak minimum antar permintaan per pengguna
-const DAILY_CAP = 120;        // batas permintaan per pengguna per 24 jam
-
+const MIN_INTERVAL_MS = 3500; // jarak minimum antar permintaan per pengguna (hemat kuota free tier)
+const DAILY_CAP = 50;         // batas permintaan per pengguna per 24 jam
 const perUser = new Map();
 let globalWin = { start: 0, n: 0 };
 
@@ -30,7 +29,7 @@ function getEnv() {
       clean(process.env.VITE_SUPABASE_ANON_KEY) ||
       clean(process.env.VITE_SUPABASE_PUBLISHABLE_KEY),
     serviceKey: clean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-    globalRpm: Number(process.env.LEO_GLOBAL_RPM) || 18,
+    globalRpm: Number(process.env.LEO_GLOBAL_RPM) || 10,
   };
 }
 
@@ -195,15 +194,15 @@ function buildConfigForModel(model, system) {
 }
 
 /**
- * Panggil Gemini dengan failover otomatis bila model utama sedang 503 high demand / 404 / 429.
- * Urutan: GEMINI_MODEL (jika diset) -> gemini-4-hydrogen -> gemini-3.1-flash-lite -> gemini-2.5-flash.
+ * Panggil Gemini hemat kuota free tier dengan failover otomatis.
+ * Urutan: GEMINI_MODEL (jika diset) -> gemini-3.1-flash-lite (paling ringan & hemat free tier) -> gemini-4-hydrogen -> gemini-2.5-flash.
  */
 async function callGemini(env, system, contents) {
   const ai = getAI(env.apiKey);
   const candidates = [
     env.modelOverride,
-    'gemini-4-hydrogen',
     'gemini-3.1-flash-lite',
+    'gemini-4-hydrogen',
     'gemini-2.5-flash',
   ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
@@ -384,8 +383,8 @@ export default async function handler(req, res) {
   const message = str(body.message, 2000).trim();
   if (!message) return res.status(400).json({ error: 'Pesan kosong.' });
   const history = (Array.isArray(body.history) ? body.history : [])
-    .slice(-10)
-    .map((h) => ({ role: h?.role === 'model' ? 'model' : 'user', text: str(h?.text, 1600) }))
+    .slice(-6)
+    .map((h) => ({ role: h?.role === 'model' ? 'model' : 'user', text: str(h?.text, 900) }))
     .filter((h) => h.text);
   while (history.length && history[0].role !== 'user') history.shift();
 
@@ -396,8 +395,8 @@ export default async function handler(req, res) {
   }
 
   const needTitle = Boolean(body.needTitle);
-  const materiText = str(body.materiText, 24000);
-  const latsolText = str(body.latsolText, 6000);
+  const materiText = str(body.materiText, 7500);
+  const latsolText = str(body.latsolText, 3000);
 
   const contents = [
     ...history.map((h) => ({ role: h.role, parts: [{ text: h.text }] })),

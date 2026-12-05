@@ -14,7 +14,7 @@ import {
 } from './picoHistoryStore';
 import { PicoAIContext, isPicoAreaPath } from './picoContextDef';
 
-const COOLDOWN_SEC = 3;
+const COOLDOWN_SEC = 4;
 
 function makeThreadId() {
   return `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -281,7 +281,7 @@ export function PicoAIProvider({ user, children }) {
       const history = (existingThread.messages || [])
         .slice(0, -1) // pesan user terbaru dikirim terpisah sebagai `message`
         .filter((m) => !m.error)
-        .slice(-8)
+        .slice(-6)
         .map((m) => ({ role: m.role, text: m.text }));
 
       setBusy(true);
