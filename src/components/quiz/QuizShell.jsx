@@ -16,6 +16,7 @@ import { NAV_ITEMS, PATHS, activeNav } from '../../data/quiziz/routes';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
 import { StreakNavPill } from './DailyStreakWidget';
+import { useAppMode } from '../app/AppModeContext';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -102,10 +103,17 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <span className="qz-top-profile-name">Masuk</span>
           </Link>
         )}
-        <a href="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
-          <i className="fa-solid fa-globe" aria-hidden="true" />
-          <span>Website utama</span>
-        </a>
+        {typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || sessionStorage.getItem('synnnw_app_splash_seen_v1') === '1') ? (
+          <Link to="/app" className="qz-top-main qz-top-home" aria-label="Kembali ke SynnnW App" title="Kembali ke SynnnW Studio App">
+            <i className="fa-solid fa-table-cells-large" aria-hidden="true" />
+            <span>SynnnW App</span>
+          </Link>
+        ) : (
+          <a href="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
+            <i className="fa-solid fa-globe" aria-hidden="true" />
+            <span>Website utama</span>
+          </a>
+        )}
         <ThemeToggle label={false} />
       </div>
     </header>
@@ -137,6 +145,7 @@ class PageBoundary extends Component {
 
 export default function QuizShell({ children, maxWidth = 720, variant = 'full' }) {
   const { pathname, search } = useLocation();
+  const { inAppShell } = useAppMode();
   const [searchOpen, setSearchOpen] = useState(false);
   const full = variant === 'full';
   const active = full ? activeNav(pathname, search) : null;
@@ -163,20 +172,22 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
 
   return (
     <div className="qz-app" data-area="quiziz" data-variant={variant}>
-      <div className="qz-ambient" aria-hidden="true" />
-      <TopBar
-        variant={variant}
-        active={active}
-        onSearch={() => setSearchOpen(true)}
-        pathname={pathname}
-        search={search}
-      />
+      {!inAppShell && <div className="qz-ambient" aria-hidden="true" />}
+      {!inAppShell && (
+        <TopBar
+          variant={variant}
+          active={active}
+          onSearch={() => setSearchOpen(true)}
+          pathname={pathname}
+          search={search}
+        />
+      )}
       <div className="qz-shell-main">
         <div className="qz-shell-inner" style={{ maxWidth }}>
           <PageBoundary>{children}</PageBoundary>
         </div>
       </div>
-      {full && <TabBar active={active} />}
+      {full && !inAppShell && <TabBar active={active} />}
       {full && searchOpen && (
         <Suspense fallback={null}>
           <CommandPalette onClose={() => setSearchOpen(false)} />

@@ -9,6 +9,7 @@ import { useMfToast } from './Toast';
 import { getMfTheme, setMfTheme, getSeenStatuses } from '../utils';
 import { cacheGet } from '@/lib/menfess/cache';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { useAppMode } from '@/components/app/AppModeContext';
 
 export const IG = 'https://www.instagram.com/secretmenfess.26/';
 
@@ -49,8 +50,9 @@ function ScrollManager() {
   return null;
 }
 
-function UserMenu({ onLogout }) {
+function UserMenu({ onLogout, base }) {
   const { user, isAdmin, isAnon } = useContext(MfAuthContext);
+  const { inAppShell } = useAppMode();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const loc = useLocation();
@@ -68,11 +70,15 @@ function UserMenu({ onLogout }) {
       <button type="button" className="mf-avatar" aria-label="Menu akun" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>{initial}</button>
       {open && (
         <div className="mf-menu" role="menu">
-          <Link to="/26menfess/app?tab=riwayat" role="menuitem"><Icon name="history" /> Riwayatku</Link>
-          <Link to="/26menfess/app?tab=akun" role="menuitem"><Icon name="user" /> Akun & pengaturan</Link>
-          {isAdmin && <Link to="/26menfess/admin" role="menuitem"><Icon name="shield" /> Panel admin</Link>}
-          <hr />
-          <a href="/" role="menuitem"><Icon name="external" /> Situs SynnnW</a>
+          <Link to={`${base}/app?tab=riwayat`} role="menuitem"><Icon name="history" /> Riwayatku</Link>
+          <Link to={`${base}/app?tab=akun`} role="menuitem"><Icon name="user" /> Akun &amp; pengaturan</Link>
+          {isAdmin && <Link to={`${base}/admin`} role="menuitem"><Icon name="shield" /> Panel admin</Link>}
+          {!inAppShell && (
+            <>
+              <hr />
+              <a href="/" role="menuitem"><Icon name="external" /> Situs SynnnW</a>
+            </>
+          )}
           <hr />
           <button type="button" role="menuitem" onClick={onLogout}><Icon name="logout" /> Keluar</button>
         </div>
@@ -113,31 +119,31 @@ export function LogoutDialog({ open, onClose }) {
   );
 }
 
-function TopBar({ onLogout }) {
+function TopBar({ onLogout, base }) {
   const { user, ready } = useContext(MfAuthContext);
   const loc = useLocation();
-  const onApp = loc.pathname.startsWith('/26menfess/app');
+  const onApp = loc.pathname.startsWith(`${base}/app`);
   return (
     <header className="mf-topbar">
       <div className="mf-topbar-inner">
-        <Logo to="/26menfess" />
+        <Logo to={base} />
         <nav className="mf-nav-links" aria-label="Navigasi utama">
-          <NavLink end to="/26menfess" className="mf-nav-link">Beranda</NavLink>
-          <NavLink to="/26menfess/feed" className="mf-nav-link">Feed</NavLink>
-          <NavLink to="/26menfess/aturan" className="mf-nav-link">Aturan</NavLink>
+          <NavLink end to={base} className="mf-nav-link">Beranda</NavLink>
+          <NavLink to={`${base}/feed`} className="mf-nav-link">Feed</NavLink>
+          <NavLink to={`${base}/aturan`} className="mf-nav-link">Aturan</NavLink>
         </nav>
         <div className="mf-grow" />
         {ready && !user && (
-          <Button to={buildLoginUrl({ next: '/26menfess/app?tab=kirim', from: 'menfess' })} size="sm">Masuk</Button>
+          <Button to={buildLoginUrl({ next: `${base}/app?tab=kirim`, from: 'menfess' })} size="sm">Masuk</Button>
         )}
-        {ready && user && !onApp && <Button to="/26menfess/app?tab=kirim" size="sm" icon="send"><span className="mf-hide-xs">Tulis menfess</span></Button>}
-        {ready && user && <UserMenu onLogout={onLogout} />}
+        {ready && user && !onApp && <Button to={`${base}/app?tab=kirim`} size="sm" icon="send"><span className="mf-hide-xs">Tulis menfess</span></Button>}
+        {ready && user && <UserMenu onLogout={onLogout} base={base} />}
       </div>
     </header>
   );
 }
 
-function BottomNav() {
+function BottomNav({ base }) {
   const [params] = useSearchParams();
   const tab = params.get('tab') || 'kirim';
   const loc = useLocation();
@@ -148,10 +154,10 @@ function BottomNav() {
     setUnseen(h.filter(p => seen[p.id] && seen[p.id] !== p.status).length);
   }, [loc.pathname, loc.search]);
   const items = [
-    { to: '/26menfess/app?tab=kirim', icon: 'send', label: 'Kirim', on: loc.pathname === '/26menfess/app' && tab === 'kirim' },
-    { to: '/26menfess/app?tab=riwayat', icon: 'history', label: 'Riwayat', on: loc.pathname === '/26menfess/app' && tab === 'riwayat', badge: unseen },
-    { to: '/26menfess/feed', icon: 'feed', label: 'Feed', on: loc.pathname === '/26menfess/feed' },
-    { to: '/26menfess/app?tab=akun', icon: 'user', label: 'Akun', on: loc.pathname === '/26menfess/app' && tab === 'akun' },
+    { to: `${base}/app?tab=kirim`, icon: 'send', label: 'Kirim', on: loc.pathname === `${base}/app` && tab === 'kirim' },
+    { to: `${base}/app?tab=riwayat`, icon: 'history', label: 'Riwayat', on: loc.pathname === `${base}/app` && tab === 'riwayat', badge: unseen },
+    { to: `${base}/feed`, icon: 'feed', label: 'Feed', on: loc.pathname === `${base}/feed` },
+    { to: `${base}/app?tab=akun`, icon: 'user', label: 'Akun', on: loc.pathname === `${base}/app` && tab === 'akun' },
   ];
   return (
     <nav className="mf-bottomnav" aria-label="Navigasi bawah">
@@ -165,16 +171,17 @@ function BottomNav() {
   );
 }
 
-export function Footer({ padBottom }) {
+export function Footer({ padBottom, base = '/26menfess' }) {
+  const { inAppShell } = useAppMode();
   return (
     <footer className={`mf-footer${padBottom ? ' pad-bn' : ''}`}>
       <div className="mf-footer-inner">
         <span>Dibuat oleh <a href="/">SynnnW</a></span>
         <span className="mf-row-wrap">
           <a href={IG} target="_blank" rel="noopener noreferrer">@secretmenfess.26</a>
-          <Link to="/26menfess/aturan">Aturan</Link>
-          <Link to="/26menfess/feed">Feed</Link>
-          <a href="/">← Situs SynnnW</a>
+          <Link to={`${base}/aturan`}>Aturan</Link>
+          <Link to={`${base}/feed`}>Feed</Link>
+          {!inAppShell && <a href="/">← Situs SynnnW</a>}
         </span>
       </div>
     </footer>
@@ -183,6 +190,8 @@ export function Footer({ padBottom }) {
 
 export default function MfShell() {
   const { user, ready } = useContext(MfAuthContext);
+  const { inAppShell } = useAppMode();
+  const base = inAppShell ? '/app/menfess' : '/26menfess';
   const loc = useLocation();
   const [logout, setLogout] = useState(false);
   const [theme, setTheme] = useState(getMfTheme);
@@ -191,18 +200,18 @@ export default function MfShell() {
     window.addEventListener('mf:theme', on);
     return () => window.removeEventListener('mf:theme', on);
   }, []);
-  const showBottom = ready && !!user && (loc.pathname.startsWith('/26menfess/app') || loc.pathname === '/26menfess/feed');
-  const isAdminRoute = loc.pathname.startsWith('/26menfess/admin');
+  const showBottom = ready && !!user && (loc.pathname.startsWith(`${base}/app`) || loc.pathname === `${base}/feed`);
+  const isAdminRoute = loc.pathname.startsWith(`${base}/admin`);
   return (
     <div className="mf mf-shell" data-mf-theme={theme}>
       <a className="mf-sr" href="#mf-main">Lewati ke konten</a>
       <ScrollManager />
-      <TopBar onLogout={() => setLogout(true)} />
+      <TopBar onLogout={() => setLogout(true)} base={base} />
       <div id="mf-main" tabIndex={-1} className={`mf-main${showBottom ? ' has-bottom-nav' : ''}`} style={isAdminRoute ? { maxWidth: 1240 } : undefined}>
         <Outlet context={{ openLogout: () => setLogout(true) }} />
       </div>
-      <Footer padBottom={showBottom} />
-      {showBottom && <BottomNav />}
+      <Footer padBottom={showBottom} base={base} />
+      {showBottom && <BottomNav base={base} />}
       <LogoutDialog open={logout} onClose={() => setLogout(false)} />
     </div>
   );

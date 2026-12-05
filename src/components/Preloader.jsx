@@ -8,7 +8,10 @@ const KEY = 'synnnw_preloaded';
 
 export default function Preloader() {
   const [show, setShow] = useState(() => {
-    try { return !sessionStorage.getItem(KEY) && !prefersReduced() && !window.location.pathname.startsWith('/makrab'); } catch { return false; }
+    try {
+      const p = window.location.pathname;
+      return !sessionStorage.getItem(KEY) && !prefersReduced() && !p.startsWith('/makrab') && p !== '/app' && !p.startsWith('/app/');
+    } catch { return false; }
   });
   const [n, setN] = useState(0);
   const [out, setOut] = useState(false);

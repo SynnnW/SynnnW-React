@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, Component, useContext } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { MfAuthContext, useMfAuthState } from '@/lib/menfess/useMfAuth';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { useAppMode } from '@/components/app/AppModeContext';
 import '@/styles/menfess.css';
 import MfShell from '@/components/menfess/ui/Shell';
 import { ToastProvider } from '@/components/menfess/ui/Toast';
@@ -90,6 +91,8 @@ function RequireAuth({ children }) {
 
 function RequireAdmin({ children }) {
   const { user, isAdmin, isAnon, ready } = useMfCtx();
+  const { inAppShell } = useAppMode();
+  const base = inAppShell ? '/app/menfess' : '/26menfess';
   const location = useLocation();
   if (!ready) return <MfLoader />;
   if (!user) {
@@ -103,8 +106,8 @@ function RequireAdmin({ children }) {
         action={
           <div className="mf-row-wrap">
             {isAnon && <Button to={buildLoginUrl({ next: dest, from: 'menfess' })} icon="lock">Masuk akun admin</Button>}
-            <Button to="/26menfess/app?tab=kirim" icon="send">Ke dashboard</Button>
-            <Button to="/26menfess" variant="secondary" icon="home">Ke beranda</Button>
+            <Button to={`${base}/app?tab=kirim`} icon="send">Ke dashboard</Button>
+            <Button to={base} variant="secondary" icon="home">Ke beranda</Button>
           </div>
         }>
         {isAnon
@@ -117,9 +120,11 @@ function RequireAdmin({ children }) {
 }
 
 function NotFound() {
+  const { inAppShell } = useAppMode();
+  const base = inAppShell ? '/app/menfess' : '/26menfess';
   return (
     <EmptyState icon="search" title="Halaman tidak ditemukan"
-      action={<div className="mf-row-wrap"><Button to="/26menfess" icon="home">Beranda</Button><Button variant="secondary" onClick={() => window.history.back()} icon="back">Kembali</Button></div>}>
+      action={<div className="mf-row-wrap"><Button to={base} icon="home">Beranda</Button><Button variant="secondary" onClick={() => window.history.back()} icon="back">Kembali</Button></div>}>
       Alamat yang kamu buka tidak ada di 26Menfess.
     </EmptyState>
   );
@@ -148,17 +153,18 @@ class MfErrorBoundary extends Component {
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function MenfessApp() {
   const authState = useMfAuthState();
+  const { inAppShell } = useAppMode();
 
   useEffect(() => {
     document.documentElement.classList.add('mk-route'); // matikan Lenis (sama seperti Makrab)
     injectFonts();
-    pushMfBranding();
+    if (!inAppShell) pushMfBranding();
     return () => {
       document.documentElement.classList.remove('mk-route');
       removeFonts();
-      popMfBranding();
+      if (!inAppShell) popMfBranding();
     };
-  }, []);
+  }, [inAppShell]);
 
   return (
     <MfAuthContext.Provider value={authState}>

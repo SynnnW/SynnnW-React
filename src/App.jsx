@@ -70,9 +70,13 @@ const WorkDetail28 = lazy(() => import('./pages/WorkDetail28'));
 /* ── 404 & Pengeluaran ── */
 const NotFound    = lazy(() => import('./pages/NotFound'));
 
-/* ── Makrab 2026 (privat, tidak ada di navbar) ── */
-const Makrab      = lazy(() => import('./pages/Makrab'));
-const MenfessApp  = lazy(() => import('./pages/menfess/MenfessApp'));
+/* ── Makrab 2026 & 26Menfess ── */
+const Makrab            = lazy(() => import('./pages/Makrab'));
+const MenfessApp        = lazy(() => import('./pages/menfess/MenfessApp'));
+
+/* ── SynnnW Studio Android PWA App (/app/*) ── */
+const SynnnwAppShell     = lazy(() => import('./components/app/SynnnwAppShell'));
+const SynnnwAppDashboard = lazy(() => import('./pages/app/SynnnwAppDashboard'));
 
 /* ── Quiz pages — fullscreen, tidak ada di navbar ──
  *  Untuk menambah quiz baru:
@@ -208,10 +212,11 @@ function Layout({ user, loadingAuth }) {
   }, [user]);
 
   /* ── Halaman fullscreen: tidak pakai Navbar & Footer ── */
+  const isAppMode = pathname === '/app' || pathname.startsWith('/app/');
   const isMenfess = pathname.startsWith('/26menfess');
   const isAnatomyLab = pathname.startsWith('/anatomy-lab');
 
-  const isFullscreen = isMenfess || [
+  const isFullscreen = isAppMode || isMenfess || [
     '/Dashboard',
     '/admin-dashboard',
     '/login',
@@ -219,15 +224,15 @@ function Layout({ user, loadingAuth }) {
     '/makrab',
   ].includes(pathname) || isQuizPath(pathname) || isAnatomyLab;
 
-  /* ── Halaman quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
-  const isQuizPage = isMenfess || isQuizPath(pathname) || pathname === '/makrab' || isAnatomyLab;
+  /* ── Halaman app/quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
+  const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || pathname === '/makrab' || isAnatomyLab;
 
   return (
     <PicoAIProvider user={user}>
       <a className="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Lewati ke konten'}</a>
       <ScrollToTop />
 
-      {/* FloatingUtils disembunyikan di semua halaman quiz */}
+      {/* FloatingUtils disembunyikan di semua halaman app & quiz */}
       {!isQuizPage && <FloatingUtils />}
       <Suspense fallback={null}><MascotMount pathname={pathname} lang={lang} /></Suspense>
 
@@ -244,7 +249,7 @@ function Layout({ user, loadingAuth }) {
 
       <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : '64px', outline: 'none' }}>
         <AnimatePresence mode="wait">
-          <PageTransition key={isMenfess ? '/26menfess' : location.pathname}>
+          <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <Routes location={location}>
 
@@ -399,6 +404,16 @@ function Layout({ user, loadingAuth }) {
                 <Route path="/anatomy-lab/latihan"      element={<AnatomyLabPractice />} />
                 <Route path="/anatomy-lab/ujian"        element={<AnatomyLabExam />} />
                 <Route path="/anatomy-lab/progress"     element={<AnatomyLabProgress />} />
+
+                {/* ── SYNNNW STUDIO ANDROID APP (/app/*) — Dashboard, Quiziz, Menfess & Anatomy 3D dalam 1 shell ── */}
+                <Route path="/app" element={<SynnnwAppShell user={user} />}>
+                  <Route index element={<SynnnwAppDashboard user={user} />} />
+                  <Route path="quiziz" element={<Quiziz />} />
+                  <Route path="quiziz/uas" element={<QuizizUAS />} />
+                  <Route path="anatomy" element={<AnatomyLabHub />} />
+                  <Route path="menfess/*" element={<MenfessApp />} />
+                  <Route path="*" element={<Navigate to="/app" replace />} />
+                </Route>
 
                 {/* ── 26MENFESS — menfess anonim FKEP 2026 ── */}
                 <Route path="/26menfess/*" element={<MenfessApp />} />
