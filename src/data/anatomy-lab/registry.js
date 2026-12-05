@@ -12,25 +12,33 @@
 // (untuk dictionary/flashcard/identification/exam) tetap perlu diekstrak terpisah karena bentuknya beda
 // (fakta atomik per struktur, bukan paragraf naratif) — itulah `data: SKELETAL` dkk di bawah.
 import { SKELETAL } from './systems/skeletal';
+import { SARAF_PUSAT } from './systems/saraf-pusat';
+import { SARAF_TEPI } from './systems/saraf-tepi';
+import { RESPIRASI } from './systems/respirasi';
+import { PENCERNAAN } from './systems/pencernaan';
+import { KARDIOVASKULAR } from './systems/kardiovaskular';
+import { PERKEMIHAN } from './systems/perkemihan';
+import { INDERA } from './systems/indera';
+import { ENDOKRIN } from './systems/endokrin';
 
 export const SYSTEMS = [
   { slug: 'skeletal', name: 'Skeletal / Rangka', icon: '🦴', hasPhysiology: false, status: 'available', data: SKELETAL,
     sourceFiles: ['MODUL DAN LKP PRAKTIKUM SISTEM RANGKA.pdf'], readerBabId: 'p-rangka' },
-  { slug: 'saraf-pusat', name: 'Sistem Saraf Pusat', icon: '🧠', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'saraf-pusat', name: 'Sistem Saraf Pusat', icon: '🧠', hasPhysiology: true, status: 'available', data: SARAF_PUSAT,
     sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
-  { slug: 'respirasi', name: 'Respirasi / Pernapasan', icon: '🫁', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'respirasi', name: 'Respirasi / Pernapasan', icon: '🫁', hasPhysiology: true, status: 'available', data: RESPIRASI,
     sourceFiles: ['MODUL LKP_Respirasi.docx'], readerBabId: 'p-respirasi' },
-  { slug: 'pencernaan', name: 'Pencernaan', icon: '🍽️', hasPhysiology: false, status: 'pending', data: null,
+  { slug: 'pencernaan', name: 'Pencernaan', icon: '🍽️', hasPhysiology: false, status: 'available', data: PENCERNAAN,
     sourceFiles: ['MODUL DAN LEMBAR KERJA PRAKTIKUM PENCERNAAN.pdf'], readerBabId: 'p-pencernaan' },
-  { slug: 'kardiovaskular', name: 'Kardiovaskular / Jantung', icon: '❤️', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'kardiovaskular', name: 'Kardiovaskular / Jantung', icon: '❤️', hasPhysiology: true, status: 'available', data: KARDIOVASKULAR,
     sourceFiles: ['MODUL DAN LKP KARDIOVASKULAR.pdf'], readerBabId: 'p-kardiovaskular' },
-  { slug: 'perkemihan', name: 'Perkemihan / Urinaria', icon: '🫘', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'perkemihan', name: 'Perkemihan / Urinaria', icon: '🫘', hasPhysiology: true, status: 'available', data: PERKEMIHAN,
     sourceFiles: ['MODUL PERKEMIHAN.pdf'], readerBabId: 'p-perkemihan' },
-  { slug: 'indera', name: 'Sistem Indera', icon: '👁️', hasPhysiology: false, status: 'pending', data: null,
+  { slug: 'indera', name: 'Sistem Indera', icon: '👁️', hasPhysiology: false, status: 'available', data: INDERA,
     sourceFiles: ['Salinan MODUL_DAN_LKP_SISTEM_PEGINDERAAN_revisi.docx'], readerBabId: 'p-penginderaan' },
-  { slug: 'endokrin', name: 'Endokrin', icon: '🧪', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'endokrin', name: 'Endokrin', icon: '🧪', hasPhysiology: true, status: 'available', data: ENDOKRIN,
     sourceFiles: ['MODUL DAN LAPORAN KERJA PRAKTIKUM SISTEM ENDOKRINE.pdf'], readerBabId: 'p-endokrin' },
-  { slug: 'saraf-tepi', name: 'Sistem Saraf Tepi', icon: '🪢', hasPhysiology: true, status: 'pending', data: null,
+  { slug: 'saraf-tepi', name: 'Sistem Saraf Tepi', icon: '🪢', hasPhysiology: true, status: 'available', data: SARAF_TEPI,
     sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
 ];
 
