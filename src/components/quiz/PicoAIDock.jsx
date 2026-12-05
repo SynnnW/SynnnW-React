@@ -10,6 +10,9 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
+const POS_KEY = 'pico_dock_pos_v1';
+const EDGE_MARGIN = 10;
+
 const LINES = {
   correct: [
     'Ya udah sih, benar. Jangan sombong dulu.',
@@ -18,10 +21,10 @@ const LINES = {
     'Nah gitu dong, masa salah mulu.',
   ],
   wrong: [
-    'Aduh... beneran milih itu? Baca pembahasannya woi!',
-    'SALAH! Untung entar diulang 2× biar gak lupa.',
-    'Hadeeeh, udah kuduga bakal kejebak di sini.',
-    'Ck, salah lagi. Buka Pico AI sini kalau buntu!',
+    'Aduh... seriusan milih itu? Baca soalnya pake mata apa pake feeling sih?!',
+    'SALAH! Hadeeeh, opsi jebakan paling kelihatan aja masih dimakan!',
+    'Ck, meleset lagi. Untung entar diulang 2× biar gak lupa lagi!',
+    'Woi, itu jawaban ngawur banget. Baca pembahasannya sekarang!',
   ],
   streak3: [
     '3× benar berturut-turut. Oke, boleh juga otakmu.',
@@ -36,12 +39,28 @@ const LINES = {
     'Gila sih 10× bener terus. Aku sampai gak bisa nge-roast.',
   ],
   wrong2: [
-    '2× salah beruntun... tarik napas dulu, baca pelan-pelan!',
-    'Dua kali meleset. Jangan asal pencet woi!',
+    '2× salah beruntun... kamu lagi ngerjain soal apa lagi main cap-cip-cup sih?!',
+    'Dua kali meleset berturut-turut! Udah mulai ngantuk apa emang asal pencet?!',
+    'Hadeeeh 2× salah... jangan-jangan kamu gak baca soalnya sampai habis ya?!',
   ],
   wrong3: [
-    '3× salah beruntun! Pencet AI tuh, minta clue ke aku!',
-    'Astagaa 3× salah... tanya aku dulu sini biar kebuka!',
+    '3× SALAH BERUNTUN?! Mending lempar koin aja deh, masih 50:50 peluang benarnya!',
+    'Tiga kali salah terus! Serius nih mau UAS dengan performa segini?! Minta clue sini woi!',
+    'ASTAGAAA 3× salah! Ini bukan lomba nyari jawaban paling salah loh!',
+  ],
+  wrong4: [
+    '4× SALAH BERTURUT-TURUT?! Otaknya lagi mode hemat daya ya?! Pencet AI sini!',
+    'Empat kali nyungsep! Aku sampai capek liatnya, buka Pico AI minta clue buruan!',
+    'Woi 4× salah!! Rekor ngawur hari ini kayaknya kamu pegang nih!',
+  ],
+  wrong5: [
+    '5× SALAH BERUNTUN!! Stop asal klik! Buka Pico AI sekarang sebelum aku darah tinggi!',
+    'LIMA KALI SALAH TERUS?! Selamat, kamu resmi masuk hall of shame hari ini! Minta clue sini!',
+    'Gila sih 5× meleset berturut-turut... kamu sengaja nguji kesabaranku ya?!',
+  ],
+  wrongMany: [
+    'Salah lagi?! Total salahmu udah numpuk banget loh, baca pembahasannya jangan di-skip!',
+    'Ck, meleset lagi! Kalau begini terus nanti sesi pengulangannya panjang banget woi!',
   ],
   timeWarn: [
     'Sisa 5 menit woi! Jangan santai-santai!',
@@ -52,24 +71,24 @@ const LINES = {
     'PANIK MODE! 60 detik tersisa!',
   ],
   refleksi: [
-    'Inget yang tadi salah gak? Awas salah lagi di sini!',
-    'Kesempatan kedua nih. Buktikan kamu belajar dari salahmu.',
+    'Inget yang tadi salah gak? Awas salah lagi di sini, aku tandain nih!',
+    'Kesempatan kedua nih. Buktikan kamu belajar dari salahmu, jangan malu-maluin lagi!',
   ],
   resultHigh: [
     'Skor tinggi! Ya... lumayan lah, aku agak bangga dikit.',
     'GG banget! Jangan lupa traktir aku istirahat ya.',
   ],
   resultMid: [
-    'Lumayan, tapi masih perlu dipoles. Ulang lagi!',
+    'Lumayan, tapi masih banyak yang perlu dipoles. Ulang lagi!',
     'Tanggung banget skornya, gas sekali lagi biar naik.',
   ],
   resultLow: [
-    'Duh... jangan nyerah dulu. Tanya aku + baca materi, gas ulang!',
-    'Skor segini anggap pemanasan. Balas dendam ronde berikut!',
+    'Aduh skornya ancur banget... udah, tanya aku + baca materi, terus balas dendam!',
+    'Skor segini anggap pemanasan. Jangan nyerah, gas ulang sampai gak kena roast lagi!',
   ],
   click1: [
-    'Apaan sih colek-colek? Klik "AI" kalau mau nanya materi!',
-    'Heh, jangan nyolek doang! Ada yang bingung? Buka AI sini.',
+    'Apaan sih colek-colek? Kalau ganggu tinggal geser aku aja!',
+    'Heh, jangan nyolek doang! Mau nanya materi? Klik "AI" sini.',
   ],
   click3: [
     'WOI! 3 kali nyolek, kamu mau belajar atau cari ribut?!',
@@ -128,34 +147,56 @@ function PicoRichText({ text }) {
 }
 
 const CSS = `
-/* ── Pico AI 2D Bebas Jalan-Jalan (Pojok Kanan Bawah Area Quiziz/Materi/Latsol/UAS) ── */
-.pk-root {
+/* ── Pico AI 2D Bebas Digeser (Area Quiziz/Materi/Latsol/UAS) ── */
+.pk-layer {
   position: fixed;
-  right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  inset: 0;
   z-index: 60;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 7px;
   pointer-events: none;
   font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
 }
-.pk-root * { box-sizing: border-box; }
+.pk-layer * { box-sizing: border-box; }
 
-/* Speech bubble komentar sewot */
-.pk-bubble {
+.pk-dock-anchor {
+  position: fixed;
+  z-index: 62;
   pointer-events: auto;
-  max-width: 230px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: transform .12s ease;
+}
+.pk-dock-anchor.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.04);
+}
+
+/* Speech bubble komentar sewot — otomatis menyesuaikan sisi kiri/kanan */
+.pk-bubble {
+  position: fixed;
+  z-index: 61;
+  pointer-events: auto;
+  width: min(236px, calc(100vw - 24px));
   padding: 9px 11px;
   border-radius: 13px 13px 4px 13px;
   background: var(--nm-bg, #18181b);
   color: var(--text, #f4f4f5);
   border: 1px solid color-mix(in srgb, var(--accent, #84cc16) 45%, var(--border, #27272a));
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .32);
   font-size: .76rem;
   line-height: 1.45;
   animation: pk-pop .18s ease;
+}
+.pk-bubble.on-right {
+  border-radius: 13px 13px 13px 4px;
+}
+.pk-bubble.is-angry {
+  border-color: color-mix(in srgb, #f97316 70%, #ef4444);
+  box-shadow: 0 10px 28px rgba(239, 68, 68, .24);
+}
+.pk-bubble.is-angry .pk-bubble-name {
+  color: #fb923c;
 }
 .pk-bubble-head {
   display: flex;
@@ -204,12 +245,14 @@ const CSS = `
   color: var(--on-accent, #111);
 }
 
-/* Dock mungil pojok kanan bawah */
+/* Dock mungil bebas digeser */
 .pk-dock {
-  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.pk-dock.is-left {
+  flex-direction: row-reverse;
 }
 .pk-ai-pill {
   display: inline-flex;
@@ -222,7 +265,7 @@ const CSS = `
   background: var(--nm-bg, #18181b);
   color: var(--text, #fff);
   font: 700 .74rem var(--font-body, system-ui, sans-serif);
-  cursor: pointer;
+  cursor: inherit;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
   transition: transform .15s ease, background .15s ease, color .15s ease;
 }
@@ -242,7 +285,7 @@ const CSS = `
   background: var(--nm-bg, #18181b);
   display: grid;
   place-items: center;
-  cursor: pointer;
+  cursor: inherit;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .26);
   transition: transform .15s ease;
 }
@@ -269,7 +312,6 @@ const CSS = `
 .pk-min-btn:hover { color: var(--text, #fff); }
 
 .pk-minimized-pill {
-  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -280,15 +322,17 @@ const CSS = `
   background: var(--nm-bg, #18181b);
   color: var(--text, #fff);
   font: 700 .72rem var(--font-body, system-ui, sans-serif);
-  cursor: pointer;
+  cursor: inherit;
   box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
 }
 
 /* ── Panel Chat Terpadu + Riwayat Akun ── */
 .pk-panel {
+  position: fixed;
+  z-index: 63;
   pointer-events: auto;
-  width: min(380px, calc(100vw - 20px));
-  height: min(540px, 74dvh);
+  width: min(380px, calc(100vw - 16px));
+  height: min(530px, 72dvh);
   display: flex;
   flex-direction: column;
   background: var(--nm-bg, #18181b);
@@ -692,13 +736,9 @@ const CSS = `
 
 /* Mobile (HP): nyaman dijempol, tidak auto-zoom iOS, tidak menutupi TopBar */
 @media (max-width: 540px) {
-  .pk-root {
-    right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  }
   .pk-avatar-btn { width: 42px; height: 42px; }
   .pk-ai-pill { height: 34px; padding: 0 9px; font-size: .7rem; }
-  .pk-bubble { max-width: 196px; font-size: .72rem; padding: 8px 10px; }
+  .pk-bubble { width: min(204px, calc(100vw - 20px)); font-size: .72rem; padding: 8px 10px; }
   .pk-panel {
     width: calc(100vw - 16px);
     height: min(500px, 72dvh);
@@ -708,6 +748,22 @@ const CSS = `
 }
 `;
 
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+function readSavedRatio() {
+  try {
+    const raw = localStorage.getItem(POS_KEY);
+    if (!raw) return { rx: 1, ry: 1 };
+    const parsed = JSON.parse(raw);
+    if (typeof parsed?.rx === 'number' && typeof parsed?.ry === 'number') {
+      return { rx: clamp(parsed.rx, 0, 1), ry: clamp(parsed.ry, 0, 1) };
+    }
+  } catch {
+    /* abaikan */
+  }
+  return { rx: 1, ry: 1 };
+}
+
 export default function PicoAIDock() {
   const ai = usePicoAI();
   const [draft, setDraft] = useState('');
@@ -716,13 +772,25 @@ export default function PicoAIDock() {
   const [shaking, setShaking] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
+  // Posisi overlay bebas digeser (disimpan sebagai rasio 0..1 agar aman saat resize/rotate)
+  const [dockRatio, setDockRatio] = useState(readSavedRatio);
+  const [dragging, setDragging] = useState(false);
+  const [viewport, setViewport] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1024,
+    h: typeof window !== 'undefined' ? window.innerHeight : 768,
+  }));
+
   const hideTimer = useRef(null);
   const shakeTimer = useRef(null);
   const warned5 = useRef(false);
   const warned1 = useRef(false);
   const prevQuizRef = useRef({});
+  const totalWrongRef = useRef(0);
   const listRef = useRef(null);
   const inputRef = useRef(null);
+  const dockRef = useRef(null);
+  const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 0, origY: 0, maxX: 0, maxY: 0 });
+  const suppressClickRef = useRef(false);
 
   const inPicoArea = Boolean(ai?.inPicoArea);
   const quizState = ai?.latsolBridge?.quizState;
@@ -730,6 +798,12 @@ export default function PicoAIDock() {
   const quizContext = ai?.latsolBridge?.quizContext;
   const activeMateri = ai?.activeMateri;
   const setMood = ai?.setMood;
+
+  useEffect(() => {
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const say = (line, nextMood = 'idle', duration = 4200, doShake = false) => {
     setBubbleText(line);
@@ -767,10 +841,11 @@ export default function PicoAIDock() {
     };
   }, [ai?.chatOpen, ai?.historyOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Reaksi tempramental terhadap state latsol (benar/salah/streak/refleksi/hasil)
+  // Reaksi tempramental terhadap state latsol (benar/salah/roast bertingkat/streak/refleksi/hasil)
   useEffect(() => {
     if (!quizState || typeof quizState !== 'object') {
       prevQuizRef.current = {};
+      totalWrongRef.current = 0;
       return undefined;
     }
     const prev = prevQuizRef.current;
@@ -782,7 +857,7 @@ export default function PicoAIDock() {
       else if (pct >= 55) payload = [pick(LINES.resultMid), 'annoyed', 5200, false];
       else payload = [pick(LINES.resultLow), 'angry', 5800, true];
     } else if (quizState.inRefleksi && !prev.inRefleksi) {
-      payload = [pick(LINES.refleksi), 'angry', 4800, true];
+      payload = [pick(LINES.refleksi), 'angry', 5000, true];
     } else if (quizState.answerTick && quizState.answerTick !== prev.answerTick) {
       if (quizState.lastCorrect) {
         const st = quizState.correctStreak || 0;
@@ -791,10 +866,17 @@ export default function PicoAIDock() {
         else if (st === 3) payload = [pick(LINES.streak3), 'smug', 3800, false];
         else payload = [pick(LINES.correct), 'smug', 3000, false];
       } else {
+        totalWrongRef.current += 1;
         const ws = quizState.wrongStreak || 0;
-        if (ws >= 3) payload = [pick(LINES.wrong3), 'angry', 5000, true];
-        else if (ws === 2) payload = [pick(LINES.wrong2), 'angry', 4400, true];
-        else payload = [pick(LINES.wrong), 'angry', 4000, true];
+        if (ws >= 5) payload = [pick(LINES.wrong5), 'panic', 5800, true];
+        else if (ws === 4) payload = [pick(LINES.wrong4), 'angry', 5400, true];
+        else if (ws === 3) payload = [pick(LINES.wrong3), 'angry', 5200, true];
+        else if (ws === 2) payload = [pick(LINES.wrong2), 'angry', 4600, true];
+        else if (totalWrongRef.current >= 4 && totalWrongRef.current % 3 === 1) {
+          payload = [pick(LINES.wrongMany), 'angry', 4600, true];
+        } else {
+          payload = [pick(LINES.wrong), 'angry', 4200, true];
+        }
       }
     }
 
@@ -868,6 +950,7 @@ export default function PicoAIDock() {
   const loginUrl = buildLoginUrl({ next: pathname, from: 'quiziz' });
 
   const handleMascotClick = () => {
+    if (suppressClickRef.current) return;
     const next = clickCount + 1;
     setClickCount(next);
     if (next >= 5) {
@@ -887,6 +970,123 @@ export default function PicoAIDock() {
     await sendMessage(text);
   };
 
+  // Hitung koordinat dock, arah kiri/kanan & atas/bawah agar bubble & panel selalu muat rapi
+  const isSmall = viewport.w <= 540;
+  const dockW = minimized ? 66 : (isSmall ? 96 : 106);
+  const dockH = minimized ? 36 : (isSmall ? 44 : 48);
+  const maxX = Math.max(EDGE_MARGIN, viewport.w - dockW - EDGE_MARGIN);
+  const maxY = Math.max(EDGE_MARGIN, viewport.h - dockH - EDGE_MARGIN);
+  const dockX = Math.round(EDGE_MARGIN + dockRatio.rx * (maxX - EDGE_MARGIN));
+  const dockY = Math.round(EDGE_MARGIN + dockRatio.ry * (maxY - EDGE_MARGIN));
+
+  const isLeft = dockX + dockW / 2 < viewport.w / 2;
+  const isTop = dockY + dockH / 2 < viewport.h / 2;
+
+  // Posisi bubble: kalau dock di kiri -> bubble muncul di kanan; kalau dock di kanan -> bubble muncul di kiri
+  const bubbleW = Math.min(isSmall ? 204 : 236, viewport.w - 20);
+  const bubbleStyle = (() => {
+    const vert = isTop
+      ? { top: clamp(dockY, EDGE_MARGIN, Math.max(EDGE_MARGIN, viewport.h - 140)) }
+      : { bottom: clamp(viewport.h - (dockY + dockH), EDGE_MARGIN, Math.max(EDGE_MARGIN, viewport.h - 140)) };
+
+    if (isLeft) {
+      const rightSpace = viewport.w - (dockX + dockW + 8);
+      if (rightSpace >= bubbleW + 8) {
+        return { left: dockX + dockW + 8, ...vert };
+      }
+      return {
+        left: clamp(dockX, 8, Math.max(8, viewport.w - bubbleW - 8)),
+        ...(isTop ? { top: dockY + dockH + 8 } : { bottom: viewport.h - dockY + 8 }),
+      };
+    }
+
+    const leftSpace = dockX - 8;
+    if (leftSpace >= bubbleW + 8) {
+      return { left: dockX - 8 - bubbleW, ...vert };
+    }
+    return {
+      left: clamp(dockX + dockW - bubbleW, 8, Math.max(8, viewport.w - bubbleW - 8)),
+      ...(isTop ? { top: dockY + dockH + 8 } : { bottom: viewport.h - dockY + 8 }),
+    };
+  })();
+
+  // Posisi panel chat: otomatis ikuti sisi kiri/kanan & atas/bawah dock, selalu terklamp di dalam layar
+  const panelW = Math.min(380, viewport.w - 16);
+  const panelH = Math.min(isSmall ? 500 : 530, Math.round(viewport.h * 0.72));
+  const panelStyle = {
+    left: isLeft
+      ? clamp(dockX, 8, Math.max(8, viewport.w - panelW - 8))
+      : clamp(dockX + dockW - panelW, 8, Math.max(8, viewport.w - panelW - 8)),
+    top: isTop
+      ? clamp(dockY + dockH + 8, 8, Math.max(8, viewport.h - panelH - 8))
+      : clamp(dockY - panelH - 8, 8, Math.max(8, viewport.h - panelH - 8)),
+  };
+
+  // Drag handlers (Pointer Events: mulus di layar sentuh HP maupun mouse desktop)
+  const onDragStart = (e) => {
+    if (e.target.closest?.('.pk-min-btn')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const rect = dockRef.current?.getBoundingClientRect();
+    const curW = rect?.width || dockW;
+    const curH = rect?.height || dockH;
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: dockX,
+      origY: dockY,
+      maxX: Math.max(EDGE_MARGIN, viewport.w - curW - EDGE_MARGIN),
+      maxY: Math.max(EDGE_MARGIN, viewport.h - curH - EDGE_MARGIN),
+    };
+    suppressClickRef.current = false;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const onDragMove = (e) => {
+    const d = dragRef.current;
+    if (!d.active) return;
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    if (!d.moved && Math.hypot(dx, dy) < 6) return;
+    if (!d.moved) {
+      d.moved = true;
+      suppressClickRef.current = true;
+      setDragging(true);
+    }
+    const nx = clamp(d.origX + dx, EDGE_MARGIN, d.maxX);
+    const ny = clamp(d.origY + dy, EDGE_MARGIN, d.maxY);
+    const spanX = Math.max(1, d.maxX - EDGE_MARGIN);
+    const spanY = Math.max(1, d.maxY - EDGE_MARGIN);
+    setDockRatio({
+      rx: clamp((nx - EDGE_MARGIN) / spanX, 0, 1),
+      ry: clamp((ny - EDGE_MARGIN) / spanY, 0, 1),
+    });
+  };
+
+  const onDragEnd = (e) => {
+    const d = dragRef.current;
+    if (!d.active) return;
+    d.active = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    if (d.moved) {
+      setDragging(false);
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+      const nx = clamp(d.origX + dx, EDGE_MARGIN, d.maxX);
+      const ny = clamp(d.origY + dy, EDGE_MARGIN, d.maxY);
+      const spanX = Math.max(1, d.maxX - EDGE_MARGIN);
+      const spanY = Math.max(1, d.maxY - EDGE_MARGIN);
+      const nextRatio = {
+        rx: clamp((nx - EDGE_MARGIN) / spanX, 0, 1),
+        ry: clamp((ny - EDGE_MARGIN) / spanY, 0, 1),
+      };
+      setDockRatio(nextRatio);
+      try { localStorage.setItem(POS_KEY, JSON.stringify(nextRatio)); } catch { /* abaikan */ }
+      setTimeout(() => { suppressClickRef.current = false; }, 120);
+    }
+  };
+
   // Label konteks ringkas di header & strip konteks
   const contextSubtitle = quizContext?.questionNumber
     ? `Soal #${quizContext.questionNumber} · ${quizContext.subjectName || 'Latsol'}`
@@ -894,13 +1094,15 @@ export default function PicoAIDock() {
       ? `${activeMateri.matkul} · ${activeMateri.bab}`
       : 'Bisa buka materi semua matkul';
 
+  const isAngryMood = mood === 'angry' || mood === 'panic';
+
   return (
-    <div className="pk-root" aria-live="polite">
+    <div className="pk-layer" aria-live="polite">
       <style>{CSS}</style>
 
       {/* Panel Chat Terpadu + Riwayat Per Akun */}
       {chatOpen && (
-        <div className="pk-panel" role="dialog" aria-label="Pico AI 2D">
+        <div className="pk-panel" style={panelStyle} role="dialog" aria-label="Pico AI 2D">
           <div className="pk-head">
             <div className="pk-head-id">
               <TemperMascot2D mood={busy ? 'annoyed' : mood} size={32} />
@@ -1146,11 +1348,15 @@ export default function PicoAIDock() {
         </div>
       )}
 
-      {/* Speech bubble singkat (tidak muncul saat panel chat terbuka) */}
+      {/* Speech bubble singkat — otomatis muncul di kanan saat dock di kiri, dan di kiri saat dock di kanan */}
       {!minimized && !chatOpen && bubbleOpen && bubbleText && (
-        <div className="pk-bubble" role="status">
+        <div
+          className={`pk-bubble${isLeft ? ' on-right' : ''}${isAngryMood ? ' is-angry' : ''}`}
+          style={bubbleStyle}
+          role="status"
+        >
           <div className="pk-bubble-head">
-            <span className="pk-bubble-name">Pico 2D</span>
+            <span className="pk-bubble-name">{isAngryMood ? 'Pico 2D 💢' : 'Pico 2D'}</span>
             <button
               type="button"
               className="pk-bubble-x"
@@ -1176,62 +1382,76 @@ export default function PicoAIDock() {
         </div>
       )}
 
-      {/* Dock kompak di pojok kanan bawah */}
-      {minimized ? (
-        <button
-          type="button"
-          className="pk-minimized-pill"
-          onClick={() => setMinimized(false)}
-          aria-label="Tampilkan Pico AI 2D"
-          title="Tampilkan Pico AI 2D"
-        >
-          <TemperMascot2D mood={mood} size={26} />
-          <span>AI</span>
-        </button>
-      ) : (
-        <div className="pk-dock">
+      {/* Dock kompak bebas digeser ke mana saja */}
+      <div
+        ref={dockRef}
+        className={`pk-dock-anchor${dragging ? ' is-dragging' : ''}`}
+        style={{ left: dockX, top: dockY }}
+        onPointerDown={onDragStart}
+        onPointerMove={onDragMove}
+        onPointerUp={onDragEnd}
+        onPointerCancel={onDragEnd}
+      >
+        {minimized ? (
           <button
             type="button"
-            className={`pk-ai-pill${chatOpen ? ' is-open' : ''}`}
+            className="pk-minimized-pill"
             onClick={() => {
-              setBubbleOpen(false);
-              setChatOpen((o) => !o);
+              if (suppressClickRef.current) return;
+              setMinimized(false);
             }}
-            aria-expanded={chatOpen}
-            aria-label={chatOpen ? 'Tutup Pico AI' : 'Buka Pico AI'}
-            title="Buka Pico AI (riwayat & cari materi otomatis)"
+            aria-label="Tampilkan Pico AI 2D"
+            title="Geser ke mana saja atau klik untuk tampilkan Pico 2D"
           >
-            <i className="fa-solid fa-comment-dots" aria-hidden="true" />
+            <TemperMascot2D mood={mood} size={26} />
             <span>AI</span>
           </button>
-
-          <div className="pk-avatar-wrap">
+        ) : (
+          <div className={`pk-dock${isLeft ? ' is-left' : ''}`}>
             <button
               type="button"
-              className={`pk-avatar-btn${shaking ? ' is-shake' : ''}`}
-              onClick={handleMascotClick}
-              aria-label="Pico 2D, klik untuk reaksi"
-              title="Pico 2D (Tempramental) — ikut jalan-jalan di seluruh Quiziz"
-            >
-              <TemperMascot2D mood={mood} size={34} />
-            </button>
-            <button
-              type="button"
-              className="pk-min-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                setChatOpen(false);
+              className={`pk-ai-pill${chatOpen ? ' is-open' : ''}`}
+              onClick={() => {
+                if (suppressClickRef.current) return;
                 setBubbleOpen(false);
-                setMinimized(true);
+                setChatOpen((o) => !o);
               }}
-              aria-label="Kecilkan Pico 2D"
-              title="Kecilkan maskot"
+              aria-expanded={chatOpen}
+              aria-label={chatOpen ? 'Tutup Pico AI' : 'Buka Pico AI'}
+              title="Geser posisi atau klik untuk buka Pico AI"
             >
-              –
+              <i className="fa-solid fa-comment-dots" aria-hidden="true" />
+              <span>AI</span>
             </button>
+
+            <div className="pk-avatar-wrap">
+              <button
+                type="button"
+                className={`pk-avatar-btn${shaking ? ' is-shake' : ''}`}
+                onClick={handleMascotClick}
+                aria-label="Pico 2D, klik untuk reaksi atau geser untuk pindah posisi"
+                title="Geser aku ke mana aja kalau ganggu, atau klik kalau berani"
+              >
+                <TemperMascot2D mood={mood} size={34} />
+              </button>
+              <button
+                type="button"
+                className="pk-min-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setChatOpen(false);
+                  setBubbleOpen(false);
+                  setMinimized(true);
+                }}
+                aria-label="Kecilkan Pico 2D"
+                title="Kecilkan maskot"
+              >
+                –
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
