@@ -83,7 +83,7 @@ export function CourseRow({ subject: s, filter }) {
             ))}
           </>
         ) : (
-          <span className="qz-row-soon">Segera hadir</span>
+          <Link to={s.paths.latsol} className="qz-row-link" aria-label={`Buka halaman ${s.name}`}>Buka halaman</Link>
         )}
       </div>
     </li>
@@ -95,13 +95,16 @@ export function UasRow() {
     <li className="qz-row">
       <span className="qz-row-ico" aria-hidden="true"><i className="fa-solid fa-graduation-cap" /></span>
       <div className="qz-row-main">
-        <h3 className="qz-row-name">Quiziz UAS</h3>
+        <h3 className="qz-row-name">Quiziz UAS &amp; Arsip UTS</h3>
         <ul className="qz-row-status" aria-label="Ketersediaan Quiziz UAS">
-          <li><StatusChip on={false}>Belum tersedia</StatusChip></li>
+          <li><StatusChip on>Jadwal &amp; Countdown 8 Matkul</StatusChip></li>
+          <li><StatusChip on>FTK Kisi-Kisi (TM 6–14)</StatusChip></li>
+          <li><StatusChip on>Arsip UTS · 550 Soal</StatusChip></li>
         </ul>
       </div>
       <div className="qz-row-actions">
-        <Link to={PATHS.uas} className="qz-row-link" aria-label="Lihat status Quiziz UAS">Lihat status</Link>
+        <Link to={PATHS.uas} className="qz-btn qz-btn-primary" aria-label="Masuk ke Quiziz UAS">Masuk UAS</Link>
+        <Link to={PATHS.uasUts} className="qz-row-link" aria-label="Buka Arsip Bank Soal UTS">Arsip UTS</Link>
       </div>
     </li>
   );

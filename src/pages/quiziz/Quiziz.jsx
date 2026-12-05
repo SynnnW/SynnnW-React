@@ -4,7 +4,7 @@
 //   /quiziz?view=quiz -> filter Latsol,  /quiziz?view=materi (dan /quiziz/materi, dialihkan di App.jsx) -> filter Materi.
 // Status tiap matkul dibaca dari registry (data/quiziz/registry.js), tidak ditulis tangan. Komentar dan saran ada di akhir.
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
@@ -12,7 +12,8 @@ import QuizShell from '../../components/quiz/QuizShell';
 import LeoHomeChat from '../../components/quiz/LeoHomeChat';
 import { ContinueCard, CourseRow, FilterChips, SearchButton, UasRow } from '../../components/quiz/Catalog';
 import { FILTERS, SUBJECTS, resolveLastRead } from '../../data/quiziz/registry';
-import { FILTER_VIEW, filterFromView } from '../../data/quiziz/routes';
+import { FILTER_VIEW, PATHS, filterFromView } from '../../data/quiziz/routes';
+import '../../styles/quizUas.css';
 
 export default function Quiziz() {
   const user = useQuizAuth();
@@ -26,6 +27,29 @@ export default function Quiziz() {
   return (
     <QuizShell maxWidth={1180}>
       <div className="qz-home">
+        <section className="uas-home-banner" aria-label="Akses cepat UAS">
+          <div className="uas-home-banner-copy">
+            <span className="uas-home-kicker">
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Pusat UAS &amp; Jadwal Countdown Aktif
+            </span>
+            <h2>Langsung masuk ke persiapan UAS &amp; Arsip UTS</h2>
+            <p>
+              Lihat countdown jadwal seluruh 8 mata kuliah UAS, kerjakan FTK sesuai kisi-kisi (TM 6–14) &amp; latsol per-TM/BAB, atau buka arsip 550 soal UTS.
+            </p>
+          </div>
+          <div className="uas-home-actions">
+            <Link to={PATHS.uas} className="qz-btn qz-btn-primary">
+              Masuk Pusat UAS →
+            </Link>
+            <Link to={PATHS.uasFtk} className="qz-row-link">
+              UAS FTK (Kisi-Kisi)
+            </Link>
+            <Link to={PATHS.uasUts} className="qz-row-link">
+              Arsip UTS
+            </Link>
+          </div>
+        </section>
+
         <LeoHomeChat />
         {last && <ContinueCard item={last} />}
 

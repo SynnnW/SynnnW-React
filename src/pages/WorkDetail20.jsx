@@ -4,8 +4,6 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db } from '@/supabaseClient';
-import { doc, getDoc } from '@/lib/firestoreCompat';
 
 const DATA = {
   title:      'Video Kreatif Anti-Korupsi',
@@ -113,7 +111,6 @@ export default function WorkDetail20() {
   const navigate = useNavigate();
   const pageRef  = useReveal();
   const [lang, setLang] = useState('id');
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const style = document.createElement('style');
@@ -121,24 +118,6 @@ export default function WorkDetail20() {
     document.head.appendChild(style);
     window.scrollTo(0, 0);
     return () => { try { document.head.removeChild(style); } catch { /* abaikan */ } };
-  }, []);
-
-  // Load Google Drive preview URL from Firestore
-  useEffect(() => {
-    const loadPreviewUrl = async () => {
-      try {
-        const docRef = doc(db, 'works-media', 'workDetail20');
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists() && docSnap.data().drivePreviewUrl) {
-          setDrivePreviewUrl(docSnap.data().drivePreviewUrl);
-        }
-      } catch (err) {
-        console.error('Error loading preview URL:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadPreviewUrl();
   }, []);
 
   const d    = DATA;

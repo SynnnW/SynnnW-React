@@ -706,7 +706,7 @@ const CATEGORIES = [
       },
     ],
   }
-  */,
+  */
 
   // ── 6. DOMAIN (DIHAPUS — tidak sesuai OSS) ────────────────────────────────────────────
   /* COMMENTED OUT - Not compliant with OSS business focus
@@ -750,7 +750,7 @@ const CATEGORIES = [
       },
     ],
   }
-  */,
+  */
 
   // ── 7. HOSTING (DIHAPUS — tidak sesuai OSS) ───────────────────────────────────────────
   /* COMMENTED OUT - Not compliant with OSS business focus
@@ -778,7 +778,7 @@ const CATEGORIES = [
       },
     ],
   }
-  */,
+  */
 
   // ── 8. DESAIN & DEV WEBSITE (DIHAPUS — tidak sesuai OSS) ─────
   /* COMMENTED OUT - Not compliant with OSS business focus
@@ -822,7 +822,7 @@ const CATEGORIES = [
       },
     ],
   }
-  */,
+  */
 
   // ── 9. BACKEND & INTEGRASI (DIHAPUS — tidak sesuai OSS) ─
   /* COMMENTED OUT - Not compliant with OSS business focus
@@ -858,14 +858,9 @@ const CATEGORIES = [
       },
     ],
   }
-  */,
+  */
 
 ];
-
-const formatRp = (n) => {
-  if (!n) return null;
-  return 'Rp ' + n.toLocaleString('id-ID');
-};
 
 /* Format price based on selected currency (IDR or USD) */
 const USD_RATE = 15000;

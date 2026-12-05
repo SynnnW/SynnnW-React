@@ -9,13 +9,15 @@
 // ─────────────────────────────────────────────────────────────
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup,
-  signInAnonymously, onAuthStateChanged, signOut,
+  getAuth, signInAnonymously, onAuthStateChanged, signOut,
   setPersistence, browserLocalPersistence,
 } from '@/lib/authCompat';
+import { buildLoginUrl } from '@/lib/authRedirect';
+import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
+import { PATHS } from '../../data/quiziz/routes';
 import {
   getFirestore, collection, doc, getDoc, setDoc,
   onSnapshot, query, orderBy, limit, serverTimestamp,
@@ -36,10 +38,9 @@ import QuizizRoom from './QuizizRoom';
 ════════════════════════════════════════════════════ */
 const ADMIN_EMAIL       = 'aldokraksaan@gmail.com';
 const MAX_SCORE         = 2000;
-// Durasi Timed Mode tergantung jumlah soal: 100 soal = 100 menit, 50 soal = 60 menit.
-// Kalau TOTAL soal selain dua angka ini, fallback ke 100 menit.
-const HARD_MODE_MINUTES_BY_TOTAL = { 100: 100, 50: 60 };
-const hardModeMinutesFor = (total) => HARD_MODE_MINUTES_BY_TOTAL[total] ?? 100;
+// Durasi Timed Mode tergantung jumlah soal: 30->35m, 50->60m, 100->100m, 150->150m, 200->180m.
+const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 50: 60, 100: 100, 150: 150, 200: 180 };
+const hardModeMinutesFor = (total) => HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1));
 const PINNED_TOP        = { name: 'Mr Leo', score: 10000 };
 const QRIS_IMAGE        = '/assets/img/qris.jpg';
 const LS_NICK           = 'qz_nickname';
@@ -148,7 +149,9 @@ const checkIsAdmin = (user) =>
 const getLbKey = (subject, type) => {
   if (!subject || !type) return null;
   if (subject === 'eng') return `lb_eng_${type}`; // lb_eng_grammar, lb_eng_vocabulary, dsb.
-  return `lb_${subject}_${type === '100' ? 'p100' : 'l50'}`;
+  if (type === '100') return `lb_${subject}_p100`;
+  if (type === '50') return `lb_${subject}_l50`;
+  return `lb_${subject}_${type}`;
 };
 
 /** Fisher-Yates shuffle (returns new array) */
@@ -698,20 +701,43 @@ export default function QuizEngine({
   quizTypes      = QUIZ_TYPES,
   storagePrefix  = 'qz',
   questionGetter = getQs,
+  initialSubject = null,
+  initialType    = null,
+  initialTab     = 'mulai',
+  onExit         = null,
 } = {}) {
   // shorthand agar kode di bawah tidak perlu diubah banyak
   const pfx = storagePrefix;
   const navigate = useNavigate();
 
   /* ── Screen state ── */
-  const [screen, setScreen]                   = useState('subjects'); // 'subjects' | 'quiz-type' | 'quiz'
-  const [selectedSubject, setSelectedSubject] = useState(null);       // 'kesglob' | 'ftk'
-  const [selectedType, setSelectedType]       = useState(null);       // '100' | '50'
-  const [activeQuestions, setActiveQuestions] = useState([]);
+  const resolveInitialQuestions = (sub, typ) => {
+    if (!sub || !typ) return [];
+    const qs = questionGetter(sub, typ) || [];
+    try {
+      const raw = localStorage.getItem(lsProgKey(pfx, sub, typ));
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved.questionIds && saved.questionIds.length === qs.length) {
+          const idMap = Object.fromEntries(qs.map(q => [q.id, q]));
+          const restored = saved.questionIds.map(id => idMap[id]).filter(Boolean);
+          if (restored.length === qs.length) return restored;
+        }
+      }
+    } catch { /* ignore */ }
+    return qs;
+  };
+
+  const [screen, setScreen]                   = useState(() => (initialSubject && initialType ? 'quiz' : initialSubject ? 'quiz-type' : 'subjects'));
+  const [selectedSubject, setSelectedSubject] = useState(() => initialSubject);
+  const [selectedType, setSelectedType]       = useState(() => (initialSubject && initialType ? initialType : null));
+  const [activeQuestions, setActiveQuestions] = useState(() => (initialSubject && initialType ? resolveInitialQuestions(initialSubject, initialType) : []));
 
   /* ── Auth ── */
+  const location                      = useLocation();
   const [quizUser, setQuizUser]       = useState(null);
   const [displayName, setDisplayName] = useState('');
+  const [userKelas, setUserKelas]     = useState('');
   const [nickname, setNickname]       = useState('');
   const [authLoading, setAuthLoading] = useState(true);
   const [authAlert, setAuthAlert]     = useState('');
@@ -733,7 +759,7 @@ export default function QuizEngine({
   };
 
   /* ── Quiz ── */
-  const [tab, setTab]               = useState('mulai');
+  const [tab, setTab]               = useState(() => (initialTab === 'ranking' ? 'ranking' : 'mulai'));
   const [mode, setMode]             = useState('unlimited');
   const [quizStarted, setQuizStarted] = useState(false);
   const [answers, setAnswers]         = useState({});
@@ -750,11 +776,17 @@ export default function QuizEngine({
   const deadlineRef = useRef(null);   // mirror deadline state (bisa dibaca di closure)
   const pauseTimeRef = useRef(null);  // timestamp saat tab disembunyikan
 
-  /* ── Refleksi Soal ── */
-  const [refleksiQueue, setRefleksiQueue]     = useState([]); // indeks soal salah yang perlu direfleksi
-  const [refleksiActive, setRefleksiActive]   = useState(false); // sedang di mode refleksi
-  const [refleksiDone, setRefleksiDone]       = useState({}); // { [origIdx]: 'benar'|'salah' }
-  const [refleksiShown, setRefleksiShown]     = useState({}); // checkpoint sudah ditampilkan: { mid: bool, end: bool }
+  /* ── Refleksi Soal (Pengulangan 2×: Tengah & Akhir Mau Selesai) ── */
+  const [refleksiQueue, setRefleksiQueue]           = useState([]); // indeks soal salah pada putaran refleksi aktif
+  const [refleksiStage, setRefleksiStage]           = useState('mid'); // 'mid' (putaran 1 tengah) | 'end' (putaran 2 menjelang selesai)
+  const [refleksiStageTotal, setRefleksiStageTotal] = useState(0); // jumlah soal dalam putaran refleksi aktif
+  const [refleksiStageDone, setRefleksiStageDone]   = useState(0); // progres dalam putaran refleksi aktif
+  const [refleksiNextTarget, setRefleksiNextTarget] = useState(null); // number (indeks lanjut) | 'finish'
+  const [refleksiActive, setRefleksiActive]         = useState(false); // sedang di mode refleksi
+  const [refleksiAnswers, setRefleksiAnswers]       = useState({}); // { [`${stage}_${idx}`]: optIdx } (terpisah dari answers utama)
+  const [refleksiChecked, setRefleksiChecked]       = useState({}); // { [`${stage}_${idx}`]: true }
+  const [refleksiDone, setRefleksiDone]             = useState({}); // { [`${stage}_${idx}`]: 'benar'|'salah' }
+  const [refleksiShown, setRefleksiShown]           = useState({}); // checkpoint sudah ditampilkan: { mid: bool, end: bool }
   const [showRefleksiBanner, setShowRefleksiBanner] = useState(false); // banner masuk mode refleksi
   const REFLEKSI_PENALTY = 100; // pengurangan skor per soal refleksi yang salah lagi
 
@@ -813,20 +845,39 @@ export default function QuizEngine({
 
   // Auth observer — setPersistence sudah dipanggil di module level
   useEffect(() => {
-    const unsub = onAuthStateChanged(quizAuth, (u) => {
-      setQuizUser(u);
-      if (u) {
-        const name = u.isAnonymous
-          ? (u.displayName || localStorage.getItem(LS_NICK) || 'Anonim')
-          : (u.displayName || '').slice(0, 24);
+    let currentUser = null;
+    const applyProfile = (u) => {
+      if (u && !u.isAnonymous) {
+        const prof = readQuizProfile(u);
+        setDisplayName((prof.displayName || u.displayName || '').slice(0, 24));
+        setUserKelas(prof.kelas || '');
+      } else if (u) {
+        const name = (u.displayName || localStorage.getItem(LS_NICK) || 'Anonim').slice(0, 24);
         setDisplayName(name);
-        setIsAdminUser(checkIsAdmin(u));
+        setUserKelas('');
       } else {
-        setIsAdminUser(false);
+        setDisplayName('');
+        setUserKelas('');
       }
+    };
+    const unsub = onAuthStateChanged(quizAuth, (u) => {
+      currentUser = u;
+      setQuizUser(u);
+      applyProfile(u);
+      setIsAdminUser(checkIsAdmin(u));
       setAuthLoading(false);
     });
-    return () => unsub();
+    const onProfileUpdate = (e) => {
+      if (!currentUser || currentUser.isAnonymous) return;
+      const next = e?.detail || readQuizProfile(currentUser);
+      if (next?.displayName) setDisplayName(String(next.displayName).slice(0, 24));
+      setUserKelas(next?.kelas || '');
+    };
+    window.addEventListener(QUIZ_PROFILE_EVENT, onProfileUpdate);
+    return () => {
+      unsub();
+      window.removeEventListener(QUIZ_PROFILE_EVENT, onProfileUpdate);
+    };
   }, []);
 
   // Load personal best + saved progress saat masuk quiz screen
@@ -839,7 +890,7 @@ export default function QuizEngine({
     } catch { setSavedProgress(null); }
   }, [screen, selectedSubject, selectedType]);
 
-  // Autosave progress (termasuk isPaused agar saat browser ditutup saat jeda, deadline bisa dipulihkan)
+  // Autosave progress (termasuk isPaused & checkpoint refleksi agar bisa dipulihkan)
   useEffect(() => {
     if (!quizStarted || !selectedSubject || !selectedType) return;
     try {
@@ -847,12 +898,13 @@ export default function QuizEngine({
         lsProgKey(pfx, selectedSubject, selectedType),
         JSON.stringify({
           answers, currentQ, mode, deadline, startTime, checkedSet,
+          refleksiShown, refleksiDone,
           questionIds: activeQuestions.map(q => q.id),
           pausedAt: isPaused ? pauseTimeRef.current : null,
         })
       );
     } catch { /* ignore */ }
-  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, selectedSubject, selectedType, isPaused]);
+  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused]);
 
   // Sinkronisasi deadlineRef ← deadline state (agar bisa dibaca di dalam closure timer)
   useEffect(() => { deadlineRef.current = deadline; }, [deadline]);
@@ -961,25 +1013,8 @@ export default function QuizEngine({
   }, [lb]);
 
   /* ─────── AUTH HANDLERS ─────── */
-  const handleGoogleLogin = async () => {
-    setAuthAlert(''); setAuthErrType('');
-    const ua = navigator.userAgent || '';
-    if (/Instagram|FBAN|FBAV|Line\/|WhatsApp/i.test(ua)) {
-      setAuthAlert('Login Google sering gagal di browser dalam aplikasi (Instagram/WhatsApp/Line). Buka di Chrome atau Safari, atau pilih Main Anonim.');
-      setAuthErrType('inapp'); return;
-    }
-    try {
-      await signInWithPopup(quizAuth, new GoogleAuthProvider());
-      setCloudeeState('login-google'); setTimeout(() => setCloudeeState('idle'), 6000);
-    } catch (err) {
-      const msgs = {
-        'auth/popup-closed-by-user': 'Popup ditutup sebelum selesai. Coba lagi.',
-        'auth/popup-blocked':        'Popup diblokir browser. Izinkan popup lalu coba lagi.',
-        'auth/network-request-failed': 'Koneksi bermasalah. Cek internet lalu coba lagi.',
-      };
-      setAuthAlert(msgs[err.code] || 'Login gagal: ' + err.message);
-      setAuthErrType('err');
-    }
+  const handleMainLogin = () => {
+    navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
   };
 
   const handleAnonLogin = async () => {
@@ -1030,6 +1065,10 @@ export default function QuizEngine({
     setActiveQuestions(finalQs);
     // Reset semua quiz state
     setQuizStarted(false); setAnswers({}); setCurrentQ(0); setCheckedSet({});
+    setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
+    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+    setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
+    setRefleksiNextTarget(null); setShowRefleksiBanner(false);
     setShowResult(false); setFinalStat(null); setSaveStatus('');
     setIsNewBest(false); setTab('mulai');
     setScreen('quiz');
@@ -1045,23 +1084,37 @@ export default function QuizEngine({
     if (quizStarted) {
       if (!window.confirm('Keluar dari quiz? Progres tersimpan, bisa dilanjutkan nanti.')) return;
     }
+    if (initialSubject && initialType && onExit) {
+      onExit();
+      return;
+    }
     setQuizStarted(false); setTab('mulai');
     setShowResult(false); setFinalStat(null);
     setAnswers({}); setCurrentQ(0); setCheckedSet({}); setIsNewBest(false);
+    setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
+    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+    setShowRefleksiBanner(false);
     setSelectedType(null); setActiveQuestions([]);
     setScreen('quiz-type');
-  }, [quizStarted]);
+  }, [quizStarted, initialSubject, initialType, onExit]);
 
   const backToSubjects = useCallback(() => {
     if (quizStarted) {
       if (!window.confirm('Keluar dari quiz? Progres tersimpan, bisa dilanjutkan nanti.')) return;
     }
+    if (initialSubject && onExit) {
+      onExit();
+      return;
+    }
     setQuizStarted(false); setTab('mulai');
     setShowResult(false); setFinalStat(null);
     setAnswers({}); setCurrentQ(0); setCheckedSet({}); setIsNewBest(false);
+    setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
+    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+    setShowRefleksiBanner(false);
     setSelectedSubject(null); setSelectedType(null); setActiveQuestions([]);
     setScreen('subjects');
-  }, [quizStarted]);
+  }, [quizStarted, initialSubject, onExit]);
 
   /* ─────── QUIZ HANDLERS ─────── */
   const startQuiz = (resumeData) => {
@@ -1078,10 +1131,19 @@ export default function QuizEngine({
       setDeadline(adj);
       setStartTime(resumeData.startTime || Date.now());
       setCheckedSet(resumeData.checkedSet || {});
+      setRefleksiShown(resumeData.refleksiShown || {});
+      setRefleksiDone(resumeData.refleksiDone || {});
+      setRefleksiQueue([]); setRefleksiActive(false);
+      setRefleksiAnswers({}); setRefleksiChecked({});
+      setShowRefleksiBanner(false);
       setIsPaused(false);
     } else {
       const now = Date.now();
       setAnswers({}); setCurrentQ(0); setCheckedSet({});
+      setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
+      setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+      setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
+      setRefleksiNextTarget(null); setShowRefleksiBanner(false);
       setStartTime(now);
       if (mode === 'hard') setDeadline(now + hardModeMinutesFor(TOTAL) * 60 * 1000);
       else setDeadline(null);
@@ -1091,7 +1153,71 @@ export default function QuizEngine({
     setTab('quiz');
   };
 
-  const finishQuiz = useCallback((timeUp) => {
+  const saveToLeaderboard = async (stat) => {
+    if (!quizUser || !lbCollection) return;
+    setSaveStatus('saving');
+    const uid = quizUser.uid;
+    const name = (displayName || 'Peserta').slice(0, 24);
+    if (isNsLeo(name)) { setSaveStatus(''); return; }
+    const docRef = doc(quizDb, lbCollection, uid);
+    try {
+      const existing = await getDoc(docRef);
+      const shouldWrite = !existing.exists()
+        || stat.score > existing.data().score
+        || (stat.score === existing.data().score && stat.durationSec < existing.data().durationSec);
+      if (!shouldWrite) {
+        const prev = existing.data() || {};
+        if (prev.name !== name || (prev.kelas || '') !== (userKelas || '')) {
+          await setDoc(docRef, { name, kelas: userKelas || '' }, { merge: true }).catch(() => {});
+        }
+        setSaveStatus('notbest');
+        return;
+      }
+      const payload = {
+        uid, name,
+        kelas: userKelas || '',
+        score: stat.score, correct: stat.correct, total: stat.total,
+        mode: stat.mode, durationSec: stat.durationSec,
+        subject: selectedSubject, quizType: selectedType,
+        isAnonymous: quizUser.isAnonymous ?? true,
+        updatedAt: serverTimestamp(),
+      };
+      if (quizUser.photoURL) payload.photoURL = quizUser.photoURL;
+      await setDoc(docRef, payload);
+      setSaveStatus('saved');
+    } catch { setSaveStatus(''); }
+  };
+
+  /* ─────── COMMUNITY WRONG STATS ─────── */
+  /** Simpan soal yang salah ke Firestore (satu kali tulis di akhir quiz, ringan) */
+  const saveCommunityStats = async (finalAnswers, wrongQIds) => {
+    if (!lbCollection) return;
+    try {
+      const ref    = doc(quizDb, 'qzCommunityWrong', lbCollection);
+      const update = { ts: increment(1) }; // ts = total sessions
+      // Hitung berapa kali tiap soal dijawab & berapa kali salah
+      Object.keys(finalAnswers).forEach(idx => {
+        const qId = activeQuestions[Number(idx)]?.id;
+        if (qId == null) return;
+        update[`tc.q${qId}`] = increment(1); // tc = total count per soal
+      });
+      wrongQIds.forEach(qId => {
+        update[`wc.q${qId}`] = increment(1); // wc = wrong count per soal
+      });
+      await setDoc(ref, update, { merge: true });
+    } catch (e) { console.warn('[CommunityStats]', e); }
+  };
+
+  /** Ambil statistik komunitas untuk ditampilkan di hasil */
+  const fetchCommunityStats = async () => {
+    if (!lbCollection) return;
+    try {
+      const snap = await getDoc(doc(quizDb, 'qzCommunityWrong', lbCollection));
+      if (snap.exists()) setCommunityStats(snap.data());
+    } catch { /* silent */ }
+  };
+
+  const finishQuiz = useCallback((isTimeout = false, refleksiDoneOverride = null) => {
     clearInterval(timerRef.current);
     const endTime = Date.now();
     const durationSec = Math.round((endTime - (startTime || endTime)) / 1000);
@@ -1101,9 +1227,10 @@ export default function QuizEngine({
     ).length;
     const baseScore = calcScore(finalCorrect, TOTAL);
     // Hitung penalti refleksi: soal refleksi yang masih salah
-    const refleksiPenalty = Object.values(refleksiDone).filter(v => v === 'salah').length * REFLEKSI_PENALTY;
+    const effectiveRefleksiDone = refleksiDoneOverride || refleksiDone;
+    const refleksiPenalty = Object.values(effectiveRefleksiDone).filter(v => v === 'salah').length * REFLEKSI_PENALTY;
     const score = Math.max(0, baseScore - refleksiPenalty);
-    const stat = { correct: finalCorrect, total: TOTAL, score, durationSec, mode, refleksiPenalty };
+    const stat = { correct: finalCorrect, total: TOTAL, score, durationSec, mode, refleksiPenalty, isTimeout };
     setFinalStat(stat);
     setShowResult(true);
     setQuizStarted(false);
@@ -1137,33 +1264,6 @@ export default function QuizEngine({
   const finishQuizRef = useRef(finishQuiz);
   useEffect(() => { finishQuizRef.current = finishQuiz; }, [finishQuiz]);
 
-  const saveToLeaderboard = async (stat) => {
-    if (!quizUser || !lbCollection) return;
-    setSaveStatus('saving');
-    const uid = quizUser.uid;
-    const name = displayName.slice(0, 24);
-    if (isNsLeo(name)) { setSaveStatus(''); return; }
-    const docRef = doc(quizDb, lbCollection, uid);
-    try {
-      const existing = await getDoc(docRef);
-      const shouldWrite = !existing.exists()
-        || stat.score > existing.data().score
-        || (stat.score === existing.data().score && stat.durationSec < existing.data().durationSec);
-      if (!shouldWrite) { setSaveStatus('notbest'); return; }
-      const payload = {
-        uid, name,
-        score: stat.score, correct: stat.correct, total: stat.total,
-        mode: stat.mode, durationSec: stat.durationSec,
-        subject: selectedSubject, quizType: selectedType,
-        isAnonymous: quizUser.isAnonymous ?? true,
-        updatedAt: serverTimestamp(),
-      };
-      if (quizUser.photoURL) payload.photoURL = quizUser.photoURL;
-      await setDoc(docRef, payload);
-      setSaveStatus('saved');
-    } catch { setSaveStatus(''); }
-  };
-
   /* ─────── TELEGRAM ─────── */
   const sendToTelegram = async () => {
     if (!finalStat || tgLoading || tgSent) return;
@@ -1193,35 +1293,6 @@ export default function QuizEngine({
     setTgLoading(false);
   };
 
-  /* ─────── COMMUNITY WRONG STATS ─────── */
-  /** Simpan soal yang salah ke Firestore (satu kali tulis di akhir quiz, ringan) */
-  const saveCommunityStats = async (finalAnswers, wrongQIds) => {
-    if (!lbCollection) return;
-    try {
-      const ref    = doc(quizDb, 'qzCommunityWrong', lbCollection);
-      const update = { ts: increment(1) }; // ts = total sessions
-      // Hitung berapa kali tiap soal dijawab & berapa kali salah
-      Object.keys(finalAnswers).forEach(idx => {
-        const qId = activeQuestions[Number(idx)]?.id;
-        if (qId == null) return;
-        update[`tc.q${qId}`] = increment(1); // tc = total count per soal
-      });
-      wrongQIds.forEach(qId => {
-        update[`wc.q${qId}`] = increment(1); // wc = wrong count per soal
-      });
-      await setDoc(ref, update, { merge: true });
-    } catch (e) { console.warn('[CommunityStats]', e); }
-  };
-
-  /** Ambil statistik komunitas untuk ditampilkan di hasil */
-  const fetchCommunityStats = async () => {
-    if (!lbCollection) return;
-    try {
-      const snap = await getDoc(doc(quizDb, 'qzCommunityWrong', lbCollection));
-      if (snap.exists()) setCommunityStats(snap.data());
-    } catch { /* silent */ }
-  };
-
   const selectAnswer = (optIdx) => {
     if (checkedSet[currentQ]) return;
     setAnswers(prev => ({ ...prev, [currentQ]: optIdx }));
@@ -1239,62 +1310,77 @@ export default function QuizEngine({
   const goToQ = (idx) => { setCurrentQ(idx); setShowNav(false); };
   const goPrev = () => { if (currentQ > 0) goToQ(currentQ - 1); };
 
-  // ── Refleksi: cek apakah harus masuk mode refleksi di checkpoint ──
+  // ── Refleksi 2×: Putaran 1 di Pertengahan (50%), Putaran 2 di Akhir Mau Selesai ──
   const checkRefleksiCheckpoint = useCallback((nextIdx, curAnswers, curCheckedSet) => {
+    if (TOTAL < 4) return false;
     const mid = Math.floor(TOTAL / 2);
-    const endThreshold = Math.floor(TOTAL * 0.90); // 90% soal sudah dijawab
 
-    // Kumpulkan soal yang salah dari soal 0 s/d nextIdx-1
+    // Kumpulkan semua soal yang sudah diperiksa dan jawabannya salah
     const wrongIdxs = [];
-    for (let i = 0; i < nextIdx; i++) {
-      if (curCheckedSet[i] && curAnswers[i] !== activeQuestions[i]?.correct) {
-        wrongIdxs.push(i);
+    let checkedCount = 0;
+    for (let i = 0; i < TOTAL; i++) {
+      if (curCheckedSet[i]) {
+        checkedCount += 1;
+        if (curAnswers[i] !== activeQuestions[i]?.correct) {
+          wrongIdxs.push(i);
+        }
       }
     }
     if (wrongIdxs.length === 0) return false;
 
-    // Checkpoint tengah: tepat saat mau masuk soal mid, belum pernah show
-    if (nextIdx === mid && !refleksiShown.mid) {
+    // Putaran 1 (Pertengahan): saat mencapai setengah soal (atau >=50% sudah diperiksa)
+    if (!refleksiShown.mid && nextIdx < TOTAL && (nextIdx === mid || checkedCount >= mid)) {
       setRefleksiShown(prev => ({ ...prev, mid: true }));
+      setRefleksiStage('mid');
       setRefleksiQueue(wrongIdxs);
+      setRefleksiStageTotal(wrongIdxs.length);
+      setRefleksiStageDone(0);
+      setRefleksiNextTarget(nextIdx);
+      setRefleksiAnswers({});
+      setRefleksiChecked({});
       setRefleksiActive(true);
       setShowRefleksiBanner(true);
       return true;
     }
-    // Checkpoint akhir: saat mau masuk soal endThreshold, belum pernah show
-    if (nextIdx === endThreshold && !refleksiShown.end) {
+
+    // Putaran 2 (Akhir Mau Selesai): tepat sebelum menyelesaikan latsol — ulangi SEMUA soal salah
+    // agar soal salah dari paruh pertama terulang 2× (tengah + akhir) dan paruh kedua juga ikut diingat!
+    if (!refleksiShown.end && nextIdx >= TOTAL) {
       setRefleksiShown(prev => ({ ...prev, end: true }));
-      // hanya soal yang belum pernah direfleksi
-      // Hanya tampilkan soal yang BELUM benar di refleksi sebelumnya
-      // (soal yang sudah benar di pengulangan pertama tidak ditampilkan lagi)
-      const newWrong = wrongIdxs.filter(i => refleksiDone[i] !== 'benar');
-      if (newWrong.length === 0) return false;
-      setRefleksiQueue(newWrong);
+      setRefleksiStage('end');
+      setRefleksiQueue(wrongIdxs);
+      setRefleksiStageTotal(wrongIdxs.length);
+      setRefleksiStageDone(0);
+      setRefleksiNextTarget('finish');
+      setRefleksiAnswers({});
+      setRefleksiChecked({});
       setRefleksiActive(true);
       setShowRefleksiBanner(true);
       return true;
     }
+
     return false;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [TOTAL, activeQuestions, refleksiShown, refleksiDone]);
+  }, [TOTAL, activeQuestions, refleksiShown]);
 
   const goNext = useCallback(() => {
     const nextIdx = currentQ + 1;
+    // Cek checkpoint refleksi (tengah maupun tepat sebelum selesai)
+    const triggered = checkRefleksiCheckpoint(nextIdx, answers, checkedSet);
+    if (triggered) return;
     if (nextIdx >= TOTAL) {
       finishQuizRef.current(false);
       return;
     }
-    // Cek checkpoint refleksi
-    const triggered = checkRefleksiCheckpoint(nextIdx, answers, checkedSet);
-    if (!triggered) goToQ(nextIdx);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    goToQ(nextIdx);
   }, [currentQ, TOTAL, answers, checkedSet, checkRefleksiCheckpoint]);
 
   const restartQuiz = () => {
     setShowResult(false); setFinalStat(null); setSaveStatus(''); setCheckedSet({}); setIsNewBest(false);
     setIsPaused(false); pauseTimeRef.current = null;
     setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
-    setRefleksiShown({}); setShowRefleksiBanner(false);
+    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+    setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
+    setRefleksiNextTarget(null); setShowRefleksiBanner(false);
     setTgSent(false); setTgLoading(false); setCommunityStats(null);
     startQuiz(null);
   };
@@ -1303,7 +1389,9 @@ export default function QuizEngine({
     setShowResult(false); setFinalStat(null); setSaveStatus('');
     setQuizStarted(false); setCheckedSet({}); setIsNewBest(false);
     setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
-    setRefleksiShown({}); setShowRefleksiBanner(false);
+    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+    setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
+    setRefleksiNextTarget(null); setShowRefleksiBanner(false);
     setTgSent(false); setTgLoading(false); setCommunityStats(null);
     setTab('mulai');
   };
@@ -1527,7 +1615,7 @@ export default function QuizEngine({
 
           {/* Header */}
           <div className="qz-header">
-            <button className="qz-back-btn" onClick={() => setScreen('subjects')}>← Mapel</button>
+            <button className="qz-back-btn" onClick={backToSubjects}>{initialSubject && onExit ? '← Kembali' : '← Mapel'}</button>
             <div className="qz-header-title">
               <Ico e={subj?.icon} /> {subj?.name}
               <span className="qz-header-sub">{subj?.abbr}</span>
@@ -1638,8 +1726,8 @@ export default function QuizEngine({
 
         {/* Header */}
         <div className="qz-header">
-          <button className="qz-back-btn" onClick={backToQuizType} aria-label="Kembali ke pilih tipe soal">
-            ← Tipe Soal
+          <button className="qz-back-btn" onClick={backToQuizType} aria-label="Kembali">
+            {initialSubject && initialType && onExit ? '← Kembali' : '← Tipe Soal'}
           </button>
           <div className="qz-header-title">
             <Ico e={subjectInfo?.icon} /> {subjectInfo?.abbr}
@@ -1753,6 +1841,7 @@ export default function QuizEngine({
                     )}
                     <span className="qz-user-name">
                       Halo, {displayName}
+                      {userKelas ? ` · Kelas ${userKelas}` : ''}
                       {quizUser.isAnonymous ? ' (Anonim)' : ''}
                       {isAdminUser && <span className="qz-admin-tag">ADMIN</span>}
                     </span>
@@ -1760,18 +1849,30 @@ export default function QuizEngine({
                   {authAlert && (
                     <div className={`qz-alert ${authErrType === 'err' ? 'qz-alert-err' : 'qz-alert-warn'}`}>{authAlert}</div>
                   )}
-                  <button className="qz-btn qz-btn-secondary qz-btn-sm" onClick={handleSignOut} style={{ marginBottom: 0 }}>
-                    Ganti Akun / Keluar
-                  </button>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {!quizUser.isAnonymous && (
+                      <button
+                        type="button"
+                        className="qz-btn qz-btn-secondary qz-btn-sm"
+                        onClick={() => navigate(PATHS.profil)}
+                        style={{ marginBottom: 0 }}
+                      >
+                        <i className="fa-solid fa-user-pen" aria-hidden="true" /> Edit Profil
+                      </button>
+                    )}
+                    <button className="qz-btn qz-btn-secondary qz-btn-sm" onClick={handleSignOut} style={{ marginBottom: 0 }}>
+                      Ganti Akun / Keluar
+                    </button>
+                  </div>
                 </>
               ) : (
                 <>
                   {authAlert && (
                     <div className={`qz-alert ${authErrType === 'inapp' ? 'qz-alert-warn' : 'qz-alert-err'}`}>{authAlert}</div>
                   )}
-                  <button className="qz-btn qz-btn-secondary" style={{ marginBottom: 10 }} onClick={handleGoogleLogin}>
-                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" style={{ width: 18, height: 18, verticalAlign: 'middle', marginRight: 8 }} />
-                    Masuk dengan Google
+                  <button className="qz-btn qz-btn-primary" style={{ marginBottom: 10 }} onClick={handleMainLogin}>
+                    <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
+                    Masuk dengan Akun SynnnW (Google / Email)
                   </button>
                   <div className="qz-divider">atau</div>
                   <input
@@ -1803,7 +1904,7 @@ export default function QuizEngine({
                 <li>Klik <strong>"Periksa Jawaban"</strong> untuk melihat hasil & penjelasan</li>
                 <li>Jawaban <strong>terkunci</strong> setelah diperiksa — tidak bisa diubah</li>
                 <li>Gunakan tombol navigator soal (<i className="fa-solid fa-clipboard-list" aria-hidden="true" />) untuk loncat ke soal lain</li>
-                <li><i className="fa-solid fa-repeat" aria-hidden="true" /> <strong>Refleksi Soal:</strong> di pertengahan &amp; menjelang akhir, soal yang kamu jawab salah akan muncul lagi. Jawab benar = tidak kena penalti. Jawab salah lagi = skor dikurangi {REFLEKSI_PENALTY} poin!</li>
+                <li><i className="fa-solid fa-repeat" aria-hidden="true" /> <strong>Refleksi 2× (Tengah &amp; Akhir):</strong> soal yang salah akan otomatis diulang <strong>2 kali</strong> — sekali di pertengahan dan sekali lagi tepat sebelum latsol selesai agar makin nempel di ingatan. Jawab benar = tanpa penalti; salah lagi = skor dikurangi {REFLEKSI_PENALTY} poin!</li>
                 <li>Skor terbaikmu tersimpan otomatis di leaderboard</li>
                 <li>Login Google = data ingatan bertahan permanen <i className="fa-solid fa-cloud" aria-hidden="true" /></li>
                 <li>Anonim = data tersimpan di cache browser <i className="fa-solid fa-desktop" aria-hidden="true" /></li>
@@ -1838,79 +1939,83 @@ export default function QuizEngine({
                 <p>Quiz selesai! Lihat hasil di popup atau mulai lagi.</p>
               </div>
             ) : showRefleksiBanner ? (
-              /* ── REFLEKSI BANNER (checkpoint masuk mode refleksi) ── */
+              /* ── REFLEKSI BANNER (checkpoint masuk mode refleksi 2×) ── */
               <div className="qz-refleksi-banner" role="alert" aria-live="assertive">
-                <h3><i className="fa-solid fa-repeat" aria-hidden="true" /> Waktu Refleksi Soal!</h3>
+                <h3>
+                  <i className="fa-solid fa-repeat" aria-hidden="true" />{' '}
+                  {refleksiStage === 'mid' ? 'Pengulangan 1/2 — Pertengahan Latsol!' : 'Pengulangan 2/2 — Sebelum Selesai!'}
+                </h3>
                 <p>
-                  Sebelum lanjut, kamu perlu mengulang <strong>{refleksiQueue.length} soal</strong> yang tadi kamu jawab salah.
-                  Ini kesempatan untuk memahami materinya lebih dalam!
+                  {refleksiStage === 'mid'
+                    ? <>Kamu sudah sampai di pertengahan. Yuk ulang <strong>{refleksiQueue.length} soal</strong> yang tadi salah supaya makin paham sebelum lanjut ke paruh kedua.</>
+                    : <>Sebentar lagi selesai! Sebelum lihat hasil akhir, yuk ulang sekali lagi <strong>{refleksiQueue.length} soal</strong> yang tadi salah agar benar-benar ingat.</>}
                 </p>
                 <div className="qz-refleksi-warning">
                   <i className="fa-solid fa-triangle-exclamation" aria-hidden="true" /> Jika kamu <strong>masih salah</strong> saat refleksi, skor akan dikurangi <strong>{REFLEKSI_PENALTY} poin</strong> per soal.
                 </div>
                 <p style={{ fontSize: '0.82rem', color: 'var(--qz-muted)', marginBottom: 16 }}>
-                  Jawab dengan benar untuk lanjut ke soal berikutnya tanpa penalti skor. Kalau salah lagi, soal tetap bisa dilanjutkan tapi skor berkurang.
+                  Jawab dengan benar untuk lanjut tanpa penalti skor. Soal salah diulang di tengah &amp; menjelang akhir agar materi melekat kuat.
                 </p>
                 <button
                   className="qz-btn qz-btn-primary"
-                  onClick={() => {
-                    setShowRefleksiBanner(false);
-                    // Tidak perlu set currentQ karena refleksi punya state sendiri
-                  }}
+                  onClick={() => setShowRefleksiBanner(false)}
                 >
-                  <i className="fa-solid fa-repeat" aria-hidden="true" /> Mulai Refleksi ({refleksiQueue.length} Soal)
+                  <i className="fa-solid fa-repeat" aria-hidden="true" /> Mulai Pengulangan ({refleksiQueue.length} Soal)
                 </button>
               </div>
             ) : refleksiActive && refleksiQueue.length > 0 ? (
               /* ── MODE REFLEKSI ── */
               (() => {
-                const refleksiIdx    = refleksiQueue[0];
-                const refleksiQ      = activeQuestions[refleksiIdx];
-                const refleksiSelKey = `ref_${refleksiIdx}`;
-                const refleksiSel    = answers[refleksiSelKey];
-                const refleksiChkKey = `ref_${refleksiIdx}`;
-                const refleksiChk    = !!checkedSet[refleksiChkKey];
+                const refleksiIdx     = refleksiQueue[0];
+                const refleksiQ       = activeQuestions[refleksiIdx];
+                const refleksiKey     = `${refleksiStage}_${refleksiIdx}`;
+                const refleksiSel     = refleksiAnswers[refleksiKey];
+                const refleksiChk     = !!refleksiChecked[refleksiKey];
                 const refleksiCorrect = refleksiSel != null && refleksiSel === refleksiQ?.correct;
-                const doneCount      = Object.keys(refleksiDone).length;
-                const totalInSet     = doneCount + refleksiQueue.length;
-                const progress       = totalInSet > 0 ? (doneCount / totalInSet) * 100 : 0;
+                const totalInSet      = refleksiStageTotal || (refleksiStageDone + refleksiQueue.length);
+                const progress        = totalInSet > 0 ? ((refleksiStageDone + (refleksiChk ? 1 : 0)) / totalInSet) * 100 : 0;
 
                 const handleRefleksiSelect = (optIdx) => {
                   if (refleksiChk) return;
-                  setAnswers(prev => ({ ...prev, [refleksiSelKey]: optIdx }));
+                  setRefleksiAnswers(prev => ({ ...prev, [refleksiKey]: optIdx }));
                 };
                 const handleRefleksiCheck = () => {
                   if (refleksiSel == null) return;
-                  setCheckedSet(prev => ({ ...prev, [refleksiChkKey]: true }));
+                  setRefleksiChecked(prev => ({ ...prev, [refleksiKey]: true }));
                 };
                 const handleRefleksiNext = () => {
-                  // Catat hasil refleksi
                   const hasil = refleksiCorrect ? 'benar' : 'salah';
-                  setRefleksiDone(prev => ({ ...prev, [refleksiIdx]: hasil }));
+                  const updatedDone = { ...refleksiDone, [refleksiKey]: hasil };
+                  setRefleksiDone(updatedDone);
                   const newQueue = refleksiQueue.slice(1);
                   if (newQueue.length === 0) {
-                    // Refleksi selesai → lanjutkan quiz dari soal berikutnya
                     setRefleksiActive(false);
                     setRefleksiQueue([]);
-                    goToQ(currentQ); // currentQ masih di checkpoint, lanjut ke next
+                    setRefleksiStageDone(0);
+                    setRefleksiStageTotal(0);
+                    if (refleksiNextTarget === 'finish') {
+                      finishQuiz(false, updatedDone);
+                    } else {
+                      goToQ(typeof refleksiNextTarget === 'number' ? refleksiNextTarget : Math.min(currentQ + 1, TOTAL - 1));
+                    }
                   } else {
+                    setRefleksiStageDone(d => d + 1);
                     setRefleksiQueue(newQueue);
-                    // Bersihkan answer+checked untuk soal refleksi berikutnya
-                    const nextKey = `ref_${newQueue[0]}`;
-                    setAnswers(prev => { const n = { ...prev }; delete n[nextKey]; return n; });
-                    setCheckedSet(prev => { const n = { ...prev }; delete n[nextKey]; return n; });
                   }
                 };
 
                 return (
                   <>
-                    <div className="qz-refleksi-mode-badge"><i className="fa-solid fa-repeat" aria-hidden="true" /> MODE REFLEKSI</div>
+                    <div className="qz-refleksi-mode-badge">
+                      <i className="fa-solid fa-repeat" aria-hidden="true" />{' '}
+                      {refleksiStage === 'mid' ? 'PENGULANGAN 1/2 · TENGAH' : 'PENGULANGAN 2/2 · AKHIR'}
+                    </div>
                     <div className="qz-refleksi-progress">
                       <div className="qz-refleksi-progress-fill" style={{ width: `${progress}%` }} />
                     </div>
                     <div className="qz-refleksi-header">
                       <span style={{ fontSize: '0.82rem', color: 'var(--qz-danger)', fontWeight: 700 }}>
-                        Soal Refleksi {doneCount + 1} dari {doneCount + refleksiQueue.length}
+                        Soal Refleksi {refleksiStageDone + 1} dari {totalInSet} (Soal #{refleksiIdx + 1})
                       </span>
                       <span className="qz-refleksi-counter">
                         Penalti aktif: -{Object.values(refleksiDone).filter(v => v === 'salah').length * REFLEKSI_PENALTY} poin
@@ -2098,9 +2203,13 @@ export default function QuizEngine({
         {/* ══ TAB: RANKING ══ */}
         {tab === 'ranking' && (
           <div role="tabpanel" aria-label="Tab Ranking" style={{ animation: 'qz-fade-up 0.4s ease' }}>
-            <h2 className="qz-h2"><i className="fa-solid fa-trophy" aria-hidden="true" /> Leaderboard</h2>
-            <p style={{ color: 'var(--qz-muted)', fontSize: '0.82rem', marginBottom: 16 }}>
-              <Ico e={subjectInfo?.icon} /> {subjectInfo?.name} · {typeInfo?.label} ({TOTAL} Soal)
+            <h2 className="qz-h2"><i className="fa-solid fa-trophy" aria-hidden="true" /> Leaderboard Khusus Latsol Ini</h2>
+            <p style={{ color: 'var(--qz-muted)', fontSize: '0.82rem', marginBottom: 16, lineHeight: 1.55 }}>
+              <Ico e={subjectInfo?.icon} /> <strong style={{ color: 'var(--qz-text)' }}>{subjectInfo?.name}</strong> · {typeInfo?.label} ({TOTAL} Soal)
+              <br />
+              <span style={{ fontSize: '0.76rem' }}>
+                Papan peringkat ini terpisah khusus untuk paket latsol ini saja — tidak digabung dengan latsol atau BAB lain.
+              </span>
             </p>
 
             {/* ── ADMIN PANEL ── */}
@@ -2170,6 +2279,8 @@ export default function QuizEngine({
               {lb.map((row, i) => {
                 const rank = i + 2;
                 const isMe = quizUser && row.uid === quizUser.uid;
+                const rowName = (isMe && displayName) ? displayName : row.name;
+                const rowKelas = isMe ? (userKelas || row.kelas || '') : (row.kelas || '');
                 let rankClass = 'qz-lb-rank';
                 if (rank === 2) rankClass += ' qz-gold';
                 else if (rank === 3) rankClass += ' qz-silver';
@@ -2178,11 +2289,12 @@ export default function QuizEngine({
                   <div key={row.id} className={`qz-lb-row${isMe ? ' qz-me' : ''}`}>
                     <div className={rankClass}>{rank}</div>
                     <div className="qz-lb-avatar">
-                      {row.photoURL ? <img src={row.photoURL} alt={row.name} /> : row.name.slice(0, 2).toUpperCase()}
+                      {row.photoURL ? <img src={row.photoURL} alt={rowName} /> : rowName.slice(0, 2).toUpperCase()}
                     </div>
                     <div style={{ flex: 1 }}>
                       <div className="qz-lb-name">
-                        {row.name}
+                        {rowName}
+                        {rowKelas && <span className="qz-badge-mode" style={{ marginLeft: 6 }}>Kls {rowKelas}</span>}
                         {isMe && <span className="qz-me-tag">Kamu</span>}
                       </div>
                       <div className="qz-lb-meta">{formatDuration(row.durationSec)} · {row.correct}/{row.total} benar</div>

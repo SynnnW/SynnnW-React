@@ -8,6 +8,7 @@ import { ConfirmDialog } from './Sheet';
 import { useMfToast } from './Toast';
 import { getMfTheme, setMfTheme, getSeenStatuses } from '../utils';
 import { cacheGet } from '@/lib/menfess/cache';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 export const TRAKTEER = 'https://trakteer.id/aldo_leo_saputra/tip';
 export const IG = 'https://www.instagram.com/secretmenfess.26/';
@@ -128,7 +129,9 @@ function TopBar({ onLogout }) {
           <NavLink to="/26menfess/aturan" className="mf-nav-link">Aturan</NavLink>
         </nav>
         <div className="mf-grow" />
-        {ready && !user && <Button to="/26menfess/masuk" size="sm" state={{ from: loc.pathname + loc.search }}>Masuk</Button>}
+        {ready && !user && (
+          <Button to={buildLoginUrl({ next: '/26menfess/app?tab=kirim', from: 'menfess' })} size="sm">Masuk</Button>
+        )}
         {ready && user && !onApp && <Button to="/26menfess/app?tab=kirim" size="sm" icon="send"><span className="mf-hide-xs">Tulis menfess</span></Button>}
         {ready && user && <UserMenu onLogout={onLogout} />}
       </div>

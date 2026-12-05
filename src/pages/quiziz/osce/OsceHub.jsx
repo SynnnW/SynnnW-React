@@ -13,6 +13,7 @@ import { osceSoloPath, osceRoomPath } from '../../../data/quiziz/routes';
 import { listTipe, loadCasesByTipe } from '../../../data/quiziz/osce';
 import * as osceApi from '../../../lib/osceApi';
 import { describeOsceError } from '../../../components/quiz/osce/osceErrors';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../../styles/quizOsce.css';
 
 const ACK_KEY = 'osce_rules_ack';
@@ -25,11 +26,10 @@ export default function OsceHub() {
 
   // Multiplayer (buat/gabung room) selalu butuh akun -- solo tidak.
   const requireLogin = useCallback(() => {
-    if (user?.uid) return true;
-    const next = encodeURIComponent(location.pathname + location.search);
-    navigate(`/quiziz/masuk?next=${next}`);
+    if (user?.uid && !user.isAnonymous) return true;
+    navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
     return false;
-  }, [user?.uid, location, navigate]);
+  }, [user, location, navigate]);
 
   const [mode, setMode] = useState(null); // 'solo' | 'create' | 'join'
   const [tipeList, setTipeList] = useState(null);

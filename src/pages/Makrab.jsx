@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import '@/styles/dashboard.css';
 import MkSheet from '@/components/makrab/MkSheet';
 import DanaView from '@/components/makrab/Dana';
@@ -8,12 +8,8 @@ import { PullIndicator } from '@/components/makrab/PullToRefresh';
 import { usePullToRefresh } from '@/components/makrab/usePullToRefresh';
 import { getTheme, setTheme as setGlobalTheme } from '@/lib/theme';
 import { supabase, auth } from '@/supabaseClient';
-import {
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-} from '@/lib/authCompat';
+import { onAuthStateChanged, signOut } from '@/lib/authCompat';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 /* ══════════════════════════════════════════════════════════════
    MAKRAB 2026 — koordinasi divisi PDD (1 admin + anggota)
@@ -1062,43 +1058,7 @@ function Loading({ text = 'Memuat…' }) {
 }
 
 function LoginGate() {
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [pw, setPw] = useState('');
-  const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
-  const submit = async e => {
-    e.preventDefault();
-    setErr(''); setBusy(true);
-    try { await signInWithEmailAndPassword(auth, email.trim(), pw); }
-    catch (ex) { setErr(ex?.message === 'Invalid login credentials' ? 'Email atau password salah.' : (ex?.message || 'Gagal masuk.')); }
-    setBusy(false);
-  };
-  const google = async () => {
-    setErr('');
-    try { await signInWithPopup(); } catch (ex) { setErr(ex?.message || 'Gagal masuk dengan Google.'); }
-  };
-  return (
-    <div className="mk-gate">
-      <div className="mk-gate-box">
-        <h1>Makrab 2026</h1>
-        <p>Halaman koordinasi divisi PDD. Masuk dengan akun yang emailnya sudah didaftarkan koordinator.</p>
-        <button className="mk-btn" style={{ width: '100%' }} onClick={google}>Masuk dengan Google</button>
-        <div className="mk-or">atau</div>
-        <form onSubmit={submit}>
-          <div className="mk-field"><label htmlFor="g-email">Email</label>
-            <input id="g-email" className="mk-input" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required /></div>
-          <div className="mk-field"><label htmlFor="g-pw">Password</label>
-            <input id="g-pw" className="mk-input" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} required /></div>
-          {err && <p className="mk-err" role="alert">{err}</p>}
-          <button className="mk-btn mk-btn--primary" style={{ width: '100%' }} disabled={busy}>{busy ? 'Masuk…' : 'Masuk'}</button>
-        </form>
-        <p className="mk-hint" style={{ marginTop: 16 }}>
-          Belum punya akun? <a href="/login" onClick={e => { e.preventDefault(); navigate('/login'); }}>Daftar di halaman login</a>, lalu kembali ke /makrab.
-        </p>
-      </div>
-    </div>
-  );
+  return <Navigate to={buildLoginUrl({ next: '/makrab', from: 'makrab' })} replace />;
 }
 
 function NotRegistered({ user, unverified }) {
@@ -2145,7 +2105,7 @@ export default function Makrab() {
     let cancelled = false;
     const unsub = onAuthStateChanged(auth, async u => {
       if (cancelled) return;
-      if (!u) { setUser(null); setMe(null); setPhase('login'); return; }
+      if (!u || u.isAnonymous) { setUser(null); setMe(null); setPhase('login'); return; }
       setUser(u);
       setPhase('loading');
       try {

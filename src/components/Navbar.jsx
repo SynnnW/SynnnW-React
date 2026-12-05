@@ -230,14 +230,15 @@ export default function Navbar({ t, lang, toggleLang, theme, toggleTheme }) {
     return location.pathname.startsWith(path);
   }, [location.pathname]);
 
-  /* ── CTA label & destination (auth-aware) ── */
-  const ctaLabel = !user
+  /* ── CTA label & destination (auth-aware, abaikan sesi anonim 26Menfess) ── */
+  const isSignedIn = Boolean(user && !user.isAnonymous);
+  const ctaLabel = !isSignedIn
     ? (lang === 'id' ? 'Mulai Proyek' : 'Start a Project')
     : user.email === ADMIN_EMAIL
       ? 'Admin Panel'
       : 'Dashboard';
 
-  const ctaPath = !user
+  const ctaPath = !isSignedIn
     ? '/login'
     : user.email === ADMIN_EMAIL
       ? '/admin-dashboard'

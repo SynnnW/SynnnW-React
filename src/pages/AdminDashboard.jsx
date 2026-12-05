@@ -615,18 +615,10 @@ function formatRp(n) {
   return 'Rp ' + (n || 0).toLocaleString('id-ID');
 }
 
-function relativeTime(ts) {
-  if (!ts) return '';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
-  const diff = Date.now() - d.getTime();
-  const min = Math.floor(diff / 60000);
-  if (min < 1) return 'baru saja';
-  if (min < 60) return `${min} menit lalu`;
-  const hr = Math.floor(min / 60);
-  if (hr < 24) return `${hr} jam lalu`;
-  const day = Math.floor(hr / 24);
-  if (day < 7) return `${day} hari lalu`;
-  return d.toLocaleDateString('id-ID');
+function parseTimestamp(ts) {
+  if (!ts) return null;
+  const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+  return Number.isNaN(d.getTime()) ? null : d;
 }
 
 function getLast6Months() {
@@ -674,7 +666,7 @@ export default function AdminDashboard() {
           // A4: count new orders since lastVisit
           const lastVisit = parseInt(localStorage.getItem('adminLastVisit') || '0');
           const newCount = orderData.filter(o => {
-            const ts = o.timestamp?.toDate?.()?.getTime() || 0;
+            const ts = parseTimestamp(o.timestamp)?.getTime() || 0;
             return ts > lastVisit;
           }).length;
           setNewOrderCount(newCount);
@@ -865,14 +857,14 @@ function OverviewTab({ orders }) {
   const months = getLast6Months();
   const maxRev = Math.max(...months.map(m => {
     return orders.filter(o => {
-      const d = o.timestamp?.toDate?.();
+      const d = parseTimestamp(o.timestamp);
       return d && d.getFullYear() === m.year && d.getMonth() === m.month;
     }).reduce((s, o) => s + (o.cartTotal || 0), 0);
   }), 1);
 
   const monthStats = months.map(m => {
     const monthOrders = orders.filter(o => {
-      const d = o.timestamp?.toDate?.();
+      const d = parseTimestamp(o.timestamp);
       return d && d.getFullYear() === m.year && d.getMonth() === m.month;
     });
     const rev = monthOrders.reduce((s, o) => s + (o.cartTotal || 0), 0);
@@ -881,14 +873,15 @@ function OverviewTab({ orders }) {
 
   // Extra stats
   const now = new Date();
+  const nowMs = now.getTime();
   const thisMonthRev = orders.filter(o => {
-    const d = o.timestamp?.toDate?.();
+    const d = parseTimestamp(o.timestamp);
     return d && d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
   }).reduce((s, o) => s + (o.cartTotal || 0), 0);
 
-  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const weekAgo = nowMs - 7 * 24 * 60 * 60 * 1000;
   const thisWeekOrders = orders.filter(o => {
-    const d = o.timestamp?.toDate?.()?.getTime() || 0;
+    const d = parseTimestamp(o.timestamp)?.getTime() || 0;
     return d > weekAgo;
   }).length;
 
@@ -902,7 +895,7 @@ function OverviewTab({ orders }) {
   const soon = orders.filter(o => {
     if (!o.deadline) return false;
     const dl = new Date(o.deadline);
-    const diff = (dl.getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+    const diff = (dl.getTime() - nowMs) / (1000 * 60 * 60 * 24);
     return diff >= 0 && diff <= 3;
   });
 
@@ -1120,7 +1113,7 @@ function OrdersTab({ orders, users }) {
       o.status || 'Pending',
       o.priority || '',
       o.deadline || '',
-      o.timestamp?.toDate?.().toLocaleDateString('id-ID') || '',
+      parseTimestamp(o.timestamp)?.toLocaleDateString('id-ID') || '',
     ]);
     const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -1304,7 +1297,7 @@ function OrdersTab({ orders, users }) {
                               <strong style={{ color: 'var(--d-text)' }}>Email:</strong> {order.email || '—'}
                             </p>
                             <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)', margin: '0 0 6px' }}>
-                              <strong style={{ color: 'var(--d-text)' }}>Dibuat:</strong> {order.timestamp?.toDate?.().toLocaleString('id-ID') || '—'}
+                              <strong style={{ color: 'var(--d-text)' }}>Dibuat:</strong> {parseTimestamp(order.timestamp)?.toLocaleString('id-ID') || '—'}
                             </p>
                             {order.cartItems && (
                               <>
@@ -1441,7 +1434,7 @@ function CustomersTab({ users, orders, setActiveTab }) {
                       <td style={{ fontSize: '0.8rem' }}>{user.phone || '—'}</td>
                       <td><span style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>{user.authMethod || 'email'}</span></td>
                       <td style={{ fontSize: '0.78rem' }}>
-                        {user.createdAt?.toDate?.().toLocaleDateString('id-ID') || '—'}
+                        {parseTimestamp(user.createdAt)?.toLocaleDateString('id-ID') || '—'}
                       </td>
                       <td><span className="da-stat-accent" style={{ fontWeight: 700 }}>{userOrders.length}</span></td>
                       <td style={{ fontSize: '0.85rem' }}>{formatRp(totalSpend)}</td>

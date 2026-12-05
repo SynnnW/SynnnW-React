@@ -8,6 +8,7 @@ import { usePublicFeed, FeedGrid, FeedStates, PostSheet } from '@/components/men
 import { Button, Card, Icon, Callout } from '@/components/menfess/ui';
 import CardThumb from '@/components/menfess/ui/CardThumb';
 import { IG } from '@/components/menfess/ui/Shell';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 const SAMPLES = [
   { id: 'ex-a', design: 'pink',  body: 'Makasih ya udah jadi tempat cerita paling aman minggu ini 🫶🏻', category: 'curhat' },
@@ -54,7 +55,7 @@ export default function Landing() {
           <div className="mf-row-wrap">
             {user
               ? <><Button to="/26menfess/app?tab=kirim" icon="send">Tulis menfess</Button><Button to="/26menfess/app?tab=riwayat" variant="secondary" icon="history">Riwayatku</Button></>
-              : <><Button to="/26menfess/masuk" state={{ from: loc.pathname }} icon="send">Masuk & kirim menfess</Button><Button href={IG} target="_blank" rel="noopener noreferrer" variant="secondary" icon="instagram">@secretmenfess.26</Button></>}
+              : <><Button to={buildLoginUrl({ next: '/26menfess/app?tab=kirim', from: 'menfess' })} icon="send">Masuk &amp; kirim menfess</Button><Button href={IG} target="_blank" rel="noopener noreferrer" variant="secondary" icon="instagram">@secretmenfess.26</Button></>}
           </div>
         </div>
         <div className="mf-hero-cards" aria-hidden="true">

@@ -1,102 +1,388 @@
 // src/pages/quiziz/QuizizUAS.jsx — route: /quizizuas
-// Landing prototype UAS — placeholder, belum ada logika quiz. Desain bento.
-// Urutan: judul -> matkul (acak, belum bisa dipencet) + multiplayer ->
-// disclaimer -> link materi (ke Latsol) -> komentar -> saran & masukan.
-import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+// Pusat UAS Quiziz: jadwal resmi Desember 2026 & live countdown Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D),
+// akses langsung ke FTK Kisi-Kisi (BAB 6–14 + Latsol Per-TM 1–14), Bahasa Inggris UAS, Simulasi OSCE Komdas, dan Arsip UTS.
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { doc, onSnapshot, setDoc } from '@/lib/firestoreCompat';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
-import useQuizAuth from '../../components/quiz/useQuizAuth';
+import useQuizAuth, { ADMIN_EMAIL, quizDb } from '../../components/quiz/useQuizAuth';
 import QuizShell from '../../components/quiz/QuizShell';
-import { Reveal } from '../../components/BentoKit';
 import Ico from '../../components/Ico';
+import {
+  UAS_SCHEDULE_DOC,
+  UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_OPTIONS,
+  UAS_SUBJECTS,
+  formatExamDate,
+  getCountdownParts,
+  getSavedUasSession,
+  getSubjectExamIso,
+  getSubjectSessionTime,
+  isoToLocalInput,
+  localInputToWibIso,
+  saveUasSession,
+} from '../../data/quiziz/uasSchedule';
+import { PATHS } from '../../data/quiziz/routes';
 import '../../styles/quizOsce.css';
+import '../../styles/quizUas.css';
 
-const SUBJECTS = [
-  { name: 'Bahasa Inggris', icon: '🇬🇧', color: 'var(--accent-text)' },
-  { name: 'Pendidikan Agama Islam', icon: '🕌', color: 'var(--accent-text)' },
-  { name: 'Falsafah dan Teori Keperawatan', icon: '🩺', color: 'var(--text)' },
-  { name: 'Konsep Dasar Keperawatan', icon: '📋', color: 'var(--accent-text)' },
-  { name: 'Pendidikan Pancasila', icon: '🇮🇩', color: 'var(--accent-text)' },
-  { name: 'Kesehatan Global', icon: '🌍', color: 'var(--accent-text)' },
-  { name: 'Ilmu Biomedik Dasar', icon: '🧬', color: 'var(--accent-text)' },
-  { name: 'Komunikasi Dasar Keperawatan', icon: '💬', color: 'var(--accent-text)' },
-];
+const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 
-const shuffle = (arr) => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
+function formatMiniTimer(cd) {
+  if (cd.state === 'ongoing') return 'Sedang Berlangsung';
+  if (cd.state === 'done') return 'Selesai';
+  if (cd.state === 'unset') return 'Menyusul';
+  return `${cd.days}h ${pad2(cd.hours)}j ${pad2(cd.minutes)}m ${pad2(cd.seconds)}d`;
+}
 
 export default function QuizizUAS() {
   const navigate = useNavigate();
   const user = useQuizAuth();
-  const shuffled = useMemo(() => shuffle(SUBJECTS), []);
+  const isAdmin = !!(user && !user.isAnonymous && user.email === ADMIN_EMAIL);
+
+  // Sesi pilihan mahasiswa: '1' = Kelas A & B, '2' = Kelas C & D
+  const [session, setSession] = useState(getSavedUasSession);
+  const handleSelectSession = (id) => {
+    setSession(saveUasSession(id));
+  };
+  const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
+
+  // Live clock setiap 1 detik untuk semua countdown UAS
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Override jadwal dari localStorage + Supabase (sinkron realtime bila admin mengubah tanggal UAS)
+  const [overrides, setOverrides] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
+    catch { return {}; }
+  });
+  const [editOpen, setEditOpen] = useState(false);
+  const [draftDates, setDraftDates] = useState({});
+  const [saveMsg, setSaveMsg] = useState('');
+
+  useEffect(() => {
+    const unsub = onSnapshot(
+      doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data()?.dates || {};
+          setOverrides(data);
+          try { localStorage.setItem(UAS_SCHEDULE_LS_KEY, JSON.stringify(data)); } catch { /* ignore */ }
+        }
+      },
+      () => { /* gunakan fallback default/localStorage */ }
+    );
+    return unsub;
+  }, []);
+
+  // Gabungkan data matkul dengan jadwal aktif sesuai sesi terpilih & hitung countdown masing-masing
+  const subjectsWithSchedule = useMemo(() => (
+    UAS_SUBJECTS.map((s) => {
+      const dateIso = getSubjectExamIso(s, session, overrides);
+      const activeTime = getSubjectSessionTime(s, session);
+      const countdown = getCountdownParts(dateIso, nowMs);
+      return { ...s, dateIso, activeTime, countdown };
+    })
+  ), [overrides, session, nowMs]);
+
+  // Urutkan agar ujian terdekat yang belum selesai muncul sebagai highlight di Hero
+  const nextExam = useMemo(() => {
+    const upcoming = subjectsWithSchedule
+      .filter((s) => s.countdown.state === 'upcoming' || s.countdown.state === 'ongoing')
+      .sort((a, b) => a.countdown.diffMs - b.countdown.diffMs);
+    return upcoming[0] || subjectsWithSchedule[0];
+  }, [subjectsWithSchedule]);
+
+  const openEditor = () => {
+    const init = {};
+    subjectsWithSchedule.forEach((s) => {
+      init[s.slug] = isoToLocalInput(s.dateIso);
+    });
+    setDraftDates(init);
+    setSaveMsg('');
+    setEditOpen((o) => !o);
+  };
+
+  const handleSaveSchedule = async (e) => {
+    e.preventDefault();
+    const nextOverrides = { ...overrides };
+    const suffix = `_s${session}`;
+    Object.entries(draftDates).forEach(([slug, val]) => {
+      if (val) nextOverrides[`${slug}${suffix}`] = localInputToWibIso(val);
+      else delete nextOverrides[`${slug}${suffix}`];
+    });
+    setOverrides(nextOverrides);
+    try { localStorage.setItem(UAS_SCHEDULE_LS_KEY, JSON.stringify(nextOverrides)); } catch { /* ignore */ }
+    setSaveMsg('Menyimpan jadwal...');
+    try {
+      await setDoc(
+        doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
+        { dates: nextOverrides, updatedAt: new Date().toISOString() },
+        { merge: true }
+      );
+      setSaveMsg(`Jadwal ${activeSessionMeta.label} (${activeSessionMeta.classes}) berhasil disimpan untuk semua pengguna.`);
+    } catch {
+      setSaveMsg('Jadwal tersimpan di perangkat ini (sync cloud butuh izin admin).');
+    }
+  };
 
   return (
     <QuizShell maxWidth={1180}>
-      <div className="qz-landing">
-        <div className="bn-grid">
-          <Reveal className="bn-card bn-hello bn-span-4">
-            <span className="bn-kicker">Quiziz · UAS</span>
-            <h1 className="bn-title">Quiziz <span>UAS</span></h1>
-            <p className="bn-lead">Materi UAS belum tersedia (target Desember). Komentar dan saran sudah bisa dipakai dari sekarang.</p>
-          </Reveal>
-          <Reveal className="bn-card bn-hot bn-span-2" delay={0.08}>
-            <span className="bn-kicker" style={{ color: 'rgba(255,255,255,.85)' }}>Status</span>
+      <div className="uas-page">
+        {/* ── Hero + Countdown Ujian Terdekat ── */}
+        <section className="uas-hero-grid" aria-label="Ringkasan UAS">
+          <div className="uas-hero-card">
             <div>
-              <div className="bn-big" style={{ fontSize: 'clamp(2.4rem,5vw,3.6rem)' }}>Soon</div>
-              <small>target Desember</small>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Quiziz · Pusat UAS &amp; Arsip UTS
+              </span>
+              <h1 className="uas-hero-title">Persiapan UAS Keperawatan</h1>
+              <p className="uas-hero-lead">
+                Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
+                <strong>Sesi 2 (Kelas C &amp; D)</strong>. FTK UAS sudah sesuai kisi-kisi <strong>TM 6–14 (BAB 6–14)</strong> plus latsol per TM/BAB dengan pengulangan 2× untuk soal salah.
+              </p>
             </div>
-            <button className="bn-btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.55)', alignSelf: 'flex-start' }} onClick={() => navigate('/quiziz')}>
-              Ke Latsol →
-            </button>
-          </Reveal>
-        </div>
-
-        <div className="bn-grid">
-          {shuffled.map((s, i) => (
-            <Reveal key={s.name} className="bn-span-2" delay={(i % 3) * 0.06}>
-              <div className="bn-card qz-subj qz-subj--off" style={{ '--c': s.color }}>
-                <span className="qz-subj-ico"><Ico e={s.icon} /></span>
-                <span>
-                  <span className="qz-subj-name">{s.name}</span>
-                  <span className="qz-subj-go"><span>Coming soon</span></span>
-                </span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <button type="button" className="bn-card qz-link-card osce-entry-card" onClick={() => navigate('/quizizuas/osce')}>
-          <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-comments" aria-hidden="true" /></span>
-          <span>
-            <b style={{ fontWeight: 500 }}>Simulasi OSCE Komunikasi <span className="qz-chip osce-entry-badge">Baru</span></b>
-            <small>Latihan praktikum Komdas, solo atau berdua</small>
-          </span>
-          <span className="qz-go">→</span>
-        </button>
-
-        <Reveal className="bn-card qz-note">
-          <span className="qz-note-ico"><i className="fa-solid fa-robot" aria-hidden="true" /></span>
-          <div>
-            <b>Disclaimer AI</b>
-            <p>Semua soal dan penyusunan materi UAS nantinya dibuat dengan bantuan AI, sama seperti Latsol Mingguan.</p>
+            <div className="uas-hero-actions">
+              <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Mulai UAS FTK (Kisi-Kisi)
+              </Link>
+              <Link to={PATHS.uasUts} className="qz-row-link">
+                <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip Bank Soal UTS (550 Soal)
+              </Link>
+              <Link to={PATHS.beranda} className="qz-row-link">
+                <i className="fa-solid fa-house" aria-hidden="true" /> Beranda Quiziz
+              </Link>
+            </div>
           </div>
-        </Reveal>
 
-        <button className="bn-card qz-link-card" onClick={() => navigate('/quiziz')}>
-          <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-book-open" aria-hidden="true" /></span>
+          <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
+            <div>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-clock" aria-hidden="true" /> Ujian Terdekat · {activeSessionMeta.label} ({activeSessionMeta.classes})
+              </span>
+              <div className="uas-next-subject">
+                <Ico e={nextExam.icon} /> {nextExam.name}
+              </div>
+              <div className="uas-next-date">
+                {nextExam.dateIso
+                  ? `${nextExam.dayLabel} · ${nextExam.activeTime || formatExamDate(nextExam.dateIso)}`
+                  : formatExamDate(nextExam.dateIso)}
+              </div>
+            </div>
+
+            {nextExam.countdown.state === 'upcoming' ? (
+              <div className="uas-cd-grid" aria-label="Hitung mundur ujian terdekat">
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{nextExam.countdown.days}</span>
+                  <span className="uas-cd-lbl">Hari</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(nextExam.countdown.hours)}</span>
+                  <span className="uas-cd-lbl">Jam</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(nextExam.countdown.minutes)}</span>
+                  <span className="uas-cd-lbl">Menit</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(nextExam.countdown.seconds)}</span>
+                  <span className="uas-cd-lbl">Detik</span>
+                </div>
+              </div>
+            ) : (
+              <div className="uas-next-subject">
+                {nextExam.countdown.state === 'ongoing' ? 'Ujian Sedang Berlangsung!' : 'Semua jadwal telah lewat'}
+              </div>
+            )}
+
+            <div className="uas-hero-actions">
+              <button
+                type="button"
+                className="bn-btn"
+                style={{ color: 'var(--on-accent)', borderColor: 'color-mix(in srgb, var(--on-accent) 45%, transparent)' }}
+                onClick={() => navigate(nextExam.to)}
+              >
+                Buka {nextExam.short} →
+              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  className="bn-btn"
+                  style={{ color: 'var(--on-accent)', borderColor: 'color-mix(in srgb, var(--on-accent) 45%, transparent)' }}
+                  onClick={openEditor}
+                >
+                  <i className="fa-solid fa-calendar-pen" aria-hidden="true" /> {editOpen ? 'Tutup Jadwal' : 'Atur Jadwal'}
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Panel Admin: Atur Tanggal & Jam Jadwal UAS Live ── */}
+        {isAdmin && editOpen && (
+          <form className="uas-admin-sched" onSubmit={handleSaveSchedule}>
+            <div className="uas-sec-head">
+              <div>
+                <h2 className="uas-sec-title">
+                  Atur Jadwal UAS · {activeSessionMeta.label} ({activeSessionMeta.classes})
+                </h2>
+                <p className="uas-sec-sub">
+                  Ubah tanggal &amp; jam mulai (WIB) untuk {activeSessionMeta.label}. Pilih tab Sesi di bawah untuk mengedit sesi lainnya.
+                </p>
+              </div>
+              <button type="submit" className="qz-btn qz-btn-primary">Simpan Jadwal</button>
+            </div>
+            <div className="uas-admin-grid">
+              {subjectsWithSchedule.map((s) => (
+                <div key={s.slug} className="uas-admin-field">
+                  <label htmlFor={`sched-${s.slug}`}>{s.name}</label>
+                  <input
+                    id={`sched-${s.slug}`}
+                    type="datetime-local"
+                    value={draftDates[s.slug] || ''}
+                    onChange={(e) => setDraftDates((prev) => ({ ...prev, [s.slug]: e.target.value }))}
+                  />
+                </div>
+              ))}
+            </div>
+            {saveMsg && <p className="uas-sec-sub" style={{ color: 'var(--accent-text)', fontWeight: 600 }}>{saveMsg}</p>}
+          </form>
+        )}
+
+        {/* ── Daftar 8 Mata Kuliah UAS + Pemilih Sesi & Live Countdown ── */}
+        <section aria-labelledby="uas-list-heading">
+          <div className="uas-sec-head" style={{ marginBottom: 14 }}>
+            <div>
+              <h2 id="uas-list-heading" className="uas-sec-title">Jadwal &amp; Mata Kuliah UAS</h2>
+              <p className="uas-sec-sub">
+                Pilih sesi kelasmu agar seluruh countdown otomatis menyesuaikan jam ujianmu (WIB).
+              </p>
+            </div>
+
+            <div className="uas-session-switch" role="group" aria-label="Pilih sesi ujian UAS">
+              {UAS_SESSION_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className="uas-session-btn"
+                  aria-pressed={session === opt.id}
+                  onClick={() => handleSelectSession(opt.id)}
+                >
+                  <span>{opt.label}</span>
+                  <small>({opt.classes})</small>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="uas-subj-grid">
+            {subjectsWithSchedule.map((s) => {
+              const urgent = s.countdown.state === 'upcoming' && s.countdown.days <= 3;
+              const done = s.countdown.state === 'done' || s.countdown.state === 'unset';
+              const isFtk = s.slug === 'ftk';
+
+              return (
+                <article
+                  key={s.slug}
+                  className={`uas-subj-card${isFtk ? ' uas-subj-card--featured' : ''}`}
+                >
+                  <div className="uas-subj-top">
+                    <div className="uas-subj-id">
+                      <span className="uas-subj-ico" aria-hidden="true"><Ico e={s.icon} /></span>
+                      <div>
+                        <h3 className="uas-subj-name">{s.name}</h3>
+                        <p className="uas-subj-scope">{s.scope}</p>
+                      </div>
+                    </div>
+                    <span className={`uas-pill${s.statusReady ? ' uas-pill--accent' : ''}`}>
+                      {s.statusLabel}
+                    </span>
+                  </div>
+
+                  {/* Jadwal + Countdown Realtime */}
+                  <div className="uas-sched-bar">
+                    <span className="uas-sched-date">
+                      <i className="fa-solid fa-calendar-day" aria-hidden="true" />
+                      {s.dateIso ? formatExamDate(s.dateIso) : s.dayLabel}
+                    </span>
+                    <span
+                      className={`uas-sched-timer${urgent ? ' uas-sched-timer--urgent' : done ? ' uas-sched-timer--done' : ''}`}
+                    >
+                      {formatMiniTimer(s.countdown)}
+                    </span>
+                  </div>
+
+                  {/* Info Sesi 1 (Kelas A & B) dan Sesi 2 (Kelas C & D) tanpa nomor absen */}
+                  {s.sesi1Time && s.sesi2Time && (
+                    <div className="uas-session-strip" aria-label={`Jam sesi ${s.name}`}>
+                      <div className={`uas-session-chip${session === '1' ? ' is-active' : ''}`}>
+                        <strong>Sesi 1 · Kelas A &amp; B</strong>
+                        <span>{s.sesi1Time}</span>
+                      </div>
+                      <div className={`uas-session-chip${session === '2' ? ' is-active' : ''}`}>
+                        <strong>Sesi 2 · Kelas C &amp; D</strong>
+                        <span>{s.sesi2Time}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Aksi cepat per matkul */}
+                  <div className="uas-subj-foot">
+                    <div className="uas-subj-links">
+                      <Link to={s.to} className="qz-btn qz-btn-primary">
+                        {s.ctaLabel} →
+                      </Link>
+                      {s.materiTo && s.materiTo !== s.to && (
+                        <Link to={s.materiTo} className="qz-row-link">
+                          Materi
+                        </Link>
+                      )}
+                      {s.utsTo && s.utsTo !== s.to && (
+                        <Link to={s.utsTo} className="qz-row-link">
+                          Arsip UTS
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── Kartu Fitur Pendukung: OSCE Komunikasi & Arsip Bank Soal UTS ── */}
+        <section className="uas-feature-grid" aria-label="Fitur latihan tambahan">
+          <button type="button" className="bn-card qz-link-card osce-entry-card" onClick={() => navigate(PATHS.osce)}>
+            <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-comments" aria-hidden="true" /></span>
+            <span>
+              <b style={{ fontWeight: 600 }}>Simulasi OSCE Komunikasi <span className="qz-chip osce-entry-badge">Aktif</span></b>
+              <small>Latihan praktikum Komdas, solo atau berdua (multiplayer)</small>
+            </span>
+            <span className="qz-go">→</span>
+          </button>
+
+          <button type="button" className="bn-card qz-link-card" onClick={() => navigate(PATHS.uasUts)}>
+            <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-box-archive" aria-hidden="true" /></span>
+            <span>
+              <b style={{ fontWeight: 600 }}>Arsip Bank Soal UTS <span className="qz-chip osce-entry-badge">550 Soal</span></b>
+              <small>IBD (200+50) · Kesehatan Global (100+50) · FTK BAB 1–6 (100+50)</small>
+            </span>
+            <span className="qz-go">→</span>
+          </button>
+        </section>
+
+        {/* ── Disclaimer AI ── */}
+        <p className="qz-aibar">
+          <i className="fa-solid fa-robot" aria-hidden="true" />
           <span>
-            <b style={{ fontWeight: 500 }}>Link Materi</b>
-            <small>Materi sungguhan untuk sekarang ada di Quiziz Mingguan (Latsol)</small>
+            <b>Disclaimer AI:</b> seluruh bank soal UAS, per-TM/BAB, dan arsip UTS disusun berbasis buku &amp; PPT kuliah dengan bantuan AI.
+            Soal yang dijawab salah otomatis diulang <strong>2×</strong> (di pertengahan &amp; menjelang akhir) agar materi lebih mudah diingat.
           </span>
-          <span className="qz-go">→</span>
-        </button>
+        </p>
 
         <div className="qz-section"><SubjectComments subjectKey="quizizUas" user={user} /></div>
         <div className="qz-section"><SaranWebsite user={user} /></div>

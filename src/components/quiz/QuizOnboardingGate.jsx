@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useQuizSession, fetchOnboardingStatus } from './quizOnboarding';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 //
 // KECUALI: FREE_PATHS di bawah ini boleh dilihat tanpa login sama sekali ("browsing" dulu,
@@ -19,6 +20,9 @@ import { useQuizSession, fetchOnboardingStatus } from './quizOnboarding';
 // WAJIB tetap di balik gate, dan materi/praktikum matkul lain WAJIB tetap gated juga.
 const FREE_EXACT_PATHS = new Set([
   '/quiziz',
+  '/quiziz/profil',
+  '/quiziz/bahasainggris',
+  '/quiziz/ftk',
   '/quiziz/pai',
   '/quiziz/kdk',
   '/quiziz/pancasila',
@@ -26,10 +30,12 @@ const FREE_EXACT_PATHS = new Set([
   '/quiziz/ibd',
   '/quiziz/komdas',
   '/quizizuas',
+  '/quizizuas/ftk',
+  '/quizizuas/uts',
   '/quizizuas/osce',
   '/quiziz/komdas/materi/konsep-dasar',
 ]);
-const FREE_PATTERNS = [/^\/quizizuas\/osce\/solo\/[^/]+$/];
+const FREE_PATTERNS = [/^\/quizizuas\/osce\/solo\/[^/]+$/, /^\/quiziz\/[^/]+\/materi(?:\/[^/]+)?$/];
 
 function isFreePath(pathname) {
   const path = String(pathname).replace(/\/+$/, '') || '/';
@@ -52,13 +58,16 @@ export default function QuizOnboardingGate() {
   if (isFreePath(pathname)) return <Outlet />;
 
   // null = masih memeriksa · 'done' | 'todo' | 'open'
-  let status = null;
-  if (ready) status = !user ? 'todo' : (res.uid === user.uid ? res.value : null);
+  if (!ready) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
+  if (!user || user.isAnonymous) {
+    return <Navigate to={buildLoginUrl({ next: pathname + search, from: 'quiziz' })} replace />;
+  }
 
+  const status = res.uid === user.uid ? res.value : null;
   if (status === null) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
   if (status === 'todo') {
     const next = encodeURIComponent(pathname + search);
-    return <Navigate to={`/quiziz/masuk?next=${next}`} replace />;
+    return <Navigate to={`/quiziz/kuesioner?next=${next}`} replace />;
   }
   return <Outlet />; // 'done' atau 'open' (fail-open)
 }

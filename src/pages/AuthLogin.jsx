@@ -1,15 +1,17 @@
 import Mascot from '../components/mascot/Mascot';
 import ThemeToggle from '../components/ThemeToggle';
-import { useState, useEffect, useRef, memo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef, useCallback, memo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { auth, provider, db, supabase } from '@/supabaseClient';
 import {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  signInAnonymously,
   onAuthStateChanged,
 } from '@/lib/authCompat';
 import { doc, setDoc, getDoc } from '@/lib/firestoreCompat';
+import { safeInternalPath, detectLoginArea } from '@/lib/authRedirect';
 
 const CSS = `
 /* ── Token: mengikuti tema global (dark/light). Hanya alias lokal yang dibutuhkan. ── */
@@ -761,6 +763,78 @@ const CSS = `
   .auth-right { align-items: flex-start; }
   .auth-card { position: sticky; top: 96px; }
 }
+.auth-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.auth-back-link:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.auth-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border2));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text, var(--accent));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.auth-info-banner {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 2px;
+  border: 1px solid var(--border2);
+  background: var(--glass2);
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.auth-info-banner strong { color: var(--text); }
+.auth-btn-anon {
+  margin-top: 10px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+}
+.auth-btn-anon:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--glass2);
+}
 @media (max-width: 768px) {
   .auth-sidebar { max-height: none; padding: 20px 16px 8px; border-bottom: 0; overflow-x: hidden; }
   .auth-feed { flex-direction: row; overflow-x: auto; gap: 18px; padding: 8px 4px 14px; scrollbar-width: none; }
@@ -835,50 +909,7 @@ const COUNTRY_CODES = [
   { code: '+27', label: '+27 🇿🇦 South Africa' },
 ];
 
-// ═════════════════════════════════════════════════════════════
-// ═════════════════════════════════════════════════════════════
-// AUTH HELPERS
-// ═════════════════════════════════════════════════════════════
-
-// ═════════════════════════════════════════════════════════════
-// CLOUDFLARE TURNSTILE HELPER
-// ═════════════════════════════════════════════════════════════
-const TURNSTILE_SITE_KEY = '0x4AAAAAADctAB5-spbPs4nc';
-
-const executeTurnstile = () =>
-  new Promise((resolve) => {
-    try {
-      if (!window.turnstile) {
-        console.warn('[Turnstile] widget tidak tersedia, lanjut tanpa captcha');
-        return resolve(null);
-      }
-      // Render widget ke container tersembunyi, ambil token, lalu hapus
-      const container = document.createElement('div');
-      container.style.cssText = 'position:fixed;bottom:-9999px;left:-9999px;opacity:0;pointer-events:none;';
-      document.body.appendChild(container);
-      window.turnstile.render(container, {
-        sitekey: TURNSTILE_SITE_KEY,
-        callback: (token) => {
-          console.log('[Turnstile] token:', token);
-          window.turnstile.remove(container);
-          document.body.removeChild(container);
-          resolve(token);
-        },
-        'error-callback': () => {
-          console.warn('[Turnstile] error, lanjut tanpa token');
-          window.turnstile.remove(container);
-          document.body.removeChild(container);
-          resolve(null);
-        },
-        'expired-callback': () => {
-          resolve(null);
-        },
-      });
-    } catch (err) {
-      console.warn('[Turnstile] exception:', err);
-      resolve(null);
-    }
-  });
+// Auth helpers — Cloudflare Turnstile tidak lagi memblokir login agar preview/iframe tidak hang.
 
 // ═════════════════════════════════════════════════════════════
 // MEMOIZED FEED CARD — HORIZONTAL ARTICLE STYLE
@@ -923,23 +954,86 @@ const FeedCard = memo(({ item, navigate }) => {
 
 FeedCard.displayName = 'FeedCard';
 
+const AREA_META = {
+  main: {
+    badge: 'Satu Akun SynnnW',
+    icon: 'fa-shield-halved',
+    subLogin: 'Satu akun untuk Dashboard, Quiziz UAS, 26Menfess & Makrab',
+    subRegister: 'Buat satu akun untuk mengakses seluruh fitur SynnnW',
+    backTo: '/',
+    backLabel: 'Beranda',
+  },
+  menfess: {
+    badge: '26Menfess · Login Utama',
+    icon: 'fa-envelope-open-text',
+    subLogin: 'Masuk dengan akun SynnnW (Google/Email) atau anonim untuk kirim menfess',
+    subRegister: 'Daftar sekali, langsung bisa dipakai di 26Menfess & seluruh SynnnW',
+    backTo: '/26menfess',
+    backLabel: '26Menfess',
+  },
+  quiziz: {
+    badge: 'Quiziz & UAS · Login Utama',
+    icon: 'fa-graduation-cap',
+    subLogin: 'Masuk untuk menyimpan progres belajar, OSCE, leaderboard & akses UAS',
+    subRegister: 'Daftar sekali, progres Quiziz & fitur SynnnW otomatis tersimpan',
+    backTo: '/quizizuas',
+    backLabel: 'Quiziz UAS',
+  },
+  makrab: {
+    badge: 'Makrab 2026 · Login Utama',
+    icon: 'fa-people-group',
+    subLogin: 'Masuk dengan email yang sudah didaftarkan koordinator divisi',
+    subRegister: 'Daftar dengan email yang didaftarkan di kepanitiaan Makrab',
+    backTo: '/',
+    backLabel: 'Beranda',
+  },
+  admin: {
+    badge: 'Akses Admin · Login Utama',
+    icon: 'fa-user-shield',
+    subLogin: 'Masuk menggunakan akun admin terdaftar (Google atau Email)',
+    subRegister: 'Daftar akun SynnnW baru',
+    backTo: '/',
+    backLabel: 'Beranda',
+  },
+};
+
+function detectInAppBrowser() {
+  if (typeof navigator === 'undefined') return false;
+  return /(Instagram|FBAN|FBAV|Line\/|TikTok|BytedanceWebview)/i.test(navigator.userAgent || '');
+}
+
 // ═════════════════════════════════════════════════════════════
 // MAIN COMPONENT
 // ═════════════════════════════════════════════════════════════
 export default function AuthLogin() {
   const navigate = useNavigate();
-  /* Anggota Makrab langsung ke /makrab (bukan dashboard klien); yang lain tetap ke /Dashboard */
-  const goAfterLogin = async () => {
+  const [searchParams] = useSearchParams();
+  const nextPath = safeInternalPath(searchParams.get('next') || '', '');
+  const area = detectLoginArea(searchParams.get('from') || '', nextPath);
+  const areaMeta = AREA_META[area] || AREA_META.main;
+  const inAppBrowser = detectInAppBrowser();
+  const allowMenfessAnon = area === 'menfess' && !nextPath.toLowerCase().startsWith('/26menfess/admin');
+
+  /* Redirect pasca login:
+     1. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, Makrab, dll) → langsung kembali ke sana.
+     2. Jika tidak ada ?next=: anggota Makrab → /makrab, lainnya → /Dashboard. */
+  const goAfterLogin = useCallback(async () => {
+    if (nextPath) {
+      navigate(nextPath, { replace: true });
+      return;
+    }
     try {
       const { data } = await supabase.from('makrab_members').select('id').limit(1);
-      if (data && data.length) { navigate('/makrab'); return; }
+      if (data && data.length) { navigate('/makrab', { replace: true }); return; }
     } catch { /* abaikan */ }
-    navigate('/Dashboard');
-  };
+    navigate('/Dashboard', { replace: true });
+  }, [navigate, nextPath]);
 
   // Mode & loading
   const [mode, setMode] = useState('login');
   const [loading, setLoading] = useState(false);
+  const [anonLoading, setAnonLoading] = useState(false);
+  const [anonSession, setAnonSession] = useState(false);
 
   // Login fields
   const [email, setEmail] = useState('');
@@ -948,7 +1042,7 @@ export default function AuthLogin() {
   // Register fields
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [passwordMismatch, setPasswordMismatch] = useState(false);
+  const passwordMismatch = mode === 'register' && Boolean(confirmPassword) && password !== confirmPassword;
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   // Phone: split into country code + number
@@ -977,20 +1071,21 @@ export default function AuthLogin() {
     };
   }, []);
 
-  // Redirect if already logged in
+  // Redirect otomatis hanya untuk akun penuh (bukan sesi anonim),
+  // agar pengguna anonim tetap bisa masuk dengan Google/Email/Admin dari /login.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) goAfterLogin();
+      if (user && !user.isAnonymous) {
+        setAnonSession(false);
+        goAfterLogin();
+      } else if (user && user.isAnonymous) {
+        setAnonSession(true);
+      } else {
+        setAnonSession(false);
+      }
     });
     return () => unsubscribe();
-  }, [navigate]);
-
-  // Password mismatch validation
-  useEffect(() => {
-    if (mode === 'register' && confirmPassword) {
-      setPasswordMismatch(password !== confirmPassword);
-    }
-  }, [password, confirmPassword, mode]);
+  }, [goAfterLogin]);
 
   // ── Switch mode helper ──
   const switchMode = (m) => {
@@ -1009,24 +1104,32 @@ export default function AuthLogin() {
 
     setLoading(true);
     setError('');
-
-    // Cloudflare Turnstile verification
-    const turnstileToken = await executeTurnstile();
+    setSuccess('');
 
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password.trim());
-      setSuccess('Login berhasil! Redirecting...');
-      setTimeout(() => goAfterLogin(), 800);
+      setSuccess('Login berhasil! Mengalihkan...');
+      setTimeout(() => goAfterLogin(), 500);
     } catch (err) {
       console.error('[AuthLogin] Login error:', err);
-      if (err.code === 'auth/user-not-found') {
+      const code = String(err?.code || '').toLowerCase();
+      const msg = String(err?.message || '').toLowerCase();
+      if (code === 'auth/user-not-found' || code === 'user_not_found') {
         setError('Email tidak terdaftar.');
-      } else if (err.code === 'auth/wrong-password') {
+      } else if (code === 'auth/wrong-password') {
         setError('Password salah.');
-      } else if (err.code === 'auth/invalid-credential') {
+      } else if (
+        code === 'auth/invalid-credential' ||
+        code === 'invalid_credentials' ||
+        msg.includes('invalid login credentials')
+      ) {
         setError('Email atau password salah.');
+      } else if (code === 'email_not_confirmed' || msg.includes('email not confirmed')) {
+        setError('Email belum dikonfirmasi. Cek kotak masuk email Anda.');
+      } else if (code === 'over_request_rate_limit' || err?.status === 429) {
+        setError('Terlalu banyak percobaan login. Coba lagi beberapa saat.');
       } else {
-        setError('Gagal login. Coba lagi nanti.');
+        setError(err?.message || 'Gagal login. Coba lagi nanti.');
       }
     } finally {
       setLoading(false);
@@ -1078,33 +1181,47 @@ export default function AuthLogin() {
         setTimeout(() => goAfterLogin(), 1000);
       } else {
         // ── Register via Email ──
-
         const result = await createUserWithEmailAndPassword(
           auth,
           email.trim(),
-          password.trim()
+          password.trim(),
+          { full_name: name.trim(), phone: fullPhone }
         );
         const user = result.user;
 
-        await setDoc(doc(db, 'users', user.uid), {
-          name: name.trim(),
-          email: email.trim(),
-          phone: fullPhone,
-          authMethod: 'email',
-          createdAt: new Date(),
-        });
-
-        setSuccess('Akun berhasil dibuat! Redirecting...');
-        setTimeout(() => goAfterLogin(), 1000);
+        if (result.session && user) {
+          try {
+            await setDoc(doc(db, 'users', user.uid), {
+              name: name.trim(),
+              email: email.trim(),
+              phone: fullPhone,
+              authMethod: 'email',
+              createdAt: new Date(),
+            });
+          } catch (docErr) {
+            console.warn('[AuthLogin] gagal tulis profil users:', docErr);
+          }
+          setSuccess('Akun berhasil dibuat! Mengalihkan...');
+          setTimeout(() => goAfterLogin(), 700);
+        } else {
+          setSuccess('Akun berhasil dibuat! Cek kotak masuk email kamu untuk konfirmasi, lalu masuk kembali.');
+          setMode('login');
+        }
       }
     } catch (err) {
       console.error('[AuthLogin] Register error:', err);
-      if (err.code === 'auth/email-already-in-use') {
+      const code = String(err?.code || '').toLowerCase();
+      const msg = String(err?.message || '').toLowerCase();
+      if (
+        code === 'auth/email-already-in-use' ||
+        code === 'user_already_exists' ||
+        msg.includes('already registered')
+      ) {
         setError('Email sudah terdaftar. Silahkan login atau gunakan email lain.');
-      } else if (err.code === 'auth/weak-password') {
-        setError('Password terlalu lemah. Gunakan kombinasi huruf, angka, dan simbol.');
+      } else if (code === 'auth/weak-password' || code === 'weak_password' || msg.includes('password')) {
+        setError('Password terlalu lemah. Gunakan minimal 6 karakter dengan kombinasi huruf dan angka.');
       } else {
-        setError('Gagal membuat akun. Coba lagi nanti.');
+        setError(err?.message || 'Gagal membuat akun. Coba lagi nanti.');
       }
     } finally {
       setLoading(false);
@@ -1116,18 +1233,18 @@ export default function AuthLogin() {
     setLoading(true);
     setError('');
     try {
-      const result = await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider, { redirectTo: window.location.href });
+      // Supabase OAuth menggunakan redirect flow (result.url), bukan mengembalikan user langsung
+      if (!result?.user) return;
       const user = result.user;
 
-      // Cek apakah user sudah ada di Firestore
+      // Cek apakah user sudah ada di database
       const userDoc = await getDoc(doc(db, 'users', user.uid));
 
       if (userDoc.exists()) {
-        // User lama → langsung ke Dashboard
         setSuccess('Akun sudah terdaftar! Redirecting...');
         setTimeout(() => goAfterLogin(), 800);
       } else {
-        // User baru → redirect ke mode register, pre-fill data
         setGoogleUser(user);
         setName(user.displayName || '');
         setEmail(user.email || '');
@@ -1137,13 +1254,35 @@ export default function AuthLogin() {
       }
     } catch (err) {
       console.error('[AuthLogin] Google register error:', err);
-      if (err.code === 'auth/popup-closed-by-user') {
-        setError('Popup ditutup. Silahkan coba lagi.');
+      if (err?.code === 'auth/popup-closed-by-user') {
+        setError('Jendela login Google ditutup sebelum selesai. Silakan coba lagi.');
+      } else if (err?.code === 'auth/popup-blocked') {
+        setError('Popup login Google diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.');
       } else {
-        setError('Gagal daftar dengan Google. Coba lagi nanti.');
+        setError(err?.message || 'Gagal masuk dengan Google. Coba lagi nanti.');
       }
     } finally {
       setLoading(false);
+    }
+  };
+
+  // ── MASUK ANONIM (khusus 26Menfess) ──
+  const handleAnonLogin = async () => {
+    setAnonLoading(true);
+    setError('');
+    try {
+      if (!anonSession) {
+        await signInAnonymously();
+      }
+      navigate(nextPath || '/26menfess/app?tab=kirim', { replace: true });
+    } catch (err) {
+      const m = String(err?.message || '').toLowerCase();
+      if (m.includes('anonymous')) {
+        setError('Login anonim sedang dinonaktifkan. Silakan masuk dengan Google atau Email.');
+      } else {
+        setError('Gagal masuk anonim. Coba lagi sebentar.');
+      }
+      setAnonLoading(false);
     }
   };
 
@@ -1170,8 +1309,19 @@ export default function AuthLogin() {
 
       {/* ── RIGHT CONTAINER: Form ── */}
       <div className="auth-right">
-        <div className="auth-topbar"><ThemeToggle label={false} /></div>
+        <div className="auth-topbar">
+          <Link to={areaMeta.backTo} className="auth-back-link">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+            <span>{areaMeta.backLabel}</span>
+          </Link>
+          <ThemeToggle label={false} />
+        </div>
         <div className="auth-card">
+
+          <div className="auth-context-pill">
+            <i className={`fa-solid ${areaMeta.icon}`} aria-hidden="true" />
+            <span>{areaMeta.badge}</span>
+          </div>
 
           {/* Tabs */}
           <div className="auth-tabs">
@@ -1192,7 +1342,7 @@ export default function AuthLogin() {
           <div className="auth-mascot">
             <Mascot
               size={92}
-              mood={error ? 'sad' : success ? 'happy' : loading ? 'thinking' : 'wave'}
+              mood={error ? 'sad' : success ? 'happy' : loading || anonLoading ? 'thinking' : 'wave'}
               label={error ? 'Pico tampak khawatir: ada kesalahan' : success ? 'Pico senang: berhasil' : 'Pico menyapa'}
             />
           </div>
@@ -1200,10 +1350,34 @@ export default function AuthLogin() {
             {mode === 'login' ? 'Masuk' : 'Buat Akun'}
           </h1>
           <p className="auth-sub">
-            {mode === 'login'
-              ? 'Akses dashboard dan kelola proyek Anda'
-              : 'Bergabunglah dengan kami untuk memulai'}
+            {mode === 'login' ? areaMeta.subLogin : areaMeta.subRegister}
           </p>
+
+          {anonSession && (
+            <div className="auth-info-banner" role="status">
+              <span>
+                Kamu sedang memakai <strong>sesi anonim</strong>. Masuk dengan Google atau Email di bawah untuk mengakses akun penuh / admin.
+              </span>
+              {allowMenfessAnon && (
+                <button
+                  type="button"
+                  className="auth-switch-btn"
+                  style={{ textAlign: 'left' }}
+                  onClick={() => navigate(nextPath || '/26menfess/app?tab=kirim', { replace: true })}
+                >
+                  Lanjutkan sesi anonim ke 26Menfess →
+                </button>
+              )}
+            </div>
+          )}
+
+          {area === 'menfess' && inAppBrowser && (
+            <div className="auth-info-banner" role="note">
+              <span>
+                <strong>Browser bawaan aplikasi terdeteksi.</strong> Login Google sering diblokir di browser Instagram/TikTok — buka di Chrome/Safari atau pilih <strong>Masuk Anonim</strong> di bawah.
+              </span>
+            </div>
+          )}
 
           {error && <div className="auth-err" role="alert">{error}</div>}
           {success && <div className="auth-success" role="status">{success}</div>}
@@ -1261,11 +1435,23 @@ export default function AuthLogin() {
                 type="button"
                 className="auth-btn auth-btn-google"
                 onClick={handleGoogleRegister}
-                disabled={loading}
+                disabled={loading || anonLoading || (area === 'menfess' && inAppBrowser)}
               >
                 <i className="fa-brands fa-google" />
                 Masuk dengan Google
               </button>
+
+              {allowMenfessAnon && (
+                <button
+                  type="button"
+                  className="auth-btn auth-btn-anon"
+                  onClick={handleAnonLogin}
+                  disabled={loading || anonLoading}
+                >
+                  <i className={anonLoading ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-user-secret'} />
+                  {anonLoading ? 'Menyiapkan sesi anonim...' : 'Masuk Anonim (tanpa email)'}
+                </button>
+              )}
             </>
           )}
 
@@ -1456,9 +1642,13 @@ export default function AuthLogin() {
 
           {/* Footer links */}
           <div className="auth-links">
-            <a href="/terms">Syarat &amp; Ketentuan</a>
+            <Link to="/terms">Syarat &amp; Ketentuan</Link>
             <div className="auth-links-sep" />
-            <a href="/terms">Privasi</a>
+            {area === 'menfess' ? (
+              <Link to="/26menfess/aturan">Aturan 26Menfess</Link>
+            ) : (
+              <Link to="/terms">Privasi</Link>
+            )}
           </div>
 
         </div>

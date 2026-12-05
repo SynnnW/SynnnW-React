@@ -10,6 +10,7 @@ import { loadCase } from '../../../data/quiziz/osce';
 import { osceHub } from '../../../data/quiziz/routes';
 import * as osceApi from '../../../lib/osceApi';
 import { describeOsceError } from '../../../components/quiz/osce/osceErrors';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../../styles/quizOsce.css';
 
 const SESSION_MAX_AGE_MS = 4 * 60 * 60 * 1000; // 4 jam
@@ -81,9 +82,8 @@ export default function OsceSolo() {
 
   const sendChat = async (text) => {
     // Belum login: hanya 1x percobaan chat AI seumur browser, setelah itu wajib login.
-    if (!user?.uid && !aiTrialAvailable()) {
-      const nextUrl = encodeURIComponent(location.pathname + location.search);
-      navigate(`/quiziz/masuk?next=${nextUrl}`);
+    if ((!user?.uid || user.isAnonymous) && !aiTrialAvailable()) {
+      navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
       return;
     }
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menyelesaikan Login — SynnnW</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #14171c;
+        color: #f3f0e8;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        padding: 24px;
+        text-align: center;
+      }
+      .box { max-width: 360px; }
+      h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 600; }
+      p { margin: 0; color: #b8b3a8; font-size: 0.9rem; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Menyelesaikan login…</h2>
+      <p id="msg">Jendela ini akan tertutup otomatis.</p>
+    </div>
+    <script>
+      (function () {
+        var rawHash = window.location.hash ? window.location.hash.substring(1) : '';
+        var rawSearch = window.location.search ? window.location.search.substring(1) : '';
+        var hashParams = new URLSearchParams(rawHash);
+        var searchParams = new URLSearchParams(rawSearch);
+
+        var payload = {
+          type: 'SYNNNW_OAUTH_CALLBACK',
+          access_token: hashParams.get('access_token') || searchParams.get('access_token') || '',
+          refresh_token: hashParams.get('refresh_token') || searchParams.get('refresh_token') || '',
+          code: searchParams.get('code') || hashParams.get('code') || '',
+          error: searchParams.get('error') || hashParams.get('error') || '',
+          error_description: searchParams.get('error_description') || hashParams.get('error_description') || '',
+        };
+
+        if (window.opener && !window.opener.closed) {
+          try {
+            window.opener.postMessage(payload, window.location.origin);
+          } catch (e) {
+            window.opener.postMessage(payload, '*');
+          }
+          window.close();
+          setTimeout(function () {
+            var el = document.getElementById('msg');
+            if (el) el.textContent = 'Login selesai! Kamu bisa menutup jendela ini.';
+          }, 800);
+        } else {
+          // Jika dibuka langsung (bukan popup), teruskan ke /login beserta token/code
+          window.location.replace('/login' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+  </body>
+</html>

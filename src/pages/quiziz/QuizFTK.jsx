@@ -1,127 +1,170 @@
 // src/pages/quiziz/QuizFTK.jsx — route: /quiziz/ftk
-// FTK BEDA dari matkul lain: materi dari buku ners (sudah mencakup semua
-// TM), jadi dibuka per BAB (ChapterPicker), materinya tampil ala novel
-// browser (NovelReader), latsol-nya nempel per bab juga lewat QuizEngine.
-//
-// BELUM ADA BAB YANG DIISI — `chapters` di manifest.js masih kosong,
-// menunggu buku/PPT FTK diupload. Alur di bawah sudah lengkap & siap
-// pakai begitu bab pertama ditambahkan (lihat generate-soal.prompt.js
-// di folder data/quiziz/ftk/ untuk prompt generate soalnya).
+// Latsol FTK per TM / per BAB (BAB 1–14 × 30 soal dari bankSoal.js) dengan pengulangan 2× untuk soal salah,
+// plus akses cepat ke paket UAS Kisi-Kisi (TM 6–14 / BAB 6–14) dan Arsip UTS BAB 1–6.
 import { useState } from 'react';
-import ChapterPicker from '../../components/quiz/ChapterPicker';
-import NovelReader from '../../components/NovelReader';
+import { Link } from 'react-router-dom';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import { AiDisclaimer } from './QuizBahasaInggris';
 import { chapters } from '../../data/quiziz/ftk/manifest';
+import { chapterQuestionsByChapter } from '../../data/quiziz/ftk/bankSoal';
+import { PATHS, babPath } from '../../data/quiziz/routes';
 import '../../styles/quizGlass.css';
+import '../../styles/quizUas.css';
 
-const shuffle = (arr) => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const mapQ = (q) => ({ ...q, correct: q.correctIndex });
-
-/* Vite tidak punya require() dinamis di browser — ini cara Vite-native untuk
-   "import semua file yang cocok pola ini", dipakai karena jumlah bab FTK
-   dinamis/belum tentu (tambah bab baru = taruh folder baru, glob ini otomatis
-   ikut membaca tanpa perlu ubah kode). eager:true supaya langsung ter-resolve
-   sebagai object biasa, bukan Promise, lebih gampang dipakai di bawah. */
-const MATERI_MODULES  = import.meta.glob('../../data/quiziz/ftk/*/materi.js', { eager: true });
-const BELAJAR_MODULES = import.meta.glob('../../data/quiziz/ftk/*/soal-belajar.js', { eager: true });
-const LATIHAN_MODULES = import.meta.glob('../../data/quiziz/ftk/*/soal-latihan.js', { eager: true });
-
-const findModule = (globObj, chapterId) => {
-  const key = Object.keys(globObj).find(p => p.includes(`/ftk/${chapterId}/`));
-  return key ? globObj[key] : null;
-};
+const normalizeQ = (q, idx) => ({
+  ...q,
+  id: q.id ?? idx + 1,
+  correct: q.correct ?? q.correctIndex,
+});
 
 export default function QuizFTK() {
-  const [chapterId, setChapterId] = useState(null);
-  const [view, setView] = useState('materi'); // 'materi' | 'quiz'
+  const [selectedChapter, setSelectedChapter] = useState(null);
+  // selectedChapter = { chapter, initialTab: 'mulai' | 'ranking' }
+  const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
 
-  const chapter = chapters.find(c => c.id === chapterId) || null;
-  const idx = chapters.findIndex(c => c.id === chapterId);
-
-  if (!chapterId) {
+  if (selectedChapter) {
+    const ch = selectedChapter.chapter;
+    const initTab = selectedChapter.initialTab || 'mulai';
+    const lbKeyPrefix = `ftk_${ch.id}`;
+    const qs = (chapterQuestionsByChapter[ch.chapterKey] || []).map(normalizeQ);
     return (
-      <QuizShell>
-        <CourseWorkspace slug="ftk" active="latsol">
-          <AiDisclaimer />
-          <ChapterPicker
-            subjectName="Falsafah dan Teori Keperawatan"
-            subjectSlug="ftk"
-            chapters={chapters}
-            onSelectChapter={setChapterId}
-          />
-        </CourseWorkspace>
-      </QuizShell>
-    );
-  }
-
-  if (view === 'materi') {
-    // data/quiziz/ftk/<chapterId>/materi.js diharapkan export { content } (string/array paragraf)
-    const materiMod = findModule(MATERI_MODULES, chapterId);
-    const materiContent = materiMod?.content || '';
-    return (
-      <div>
-        <NovelReader
-          title="Falsafah dan Teori Keperawatan"
-          chapterTitle={chapter?.title || chapterId}
-          content={materiContent}
-          storageKey={`ftk_${chapterId}`}
-          onBack={() => setChapterId(null)}
-          onPrev={idx > 0 ? () => setChapterId(chapters[idx - 1].id) : undefined}
-          onNext={idx < chapters.length - 1 ? () => setChapterId(chapters[idx + 1].id) : undefined}
-          hasPrev={idx > 0}
-          hasNext={idx < chapters.length - 1}
-        />
-        <div className="qz-app" style={{ background: 'none', maxWidth: 640, margin: '0 auto', padding: '0 18px 40px' }}>
-          <button
-            className="qz-btn qz-btn-primary"
-            onClick={() => setView('quiz')}
-            style={{ width: '100%' }}
-          >
-            <i className="fa-solid fa-pencil" aria-hidden="true" /> Lanjut ke Latihan Soal Bab Ini →
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // view === 'quiz'
-  const lbKeyPrefix = `ftk_${chapterId}`;
-  const getQuestions = (subject, type) => {
-    const mod = type === '100' ? findModule(BELAJAR_MODULES, chapterId) : findModule(LATIHAN_MODULES, chapterId);
-    const list = type === '100' ? mod?.soalBelajar : mod?.soalLatihan;
-    if (!list) return [];
-    return shuffle(list.map(mapQ)).map((q, i) => ({ ...q, id: i + 1 }));
-  };
-
-  return (
-    <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
-      <button
-        className="qz-btn qz-btn-ghost qz-btn-sm"
-        onClick={() => setView('materi')}
-        style={{ marginBottom: 14 }}
-      >
-        ← Kembali ke Materi
-      </button>
-      <AiDisclaimer />
       <QuizEngine
-        subjects={[{ key: lbKeyPrefix, icon: '🩺', name: `FTK — ${chapter?.title || chapterId}`, abbr: 'FTK', available: true, color: '#3b82f6', gradient: 'linear-gradient(135deg,#3b82f6,#60a5fa)', desc: 'Bahan Belajar & Latihan Serius bab ini' }]}
+        key={`${lbKeyPrefix}_${initTab}`}
+        subjects={[{
+          key: lbKeyPrefix,
+          icon: '🩺',
+          name: `FTK · ${ch.chapterKey} (TM ${ch.tm}) — ${ch.title}`,
+          abbr: `FTK · ${ch.chapterKey}`,
+          available: true,
+          color: 'var(--accent-text)',
+          gradient: 'var(--accent)',
+          desc: `${qs.length} soal latihan bab ini dengan pengulangan 2× (tengah & menjelang selesai).`,
+          materiLabel: `Baca Materi ${ch.chapterKey}`,
+          materiUrl: babPath('ftk', 'materi', ch.materiId),
+        }]}
         quizTypes={[
-          { key: '100', icon: '📖', label: 'Bahan Belajar', soalCount: 100, desc: '100 soal studi kasus mencakup seluruh materi bab ini.', typeClass: 'qz-type-learn', badgeBg: 'rgba(94,234,212,0.10)', badgeBorder: 'rgba(94,234,212,0.35)', badgeColor: '#5eead4', badgeLabel: '📖 BELAJAR' },
-          { key: '50', icon: '⏱️', label: 'Latihan Serius', soalCount: 50, desc: '50 soal pola ujian sesungguhnya.', typeClass: 'qz-type-practice', badgeBg: 'rgba(251,191,36,0.10)', badgeBorder: 'rgba(251,191,36,0.35)', badgeColor: '#fbbf24', badgeLabel: '⏱️ LATIHAN' },
+          {
+            key: 'bab30',
+            icon: '📝',
+            label: `Latsol ${ch.chapterKey} (TM ${ch.tm})`,
+            soalCount: qs.length,
+            desc: `${qs.length} soal studi kasus & konsep ${ch.title}. Soal salah diulang 2× di tengah & menjelang selesai.`,
+            typeClass: 'qz-type-learn',
+            badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+            badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
+            badgeColor: 'var(--accent-text)',
+            badgeLabel: `${ch.chapterKey} · ${qs.length} SOAL`,
+          },
         ]}
         storagePrefix={`qz_${lbKeyPrefix}`}
-        questionGetter={getQuestions}
+        questionGetter={() => qs}
+        initialSubject={lbKeyPrefix}
+        initialType="bab30"
+        initialTab={initTab}
+        onExit={() => setSelectedChapter(null)}
       />
-    </div>
+    );
+  }
+
+  const visibleChapters = scopeFilter === 'all'
+    ? chapters
+    : chapters.filter((c) => c.scope === scopeFilter);
+
+  return (
+    <QuizShell maxWidth={1040}>
+      <CourseWorkspace slug="ftk" active="latsol">
+        <div className="uas-page">
+          <AiDisclaimer />
+
+          {/* Banner akses cepat ke UAS Kisi-Kisi & Arsip UTS */}
+          <div className="uas-home-banner">
+            <div className="uas-home-banner-copy">
+              <span className="uas-home-kicker">
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket Ujian FTK Tersedia
+              </span>
+              <h2>Mau langsung latihan paket UAS sesuai kisi-kisi?</h2>
+              <p>
+                Paket UAS FTK (TM 6–14 / BAB 6–14: 150 soal belajar + 50 simulasi) dan Arsip UTS BAB 1–6 (100 + 50 soal) sudah siap dengan pengulangan 2× soal salah.
+              </p>
+            </div>
+            <div className="uas-home-actions">
+              <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
+                Buka UAS FTK (Kisi-Kisi) →
+              </Link>
+              <Link to={`${PATHS.uasFtk}?tab=uts`} className="qz-row-link">
+                Arsip UTS BAB 1–6
+              </Link>
+            </div>
+          </div>
+
+          <div className="uas-sec-head">
+            <div>
+              <h1 className="uas-sec-title">Latsol Per TM / Per BAB — FTK (14 BAB)</h1>
+              <p className="uas-sec-sub">
+                30 soal per BAB berbasis Buku Teori Keperawatan. Soal salah otomatis diulang di tengah (soal ke-15) &amp; akhir sebelum selesai.
+              </p>
+            </div>
+            <div className="qz-filters" role="group" aria-label="Filter bab FTK">
+              {[
+                { id: 'all', label: 'Semua (14)' },
+                { id: 'uas', label: 'UAS · BAB 6–14' },
+                { id: 'uts', label: 'UTS · BAB 1–5' },
+              ].map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="qz-fchip"
+                  aria-pressed={scopeFilter === f.id}
+                  onClick={() => setScopeFilter(f.id)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="uas-bab-grid">
+            {visibleChapters.map((ch) => (
+              <article
+                key={ch.id}
+                className={`uas-bab-card${ch.scope === 'uas' ? ' uas-bab-card--uas' : ''}`}
+              >
+                <div>
+                  <div className="uas-bab-head">
+                    <span className="uas-bab-num">{ch.chapterKey} · TM {ch.tm}</span>
+                    <span className={`uas-pill${ch.scope === 'uas' ? ' uas-pill--accent' : ''}`}>
+                      {ch.scope === 'uas' ? 'Kisi-Kisi UAS' : 'Cakupan UTS'}
+                    </span>
+                  </div>
+                  <h2 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h2>
+                </div>
+                <div className="uas-bab-actions">
+                  <button
+                    type="button"
+                    className="qz-btn qz-btn-primary"
+                    onClick={() => setSelectedChapter({ chapter: ch, initialTab: 'mulai' })}
+                  >
+                    Mulai Latsol ({ch.soalCount} Soal) →
+                  </button>
+                  <button
+                    type="button"
+                    className="qz-row-link"
+                    onClick={() => setSelectedChapter({ chapter: ch, initialTab: 'ranking' })}
+                    title={`Lihat ranking khusus ${ch.chapterKey}`}
+                  >
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                  </button>
+                  <Link to={babPath('ftk', 'materi', ch.materiId)} className="qz-row-link">
+                    Materi
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </CourseWorkspace>
+    </QuizShell>
   );
 }

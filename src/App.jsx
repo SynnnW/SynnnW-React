@@ -14,6 +14,7 @@ import FloatingUtils from './components/FloatingUtils';
 import { auth, db, supabase } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 import { doc, getDoc } from '@/lib/firestoreCompat';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 /* ── Lazy load — halaman yang sudah ada & dipertahankan ── */
 const Home          = lazy(() => import('./pages/Home'));
@@ -80,6 +81,8 @@ const MenfessApp  = lazy(() => import('./pages/menfess/MenfessApp'));
  * ─────────────────────────────────────────────────── */
 const Quiziz              = lazy(() => import('./pages/quiziz/Quiziz'));
 const QuizizUAS            = lazy(() => import('./pages/quiziz/QuizizUAS'));
+const QuizUasFTK           = lazy(() => import('./pages/quiziz/QuizUasFTK'));
+const QuizUTS              = lazy(() => import('./pages/quiziz/QuizUTS'));
 const QuizBahasaInggris    = lazy(() => import('./pages/quiziz/QuizBahasaInggris'));
 const MateriBahasaInggris  = lazy(() => import('./pages/quiziz/MateriBahasaInggris'));
 const QuizFTK               = lazy(() => import('./pages/quiziz/QuizFTK'));
@@ -94,6 +97,7 @@ const OsceSolo                = lazy(() => import('./pages/quiziz/osce/OsceSolo'
 const OsceRoom                = lazy(() => import('./pages/quiziz/osce/OsceRoom'));
 const QuizMasuk              = lazy(() => import('./pages/quiziz/QuizMasuk'));
 const QuizKuesioner          = lazy(() => import('./pages/quiziz/QuizKuesioner'));
+const QuizProfil             = lazy(() => import('./pages/quiziz/QuizProfil'));
 const MateriMatkul           = lazy(() => import('./pages/quiziz/MateriMatkul'));
 // const FarmakologiQuiz = lazy(() => import('./pages/FarmakologiQuiz')); // ← contoh tambah baru
 
@@ -179,7 +183,7 @@ function Layout({ user, loadingAuth }) {
   const [userProfileComplete, setUserProfileComplete] = useState(true);
 
   useEffect(() => {
-    if (!user) return undefined;
+    if (!user || user.isAnonymous) return undefined;
     let alive = true;
     getDoc(doc(db, 'users', user.uid)).then(async snap => {
       if (!alive) return;
@@ -237,9 +241,9 @@ function Layout({ user, loadingAuth }) {
 
       <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : '64px', outline: 'none' }}>
         <AnimatePresence mode="wait">
-          <Suspense fallback={<PageLoader />}>
-            <PageTransition>
-              <Routes location={location} key={isMenfess ? '/26menfess' : location.pathname}>
+          <PageTransition key={isMenfess ? '/26menfess' : location.pathname}>
+            <Suspense fallback={<PageLoader />}>
+              <Routes location={location}>
 
                 {/* ── PUBLIC PAGES ── */}
                 <Route path="/"               element={<Home t={t} lang={lang} toggleLang={toggleLang} />} />
@@ -303,12 +307,22 @@ function Layout({ user, loadingAuth }) {
 
                 <Route
                   path="/complete-profile"
-                  element={user ? <CompleteProfile /> : <Navigate to="/login" replace />}
+                  element={
+                    loadingAuth ? <PageLoader /> :
+                    user && !user.isAnonymous
+                      ? <CompleteProfile />
+                      : <Navigate to={buildLoginUrl({ next: location.pathname + location.search })} replace />
+                  }
                 />
 
                 <Route
                   path="/checkout"
-                  element={loadingAuth ? <PageLoader /> : user ? <CheckoutQRIS /> : <Navigate to="/login" replace />}
+                  element={
+                    loadingAuth ? <PageLoader /> :
+                    user && !user.isAnonymous
+                      ? <CheckoutQRIS />
+                      : <Navigate to={buildLoginUrl({ next: location.pathname + location.search })} replace />
+                  }
                 />
 
                 {/* ── CLIENT DASHBOARD ── */}
@@ -316,11 +330,11 @@ function Layout({ user, loadingAuth }) {
                   path="/Dashboard"
                   element={
                     loadingAuth ? <PageLoader /> :
-                    user
+                    user && !user.isAnonymous
                       ? (!userProfileComplete
                           ? <Navigate to="/complete-profile" replace />
                           : <ClientDashboard />)
-                      : <Navigate to="/login" replace />
+                      : <Navigate to={buildLoginUrl({ next: location.pathname + location.search })} replace />
                   }
                 />
 
@@ -329,9 +343,9 @@ function Layout({ user, loadingAuth }) {
                   path="/admin-dashboard"
                   element={
                     loadingAuth ? <PageLoader /> :
-                    user && user.email === ADMIN_EMAIL
+                    user && !user.isAnonymous && user.email === ADMIN_EMAIL
                       ? <AdminDashboard />
-                      : <Navigate to="/login" replace />
+                      : <Navigate to={buildLoginUrl({ next: location.pathname + location.search, from: 'admin' })} replace />
                   }
                 />
 
@@ -344,7 +358,10 @@ function Layout({ user, loadingAuth }) {
                 <Route path="/quiziz/kuesioner"            element={<QuizKuesioner />} />
                 <Route element={<QuizOnboardingGate />}>
                   <Route path="/quiziz"                      element={<Quiziz />} />
+                  <Route path="/quiziz/profil"               element={<QuizProfil />} />
                   <Route path="/quizizuas"                    element={<QuizizUAS />} />
+                  <Route path="/quizizuas/ftk"                element={<QuizUasFTK />} />
+                  <Route path="/quizizuas/uts"                element={<QuizUTS />} />
                   <Route path="/quizizuas/osce"               element={<OsceHub />} />
                   <Route path="/quizizuas/osce/solo/:caseId"  element={<OsceSolo />} />
                   <Route path="/quizizuas/osce/room/:code"    element={<OsceRoom />} />
@@ -389,8 +406,8 @@ function Layout({ user, loadingAuth }) {
                 <Route path="*" element={<NotFound lang={lang} />} />
 
               </Routes>
-            </PageTransition>
-          </Suspense>
+            </Suspense>
+          </PageTransition>
         </AnimatePresence>
       </main>
 

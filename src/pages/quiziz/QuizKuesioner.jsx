@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import { useQuizSession, fetchOnboardingStatus, saveOnboarding, safeNext, GATE_ACK_KEY } from '../../components/quiz/quizOnboarding';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../styles/quizGate.css';
 
 const Q1 = [
@@ -36,7 +37,7 @@ export default function QuizKuesioner() {
   }, [ready, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ready) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
-  if (!user) return <Navigate to={`/quiziz/masuk?next=${encodeURIComponent(next)}`} replace />;
+  if (!user || user.isAnonymous) return <Navigate to={buildLoginUrl({ next, from: 'quiziz' })} replace />;
 
   const toggle = (k) => setQ3((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
   const valid = q1 && q2 && (q3.length > 0 || q3text.trim().length > 0);

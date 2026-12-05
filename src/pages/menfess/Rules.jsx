@@ -1,14 +1,13 @@
 // Aturan /26menfess/aturan
 import { useContext } from 'react';
-import { useLocation } from 'react-router-dom';
 import { MfAuthContext } from '@/lib/menfess/useMfAuth';
 import { RULES, PROCESS_NOTES } from '@/lib/menfess/rules';
 import { PageHeader } from '@/components/menfess/ui/Shell';
 import { Badge, Button, Card, Icon } from '@/components/menfess/ui';
+import { buildLoginUrl } from '@/lib/authRedirect';
 
 export default function Rules() {
   const { user } = useContext(MfAuthContext);
-  const loc = useLocation();
   return (
     <div className="mf-narrow mf-stack">
       <PageHeader title="Aturan" />
@@ -29,7 +28,7 @@ export default function Rules() {
       <div className="mf-stickycta">
         {user
           ? <Button to="/26menfess/app?tab=kirim" icon="send">Tulis menfess</Button>
-          : <Button to="/26menfess/masuk" state={{ from: loc.pathname }} icon="send">Masuk & kirim menfess</Button>}
+          : <Button to={buildLoginUrl({ next: '/26menfess/app?tab=kirim', from: 'menfess' })} icon="send">Masuk &amp; kirim menfess</Button>}
       </div>
     </div>
   );

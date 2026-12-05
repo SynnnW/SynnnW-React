@@ -137,6 +137,36 @@ export function arrayUnion(...items) {
   return { __firestoreOp: 'arrayUnion', items };
 }
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function getByPath(obj, path) {
+  if (!obj || typeof obj !== 'object') return undefined;
+  if (!path.includes('.')) return obj[path];
+  return path.split('.').reduce((acc, part) => (acc && typeof acc === 'object' ? acc[part] : undefined), obj);
+}
+
+function mergeJsonData(base, patch) {
+  const out = { ...(base || {}) };
+  for (const [key, val] of Object.entries(patch || {})) {
+    if (!key.includes('.')) {
+      out[key] = val;
+      continue;
+    }
+    const parts = key.split('.');
+    if (parts.some((p) => UNSAFE_KEYS.has(p))) continue;
+    let cur = out;
+    for (let i = 0; i < parts.length - 1; i++) {
+      const part = parts[i];
+      cur[part] = cur[part] && typeof cur[part] === 'object' && !Array.isArray(cur[part])
+        ? { ...cur[part] }
+        : {};
+      cur = cur[part];
+    }
+    cur[parts[parts.length - 1]] = val;
+  }
+  return out;
+}
+
 async function resolveSentinels(table, pk, id, payload) {
   const hasSentinel = Object.values(payload).some((v) => v && typeof v === 'object' && v.__firestoreOp);
   if (!hasSentinel) return payload;
@@ -144,7 +174,9 @@ async function resolveSentinels(table, pk, id, payload) {
   const resolved = { ...payload };
   for (const [key, val] of Object.entries(payload)) {
     if (!val || typeof val !== 'object' || !val.__firestoreOp) continue;
-    const current = existingRow?.[key] ?? existingRow?.data?.[key];
+    const current = key.includes('.')
+      ? getByPath(existingRow?.data, key)
+      : (existingRow?.[key] ?? existingRow?.data?.[key]);
     if (val.__firestoreOp === 'increment') {
       resolved[key] = (typeof current === 'number' ? current : 0) + val.value;
     } else if (val.__firestoreOp === 'arrayUnion') {
@@ -208,10 +240,10 @@ export async function getDocs(ref) {
 export async function setDoc(ref, rawPayload, opts = {}) {
   const payload = await resolveSentinels(ref.table, ref.pk, ref.id, rawPayload);
   const { explicit, data } = splitPayload(ref.table, payload);
-  let finalData = data;
+  let finalData = mergeJsonData({}, data);
   if (opts.merge) {
     const { data: existing } = await supabase.from(ref.table).select('data').eq(ref.pk, ref.id).maybeSingle();
-    finalData = { ...(existing?.data || {}), ...data };
+    finalData = mergeJsonData(existing?.data, data);
   }
   const row = { [ref.pk]: ref.id, ...explicit, data: finalData };
   if (ref.subjectKey) row.subject_key = ref.subjectKey;
@@ -226,7 +258,7 @@ export async function updateDoc(ref, rawPayload) {
   const row = { ...explicit };
   if (Object.keys(data).length) {
     const { data: existing } = await supabase.from(ref.table).select('data').eq(ref.pk, ref.id).maybeSingle();
-    row.data = { ...(existing?.data || {}), ...data };
+    row.data = mergeJsonData(existing?.data, data);
   }
   const { error } = await supabase.from(ref.table).update(row).eq(ref.pk, ref.id);
   if (error) throw error;

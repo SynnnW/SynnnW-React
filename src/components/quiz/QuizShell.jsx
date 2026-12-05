@@ -10,8 +10,11 @@ import { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ThemeToggle from '../ThemeToggle';
 import ErrorState from './ErrorState';
+import useQuizAuth, { ADMIN_EMAIL } from './useQuizAuth';
 import { SEARCH_EVENT, shortcutLabel } from './paletteBus';
 import { NAV_ITEMS, PATHS, activeNav } from '../../data/quiziz/routes';
+import { buildLoginUrl } from '@/lib/authRedirect';
+import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -19,7 +22,24 @@ const CommandPalette = lazy(() => import('./CommandPalette'));
 
 const isTyping = (el) => !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
-function TopBar({ variant, active, onSearch }) {
+function TopBar({ variant, active, onSearch, pathname, search }) {
+  const user = useQuizAuth();
+  const [, setProfileTick] = useState(0);
+  useEffect(() => {
+    const onUpdate = () => setProfileTick((n) => n + 1);
+    window.addEventListener(QUIZ_PROFILE_EVENT, onUpdate);
+    return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onUpdate);
+  }, []);
+
+  const isSignedIn = !!(user && !user.isAnonymous);
+  const isAdmin = isSignedIn && user.email === ADMIN_EMAIL;
+  const loginHref = buildLoginUrl({ next: `${pathname}${search}`, from: 'quiziz' });
+  const profile = isSignedIn ? readQuizProfile(user) : null;
+  const firstName = isSignedIn
+    ? (profile?.displayName || user.displayName || user.email || 'Profil').split(/\s|@/)[0].slice(0, 12)
+    : '';
+  const isProfilActive = pathname === PATHS.profil;
+
   return (
     <header className="qz-top">
       <Link to={PATHS.beranda} className="qz-top-logo" aria-label="Quiziz, ke beranda">
@@ -42,6 +62,41 @@ function TopBar({ variant, active, onSearch }) {
             <span className="qz-top-search-text">Cari</span>
             <kbd className="qz-top-kbd" aria-hidden="true">{shortcutLabel()}</kbd>
           </button>
+        )}
+        {isSignedIn ? (
+          <>
+            <Link
+              to={PATHS.profil}
+              className="qz-top-main"
+              aria-current={isProfilActive ? 'page' : undefined}
+              aria-label="Profil Quiziz"
+              title={`Profil Quiziz · ${profile?.displayName || user.email}`}
+            >
+              <i className="fa-solid fa-id-badge" aria-hidden="true" />
+              <span>{firstName}</span>
+            </Link>
+            {isAdmin && (
+              <Link
+                to="/admin-dashboard"
+                className="qz-top-main"
+                aria-label="Panel Admin"
+                title={`Admin (${user.email})`}
+              >
+                <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+                <span>Admin</span>
+              </Link>
+            )}
+          </>
+        ) : (
+          <Link
+            to={loginHref}
+            className="qz-top-main"
+            aria-label="Masuk ke akun SynnnW"
+            title="Masuk dengan akun utama SynnnW"
+          >
+            <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
+            <span>Masuk</span>
+          </Link>
         )}
         <a href="/" className="qz-top-main" aria-label="Ke website utama" title="Website utama">
           <i className="fa-solid fa-globe" aria-hidden="true" />
@@ -105,7 +160,13 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
   return (
     <div className="qz-app" data-area="quiziz" data-variant={variant}>
       <div className="qz-ambient" aria-hidden="true" />
-      <TopBar variant={variant} active={active} onSearch={() => setSearchOpen(true)} />
+      <TopBar
+        variant={variant}
+        active={active}
+        onSearch={() => setSearchOpen(true)}
+        pathname={pathname}
+        search={search}
+      />
       <div className="qz-shell-main">
         <div className="qz-shell-inner" style={{ maxWidth }}>
           <PageBoundary>{children}</PageBoundary>

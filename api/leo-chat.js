@@ -11,11 +11,14 @@
 //   { mode:'chat',    message, history:[{role,text}], pageContext:{matkul,bab,babId,halaman?:'beranda'}, materiText }
 //   { mode:'explain', questionId, question, options:[], correctIndex, pageContext }
 
-const MODEL = 'gemini-3.5-flash-lite';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+const SUPABASE_ANON =
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.VITE_SUPABASE_ANON_KEY ||
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const MIN_INTERVAL_MS = 4000;       // jarak minimum antar permintaan per pengguna (cooldown di client 5 dtk)

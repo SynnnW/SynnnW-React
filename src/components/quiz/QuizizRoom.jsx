@@ -559,6 +559,150 @@ export default function MultiplayerRoom({ user, onClose }) {
   // Sinkronkan screenRef setiap kali screen berubah
   useEffect(() => { screenRef.current = screen; }, [screen]);
 
+  /* ─── Build leaderboard from scores map ─────── */
+  const buildLeaderboard = useCallback((data) => {
+    const scores = data.scores || {};
+    return Object.entries(scores)
+      .map(([uid, s]) => ({ uid, ...s }))
+      .sort((a, b) => {
+        const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        // Tiebreaker: waktu rata-rata lebih cepat = lebih tinggi
+        return (a.avgTime ?? 999) - (b.avgTime ?? 999);
+      });
+  }, []);
+
+  /* ─── Remove self from players ─────────────── */
+  const removePlayer = useCallback(async () => {
+    if (!roomCode || !user) return;
+    try {
+      const ref = doc(db, COL, roomCode);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return;
+      const data = snap.data();
+      const newPlayers = (data.players || []).filter(p => p.uid !== user.uid);
+      await updateDoc(ref, { players: newPlayers });
+    } catch { /* silent */ }
+  }, [db, roomCode, user]);
+
+  /* ─── Start local quiz (called from snapshot) ─ */
+  const startLocalQuiz = useCallback((data) => {
+    // Guard: jangan mulai ulang kalau sudah di quiz / waiting / results
+    if (['quiz', 'waiting', 'results'].includes(screenRef.current)) return;
+    unsubRef.current?.(); // stop lobby listener
+    submittedRef.current = false; // reset guard submit
+    const qs = getQsByIds(data.subject, data.questionIds || []);
+    if (!qs.length) return; // soal belum siap, abaikan
+    setQuestions(qs);
+    setCurrentQ(0);
+    setSelected(null);
+    setChecked(false);
+    setAnswers([]);
+    setTimeLeft(data.questionTime || QTIME_DEFAULT);
+    setQStartTime(Date.now());
+    setScreen('quiz');
+  }, []);
+
+  /* ─── Subscribe results (brief, unsubscribe when done) ─ */
+  const subscribeResults = useCallback(() => {
+    unsubRef.current?.();
+    const ref = doc(db, COL, roomCode);
+    unsubRef.current = onSnapshot(ref, snap => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (data.status === 'finished') {
+        setLeaderboard(buildLeaderboard(data));
+        setScreen('results');
+        unsubRef.current?.();
+      }
+    });
+  }, [db, roomCode, buildLeaderboard]);
+
+  /* ─── Submit score (ONE write per player) ─── */
+  const submitScore = useCallback(async (ans) => {
+    // Guard: cegah double-submit (ranking bug)
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+
+    const correct = ans.filter(a => a.correct).length;
+    const total   = ans.length;
+    const times   = ans.map(a => a.time);
+    const score   = calcScore(correct, total, times);
+    const avgTime = times.length ? Math.round(times.reduce((a,b)=>a+b,0) / times.length) : 0;
+    setMyScore({ score, correct, total, avgTime });
+    setSubmitted(true);
+    setScreen('waiting');
+    try {
+      const payload = { score, correct, total, avgTime, name: user.displayName || 'Pemain', photo: user.photoURL || null };
+      await updateDoc(doc(db, COL, roomCode), {
+        [`scores.${user.uid}`]: payload,
+      });
+      // Cek apakah semua pemain sudah submit → update status finished
+      // Retry sekali untuk tangani race condition submit simultan
+      let freshData = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const freshSnap = await getDoc(doc(db, COL, roomCode));
+        if (!freshSnap.exists()) break;
+        freshData = freshSnap.data();
+        const submittedCount = Object.keys(freshData.scores || {}).length;
+        const playerCount    = (freshData.players || []).length;
+        if (submittedCount >= playerCount) {
+          await updateDoc(doc(db, COL, roomCode), { status: 'finished' });
+          break;
+        }
+        if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+      }
+      // Subscribe untuk dapat notifikasi saat semua selesai
+      subscribeResults();
+    } catch (e) { console.error('[MP] submit error:', e); }
+  }, [db, roomCode, user, subscribeResults]);
+
+  /* ─── Go to next question ─────────────────── */
+  const goNextQ = useCallback((latestAnswers) => {
+    const ans = latestAnswers ?? answers;
+    if (currentQ + 1 >= questions.length) {
+      // Quiz selesai — submit
+      submitScore(ans);
+      return;
+    }
+    const nextQ = currentQ + 1;
+    setCurrentQ(nextQ);
+    setSelected(null);
+    setChecked(false);
+    setTimeLeft(roomData?.questionTime || QTIME_DEFAULT);
+    setQStartTime(Date.now());
+  }, [currentQ, questions.length, answers, roomData, submitScore]);
+
+  const handleAutoAdvance = useCallback(() => {
+    const timeTaken = roomData?.questionTime || QTIME_DEFAULT;
+    const newAnswers = [...answers, { correct: false, time: timeTaken }];
+    setAnswers(newAnswers);
+    setChecked(true);
+    setTimeout(() => goNextQ(newAnswers), 1000);
+  }, [answers, roomData, goNextQ]);
+
+  /* ─── onSnapshot: Lobby ──────────────────── */
+  const subscribeRoom = useCallback((code) => {
+    unsubRef.current?.();
+    const ref = doc(db, COL, code);
+    unsubRef.current = onSnapshot(ref, snap => {
+      if (!snap.exists()) { setError('Room sudah ditutup.'); setScreen('home'); return; }
+      const data = { id: snap.id, ...snap.data() };
+      setRoomData(data);
+      // startLocalQuiz sendiri yang guard layar (quiz/waiting/results → skip)
+      if (data.status === 'playing') {
+        startLocalQuiz(data);
+      }
+      // Kalau semua sudah submit → tampilkan results
+      if (data.status === 'finished') {
+        const lb = buildLeaderboard(data);
+        setLeaderboard(lb);
+        setScreen('results');
+        unsubRef.current?.();
+      }
+    }, err => { console.warn('[MP] snapshot error:', err); });
+  }, [db, startLocalQuiz, buildLeaderboard]);
+
   /* ─── Cleanup on unmount ─────────────────── */
   useEffect(() => {
     return () => {
@@ -591,53 +735,24 @@ export default function MultiplayerRoom({ user, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, roomCode]);
 
-  /* ─── Remove self from players ─────────────── */
-  const removePlayer = useCallback(async () => {
-    if (!roomCode || !user) return;
-    try {
-      const ref = doc(db, COL, roomCode);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) return;
-      const data = snap.data();
-      const newPlayers = (data.players || []).filter(p => p.uid !== user.uid);
-      await updateDoc(ref, { players: newPlayers });
-    } catch { /* silent */ }
-  }, [db, roomCode, user]);
-
-  /* ─── onSnapshot: Lobby ──────────────────── */
-  const subscribeRoom = useCallback((code) => {
-    unsubRef.current?.();
-    const ref = doc(db, COL, code);
-    unsubRef.current = onSnapshot(ref, snap => {
-      if (!snap.exists()) { setError('Room sudah ditutup.'); setScreen('home'); return; }
-      const data = { id: snap.id, ...snap.data() };
-      setRoomData(data);
-      // startLocalQuiz sendiri yang guard layar (quiz/waiting/results → skip)
-      if (data.status === 'playing') {
-        startLocalQuiz(data);
-      }
-      // Kalau semua sudah submit → tampilkan results
-      if (data.status === 'finished') {
-        const lb = buildLeaderboard(data);
-        setLeaderboard(lb);
-        setScreen('results');
-        unsubRef.current?.();
-      }
-    }, err => { console.warn('[MP] snapshot error:', err); });
-  }, [db]); // screen dihapus dari deps — gunakan screenRef.current
-
-  /* ─── Build leaderboard from scores map ─────── */
-  const buildLeaderboard = (data) => {
-    const scores = data.scores || {};
-    return Object.entries(scores)
-      .map(([uid, s]) => ({ uid, ...s }))
-      .sort((a, b) => {
-        const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
-        if (scoreDiff !== 0) return scoreDiff;
-        // Tiebreaker: waktu rata-rata lebih cepat = lebih tinggi
-        return (a.avgTime ?? 999) - (b.avgTime ?? 999);
+  /* ─── Per-question timer ─────────────────── */
+  useEffect(() => {
+    if (screen !== 'quiz') return;
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setTimeLeft(t => {
+        if (t <= 1) {
+          clearInterval(timerRef.current);
+          // Auto-advance: kalau belum jawab, anggap salah
+          if (!checked) handleAutoAdvance();
+          return 0;
+        }
+        return t - 1;
       });
-  };
+    }, 1000);
+    return () => clearInterval(timerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentQ, screen]);
 
   /* ─── Create Room ─────────────────────────── */
   const handleCreate = async () => {
@@ -722,51 +837,6 @@ export default function MultiplayerRoom({ user, onClose }) {
     setLoading(false);
   };
 
-  /* ─── Start local quiz (called from snapshot) ─ */
-  const startLocalQuiz = useCallback((data) => {
-    // Guard: jangan mulai ulang kalau sudah di quiz / waiting / results
-    if (['quiz', 'waiting', 'results'].includes(screenRef.current)) return;
-    unsubRef.current?.(); // stop lobby listener
-    submittedRef.current = false; // reset guard submit
-    const qs = getQsByIds(data.subject, data.questionIds || []);
-    if (!qs.length) return; // soal belum siap, abaikan
-    setQuestions(qs);
-    setCurrentQ(0);
-    setSelected(null);
-    setChecked(false);
-    setAnswers([]);
-    setTimeLeft(data.questionTime || QTIME_DEFAULT);
-    setQStartTime(Date.now());
-    setScreen('quiz');
-  }, []);
-
-  /* ─── Per-question timer ─────────────────── */
-  useEffect(() => {
-    if (screen !== 'quiz') return;
-    clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setTimeLeft(t => {
-        if (t <= 1) {
-          clearInterval(timerRef.current);
-          // Auto-advance: kalau belum jawab, anggap salah
-          if (!checked) handleAutoAdvance();
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timerRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentQ, screen]);
-
-  const handleAutoAdvance = useCallback(() => {
-    const timeTaken = roomData?.questionTime || QTIME_DEFAULT;
-    const newAnswers = [...answers, { correct: false, time: timeTaken }];
-    setAnswers(newAnswers);
-    setChecked(true);
-    setTimeout(() => goNextQ(newAnswers), 1000);
-  }, [answers, roomData, currentQ, questions.length]); // eslint-disable-line
-
   /* ─── Select answer ─────────────────────── */
   const handleSelect = (idx) => {
     if (checked) return;
@@ -784,76 +854,6 @@ export default function MultiplayerRoom({ user, onClose }) {
     setAnswers(newAnswers);
     setChecked(true);
   }, [selected, checked, questions, currentQ, qStartTime, answers, roomData]);
-
-  /* ─── Go to next question ─────────────────── */
-  const goNextQ = useCallback((latestAnswers) => {
-    const ans = latestAnswers ?? answers;
-    if (currentQ + 1 >= questions.length) {
-      // Quiz selesai — submit
-      submitScore(ans);
-      return;
-    }
-    const nextQ = currentQ + 1;
-    setCurrentQ(nextQ);
-    setSelected(null);
-    setChecked(false);
-    setTimeLeft(roomData?.questionTime || QTIME_DEFAULT);
-    setQStartTime(Date.now());
-  }, [currentQ, questions.length, answers, roomData]); // eslint-disable-line
-
-  /* ─── Submit score (ONE write per player) ─── */
-  const submitScore = useCallback(async (ans) => {
-    // Guard: cegah double-submit (ranking bug)
-    if (submittedRef.current) return;
-    submittedRef.current = true;
-
-    const correct = ans.filter(a => a.correct).length;
-    const total   = ans.length;
-    const times   = ans.map(a => a.time);
-    const score   = calcScore(correct, total, times);
-    const avgTime = times.length ? Math.round(times.reduce((a,b)=>a+b,0) / times.length) : 0;
-    setMyScore({ score, correct, total, avgTime });
-    setSubmitted(true);
-    setScreen('waiting');
-    try {
-      const payload = { score, correct, total, avgTime, name: user.displayName || 'Pemain', photo: user.photoURL || null };
-      await updateDoc(doc(db, COL, roomCode), {
-        [`scores.${user.uid}`]: payload,
-      });
-      // Cek apakah semua pemain sudah submit → update status finished
-      // Retry sekali untuk tangani race condition submit simultan
-      let freshData = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const freshSnap = await getDoc(doc(db, COL, roomCode));
-        if (!freshSnap.exists()) break;
-        freshData = freshSnap.data();
-        const submittedCount = Object.keys(freshData.scores || {}).length;
-        const playerCount    = (freshData.players || []).length;
-        if (submittedCount >= playerCount) {
-          await updateDoc(doc(db, COL, roomCode), { status: 'finished' });
-          break;
-        }
-        if (attempt === 0) await new Promise(r => setTimeout(r, 800));
-      }
-      // Subscribe untuk dapat notifikasi saat semua selesai
-      subscribeResults();
-    } catch (e) { console.error('[MP] submit error:', e); }
-  }, [db, roomCode, user]); // eslint-disable-line
-
-  /* ─── Subscribe results (brief, unsubscribe when done) ─ */
-  const subscribeResults = useCallback(() => {
-    unsubRef.current?.();
-    const ref = doc(db, COL, roomCode);
-    unsubRef.current = onSnapshot(ref, snap => {
-      if (!snap.exists()) return;
-      const data = snap.data();
-      if (data.status === 'finished') {
-        setLeaderboard(buildLeaderboard(data));
-        setScreen('results');
-        unsubRef.current?.();
-      }
-    });
-  }, [db, roomCode]);
 
   /* ─── Close / leave ──────────────────────── */
   const handleClose = async () => {

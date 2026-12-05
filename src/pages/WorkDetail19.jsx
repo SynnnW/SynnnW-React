@@ -2,10 +2,8 @@
 // Route: /works/parlemen-remaja-faza-2025
 // SPECIAL: Instagram Reel + Firebase Drive Preview URL
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db } from '@/supabaseClient';
-import { doc, getDoc } from '@/lib/firestoreCompat';
 
 // ─────────────────────────────────────────────────────────────
 // DATA
@@ -305,21 +303,6 @@ export default function WorkDetail19() {
     return () => { try { document.head.removeChild(style); } catch { /* abaikan */ } };
   }, []);
 
-  // Load Drive preview URL from Firebase
-  useEffect(() => {
-    const loadDrivePreview = async () => {
-      try {
-        const docRef = doc(db, 'works-media', 'workDetail19');
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists() && docSnap.data().drivePreviewUrl) {
-          setDrivePreviewUrl(docSnap.data().drivePreviewUrl);
-        }
-      } catch (err) {
-        console.log('Drive preview not available:', err);
-      }
-    };
-    loadDrivePreview();
-  }, []);
 
   const d = DATA;
   const isEn = lang === 'en';

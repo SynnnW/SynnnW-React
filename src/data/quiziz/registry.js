@@ -11,18 +11,16 @@ import { availableTM as tmPancasila } from './pancasila/manifest';
 import { availableTM as tmKesglob } from './kesglob/manifest';
 import { availableTM as tmIbd } from './ibd/manifest';
 import { availableTM as tmKomdas } from './komdas/manifest';
+import { chapters as ftkChapters } from './ftk/manifest';
 import { topics as INGGRIS_TOPICS } from './bahasaInggris/tm01/topics';
 import { NAV_ITEMS, PATHS, SUBJECT_SLUGS, babPath, latsolPath, materiPath, praktikumPath } from './routes';
 import { doneIds, getLastRead, relativeTime } from './reading';
 
-// FTK memakai skema lain: latsol per bab (folder ftk/<bab>/soal-latihan.js). Glob tanpa eager = hanya daftar nama file.
-const FTK_LATSOL = Object.keys(import.meta.glob('./ftk/*/soal-latihan.js'));
-
-// Hanya yang tidak ada di data materi: nama/ikon bawaan untuk matkul tanpa materi, nama pendek, kata kunci, dan daftar TM latsol.
+// Hanya yang tidak ada di data materi: nama/ikon bawaan untuk matkul tanpa materi, nama pendek, kata kunci, dan daftar TM/BAB latsol.
 const META = {
   bahasainggris: { name: 'Bahasa Inggris', short: 'Bahasa Inggris', icon: '🇬🇧', alias: ['bahasa inggris', 'inggris', 'english'], tm: tmBing },
   pai: { name: 'Pendidikan Agama Islam', short: 'PAI', icon: '🕌', alias: ['pai', 'agama islam', 'pendidikan agama'], tm: tmPai },
-  ftk: { short: 'FTK', alias: ['ftk', 'falsafah', 'teori keperawatan'], tm: FTK_LATSOL },
+  ftk: { short: 'FTK', alias: ['ftk', 'falsafah', 'teori keperawatan'], tm: ftkChapters },
   kdk: { short: 'KDK', alias: ['kdk', 'konsep dasar'], tm: tmKdk },
   pancasila: { name: 'Pendidikan Pancasila', short: 'Pancasila', icon: '🇮🇩', alias: ['pancasila'], tm: tmPancasila },
   kesglob: { short: 'Kesehatan Global', alias: ['kesglob', 'kesehatan global'], tm: tmKesglob },
@@ -112,9 +110,12 @@ export function deepLinkBases() {
 export function allPaths() {
   const out = [
     ...NAV_ITEMS.map((n) => [`nav:${n.id}`, n.to.split('?')[0]]),
+    ['uasFtk', PATHS.uasFtk],
+    ['uasUts', PATHS.uasUts],
     ['alias:materiHub', PATHS.materiHub],
     ['masuk', PATHS.masuk],
     ['kuesioner', PATHS.kuesioner],
+    ['profil', PATHS.profil],
   ];
   SUBJECTS.forEach((s) => {
     out.push([`${s.slug}:latsol`, s.paths.latsol]);

@@ -2,6 +2,7 @@
 import { lazy, Suspense, useEffect, Component, useContext } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { MfAuthContext, useMfAuthState } from '@/lib/menfess/useMfAuth';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import '@/styles/menfess.css';
 import MfShell from '@/components/menfess/ui/Shell';
 import { ToastProvider } from '@/components/menfess/ui/Toast';
@@ -82,24 +83,33 @@ function RequireAuth({ children }) {
   if (!ready) return <MfLoader />;
   if (!user) {
     const dest = location.pathname + location.search;
-    return <Navigate to={`/26menfess/masuk?next=${encodeURIComponent(dest)}`} replace />;
+    return <Navigate to={buildLoginUrl({ next: dest, from: 'menfess' })} replace />;
   }
   return children;
 }
 
 function RequireAdmin({ children }) {
-  const { user, isAdmin, ready } = useMfCtx();
+  const { user, isAdmin, isAnon, ready } = useMfCtx();
   const location = useLocation();
   if (!ready) return <MfLoader />;
   if (!user) {
     const dest = location.pathname + location.search;
-    return <Navigate to={`/26menfess/masuk?next=${encodeURIComponent(dest)}`} replace />;
+    return <Navigate to={buildLoginUrl({ next: dest, from: 'menfess' })} replace />;
   }
   if (!isAdmin) {
+    const dest = location.pathname + location.search;
     return (
       <EmptyState icon="shield" title="Halaman ini khusus admin"
-        action={<div className="mf-row-wrap"><Button to="/26menfess/app?tab=kirim" icon="send">Ke dashboard</Button><Button to="/26menfess" variant="secondary" icon="home">Ke beranda</Button></div>}>
-        Akun yang kamu pakai belum terdaftar sebagai admin 26Menfess.
+        action={
+          <div className="mf-row-wrap">
+            {isAnon && <Button to={buildLoginUrl({ next: dest, from: 'menfess' })} icon="lock">Masuk akun admin</Button>}
+            <Button to="/26menfess/app?tab=kirim" icon="send">Ke dashboard</Button>
+            <Button to="/26menfess" variant="secondary" icon="home">Ke beranda</Button>
+          </div>
+        }>
+        {isAnon
+          ? 'Kamu sedang masuk sebagai tamu anonim. Login menggunakan akun Google/Email admin untuk membuka panel ini.'
+          : 'Akun yang kamu pakai belum terdaftar sebagai admin 26Menfess.'}
       </EmptyState>
     );
   }

@@ -1820,7 +1820,7 @@ export default function ClientDashboard() {
                   <div className="db-invoice-left">
                     <div className="inv-num">#INV-{o.id.slice(0,6).toUpperCase()}</div>
                     <div className="inv-name">{o.projectName || 'Proyek'}</div>
-                    <div className="inv-date">{o.timestamp?.toDate().toLocaleDateString('id-ID') || '-'} · {o.category}</div>
+                    <div className="inv-date">{(() => { const d = o.timestamp?.toDate ? o.timestamp.toDate() : (o.timestamp ? new Date(o.timestamp) : null); return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('id-ID') : '-'; })()} · {o.category}</div>
                   </div>
                   <div className="db-invoice-right">
                     <div className="inv-total">{formatRupiah(o.cartTotal)}</div>
