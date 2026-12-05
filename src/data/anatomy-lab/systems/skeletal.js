@@ -221,7 +221,7 @@ export const SKELETAL = {
       function: 'Menghubungkan dan menstabilkan extremitas superior terhadap batang tubuh sekaligus memungkinkan rentang gerak lengan.',
       relatedStructures: ['skeletal-rangka-apendikular'],
       learningLevel: 'intermediate',
-      meshKey: null,
+      meshKey: 'scapula_l',
       imageReference: null,
       source: { file: 'MODUL DAN LKP PRAKTIKUM SISTEM RANGKA.pdf', page: 10, section: 'Shoulder / Bahu' },
       verificationStatus: 'verified',

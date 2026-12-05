@@ -349,6 +349,11 @@ export default function QuizizUAS() {
                           Arsip UTS
                         </Link>
                       )}
+                      {s.extraTo && (
+                        <Link to={s.extraTo} className="qz-row-link">
+                          {s.extraLabel || 'Anatomy Structured (Beta)'}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -364,6 +369,15 @@ export default function QuizizUAS() {
             <span>
               <b style={{ fontWeight: 600 }}>Simulasi OSCE Komunikasi <span className="qz-chip osce-entry-badge">Aktif</span></b>
               <small>Latihan praktikum Komdas, solo atau berdua (multiplayer)</small>
+            </span>
+            <span className="qz-go">→</span>
+          </button>
+
+          <button type="button" className="bn-card qz-link-card" onClick={() => navigate('/anatomy-lab')}>
+            <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-cube" aria-hidden="true" /></span>
+            <span>
+              <b style={{ fontWeight: 600 }}>Anatomy Structured <span className="qz-chip osce-entry-badge">Beta · 3D</span></b>
+              <small>Model 3D tubuh manusia (Open Anatomy 3D), 9 sistem praktikum IBD, kamus &amp; simulasi ujian</small>
             </span>
             <span className="qz-go">→</span>
           </button>

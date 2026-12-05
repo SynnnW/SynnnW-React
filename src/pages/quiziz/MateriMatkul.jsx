@@ -132,6 +132,18 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
           </div>
         ))}
 
+        {slug === 'ibd' && (
+          <div className="bim-sb-quiz" style={{ paddingBottom: !isPrak ? 0 : undefined }}>
+            <button
+              type="button"
+              className="bim-sb-quizbtn"
+              onClick={() => { setSidebarOpen(false); navigate('/anatomy-lab'); }}
+            >
+              <i className="fa-solid fa-cube" aria-hidden="true" /> Anatomy Structured (Beta)
+            </button>
+          </div>
+        )}
+
         {!isPrak && (
           <div className="bim-sb-quiz">
             {subject?.latsol
@@ -159,6 +171,57 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
             <div className="bim-disclaimer" style={{ marginBottom: '1rem' }}>
               Materi ini disusun dengan bantuan AI dari bahan dosen. Gunakan untuk belajar mandiri dan tetap cocokkan dengan materi resmi dari dosen pengampu.
             </div>
+            {slug === 'ibd' && (
+              <div
+                className="bim-card"
+                style={{
+                  marginBottom: '1.25rem',
+                  borderLeft: '4px solid var(--accent)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span
+                    style={{
+                      fontSize: '.7rem',
+                      fontWeight: 700,
+                      letterSpacing: '.06em',
+                      textTransform: 'uppercase',
+                      padding: '3px 9px',
+                      borderRadius: 999,
+                      background: 'color-mix(in srgb, var(--accent) 18%, transparent)',
+                      color: 'var(--accent-text, var(--accent))',
+                    }}
+                  >
+                    Beta · 3D Interaktif
+                  </span>
+                  <strong style={{ fontSize: '1.02rem' }}>Anatomy Structured (Beta)</strong>
+                </div>
+                <p className="bim-muted" style={{ margin: 0, lineHeight: 1.55 }}>
+                  Jelajahi model 3D anatomi tubuh manusia (Pria/Wanita · Open Anatomy 3D) yang terhubung ke 9 sistem modul praktikum IBD, lengkap dengan kamus istilah, flashcard, latihan identifikasi, &amp; simulasi ujian.
+                </p>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="bim-sb-quizbtn"
+                    style={{ width: 'auto', padding: '.55rem 1rem', display: 'inline-flex', alignItems: 'center', gap: 7 }}
+                    onClick={() => navigate('/anatomy-lab')}
+                  >
+                    <i className="fa-solid fa-dna" aria-hidden="true" /> Buka Anatomy Structured (Beta) &rarr;
+                  </button>
+                  <button
+                    type="button"
+                    className="bim-crumb-btn"
+                    style={{ padding: '.55rem .95rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    onClick={() => navigate('/anatomy-lab/explorer')}
+                  >
+                    <i className="fa-solid fa-cube" aria-hidden="true" /> Langsung Explorer 3D
+                  </button>
+                </div>
+              </div>
+            )}
             {canPrint && (
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <button

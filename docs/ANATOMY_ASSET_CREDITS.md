@@ -32,19 +32,52 @@ pulmonalis bermuara ke ventrikel vs atrium kiri).
 Catatan verifikasi yang ditemukan sejauh ini dicatat langsung di field `note` pada entri struktur terkait
 (lihat `skeletal.js`), bukan diperbaiki diam-diam.
 
-## Aset 3D
+## Aset 3D — Open Anatomy 3D (terintegrasi)
 
-**Belum ada aset 3D yang diintegrasikan ke project ini.** Open Anatomy 3D, Google Model Viewer, dan
-Z-Anatomy (lihat MASTER PROMPT bagian 2) belum di-clone/diaudit secara terpisah dari sesi pengerjaan materi
-ini. Sebelum model dipasang, wajib:
+Model dari [Open Anatomy 3D](https://github.com/MervinR07/open-anatomy-3d) sudah diintegrasikan di
+`/anatomy-lab/explorer`.
 
-1. Clone & baca README/LICENSE/catalog repo sumber.
-2. Verifikasi lisensi tiap aset (Open Anatomy: kode MIT, model CC BY 4.0; Z-Anatomy: CC BY-SA 4.0 dengan
-   kemungkinan ketentuan non-commercial pada sebagian aset — harus dicek per-aset).
-3. Verifikasi `meshKey` nyata dari catalog sebelum dipetakan ke struktur manapun di data anatomi.
+**Yang dipakai:**
+- `packages/open-anatomy-3d/models/anatomy-male.glb` (7,6 MB) dan `anatomy-female.glb` (8,1 MB) →
+  disalin ke `public/anatomy-lab/models/`.
+- `packages/open-anatomy-3d/catalog.json` (147 struktur bernama, tipe: skin/skeleton/muscles/organs/
+  vessels/nerves/joints) → disalin verbatim ke `src/data/anatomy-lab/openAnatomyCatalog.json`, diakses
+  lewat `src/lib/anatomy3d/catalog.js`.
 
-Halaman `/anatomy-lab/explorer` menampilkan status ini apa adanya ke pengguna, dengan fallback ke
-Learn by System (daftar struktur berbasis teks modul) — bukan interaksi 3D palsu.
+**Yang TIDAK dipakai:** paket React resmi `open-anatomy-3d-react`. Peer dependency-nya adalah
+React ^18 + `@react-three/fiber` ^8 + `@react-three/drei` ^9.88, sedangkan project ini memakai
+React 19.2 + `@react-three/fiber` 9.8 (lihat `package.json`) — tidak kompatibel. Sesuai instruksi
+MASTER PROMPT bagian 7 ("Buat viewer sendiri yang kompatibel dengan stack existing apabila viewer
+bawaan tidak kompatibel"), viewer ditulis sendiri di `src/pages/anatomy-lab/AnatomyViewer3D.jsx`
+(R3F murni, tanpa drei) + loader khusus `src/lib/anatomy3d/loadAnatomyModel.js` yang menangani
+`EXT_meshopt_compression` lewat `MeshoptDecoder` dari `three/examples/jsm/libs/meshopt_decoder.module.js`
+— model ini TIDAK bisa dimuat GLTFLoader biasa tanpa decoder ini.
 
-Saat aset 3D benar-benar diintegrasikan, tabel atribusi lengkap (nama aset, pemilik, repo, URL, lisensi,
-modifikasi, lokasi file) akan ditambahkan di sini.
+**Pemetaan `meshKey`:** hanya 69 dari seluruh struktur di `src/data/anatomy-lab/systems/*.js` yang
+punya `meshKey` terisi — sisanya sengaja dibiarkan `null` karena memang tidak ada mesh terpisah untuk
+struktur itu di model (contoh: nefron, sel saraf individual, tunas pengecap, tiroid/paratiroid —
+kelenjar tiroid & paratiroid TIDAK ada di catalog 147 struktur ini). Setiap `meshKey` yang terisi sudah
+diverifikasi ada di `catalog.json` lewat skrip pemetaan (tidak ada key yang dikarang). Beberapa struktur
+berbagi satu mesh yang sama secara jujur (mis. semua ruang/katup/nodus jantung → `meshKey: 'heart'`,
+karena model hanya punya satu mesh jantung utuh, bukan per-ruang) — dicatat di komentar masing-masing
+file data sistem.
+
+**Status bodi:** male & female keduanya tersedia, bisa ditukar dari UI (`Model Pria` / `Model Wanita`).
+
+## Kredit (CC BY 4.0, wajib dipertahankan)
+
+> Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); female organs: Human
+> Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by
+> open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
+
+Rincian sumber per bagian (BodyParts3D, Human Reference Atlas/HuBMAP, MakeHuman) dan daftar modifikasi
+pipeline ada di `ATTRIBUTION.md` milik repo sumbernya — lisensi kode `open-anatomy-3d` sendiri (MIT)
+terpisah dari lisensi model (CC BY 4.0).
+
+## Google Model Viewer & Z-Anatomy
+
+Belum dipakai. Open Anatomy 3D sudah mencukupi kebutuhan viewer interaktif dengan mesh terpisah per
+struktur, jadi Google Model Viewer (untuk organ tunggal tanpa pemilihan mesh) belum diperlukan — sesuai
+instruksi "jangan memasang dua viewer berbeda secara berlebihan apabila satu solusi sudah mencukupi".
+Z-Anatomy belum diaudit sama sekali (lisensi CC BY-SA 4.0 dengan kemungkinan ketentuan non-commercial
+pada sebagian aset, perlu dicek per-aset sebelum dipakai).

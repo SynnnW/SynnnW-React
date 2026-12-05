@@ -35,6 +35,9 @@ export default function QuizIBD() {
               <Link to="/quiziz/ibd/materi" className="qz-row-link">
                 Materi UAS IBD (7 Sistem)
               </Link>
+              <Link to="/anatomy-lab" className="qz-row-link">
+                Anatomy Structured (Beta) 3D
+              </Link>
             </div>
           </div>
           <TMPicker subjectName="Ilmu Biomedik Dasar" subjectSlug="ibd" availableTM={availableTM} onSelectTM={setTm} />

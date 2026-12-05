@@ -58,6 +58,7 @@ export const NAV_ITEMS = [
  */
 export function activeNav(pathname, search = '') {
   const path = String(pathname).replace(/\/+$/, '') || '/';
+  if (path === '/anatomy-lab' || path.startsWith('/anatomy-lab/')) return 'materi';
   if (path === PATHS.uas || path.startsWith(PATHS.uas + '/')) return 'uas';
   if (path === PATHS.beranda) {
     const f = filterFromView(new URLSearchParams(search).get('view'));
