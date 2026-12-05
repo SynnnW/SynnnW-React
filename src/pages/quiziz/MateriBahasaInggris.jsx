@@ -6,6 +6,7 @@ import { countWords, readingMinutes } from '../../data/quiziz/reading';
 import { useReadPosition, useReaderPrefs } from '../../components/quiz/useReader';
 import { ChapterFooter, ReaderMeta, ReaderTools } from '../../components/quiz/ReaderParts';
 import LeoAIChat from '../../components/quiz/LeoAIChat';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import '../../styles/reader.css';
 import { topics as NAV_ITEMS, readingExamples } from '../../data/quiziz/bahasaInggris/tm01/materi';
 import Ico from '../../components/Ico';
@@ -1297,6 +1298,7 @@ export default function BahasaInggrisMateri() {
     catch { return {}; }
   });
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
   const [topicText, setTopicText] = useState({ id: null, value: '' });
   const cardRef = useRef(null);
   const { prefs, canSmaller, canBigger, smaller, bigger, toggleFocus } = useReaderPrefs();
@@ -1434,7 +1436,8 @@ export default function BahasaInggrisMateri() {
         {activeTopic && topicInfo && (
           <>
             <ReaderTools crumbs={[{ label: subject?.short || 'Bahasa Inggris', to: base }, { label: currentCat?.category }]}
-              prefs={prefs} canSmaller={canSmaller} canBigger={canBigger} onSmaller={smaller} onBigger={bigger} onFocus={toggleFocus} />
+              prefs={prefs} canSmaller={canSmaller} canBigger={canBigger} onSmaller={smaller} onBigger={bigger} onFocus={toggleFocus}
+              onPrint={() => setPrintOpen(true)} />
 
             {/* Content card */}
             <div ref={cardRef} className="bim-card bim-read" style={{ borderTop: `3px solid ${catColor}`, '--bim-scale': prefs.font }}>
@@ -1450,6 +1453,17 @@ export default function BahasaInggrisMateri() {
       </main>
 
       <LeoAIChat pageContext={{ matkul: 'Bahasa Inggris', bab: leoText ? topicInfo?.label || '' : '', babId: leoText ? activeTopic || '' : '' }} materiText={leoText} />
+
+      {printOpen && (
+        <PrintStudioModal
+          key={`mat_bi_${activeTopic || 'home'}`}
+          open
+          onClose={() => setPrintOpen(false)}
+          mode="materi-dom"
+          title={topicInfo ? `Bahasa Inggris · ${topicInfo.label}` : 'Materi Bahasa Inggris'}
+          subtitle={currentCat ? `${currentCat.category} · TM 1–7` : 'TM 1–7 · Angkatan 2026'}
+        />
+      )}
     </div>
   );
 }

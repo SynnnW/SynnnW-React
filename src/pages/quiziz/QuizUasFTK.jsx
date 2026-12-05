@@ -9,6 +9,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { doc, onSnapshot } from '@/lib/firestoreCompat';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as FTK_CHAPTERS } from '../../data/quiziz/ftk/manifest';
 import {
@@ -47,6 +48,7 @@ export default function QuizUasFTK() {
   const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm' | 'uts'
   const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
   const [activeQuiz, setActiveQuiz] = useState(null);
+  const [choiceModal, setChoiceModal] = useState(null);
   // activeQuiz = { key, title, abbr, desc, storagePrefix, types, getQuestions, initialType }
 
   // Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D)
@@ -206,6 +208,47 @@ export default function QuizUasFTK() {
         },
       ],
       getQuestions: (_, type) => (type === 'uts100' ? ftk100 : ftk50),
+    });
+  };
+
+  /* ── Prompt Online vs Offline Print ── */
+  const promptFtkUas = (type, directPrint = false) => {
+    const is150 = type === 'uas150';
+    const qs = (is150 ? uasStudyQuestions : uasPracticeQuestions).map(normalizeQ);
+    setChoiceModal({
+      key: `ftk_${type}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: is150 ? 'Bahan Belajar UAS FTK (150 Soal)' : 'Latihan Simulasi UAS FTK (50 Soal)',
+      subtitle: 'Falsafah & Teori Keperawatan · Kisi-Kisi UAS TM 6–14 (BAB 6–14)',
+      questions: qs,
+      onStartOnline: () => startFtkUas(type, 'mulai'),
+    });
+  };
+
+  const promptChapterQuiz = (chapter, directPrint = false) => {
+    const qs = (chapterQuestionsByChapter[chapter.chapterKey] || []).map(normalizeQ);
+    setChoiceModal({
+      key: `ftk_${chapter.id}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: `FTK · ${chapter.chapterKey} (TM ${chapter.tm}) — ${chapter.title}`,
+      subtitle: `Latsol Per TM / BAB · ${qs.length} Soal`,
+      questions: qs,
+      onStartOnline: () => startChapterQuiz(chapter, 'mulai'),
+    });
+  };
+
+  const promptFtkUts = (type, directPrint = false) => {
+    const is100 = type === 'uts100';
+    const qs = is100
+      ? allUts100.filter((q) => q.id >= 101 && q.id <= 200).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i))
+      : allUts50.filter((q) => q.id >= 51 && q.id <= 100).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i));
+    setChoiceModal({
+      key: `ftk_${type}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: is100 ? 'Latihan Soal UTS FTK (100 Soal)' : 'Prediksi Sulit UTS FTK (50 Soal)',
+      subtitle: 'Falsafah & Teori Keperawatan · Arsip UTS BAB 1–6',
+      questions: qs,
+      onStartOnline: () => startFtkUts(type, 'mulai'),
     });
   };
 
@@ -370,8 +413,11 @@ export default function QuizUasFTK() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startFtkUas('uas150', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas150', false)}>
                   Mulai Bahan Belajar (150 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas150', true)} title="Print / simpan PDF 150 soal UAS FTK">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas150', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -394,8 +440,11 @@ export default function QuizUasFTK() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startFtkUas('uas50', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas50', false)}>
                   Mulai Simulasi UAS (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas50', true)} title="Print / simpan PDF 50 soal UAS FTK">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas50', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -454,9 +503,17 @@ export default function QuizUasFTK() {
                     <button
                       type="button"
                       className="qz-btn qz-btn-primary"
-                      onClick={() => startChapterQuiz(ch, 'mulai')}
+                      onClick={() => promptChapterQuiz(ch, false)}
                     >
                       Coba Latsol ({ch.soalCount} Soal) →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-row-link"
+                      onClick={() => promptChapterQuiz(ch, true)}
+                      title={`Print / simpan PDF soal ${ch.chapterKey}`}
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print
                     </button>
                     <button
                       type="button"
@@ -493,8 +550,11 @@ export default function QuizUasFTK() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startFtkUts('uts100', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUts('uts100', false)}>
                   Mulai UTS FTK (100 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptFtkUts('uts100', true)} title="Print / simpan PDF 100 soal UTS FTK">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startFtkUts('uts100', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -516,8 +576,11 @@ export default function QuizUasFTK() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startFtkUts('uts50', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUts('uts50', false)}>
                   Mulai Prediksi Sulit (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptFtkUts('uts50', true)} title="Print / simpan PDF 50 soal UTS FTK">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startFtkUts('uts50', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -534,6 +597,20 @@ export default function QuizUasFTK() {
           </span>
         </p>
       </div>
+
+      {choiceModal && (
+        <PrintStudioModal
+          key={choiceModal.key}
+          open
+          onClose={() => setChoiceModal(null)}
+          mode="quiz"
+          showChoiceFirst={choiceModal.showChoiceFirst}
+          onStartOnline={choiceModal.onStartOnline}
+          title={choiceModal.title}
+          subtitle={choiceModal.subtitle}
+          questions={choiceModal.questions}
+        />
+      )}
     </QuizShell>
   );
 }

@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import Ico from '../../components/Ico';
 import { questions as ibd200Raw } from '../../data/quiziz/uts/ibd200';
 import { questions50 as ibd50Raw } from '../../data/quiziz/uts/ibd50';
@@ -161,6 +162,7 @@ export default function QuizUTS() {
   const initialTab = params.get('matkul');
   const activeTab = UTS_BANKS[initialTab] ? initialTab : 'ibd';
   const [activeSession, setActiveSession] = useState(null);
+  const [choiceModal, setChoiceModal] = useState(null);
 
   const bank = UTS_BANKS[activeTab];
 
@@ -198,6 +200,17 @@ export default function QuizUTS() {
       initialType: packKey,
       initialTab: startTab,
       getQuestions: (_, type) => b.packs.find((p) => p.key === type)?.questions || [],
+    });
+  };
+
+  const promptPack = (b, pack, directPrint = false) => {
+    setChoiceModal({
+      key: `uts_${b.slug}_${pack.key}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: pack.title,
+      subtitle: `${b.name} · Arsip UTS`,
+      questions: pack.questions || [],
+      onStartOnline: () => launchBank(b, pack.key, 'mulai'),
     });
   };
 
@@ -311,9 +324,17 @@ export default function QuizUTS() {
                   <button
                     type="button"
                     className="qz-btn qz-btn-primary"
-                    onClick={() => launchBank(bank, p.key, 'mulai')}
+                    onClick={() => promptPack(bank, p, false)}
                   >
                     Mulai {p.soalCount} Soal →
+                  </button>
+                  <button
+                    type="button"
+                    className="qz-row-link"
+                    onClick={() => promptPack(bank, p, true)}
+                    title={`Print / simpan PDF ${p.title}`}
+                  >
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
                   </button>
                   <button
                     type="button"
@@ -329,6 +350,20 @@ export default function QuizUTS() {
           </div>
         </section>
       </div>
+
+      {choiceModal && (
+        <PrintStudioModal
+          key={choiceModal.key}
+          open
+          onClose={() => setChoiceModal(null)}
+          mode="quiz"
+          showChoiceFirst={choiceModal.showChoiceFirst}
+          onStartOnline={choiceModal.onStartOnline}
+          title={choiceModal.title}
+          subtitle={choiceModal.subtitle}
+          questions={choiceModal.questions}
+        />
+      )}
     </QuizShell>
   );
 }

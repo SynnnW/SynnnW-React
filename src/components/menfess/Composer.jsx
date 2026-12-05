@@ -13,7 +13,6 @@ import RulesGate from './RulesGate';
 import { Sheet, ConfirmDialog } from './ui/Sheet';
 import { Button, Callout, Chip, ChipGroup, EmptyState, Field, Icon } from './ui';
 import CardThumb from './ui/CardThumb';
-import { TRAKTEER } from './ui/Shell';
 import { useMfToast } from './ui/Toast';
 
 const MAX_BODY = 400;
@@ -144,7 +143,6 @@ export default function Composer({ settings, onSent, goHistory }) {
               const a = document.createElement('a'); a.href = u; a.download = cardFilename(sent.id, sent.design); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
             }}>Unduh PNG</Button>
           </div>
-          <Button block variant="secondary" icon="cup" href={TRAKTEER} target="_blank" rel="noopener noreferrer">Traktir admin cendol</Button>
         </div>
       </div>
     );

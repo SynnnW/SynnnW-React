@@ -13,7 +13,7 @@ import { Badge, Button, Callout, Chip, ChipGroup, EmptyState, ErrorState, Skelet
 import CardThumb from '@/components/menfess/ui/CardThumb';
 import SongPill from '@/components/menfess/ui/SongPill';
 import { useMfToast } from '@/components/menfess/ui/Toast';
-import { TRAKTEER, IG } from '@/components/menfess/ui/Shell';
+import { IG } from '@/components/menfess/ui/Shell';
 import PullHint from '@/components/menfess/ui/PullHint';
 import { usePullToRefresh } from '@/components/makrab/usePullToRefresh';
 
@@ -243,7 +243,6 @@ function Account({ user, isAnon, openLogout }) {
       <div className="mf-card mf-stack" style={{ gap: 4 }}>
         <Button to="/26menfess/aturan" state={{ from: '/26menfess/app?tab=akun' }} variant="ghost" icon="rules">Aturan 26Menfess</Button>
         <Button href={IG} target="_blank" rel="noopener noreferrer" variant="ghost" icon="instagram">Kontak admin di Instagram</Button>
-        <Button href={TRAKTEER} target="_blank" rel="noopener noreferrer" variant="ghost" icon="cup">Traktir cendol</Button>
         <Button href="/" variant="ghost" icon="external">Situs SynnnW</Button>
         {isAdmin && <Button to="/26menfess/admin" variant="ghost" icon="shield">Panel admin</Button>}
       </div>

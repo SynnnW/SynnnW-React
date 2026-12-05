@@ -10,7 +10,6 @@ import { getMfTheme, setMfTheme, getSeenStatuses } from '../utils';
 import { cacheGet } from '@/lib/menfess/cache';
 import { buildLoginUrl } from '@/lib/authRedirect';
 
-export const TRAKTEER = 'https://trakteer.id/aldo_leo_saputra/tip';
 export const IG = 'https://www.instagram.com/secretmenfess.26/';
 
 /** Tombol Kembali: history internal bila ada, kalau tidak ke induk logis. */
@@ -73,7 +72,6 @@ function UserMenu({ onLogout }) {
           <Link to="/26menfess/app?tab=akun" role="menuitem"><Icon name="user" /> Akun & pengaturan</Link>
           {isAdmin && <Link to="/26menfess/admin" role="menuitem"><Icon name="shield" /> Panel admin</Link>}
           <hr />
-          <a href={TRAKTEER} target="_blank" rel="noopener noreferrer" role="menuitem"><Icon name="cup" /> Traktir cendol</a>
           <a href="/" role="menuitem"><Icon name="external" /> Situs SynnnW</a>
           <hr />
           <button type="button" role="menuitem" onClick={onLogout}><Icon name="logout" /> Keluar</button>
@@ -176,7 +174,6 @@ export function Footer({ padBottom }) {
           <a href={IG} target="_blank" rel="noopener noreferrer">@secretmenfess.26</a>
           <Link to="/26menfess/aturan">Aturan</Link>
           <Link to="/26menfess/feed">Feed</Link>
-          <a href={TRAKTEER} target="_blank" rel="noopener noreferrer">Trakteer cendol</a>
           <a href="/">← Situs SynnnW</a>
         </span>
       </div>

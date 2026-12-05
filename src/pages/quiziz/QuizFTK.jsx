@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import { AiDisclaimer } from './QuizBahasaInggris';
 import { chapters } from '../../data/quiziz/ftk/manifest';
@@ -22,7 +23,20 @@ const normalizeQ = (q, idx) => ({
 export default function QuizFTK() {
   const [selectedChapter, setSelectedChapter] = useState(null);
   // selectedChapter = { chapter, initialTab: 'mulai' | 'ranking' }
+  const [choiceModal, setChoiceModal] = useState(null);
   const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
+
+  const promptChapter = (ch, directPrint = false) => {
+    const qs = (chapterQuestionsByChapter[ch.chapterKey] || []).map(normalizeQ);
+    setChoiceModal({
+      key: `ftk_${ch.id}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: `FTK · ${ch.chapterKey} (TM ${ch.tm}) — ${ch.title}`,
+      subtitle: `Latsol Per TM / BAB · ${qs.length} Soal`,
+      questions: qs,
+      onStartOnline: () => setSelectedChapter({ chapter: ch, initialTab: 'mulai' }),
+    });
+  };
 
   if (selectedChapter) {
     const ch = selectedChapter.chapter;
@@ -144,9 +158,17 @@ export default function QuizFTK() {
                   <button
                     type="button"
                     className="qz-btn qz-btn-primary"
-                    onClick={() => setSelectedChapter({ chapter: ch, initialTab: 'mulai' })}
+                    onClick={() => promptChapter(ch, false)}
                   >
                     Mulai Latsol ({ch.soalCount} Soal) →
+                  </button>
+                  <button
+                    type="button"
+                    className="qz-row-link"
+                    onClick={() => promptChapter(ch, true)}
+                    title={`Print / simpan PDF soal ${ch.chapterKey}`}
+                  >
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
                   </button>
                   <button
                     type="button"
@@ -165,6 +187,20 @@ export default function QuizFTK() {
           </div>
         </div>
       </CourseWorkspace>
+
+      {choiceModal && (
+        <PrintStudioModal
+          key={choiceModal.key}
+          open
+          onClose={() => setChoiceModal(null)}
+          mode="quiz"
+          showChoiceFirst={choiceModal.showChoiceFirst}
+          onStartOnline={choiceModal.onStartOnline}
+          title={choiceModal.title}
+          subtitle={choiceModal.subtitle}
+          questions={choiceModal.questions}
+        />
+      )}
     </QuizShell>
   );
 }

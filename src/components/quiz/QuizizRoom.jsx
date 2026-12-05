@@ -1294,18 +1294,6 @@ export default function MultiplayerRoom({ user, onClose }) {
             <i className="fa-solid fa-lightbulb" aria-hidden="true" /> Skor = (Benar/Total × 2000) + Bonus Kecepatan (max +500)
           </div>
 
-          {/* QRIS */}
-          <div className="mp-qris-box">
-            <div className="mp-qris-title"><i className="fa-solid fa-mug-hot" aria-hidden="true" /> Dukung pengembangan kuis ini</div>
-            <div className="mp-qris-sub">Scan QRIS untuk donasi — semua nominal diterima!</div>
-            <img
-              src="/assets/img/qris.jpg"
-              alt="QRIS Donasi"
-              className="mp-qris-img"
-              onError={e => { e.currentTarget.style.display = 'none'; }}
-            />
-          </div>
-
           <div className="mp-stack" style={{ marginTop: 20 }}>
             <button className="mp-btn mp-btn-primary" onClick={() => {
               submittedRef.current = false;

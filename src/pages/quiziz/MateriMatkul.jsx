@@ -14,6 +14,8 @@ import { buildHeadingIds, headingItems } from '../../components/quiz/readerText'
 import { useBabLoader, useReadPosition, useReaderPrefs } from '../../components/quiz/useReader';
 import { ChapterFooter, ReaderMeta, ReaderTools, Toc } from '../../components/quiz/ReaderParts';
 import LeoAIChat from '../../components/quiz/LeoAIChat';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import { hasSubjectLatsol } from '../../components/quiz/printHelpers';
 import '../../styles/reader.css';
 
 export default function MateriMatkul({ slug, mode = 'materi' }) {
@@ -34,7 +36,9 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
   const [term, setTerm] = useState('');
   const [index, setIndex] = useState(null);    // [{id, label, text}] untuk pencarian
   const [hl, setHl] = useState('');
+  const [printOpen, setPrintOpen] = useState(false);
   const { prefs, canSmaller, canBigger, smaller, bigger, toggleFocus } = useReaderPrefs();
+  const canPrint = !isPrak && hasSubjectLatsol(slug) && flat.length > 0;
 
   const entry = useMemo(() => flat.find((b) => b.id === babId) || null, [flat, babId]);
   const activeId = entry ? entry.id : null;
@@ -155,6 +159,19 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
             <div className="bim-disclaimer" style={{ marginBottom: '1rem' }}>
               Materi ini disusun dengan bantuan AI dari bahan dosen. Gunakan untuk belajar mandiri dan tetap cocokkan dengan materi resmi dari dosen pengampu.
             </div>
+            {canPrint && (
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem' }}>
+                <button
+                  type="button"
+                  className="bim-sb-quizbtn"
+                  style={{ width: 'auto', padding: '.6rem 1.05rem', display: 'inline-flex', alignItems: 'center', gap: 8 }}
+                  onClick={() => setPrintOpen(true)}
+                >
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print / Simpan PDF Materi ({flat.length} Bab)
+                </button>
+                <span className="bim-muted">Bisa pilih 1 bab atau gabungkan beberapa bab sekaligus untuk belajar offline.</span>
+              </div>
+            )}
             {flat.length === 0 && (
               <div className="bim-card"><p className="bim-body" style={{ margin: 0 }}>
                 {isPrak ? 'Modul praktikum untuk matkul ini belum tersedia.' : 'Belum ada bab yang tersedia.'}
@@ -180,7 +197,8 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
         {activeId && (
           <>
             <ReaderTools crumbs={[{ label: subject?.short || title, to: base }, { label: entry.category }]}
-              prefs={prefs} canSmaller={canSmaller} canBigger={canBigger} onSmaller={smaller} onBigger={bigger} onFocus={toggleFocus} />
+              prefs={prefs} canSmaller={canSmaller} canBigger={canBigger} onSmaller={smaller} onBigger={bigger} onFocus={toggleFocus}
+              onPrint={canPrint ? () => setPrintOpen(true) : undefined} />
             <div className="bim-card bim-read" style={{ borderTop: '3px solid var(--accent)', '--bim-scale': prefs.font }}>
               <h2 id="bim-title" tabIndex={-1} className="bim-h2" style={{ marginBottom: '1.25rem' }}>{entry.label}</h2>
               {bab && <ReaderMeta source={bab.sumber} minutes={minutes} />}
@@ -203,6 +221,19 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
       </main>
 
       <LeoAIChat pageContext={ctx} materiText={babText} />
+
+      {canPrint && printOpen && (
+        <PrintStudioModal
+          key={`mat_${slug}_${activeId || 'all'}`}
+          open
+          onClose={() => setPrintOpen(false)}
+          mode="materi"
+          title={title}
+          subtitle={cfg.sub}
+          babs={flat}
+          currentBabId={activeId}
+        />
+      )}
     </div>
   );
 }

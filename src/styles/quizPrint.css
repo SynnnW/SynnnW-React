@@ -1,0 +1,923 @@
+/* src/styles/quizPrint.css
+ * Styling untuk Print & Offline Studio (modal pilihan online/offline, pengaturan cetak A4,
+ * kotak dukungan QRIS & Trakteer, pratinjau kertas, serta aturan @media print bersih tanpa elemen UI web).
+ */
+
+/* ── Modal Overlay & Container ── */
+.qp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(9, 13, 22, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.qp-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: min(90dvh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: var(--nm-bg, #ffffff);
+  color: var(--text, #0f172a);
+  border: 1px solid var(--nm-edge, rgba(15, 23, 42, 0.14));
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+}
+
+.qp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  flex-shrink: 0;
+}
+
+.qp-kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-text, var(--accent, #2563eb));
+  margin-bottom: 3px;
+}
+
+.qp-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text, #0f172a);
+}
+
+.qp-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+  line-height: 1.45;
+}
+
+.qp-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-edge, rgba(148, 163, 184, 0.3));
+  background: var(--nm-bg, transparent);
+  color: var(--text, #0f172a);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.qp-close:hover {
+  border-color: var(--accent, #2563eb);
+}
+
+.qp-body {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  background: var(--nm-bg, #ffffff);
+  flex-shrink: 0;
+}
+
+/* ── Choice Cards (Online vs Offline Print) ── */
+.qp-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qp-choice-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--nm-edge, rgba(148, 163, 184, 0.3));
+  background: var(--nm-bg, transparent);
+  color: var(--text, #0f172a);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.qp-choice-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #2563eb);
+}
+
+.qp-choice-card--primary {
+  border-color: color-mix(in srgb, var(--accent, #2563eb) 55%, var(--nm-edge, transparent));
+  background: color-mix(in srgb, var(--accent, #2563eb) 8%, var(--nm-bg, transparent));
+}
+
+.qp-choice-card--print {
+  border-color: color-mix(in srgb, var(--ok, #059669) 50%, var(--nm-edge, transparent));
+  background: color-mix(in srgb, var(--ok, #059669) 7%, var(--nm-bg, transparent));
+}
+
+.qp-choice-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  background: color-mix(in srgb, var(--accent, #2563eb) 14%, transparent);
+  color: var(--accent-text, var(--accent, #2563eb));
+}
+
+.qp-choice-card--print .qp-choice-ico {
+  background: color-mix(in srgb, var(--ok, #059669) 14%, transparent);
+  color: var(--ok, #059669);
+}
+
+.qp-choice-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.qp-choice-card p {
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+}
+
+.qp-choice-meta {
+  font-size: 0.76rem;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+  line-height: 1.45;
+}
+
+.qp-choice-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-text, var(--accent, #2563eb));
+}
+
+.qp-choice-card--print .qp-choice-cta {
+  color: var(--ok, #059669);
+}
+
+/* ── Section Blocks inside Print Config ── */
+.qp-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qp-sec-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+}
+
+.qp-sec-hint {
+  font-size: 0.76rem;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+  margin-top: -6px;
+}
+
+/* ── Radio Option Grid ── */
+.qp-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qp-opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 13px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-edge, rgba(148, 163, 184, 0.3));
+  background: var(--nm-bg, transparent);
+  color: var(--text, #0f172a);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.qp-opt-btn:hover {
+  border-color: var(--accent, #2563eb);
+}
+
+.qp-opt-btn[aria-pressed='true'] {
+  border-color: var(--accent, #2563eb);
+  background: color-mix(in srgb, var(--accent, #2563eb) 11%, var(--nm-bg, transparent));
+}
+
+.qp-opt-btn strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.qp-opt-btn span {
+  font-size: 0.74rem;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+  line-height: 1.4;
+}
+
+/* ── Checkboxes & Range Inputs ── */
+.qp-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qp-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  cursor: pointer;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.qp-check-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--accent, #2563eb);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.qp-range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qp-range-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--qzg-text-dim, var(--text-dim, #64748b));
+}
+
+.qp-range-field input {
+  width: 78px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--nm-edge, rgba(148, 163, 184, 0.35));
+  background: var(--nm-bg, transparent);
+  color: var(--text, #0f172a);
+  font: 600 0.85rem var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Chapter checklist (Materi Print) ── */
+.qp-bab-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 196px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.qp-bab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.qp-bab-item input {
+  accent-color: var(--accent, #2563eb);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.qp-bab-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qp-bab-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qp-link-btn {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font: 600 0.78rem inherit;
+  color: var(--accent-text, var(--accent, #2563eb));
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── Action Buttons ── */
+.qp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-edge, rgba(148, 163, 184, 0.35));
+  background: var(--nm-bg, transparent);
+  color: var(--text, #0f172a);
+  font: 600 0.85rem inherit;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.qp-btn:hover:not(:disabled) {
+  border-color: var(--accent, #2563eb);
+}
+
+.qp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qp-btn-primary {
+  background: var(--accent, #2563eb);
+  color: var(--on-accent, #ffffff);
+  border-color: transparent;
+}
+
+.qp-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.qp-btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.78rem;
+}
+
+/* ── Inline A4 Preview Frame ── */
+.qp-preview-box {
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111827;
+  padding: 16px 18px;
+  max-height: 290px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.qp-preview-banner {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Offline Print Card inside QuizEngine Mulai tab ── */
+.qz-offline-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--r-m, 12px);
+  border: 1.5px solid color-mix(in srgb, var(--ok, #059669) 45%, var(--nm-edge, rgba(148, 163, 184, 0.3)));
+  background: color-mix(in srgb, var(--ok, #059669) 7%, var(--nm-bg, transparent));
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  color: var(--text, #0f172a);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.qz-offline-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ok, #059669);
+}
+
+.qz-offline-card h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+}
+
+.qz-offline-card p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--qz-muted, var(--text-dim, #64748b));
+  line-height: 1.45;
+}
+
+.qz-offline-cta {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ok, #059669);
+  white-space: nowrap;
+}
+
+/* ── Responsive Mobile ── */
+@media (max-width: 640px) {
+  .qp-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .qp-modal {
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .qp-choice-grid,
+  .qp-opt-grid,
+  .qp-bab-list {
+    grid-template-columns: 1fr;
+  }
+  .qp-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qp-foot .qp-btn {
+    width: 100%;
+  }
+  .qz-offline-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PRINT PORTAL — Hidden on Screen, Crisp A4 Sheet on @media print
+════════════════════════════════════════════════════════════════ */
+#qz-print-portal {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 13mm 15mm 13mm;
+  }
+
+  /* Sembunyikan seluruh tampilan web (navbar, sidebar, Pico AI 2D, tombol, modal) */
+  body.qz-printing > *:not(#qz-print-portal) {
+    display: none !important;
+  }
+
+  body.qz-printing {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.qz-printing #qz-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif !important;
+    font-size: 10pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Fallback saat print halaman MateriBahasaInggris langsung */
+  body.qz-printing-dom .bim-sidebar,
+  body.qz-printing-dom .bim-sb-overlay,
+  body.qz-printing-dom .bim-mobile-bar,
+  body.qz-printing-dom .bim-tools,
+  body.qz-printing-dom .bim-foot,
+  body.qz-printing-dom .bim-q-actions,
+  body.qz-printing-dom .pico-dock,
+  body.qz-printing-dom .pico-panel,
+  body.qz-printing-dom .qp-overlay {
+    display: none !important;
+  }
+
+  body.qz-printing-dom .bim-page {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body.qz-printing-dom .bim-card {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+
+/* ── Print Sheet Internal Typography (used inside #qz-print-portal & Preview) ── */
+.qps-sheet {
+  color: #111827;
+  background: #ffffff;
+}
+
+.qps-sheet--compact {
+  font-size: 9pt;
+  line-height: 1.38;
+}
+
+.qps-header {
+  border-bottom: 2px solid #111827;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.qps-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.qps-brand {
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.qps-h1 {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+}
+
+.qps-meta {
+  margin: 4px 0 0;
+  font-size: 8.8pt;
+  color: #475569;
+}
+
+.qps-id-grid {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  font-size: 9pt;
+}
+
+.qps-id-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.qps-id-row strong {
+  min-width: 64px;
+  color: #334155;
+}
+
+.qps-id-line {
+  flex: 1;
+  border-bottom: 1px dotted #64748b;
+  min-height: 14px;
+  padding: 0 4px;
+  color: #0f172a;
+}
+
+.qps-q-list {
+  display: block;
+}
+
+.qps-q-list--2col {
+  column-count: 2;
+  column-gap: 18px;
+}
+
+.qps-q-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.qps-passage {
+  margin: 0 0 6px;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  font-size: 8.8pt;
+  white-space: pre-wrap;
+}
+
+.qps-q-stem {
+  display: flex;
+  gap: 6px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.qps-q-num {
+  font-weight: 800;
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qps-opts {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qps-opt {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: #1e293b;
+}
+
+.qps-opt-lbl {
+  font-weight: 700;
+  min-width: 18px;
+}
+
+.qps-inline-ans {
+  margin: 6px 0 0 26px;
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  font-size: 8.6pt;
+  color: #1e293b;
+}
+
+/* ── Page Break Sections (LJK & Kunci Jawaban) ── */
+.qps-page-break {
+  break-before: page;
+  page-break-before: always;
+  padding-top: 4px;
+}
+
+.qps-sec-title {
+  margin: 0 0 4px;
+  font-size: 13pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.qps-sec-sub {
+  margin: 0 0 12px;
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+/* LJK Bubble Grid */
+.qps-ljk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 14px;
+}
+
+.qps-ljk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 8.6pt;
+  font-variant-numeric: tabular-nums;
+}
+
+.qps-ljk-num {
+  min-width: 26px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.qps-ljk-bubbles {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.qps-ljk-b {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Answer Key Compact Grid */
+.qps-key-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin-bottom: 14px;
+}
+
+.qps-key-cell {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 8.8pt;
+  font-variant-numeric: tabular-nums;
+}
+
+.qps-key-cell strong {
+  color: #0f172a;
+}
+
+/* Full Answer Key + Explanation List */
+.qps-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qps-exp-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  padding: 6px 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 8.8pt;
+}
+
+/* Materi Print Blocks */
+.qps-bab-section {
+  margin-bottom: 18px;
+}
+
+.qps-bab-section + .qps-bab-section {
+  break-before: page;
+  page-break-before: always;
+}
+
+.qps-bab-h2 {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #334155;
+  font-size: 13pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.qps-mat-h3 {
+  margin: 11px 0 4px;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #0f172a;
+  break-after: avoid;
+}
+
+.qps-mat-p {
+  margin: 0 0 7px;
+}
+
+.qps-mat-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.qps-mat-list li {
+  margin-bottom: 3px;
+}
+
+.qps-mat-box {
+  margin: 7px 0 9px;
+  padding: 7px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background: #f8fafc;
+  break-inside: avoid;
+}
+
+.qps-mat-box-lbl {
+  font-size: 8pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #334155;
+  margin-bottom: 2px;
+}
+
+.qps-mat-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 10px;
+  font-size: 8.8pt;
+}
+
+.qps-mat-table th,
+.qps-mat-table td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.qps-mat-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.qps-mat-acc {
+  margin: 7px 0 9px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  break-inside: avoid;
+}
+
+.qps-mat-acc-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.qps-footer {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 7.8pt;
+  color: #64748b;
+}

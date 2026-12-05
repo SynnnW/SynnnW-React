@@ -9,6 +9,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { doc, onSnapshot } from '@/lib/firestoreCompat';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
+import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KOMDAS_CHAPTERS } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
@@ -45,6 +46,7 @@ export default function QuizUasKomdas() {
   const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm' | 'uts'
   const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
   const [activeQuiz, setActiveQuiz] = useState(null);
+  const [choiceModal, setChoiceModal] = useState(null);
 
   const [session, setSession] = useState(getSavedUasSession);
   const handleSelectSession = (id) => setSession(saveUasSession(id));
@@ -204,6 +206,45 @@ export default function QuizUasKomdas() {
           ? questionsUTS150.map(normalizeQ)
           : questionsUTS50.map(normalizeQ)
       ),
+    });
+  };
+
+  /* ── Prompt Online vs Offline Print ── */
+  const promptKomdasUas = (type, directPrint = false) => {
+    const is150 = type === 'uas150';
+    const qs = (is150 ? questionsUAS150 : questionsUAS50).map(normalizeQ);
+    setChoiceModal({
+      key: `komdas_${type}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: is150 ? 'Bahan Belajar UAS Komdas (150 Soal)' : 'Latihan / Tryout UAS Komdas (50 Soal)',
+      subtitle: 'Komunikasi Dasar Keperawatan · Kisi-Kisi UAS TM 9–14',
+      questions: qs,
+      onStartOnline: () => startKomdasUas(type, 'mulai'),
+    });
+  };
+
+  const promptTmQuiz = (chapter, directPrint = false) => {
+    const qs = (soalPerTM[chapter.id] || []).map(normalizeQ);
+    setChoiceModal({
+      key: `komdas_${chapter.id}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: `Komdas · ${chapter.tmLabel} — ${chapter.title}`,
+      subtitle: `Latsol Per TM (${chapter.scope.toUpperCase()}) · ${qs.length} Soal`,
+      questions: qs,
+      onStartOnline: () => startTmQuiz(chapter, 'mulai'),
+    });
+  };
+
+  const promptKomdasUts = (type, directPrint = false) => {
+    const is150 = type === 'uts150';
+    const qs = (is150 ? questionsUTS150 : questionsUTS50).map(normalizeQ);
+    setChoiceModal({
+      key: `komdas_${type}_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: is150 ? 'Bahan Belajar UTS Komdas (150 Soal)' : 'Latihan / Tryout UTS Komdas (50 Soal)',
+      subtitle: 'Komunikasi Dasar Keperawatan · Arsip UTS TM 1–7',
+      questions: qs,
+      onStartOnline: () => startKomdasUts(type, 'mulai'),
     });
   };
 
@@ -370,8 +411,11 @@ export default function QuizUasKomdas() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUas('uas150', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUas('uas150', false)}>
                   Mulai Belajar UAS (150 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUas('uas150', true)} title="Print / simpan PDF 150 soal + kunci jawaban">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas150', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -394,8 +438,11 @@ export default function QuizUasKomdas() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUas('uas50', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUas('uas50', false)}>
                   Mulai Tryout UAS (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUas('uas50', true)} title="Print / simpan PDF 50 soal + kunci jawaban">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas50', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -454,9 +501,17 @@ export default function QuizUasKomdas() {
                     <button
                       type="button"
                       className="qz-btn qz-btn-primary"
-                      onClick={() => startTmQuiz(ch, 'mulai')}
+                      onClick={() => promptTmQuiz(ch, false)}
                     >
                       Coba Latsol ({ch.soalCount} Soal) →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-row-link"
+                      onClick={() => promptTmQuiz(ch, true)}
+                      title={`Print / simpan PDF soal ${ch.tmLabel}`}
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print
                     </button>
                     <button
                       type="button"
@@ -494,8 +549,11 @@ export default function QuizUasKomdas() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUts('uts150', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUts('uts150', false)}>
                   Mulai Belajar UTS (150 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUts('uts150', true)} title="Print / simpan PDF 150 soal UTS">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startKomdasUts('uts150', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -517,8 +575,11 @@ export default function QuizUasKomdas() {
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
               <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUts('uts50', 'mulai')}>
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUts('uts50', false)}>
                   Mulai Tryout UTS (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUts('uts50', true)} title="Print / simpan PDF 50 soal UTS">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
                 </button>
                 <button type="button" className="qz-row-link" onClick={() => startKomdasUts('uts50', 'ranking')}>
                   <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
@@ -536,6 +597,20 @@ export default function QuizUasKomdas() {
           </span>
         </p>
       </div>
+
+      {choiceModal && (
+        <PrintStudioModal
+          key={choiceModal.key}
+          open
+          onClose={() => setChoiceModal(null)}
+          mode="quiz"
+          showChoiceFirst={choiceModal.showChoiceFirst}
+          onStartOnline={choiceModal.onStartOnline}
+          title={choiceModal.title}
+          subtitle={choiceModal.subtitle}
+          questions={choiceModal.questions}
+        />
+      )}
     </QuizShell>
   );
 }

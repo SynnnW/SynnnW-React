@@ -31,6 +31,7 @@ import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
 import ThemeToggle from '../ThemeToggle';
 import QuizizRoom from './QuizizRoom';
+import PrintStudioModal from './PrintStudioModal';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -41,7 +42,6 @@ const MAX_SCORE         = 2000;
 const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 50: 60, 100: 100, 150: 150, 200: 180 };
 const hardModeMinutesFor = (total) => HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1));
 const PINNED_TOP        = { name: 'Mr Leo', score: 10000 };
-const QRIS_IMAGE        = '/assets/img/qris.jpg';
 const LS_NICK           = 'qz_nickname';
 
 // ── Konfigurasi Mata Pelajaran ──
@@ -800,8 +800,7 @@ export default function QuizEngine({
   const [showResult, setShowResult] = useState(false);
   const [showNav, setShowNav]       = useState(false);
   const [showMultiplayer, setShowMultiplayer] = useState(false);
-  const [qrisLarge, setQrisLarge]   = useState(false);
-  const [qrisError, setQrisError]   = useState(false);
+  const [printModal, setPrintModal] = useState(null); // { showChoiceFirst, typeKey, title, subtitle, questions }
   const [saveStatus, setSaveStatus] = useState('');
   const [finalStat, setFinalStat]   = useState(null);
   const [isNewBest, setIsNewBest]   = useState(false);
@@ -1572,7 +1571,7 @@ export default function QuizEngine({
             )
           )}
 
-          {/* Donasi QRIS */}
+          {/* AI Footer */}
           <div className="qz-ai-footer">
             <i className="fa-solid fa-robot" aria-hidden="true" /> Dibuat dengan bantuan AI:<br />
             <strong style={{ color: 'color-mix(in srgb, var(--text-dim) 70%, transparent)' }}>ChatGPT · Claude AI CLI · Gemini CLI</strong>
@@ -1590,14 +1589,6 @@ export default function QuizEngine({
 
           {/* Saran Website */}
           <SaranWebsite user={quizUser} />
-
-          {/* QRIS fullscreen (untuk subjects screen) */}
-          {qrisLarge && createPortal(
-            <div className="qz-qris-full" onClick={() => setQrisLarge(false)} role="dialog" aria-label="QRIS diperbesar" aria-modal="true">
-              <img src={QRIS_IMAGE} alt="QRIS" />
-            </div>,
-            document.body
-          )}
         </div>
       </div>
 
@@ -1638,37 +1629,49 @@ export default function QuizEngine({
 
           {/* Quiz Type Cards — qt.locked (opsional) membuat kartu nonaktif dengan ikon gembok,
               dipakai mis. supaya tipe "Latihan Serius" baru terbuka setelah "Bahan Belajar" selesai */}
-          {quizTypes.map(qt => (
-            <div
-              key={qt.key}
-              className={`qz-type-card ${qt.typeClass}`}
-              style={qt.locked ? { opacity: 0.5, cursor: 'default' } : undefined}
-              onClick={qt.locked ? undefined : () => handleSelectType(qt.key)}
-              role="button" tabIndex={qt.locked ? -1 : 0}
-              aria-disabled={!!qt.locked}
-              onKeyDown={qt.locked ? undefined : (e => e.key === 'Enter' && handleSelectType(qt.key))}
-            >
-              <div className="qz-type-icon">{qt.locked ? <Ico e="🔒" /> : <Ico e={qt.icon} />}</div>
-              <div className="qz-type-info">
-                <div className="qz-type-title">{qt.label}</div>
-                <div
-                  className="qz-type-badge"
-                  style={{ background: qt.badgeBg, color: qt.badgeColor, border: `1px solid ${qt.badgeBorder}` }}
-                >
-                  {qt.badgeLabel}
+          {quizTypes.map(qt => {
+            const openTypeChoice = () => {
+              const qs = questionGetter(selectedSubject, qt.key) || [];
+              setPrintModal({
+                showChoiceFirst: true,
+                typeKey: qt.key,
+                title: `${subj?.name || 'Latsol'} · ${qt.label}`,
+                subtitle: `${subj?.abbr || ''} · ${qt.soalCount || qs.length} Soal`,
+                questions: qs,
+              });
+            };
+            return (
+              <div
+                key={qt.key}
+                className={`qz-type-card ${qt.typeClass}`}
+                style={qt.locked ? { opacity: 0.5, cursor: 'default' } : undefined}
+                onClick={qt.locked ? undefined : openTypeChoice}
+                role="button" tabIndex={qt.locked ? -1 : 0}
+                aria-disabled={!!qt.locked}
+                onKeyDown={qt.locked ? undefined : (e => e.key === 'Enter' && openTypeChoice())}
+              >
+                <div className="qz-type-icon">{qt.locked ? <Ico e="🔒" /> : <Ico e={qt.icon} />}</div>
+                <div className="qz-type-info">
+                  <div className="qz-type-title">{qt.label}</div>
+                  <div
+                    className="qz-type-badge"
+                    style={{ background: qt.badgeBg, color: qt.badgeColor, border: `1px solid ${qt.badgeBorder}` }}
+                  >
+                    {qt.badgeLabel}
+                  </div>
+                  <div className="qz-type-soal" style={{ color: qt.badgeColor }}>
+                    {qt.soalCount} Soal{!qt.locked ? ' · Bisa Online atau Print Offline' : ''}
+                  </div>
+                  <div className="qz-type-desc">
+                    {qt.locked ? (qt.lockedMsg || 'Selesaikan tipe sebelumnya dulu untuk membuka ini.') : qt.desc}
+                  </div>
                 </div>
-                <div className="qz-type-soal" style={{ color: qt.badgeColor }}>
-                  {qt.soalCount} Soal
-                </div>
-                <div className="qz-type-desc">
-                  {qt.locked ? (qt.lockedMsg || 'Selesaikan tipe sebelumnya dulu untuk membuka ini.') : qt.desc}
-                </div>
+                {!qt.locked && (
+                  <div style={{ alignSelf: 'center', color: 'var(--qz-primary)', fontSize: '1.2rem', marginLeft: 4 }}>→</div>
+                )}
               </div>
-              {!qt.locked && (
-                <div style={{ alignSelf: 'center', color: 'var(--qz-primary)', fontSize: '1.2rem', marginLeft: 4 }}>→</div>
-              )}
-            </div>
-          ))}
+            );
+          })}
 
           {/* Info tip */}
           <div style={{ background: 'var(--qz-surface)', border: '1px solid var(--qz-border)', borderRadius: 2, padding: '14px 16px', marginTop: 8 }}>
@@ -1718,6 +1721,20 @@ export default function QuizEngine({
             <i className="fa-solid fa-robot" aria-hidden="true" /> ChatGPT · Claude AI CLI · Gemini CLI
           </div>
         </div>
+
+        {printModal && (
+          <PrintStudioModal
+            key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
+            open={true}
+            onClose={() => setPrintModal(null)}
+            mode="quiz"
+            showChoiceFirst={printModal.showChoiceFirst}
+            onStartOnline={() => handleSelectType(printModal.typeKey)}
+            title={printModal.title}
+            subtitle={printModal.subtitle}
+            questions={printModal.questions}
+          />
+        )}
       </div>
     );
   }
@@ -1829,6 +1846,29 @@ export default function QuizEngine({
                 </div>
               ))}
             </div>
+
+            {/* Pilihan Kerjakan Offline / Print A4 */}
+            {TOTAL > 0 && (
+              <button
+                type="button"
+                className="qz-offline-card"
+                onClick={() => setPrintModal({
+                  showChoiceFirst: false,
+                  typeKey: selectedType,
+                  title: `${subjectInfo?.name || 'Latsol'} · ${typeInfo?.label || ''}`,
+                  subtitle: `${subjectInfo?.abbr || ''} · ${TOTAL} Soal`,
+                  questions: activeQuestions,
+                })}
+              >
+                <div>
+                  <h4><i className="fa-solid fa-print" aria-hidden="true" /> Mau Ngerjain Offline? Yuk Print!</h4>
+                  <p>
+                    Cetak atau simpan PDF rapi A4 ({TOTAL} soal) lengkap dengan LJK &amp; pilihan letak Kunci Jawaban.
+                  </p>
+                </div>
+                <span className="qz-offline-cta">Atur Cetak →</span>
+              </button>
+            )}
 
             {/* Auth */}
             <div className="qz-auth-section">
@@ -2166,16 +2206,6 @@ export default function QuizEngine({
                   </div>
                 )}
 
-                {/* QRIS hint di soal terakhir */}
-                {currentQ === TOTAL - 1 && isChecked && !qrisError && (
-                  <div className="qz-last-q-hint">
-                    <p><i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Soal terakhir! Kalau quiz ini membantu belajarmu, boleh traktir ya <i className="fa-solid fa-hands-praying" aria-hidden="true" /></p>
-                    <button className="qz-trakteer-btn" style={{ border: 'none', cursor: 'pointer' }} onClick={() => setQrisLarge(true)}>
-                      <i className="fa-solid fa-mug-hot" aria-hidden="true" /> Trakteer Kami
-                    </button>
-                  </div>
-                )}
-
                 {/* Nav buttons */}
                 <div className="qz-nav-btns">
                   <button className="qz-btn qz-btn-secondary" onClick={goPrev} disabled={currentQ === 0} aria-label="Soal sebelumnya">
@@ -2416,44 +2446,19 @@ export default function QuizEngine({
                         {tgLoading ? '⏳ Mengirim...' : 'Kirim Hasil ke Telegram'}
                       </button>
                     ) : (
-                      <a
-                        href="https://trakteer.id/synnnw"
-                        target="_blank" rel="noopener noreferrer"
+                      <span
                         style={{ display: 'inline-flex', alignItems: 'center', gap: 6,
-                          background: 'color-mix(in srgb, var(--warn) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warn) 35%, transparent)',
-                          color: 'var(--warn)', borderRadius: 2, padding: '7px 14px',
-                          fontSize: '0.8rem', fontWeight: 600, textDecoration: 'none' }}
+                          background: 'color-mix(in srgb, var(--ok) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--ok) 35%, transparent)',
+                          color: 'var(--ok)', borderRadius: 2, padding: '7px 14px',
+                          fontSize: '0.8rem', fontWeight: 600 }}
                       >
-                        <i className="fa-solid fa-mug-hot" aria-hidden="true" /> Support di Trakteer
-                      </a>
+                        <i className="fa-solid fa-circle-check" aria-hidden="true" /> Hasil terkirim ke Telegram
+                      </span>
                     )}
                   </div>
                 </div>
               );
             })()}
-
-            {/* Donasi QRIS + Trakteer */}
-            {!qrisError && (
-              <div className="qz-qris-card">
-                <h4><i className="fa-solid fa-mug-hot" aria-hidden="true" /> Dukung Quiz Ini</h4>
-                <p>Kalau quiz ini bermanfaat buat belajarmu, boleh banget traktir lewat QRIS atau Trakteer. Berapa pun sangat berarti <i className="fa-solid fa-hands-praying" aria-hidden="true" /></p>
-                <img
-                  src={QRIS_IMAGE}
-                  alt="QRIS donasi"
-                  className="qz-qris-img"
-                  onClick={() => setQrisLarge(true)}
-                  onError={() => setQrisError(true)}
-                />
-                <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <a href={QRIS_IMAGE} download="qris-quiz-keperawatan.jpg" className="qz-btn qz-btn-secondary qz-btn-inline qz-btn-sm">
-                    <i className="fa-solid fa-floppy-disk" aria-hidden="true" /> Simpan QRIS
-                  </a>
-                  <button className="qz-trakteer-btn" style={{ border: 'none', cursor: 'pointer' }} onClick={() => setQrisLarge(true)}>
-                    <i className="fa-solid fa-mug-hot" aria-hidden="true" /> Trakteer
-                  </button>
-                </div>
-              </div>
-            )}
 
             {/* ── Community Wrong Stats ── */}
             {finalStat && (() => {
@@ -2530,12 +2535,19 @@ export default function QuizEngine({
         document.body
       )}
 
-      {/* QRIS fullscreen */}
-      {qrisLarge && createPortal(
-        <div className="qz-qris-full" onClick={() => setQrisLarge(false)} role="dialog" aria-label="QRIS diperbesar" aria-modal="true">
-          <img src={QRIS_IMAGE} alt="QRIS" />
-        </div>,
-        document.body
+      {/* Print & Offline Studio Modal (Screen 3) */}
+      {printModal && (
+        <PrintStudioModal
+          key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
+          open={true}
+          onClose={() => setPrintModal(null)}
+          mode="quiz"
+          showChoiceFirst={printModal.showChoiceFirst}
+          onStartOnline={printModal.showChoiceFirst ? () => handleSelectType(printModal.typeKey) : undefined}
+          title={printModal.title}
+          subtitle={printModal.subtitle}
+          questions={printModal.questions}
+        />
       )}
 
       {/* Bridge latsol ke Pico AI 2D global */}

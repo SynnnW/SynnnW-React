@@ -4,7 +4,7 @@
 import { Link } from 'react-router-dom';
 import { PATHS } from '../../data/quiziz/routes';
 
-export function ReaderTools({ crumbs, prefs, canSmaller, canBigger, onSmaller, onBigger, onFocus }) {
+export function ReaderTools({ crumbs, prefs, canSmaller, canBigger, onSmaller, onBigger, onFocus, onPrint }) {
   return (
     <div className="bim-tools">
       <nav className="bim-crumbs" aria-label="Lokasi">
@@ -20,6 +20,11 @@ export function ReaderTools({ crumbs, prefs, canSmaller, canBigger, onSmaller, o
         <button type="button" className="bim-tool" onClick={onSmaller} disabled={!canSmaller} aria-label="Perkecil teks">A−</button>
         <button type="button" className="bim-tool" onClick={onBigger} disabled={!canBigger} aria-label="Perbesar teks">A+</button>
         <button type="button" className="bim-tool bim-tool-wide" onClick={onFocus} aria-pressed={prefs.focus}>Fokus</button>
+        {onPrint && (
+          <button type="button" className="bim-tool bim-tool-wide" onClick={onPrint} title="Cetak atau simpan PDF materi ini">
+            <i className="fa-solid fa-print" aria-hidden="true" /> Print
+          </button>
+        )}
       </div>
     </div>
   );
