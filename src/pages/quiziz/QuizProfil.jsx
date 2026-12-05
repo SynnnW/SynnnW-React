@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
 import { ADMIN_EMAIL } from '../../components/quiz/useQuizAuth';
 import { useQuizSession } from '../../components/quiz/quizOnboarding';
 import { signOut } from '@/lib/authCompat';
@@ -116,6 +117,8 @@ function QuizProfilForm({ user, isAdmin }) {
             </div>
           </div>
         </section>
+
+        <DailyStreakCard user={user} />
 
         {/* ── Grid 2 Kolom: Kartu Identitas (Foto Terkunci) + Form Edit ── */}
         <div className="qzp-grid">

@@ -32,6 +32,7 @@ import Ico from '../Ico';
 import ThemeToggle from '../ThemeToggle';
 import QuizizRoom from './QuizizRoom';
 import PrintStudioModal from './PrintStudioModal';
+import { recordDailyActivity } from '../../lib/dailyStreak';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -1263,8 +1264,9 @@ export default function QuizEngine({
     saveCommunityStats(answers, wrongQIds);
     setTimeout(fetchCommunityStats, 2000); // baca setelah tulis selesai
     saveToLeaderboard(stat);
+    recordDailyActivity(quizUser, 'latsol');
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [answers, mode, startTime, TOTAL, activeQuestions, clearProgress, selectedSubject, selectedType, refleksiDone]);
+  }, [answers, mode, startTime, TOTAL, activeQuestions, clearProgress, selectedSubject, selectedType, refleksiDone, quizUser]);
 
   const finishQuizRef = useRef(finishQuiz);
   useEffect(() => { finishQuizRef.current = finishQuiz; }, [finishQuiz]);

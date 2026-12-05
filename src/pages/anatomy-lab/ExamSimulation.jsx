@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { recordDailyActivity } from '../../lib/dailyStreak';
 import { buildExam, recordExamResult } from '../../data/anatomy-lab/helpers';
 import '../../styles/anatomyLab.css';
 
@@ -15,6 +17,7 @@ function fmt(s) {
 }
 
 export default function ExamSimulation() {
+  const user = useQuizAuth();
   const [exam, setExam] = useState(null);
   const [answers, setAnswers] = useState({});
   const [flagged, setFlagged] = useState({});
@@ -62,6 +65,7 @@ export default function ExamSimulation() {
     if (exam && finished && !recordedRef.current) {
       recordedRef.current = true;
       recordExamResult({ score, correct, total, systems: exam.systems });
+      recordDailyActivity(user, 'anatomy');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished, exam]);

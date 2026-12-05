@@ -15,6 +15,7 @@ import { SEARCH_EVENT, shortcutLabel } from './paletteBus';
 import { NAV_ITEMS, PATHS, activeNav } from '../../data/quiziz/routes';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
+import { StreakNavPill } from './DailyStreakWidget';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -65,6 +66,7 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <kbd className="qz-top-kbd" aria-hidden="true">{shortcutLabel()}</kbd>
           </button>
         )}
+        {variant === 'full' && <StreakNavPill user={user} />}
         {isSignedIn ? (
           <>
             <Link

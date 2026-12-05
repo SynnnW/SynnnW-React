@@ -10,6 +10,7 @@ import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
 import QuizShell from '../../components/quiz/QuizShell';
 import LeoHomeChat from '../../components/quiz/LeoHomeChat';
+import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
 import { ContinueCard, CourseRow, FilterChips, SearchButton, UasRow } from '../../components/quiz/Catalog';
 import { FILTERS, SUBJECTS, resolveLastRead } from '../../data/quiziz/registry';
 import { FILTER_VIEW, PATHS, filterFromView } from '../../data/quiziz/routes';
@@ -49,6 +50,8 @@ export default function Quiziz() {
             </Link>
           </div>
         </section>
+
+        <DailyStreakCard user={user} />
 
         <LeoHomeChat />
         {last && <ContinueCard item={last} />}

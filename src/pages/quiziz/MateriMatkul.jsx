@@ -16,10 +16,13 @@ import { ChapterFooter, ReaderMeta, ReaderTools, Toc } from '../../components/qu
 import LeoAIChat from '../../components/quiz/LeoAIChat';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import { hasSubjectLatsol } from '../../components/quiz/printHelpers';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { recordDailyActivity } from '../../lib/dailyStreak';
 import '../../styles/reader.css';
 
 export default function MateriMatkul({ slug, mode = 'materi' }) {
   useMateriStyles();
+  const user = useQuizAuth();
   const navigate = useNavigate();
   const { babId } = useParams();
   const [params] = useSearchParams();
@@ -58,7 +61,8 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
       try { localStorage.setItem(storeKey, JSON.stringify(next)); } catch { /* abaikan */ }
       return next;
     });
-  }, [storeKey]);
+    if (value) recordDailyActivity(user, 'materi');
+  }, [storeKey, user]);
 
   // Pencarian teks biasa: muat semua bab matkul ini sekali, lalu cari di teks polosnya
   useEffect(() => {
