@@ -5,7 +5,13 @@ import { supabase } from '@/supabaseClient';
 
 async function authHeader() {
   const { data } = await supabase.auth.getSession();
-  const token = data?.session?.access_token;
+  let session = data?.session;
+  // Refresh otomatis bila token hampir/sudah kedaluwarsa agar tidak kena 401 palsu
+  if (session?.expires_at && session.expires_at * 1000 - Date.now() < 60000) {
+    const refreshed = await supabase.auth.refreshSession().catch(() => null);
+    if (refreshed?.data?.session) session = refreshed.data.session;
+  }
+  const token = session?.access_token;
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
@@ -15,11 +21,23 @@ async function post(body) {
     headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
     body: JSON.stringify(body),
   });
-  const json = await res.json().catch(() => ({}));
+  const contentType = res.headers.get('content-type') || '';
+  const json = contentType.includes('application/json')
+    ? await res.json().catch(() => ({}))
+    : {};
   if (!res.ok) {
-    const err = new Error(json.error || `HTTP ${res.status}`);
+    const fallbackMsg = !contentType.includes('application/json') && res.status === 404
+      ? 'Endpoint /api/leo-chat tidak ditemukan di server.'
+      : `HTTP ${res.status}`;
+    const err = new Error(json.error || fallbackMsg);
     err.status = res.status;
     err.retryAfter = json.retryAfter;
+    err.code = json.code;
+    throw err;
+  }
+  if (!contentType.includes('application/json')) {
+    const err = new Error('Endpoint /api/leo-chat mengembalikan HTML bukan JSON. Pastikan vercel.json mengecualikan /api/.');
+    err.status = 502;
     throw err;
   }
   return json;

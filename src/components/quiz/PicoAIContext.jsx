@@ -343,13 +343,13 @@ export function PicoAIProvider({ user, children }) {
         return { ok: true, threadId: targetId };
       } catch (e) {
         const needLogin = e.status === 401;
+        const serverMsg = typeof e?.message === 'string' && !/^HTTP \d+$/.test(e.message) ? e.message : '';
         const errText = needLogin
-          ? 'Heh! Kamu belum login pake akun utama. Login dulu sana biar aku bisa jawab & nyimpen riwayat chatmu!'
-          : e.status === 429
-            ? `Sabar woi! Aku lagi ramai atau kamu terlalu ngebut. Tunggu ${e.retryAfter || 10} detik.`
-            : e.status === 503
-              ? 'Server Pico AI belum aktif di environment ini.'
-              : 'Duh, otak AI-ku lagi nge-lag bentar. Coba kirim ulang lagi ya.';
+          ? 'Heh! Kamu belum login pake akun utama (atau sesi habis). Login dulu sana biar aku bisa jawab & nyimpen riwayat chatmu!'
+          : serverMsg ||
+            (e.status === 429
+              ? `Sabar woi! Aku lagi ramai atau kamu terlalu ngebut. Tunggu ${e.retryAfter || 10} detik.`
+              : 'Duh, otak AI-ku lagi gagal nyambung. Coba kirim ulang lagi ya.');
         setTransientError({ threadId: targetId, text: errText, needLogin });
         setMood('angry');
         return { ok: false, error: errText, needLogin };

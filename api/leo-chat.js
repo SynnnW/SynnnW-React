@@ -1,36 +1,38 @@
 // api/leo-chat.js — proxy Pico AI (Gemini) untuk seluruh area Quiziz, Materi, Latsol, dan UAS.
 // API key HANYA ada di env server (process.env.GEMINI_API_KEY), tidak pernah dikirim ke browser.
 //
-// Env yang dibutuhkan:
-//   GEMINI_API_KEY               wajib
-//   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY   memverifikasi sesi login pengguna
+// Env yang dibutuhkan (Vercel → Settings → Environment Variables → lalu Redeploy):
+//   GEMINI_API_KEY               wajib (juga mendukung fallback GOOGLE_API_KEY)
+//   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (atau VITE_SUPABASE_PUBLISHABLE_KEY)
 //   SUPABASE_SERVICE_ROLE_KEY    opsional — cache penjelasan soal di quiz_ai_explanations
+//   GEMINI_MODEL                 opsional — override model utama
 //   LEO_GLOBAL_RPM               opsional — batas permintaan/menit per instance (default 18)
-//
-// Dua mode (POST JSON):
-//   { mode:'chat', message, history:[{role,text}], pageContext, materiText, latsolText, needTitle?:boolean }
-//   { mode:'explain', questionId, question, options:[], correctIndex, pageContext }
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
-
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON =
-  process.env.SUPABASE_ANON_KEY ||
-  process.env.VITE_SUPABASE_ANON_KEY ||
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-const MIN_INTERVAL_MS = 2500; // jarak minimum antar permintaan per pengguna (cooldown di client 3 dtk)
+const MIN_INTERVAL_MS = 2500; // jarak minimum antar permintaan per pengguna
 const DAILY_CAP = 120;        // batas permintaan per pengguna per 24 jam
-const GLOBAL_RPM = Number(process.env.LEO_GLOBAL_RPM) || 18;
 
 const perUser = new Map();
 let globalWin = { start: 0, n: 0 };
 
 let cachedAi = null;
 let cachedKey = '';
+
+function getEnv() {
+  const clean = (v) => (typeof v === 'string' ? v.trim() : '');
+  return {
+    apiKey: clean(process.env.GEMINI_API_KEY) || clean(process.env.GOOGLE_API_KEY),
+    modelOverride: clean(process.env.GEMINI_MODEL),
+    supabaseUrl: clean(process.env.SUPABASE_URL) || clean(process.env.VITE_SUPABASE_URL),
+    supabaseAnon:
+      clean(process.env.SUPABASE_ANON_KEY) ||
+      clean(process.env.VITE_SUPABASE_ANON_KEY) ||
+      clean(process.env.VITE_SUPABASE_PUBLISHABLE_KEY),
+    serviceKey: clean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+    globalRpm: Number(process.env.LEO_GLOBAL_RPM) || 18,
+  };
+}
 
 function getAI(apiKey) {
   if (cachedAi && cachedKey === apiKey) return cachedAi;
@@ -46,10 +48,10 @@ function getAI(apiKey) {
   return cachedAi;
 }
 
-function checkLimit(uid) {
+function checkLimit(uid, globalRpm) {
   const now = Date.now();
   if (now - globalWin.start > 60000) globalWin = { start: now, n: 0 };
-  if (globalWin.n >= GLOBAL_RPM) {
+  if (globalWin.n >= globalRpm) {
     return {
       ok: false,
       retryAfter: Math.ceil((60000 - (now - globalWin.start)) / 1000),
@@ -83,11 +85,11 @@ function checkLimit(uid) {
   return { ok: true };
 }
 
-async function verifyUser(token) {
-  if (!SUPABASE_URL || !SUPABASE_ANON) return null;
+async function verifyUser(token, env) {
+  if (!env.supabaseUrl || !env.supabaseAnon) return { misconfigured: true };
   try {
-    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${token}` },
+    const r = await fetch(`${env.supabaseUrl}/auth/v1/user`, {
+      headers: { apikey: env.supabaseAnon, Authorization: `Bearer ${token}` },
     });
     if (!r.ok) return null;
     const u = await r.json();
@@ -145,7 +147,7 @@ function buildSystem(ctx, materi, latsol, needTitle) {
       'ATURAN BANTUAN LATSOL AKTIF (blok <latsol> di bawah adalah soal yang sedang dilihat pengguna):',
       '- Jika status soal BELUM diperiksa: JANGAN langsung sebut huruf kunci jawaban (A/B/C/D/E). Kasih 1–2 clue konsep singkat dulu biar pengguna mikir!',
       '- KECUALI jika pengguna terang-terangan meminta jawabannya (misal "bocorin", "kasih jawabannya", "apa kuncinya", "jawabannya apa", "langsung jawaban"), barulah sebutkan jawaban benar + alasan singkat dalam 2–3 kalimat.',
-      '- Jika status soal SUDAH diperiksa: jelaskan singkat kenapa kunci benar tepat dan kenapa opsi pengecoh salah.'
+      '- Jika status soal SUDAH diperiksa: jelaskan singkat kenapa kunci benar tepat dan kenapa opsi lain keliru.'
     );
   }
 
@@ -174,36 +176,115 @@ function buildSystem(ctx, materi, latsol, needTitle) {
   return lines.join('\n');
 }
 
-async function callGemini(apiKey, system, contents) {
-  const ai = getAI(apiKey);
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents,
-    config: {
-      systemInstruction: system,
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-    },
-  });
-  const text = (response?.text || '').trim();
-  if (!text) {
-    const e = new Error('kosong');
-    e.status = 502;
-    throw e;
-  }
-  return text;
+function extractStatus(err) {
+  const direct = Number(err?.status || err?.code);
+  if (direct >= 400 && direct <= 599) return direct;
+  const msg = String(err?.message || '');
+  const m = msg.match(/"code"\s*:\s*(\d{3})/) || msg.match(/\b(400|401|403|404|429|500|502|503|504)\b/);
+  return m ? Number(m[1]) : 502;
 }
 
-const svcHeaders = () =>
-  SERVICE_KEY && SERVICE_KEY.startsWith('eyJ')
-    ? { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` }
-    : { apikey: SERVICE_KEY };
+function buildConfigForModel(model, system) {
+  const config = { systemInstruction: system };
+  if (model.startsWith('gemini-4-')) {
+    config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+  } else if (model.startsWith('gemini-3.1-flash-lite')) {
+    config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
+  }
+  return config;
+}
 
-async function cacheGet(id) {
-  if (!SERVICE_KEY || !SUPABASE_URL) return null;
+/**
+ * Panggil Gemini dengan failover otomatis bila model utama sedang 503 high demand / 404 / 429.
+ * Urutan: GEMINI_MODEL (jika diset) -> gemini-4-hydrogen -> gemini-3.1-flash-lite -> gemini-2.5-flash.
+ */
+async function callGemini(env, system, contents) {
+  const ai = getAI(env.apiKey);
+  const candidates = [
+    env.modelOverride,
+    'gemini-4-hydrogen',
+    'gemini-3.1-flash-lite',
+    'gemini-2.5-flash',
+  ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+
+  let lastErr = null;
+  for (const model of candidates) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents,
+        config: buildConfigForModel(model, system),
+      });
+      const text = (response?.text || '').trim();
+      if (text) return { text, model };
+      const emptyErr = new Error('Respons AI kosong');
+      emptyErr.status = 502;
+      lastErr = emptyErr;
+    } catch (err) {
+      lastErr = err;
+      const status = extractStatus(err);
+      const msg = String(err?.message || '');
+      // Jangan coba model lain kalau API key memang tidak valid / ditolak
+      if ((status === 400 || status === 403) && /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
+        break;
+      }
+      // Untuk 404 (model belum tersedia di key tsb), 429 (kuota model), 503/500/502 (high demand), lanjut fallback!
+      if ([404, 429, 500, 502, 503, 504].includes(status)) {
+        continue;
+      }
+      break;
+    }
+  }
+
+  throw lastErr || new Error('Pico AI gagal menjawab.');
+}
+
+function sendGeminiError(res, err) {
+  const status = extractStatus(err);
+  const rawMsg = String(err?.message || '');
+
+  if ((status === 400 || status === 403) && /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMsg)) {
+    return res.status(502).json({
+      error: 'API Key Gemini ditolak/tidak valid. Cek lagi GEMINI_API_KEY di Vercel (tanpa spasi) lalu klik Redeploy.',
+      code: status,
+    });
+  }
+  if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(rawMsg)) {
+    return res.status(429).json({
+      error: 'Kuota API Gemini lagi penuh/kena limit. Tunggu sebentar lalu coba kirim lagi.',
+      retryAfter: 20,
+      code: 429,
+    });
+  }
+  if (status === 503 || /UNAVAILABLE|high demand|overloaded/i.test(rawMsg)) {
+    return res.status(503).json({
+      error: 'Server Gemini lagi ramai banget. Tunggu beberapa detik lalu coba kirim ulang ya!',
+      code: 503,
+    });
+  }
+  if (status === 404 || /NOT_FOUND/i.test(rawMsg)) {
+    return res.status(502).json({
+      error: 'Model Gemini tidak ditemukan untuk API key ini. Kosongkan GEMINI_MODEL di env Vercel lalu Redeploy.',
+      code: 404,
+    });
+  }
+  return res.status(502).json({
+    error: 'Pico AI lagi gagal terhubung ke Gemini. Coba kirim ulang sebentar lagi.',
+    code: status,
+  });
+}
+
+const svcHeaders = (serviceKey) =>
+  serviceKey && serviceKey.startsWith('eyJ')
+    ? { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` }
+    : { apikey: serviceKey };
+
+async function cacheGet(id, env) {
+  if (!env.serviceKey || !env.supabaseUrl) return null;
   try {
     const r = await fetch(
-      `${SUPABASE_URL}/rest/v1/quiz_ai_explanations?question_id=eq.${encodeURIComponent(id)}&select=explanation&limit=1`,
-      { headers: svcHeaders() }
+      `${env.supabaseUrl}/rest/v1/quiz_ai_explanations?question_id=eq.${encodeURIComponent(id)}&select=explanation&limit=1`,
+      { headers: svcHeaders(env.serviceKey) }
     );
     if (!r.ok) return null;
     const rows = await r.json();
@@ -213,17 +294,17 @@ async function cacheGet(id) {
   }
 }
 
-async function cachePut(id, explanation) {
-  if (!SERVICE_KEY || !SUPABASE_URL) return;
+async function cachePut(id, explanation, model, env) {
+  if (!env.serviceKey || !env.supabaseUrl) return;
   try {
-    await fetch(`${SUPABASE_URL}/rest/v1/quiz_ai_explanations?on_conflict=question_id`, {
+    await fetch(`${env.supabaseUrl}/rest/v1/quiz_ai_explanations?on_conflict=question_id`, {
       method: 'POST',
       headers: {
-        ...svcHeaders(),
+        ...svcHeaders(env.serviceKey),
         'Content-Type': 'application/json',
         Prefer: 'resolution=ignore-duplicates,return=minimal',
       },
-      body: JSON.stringify({ question_id: id, explanation, model: MODEL }),
+      body: JSON.stringify({ question_id: id, explanation, model }),
     });
   } catch {
     /* cache gagal bukan masalah besar */
@@ -233,12 +314,21 @@ async function cachePut(id, explanation) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'Pico AI belum dikonfigurasi di server.' });
+  const env = getEnv();
+  if (!env.apiKey) {
+    return res.status(503).json({
+      error: 'GEMINI_API_KEY belum terbaca di server. Kalau baru ditambah di Vercel, jangan lupa klik Redeploy dulu!',
+    });
+  }
 
-  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  const user = token ? await verifyUser(token) : null;
-  if (!user) return res.status(401).json({ error: 'Perlu login.' });
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+  const user = token ? await verifyUser(token, env) : null;
+  if (user?.misconfigured) {
+    return res.status(503).json({
+      error: 'Konfigurasi VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum terbaca di server Vercel.',
+    });
+  }
+  if (!user) return res.status(401).json({ error: 'Sesi login belum aktif atau habis. Login ulang dulu ya!' });
 
   let body = req.body;
   if (typeof body === 'string') {
@@ -268,10 +358,10 @@ export default async function handler(req, res) {
     if (!/^[\w.:-]{1,80}$/.test(qid) || !question || options.length < 2 || ci < 0 || ci >= options.length) {
       return res.status(400).json({ error: 'Data soal tidak valid.' });
     }
-    const cached = await cacheGet(qid);
+    const cached = await cacheGet(qid, env);
     if (cached) return res.status(200).json({ explanation: cached, cached: true });
 
-    const rl = checkLimit(user.id);
+    const rl = checkLimit(user.id, env.globalRpm);
     if (!rl.ok) {
       res.setHeader('Retry-After', String(rl.retryAfter));
       return res.status(429).json({ error: rl.msg, retryAfter: rl.retryAfter });
@@ -280,15 +370,13 @@ export default async function handler(req, res) {
     const letters = options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join('\n');
     const prompt = `Jelaskan soal latihan berikut untuk mahasiswa keperawatan.\n\nSoal: ${question}\n\nOpsi:\n${letters}\n\nKunci jawaban yang BENAR: ${String.fromCharCode(65 + ci)}.\n\nTulis 2 sampai 4 kalimat singkat: kenapa kunci itu benar, dan singkat kenapa opsi lain kurang tepat. Jangan mengubah kunci jawaban.`;
     try {
-      const explanation = await callGemini(apiKey, buildSystem(ctx, '', '', false), [
+      const { text: explanation, model } = await callGemini(env, buildSystem(ctx, '', '', false), [
         { role: 'user', parts: [{ text: prompt }] },
       ]);
-      await cachePut(qid, explanation);
+      await cachePut(qid, explanation, model, env);
       return res.status(200).json({ explanation, cached: false });
     } catch (e) {
-      const code = e?.status || e?.code;
-      if (code === 429) return res.status(429).json({ error: 'Pico AI lagi sibuk.', retryAfter: 20 });
-      return res.status(502).json({ error: 'Pico AI gagal menjawab.' });
+      return sendGeminiError(res, e);
     }
   }
 
@@ -301,7 +389,7 @@ export default async function handler(req, res) {
     .filter((h) => h.text);
   while (history.length && history[0].role !== 'user') history.shift();
 
-  const rl = checkLimit(user.id);
+  const rl = checkLimit(user.id, env.globalRpm);
   if (!rl.ok) {
     res.setHeader('Retry-After', String(rl.retryAfter));
     return res.status(429).json({ error: rl.msg, retryAfter: rl.retryAfter });
@@ -317,12 +405,10 @@ export default async function handler(req, res) {
   ];
 
   try {
-    const raw = await callGemini(apiKey, buildSystem(ctx, materiText, latsolText, needTitle), contents);
+    const { text: raw } = await callGemini(env, buildSystem(ctx, materiText, latsolText, needTitle), contents);
     const { reply, title } = extractTitleAndReply(raw, message, ctx, needTitle);
     return res.status(200).json(title ? { reply, title } : { reply });
   } catch (e) {
-    const code = e?.status || e?.code;
-    if (code === 429) return res.status(429).json({ error: 'Pico AI lagi sibuk.', retryAfter: 20 });
-    return res.status(502).json({ error: 'Pico AI gagal menjawab.' });
+    return sendGeminiError(res, e);
   }
 }
