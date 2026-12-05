@@ -25,9 +25,13 @@ async function post(body) {
   return json;
 }
 
-/** Chat bebas. history = [{role:'user'|'model', text}] (maks 10 terakhir dikirim). */
-export const sendChat = ({ message, history, pageContext, materiText }) =>
-  post({ mode: 'chat', message, history, pageContext, materiText });
+/**
+ * Chat bebas Pico AI.
+ * history = [{role:'user'|'model', text}] (maks 10 terakhir dikirim).
+ * needTitle = true pada pesan pertama thread baru agar server sekalian membuatkan judul singkat.
+ */
+export const sendChat = ({ message, history, pageContext, materiText, latsolText, needTitle = false }) =>
+  post({ mode: 'chat', message, history, pageContext, materiText, latsolText, needTitle });
 
 /** Penjelasan soal; server meng-cache per questionId di tabel quiz_ai_explanations. */
 export const explainQuestion = ({ questionId, question, options, correctIndex, pageContext }) =>

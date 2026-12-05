@@ -143,18 +143,21 @@ export default function QuizizUAS() {
               <h1 className="uas-hero-title">Persiapan UAS Keperawatan</h1>
               <p className="uas-hero-lead">
                 Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                <strong>Sesi 2 (Kelas C &amp; D)</strong>. FTK UAS sudah sesuai kisi-kisi <strong>TM 6–14 (BAB 6–14)</strong> plus latsol per TM/BAB dengan pengulangan 2× untuk soal salah.
+                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>Komdas (790 soal)</strong> dan <strong>FTK (620 soal)</strong> sudah sesuai kisi-kisi UAS plus latsol per TM dengan pengulangan 2× untuk soal salah.
               </p>
             </div>
             <div className="uas-hero-actions">
-              <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
-                <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Mulai UAS FTK (Kisi-Kisi)
+              <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-comments" aria-hidden="true" /> UAS Komdas (790 Soal)
+              </Link>
+              <Link to={PATHS.uasFtk} className="qz-row-link">
+                <i className="fa-solid fa-stethoscope" aria-hidden="true" /> UAS FTK (Kisi-Kisi)
               </Link>
               <Link to={PATHS.uasUts} className="qz-row-link">
-                <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip Bank Soal UTS (550 Soal)
+                <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS (750 Soal)
               </Link>
               <Link to={PATHS.beranda} className="qz-row-link">
-                <i className="fa-solid fa-house" aria-hidden="true" /> Beranda Quiziz
+                <i className="fa-solid fa-house" aria-hidden="true" /> Beranda
               </Link>
             </div>
           </div>
@@ -283,12 +286,12 @@ export default function QuizizUAS() {
             {subjectsWithSchedule.map((s) => {
               const urgent = s.countdown.state === 'upcoming' && s.countdown.days <= 3;
               const done = s.countdown.state === 'done' || s.countdown.state === 'unset';
-              const isFtk = s.slug === 'ftk';
+              const isFeatured = s.slug === 'ftk' || s.slug === 'komdas';
 
               return (
                 <article
                   key={s.slug}
-                  className={`uas-subj-card${isFtk ? ' uas-subj-card--featured' : ''}`}
+                  className={`uas-subj-card${isFeatured ? ' uas-subj-card--featured' : ''}`}
                 >
                   <div className="uas-subj-top">
                     <div className="uas-subj-id">
@@ -368,8 +371,8 @@ export default function QuizizUAS() {
           <button type="button" className="bn-card qz-link-card" onClick={() => navigate(PATHS.uasUts)}>
             <span style={{ fontSize: '1.5rem' }}><i className="fa-solid fa-box-archive" aria-hidden="true" /></span>
             <span>
-              <b style={{ fontWeight: 600 }}>Arsip Bank Soal UTS <span className="qz-chip osce-entry-badge">550 Soal</span></b>
-              <small>IBD (200+50) · Kesehatan Global (100+50) · FTK BAB 1–6 (100+50)</small>
+              <b style={{ fontWeight: 600 }}>Arsip Bank Soal UTS <span className="qz-chip osce-entry-badge">750 Soal</span></b>
+              <small>Komdas (150+50) · IBD (200+50) · KesGlob (100+50) · FTK BAB 1–6 (100+50)</small>
             </span>
             <span className="qz-go">→</span>
           </button>

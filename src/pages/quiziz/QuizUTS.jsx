@@ -11,6 +11,8 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import Ico from '../../components/Ico';
 import { questions as ibd200Raw } from '../../data/quiziz/uts/ibd200';
 import { questions50 as ibd50Raw } from '../../data/quiziz/uts/ibd50';
+import { questionsUTS150 as komdasUts150Raw } from '../../data/quiziz/komdas/uts150';
+import { questionsUTS50 as komdasUts50Raw } from '../../data/quiziz/komdas/uts50';
 import { questions as all100Raw } from '../../data/100soal';
 import { questions as all50Raw } from '../../data/50soal';
 import { PATHS } from '../../data/quiziz/routes';
@@ -24,12 +26,44 @@ const normalizeQ = (q, idx) => ({
 
 const IBD_200 = ibd200Raw.map(normalizeQ);
 const IBD_50 = ibd50Raw.map(normalizeQ);
+const KOMDAS_UTS_150 = komdasUts150Raw.map(normalizeQ);
+const KOMDAS_UTS_50 = komdasUts50Raw.map(normalizeQ);
 const KESGLOB_100 = all100Raw.filter((q) => q.id >= 1 && q.id <= 100).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i));
 const KESGLOB_50 = all50Raw.filter((q) => q.id >= 1 && q.id <= 50).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i));
 const FTK_UTS_100 = all100Raw.filter((q) => q.id >= 101 && q.id <= 200).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i));
 const FTK_UTS_50 = all50Raw.filter((q) => q.id >= 51 && q.id <= 100).map((q, i) => normalizeQ({ ...q, id: i + 1 }, i));
 
 const UTS_BANKS = {
+  komdas: {
+    slug: 'komdas',
+    icon: '💬',
+    name: 'Komunikasi Dasar Keperawatan (TM 1–7)',
+    short: 'Komdas · UTS',
+    materiTo: '/quiziz/komdas/materi',
+    summary: '200 soal UTS Komdas TM 1–7 (150 Belajar HOTS + 50 Tryout/Latihan, 0% duplikat). Untuk UAS TM 9–14, buka UAS Komdas.',
+    packs: [
+      {
+        key: 'uts150',
+        icon: '📖',
+        badge: 'BELAJAR · 150 SOAL',
+        title: 'Bahan Belajar UTS Komdas TM 1–7 (150 Soal)',
+        desc: '150 soal studi kasus HOTS mencakup TM 1–7 (Konsep Dasar, Verbal/Nonverbal, Terapeutik, Hambatan, Sosial Budaya, Agronursing, Multidisiplin).',
+        soalCount: KOMDAS_UTS_150.length,
+        questions: KOMDAS_UTS_150,
+        typeClass: 'qz-type-learn',
+      },
+      {
+        key: 'uts50',
+        icon: '⏱️',
+        badge: 'TRYOUT · 50 SOAL',
+        title: 'Latihan / Tryout UTS Komdas TM 1–7 (50 Soal)',
+        desc: '50 soal simulasi UTS Komdas TM 1–7 (100% berbeda dari paket 150) untuk uji kesiapan.',
+        soalCount: KOMDAS_UTS_50.length,
+        questions: KOMDAS_UTS_50,
+        typeClass: 'qz-type-practice',
+      },
+    ],
+  },
   ibd: {
     slug: 'ibd',
     icon: '🧬',
@@ -202,16 +236,19 @@ export default function QuizUTS() {
             <span className="uas-hero-kicker">
               <i className="fa-solid fa-box-archive" aria-hidden="true" /> Quiziz · Arsip Bank Soal UTS
             </span>
-            <h1 className="uas-hero-title">Bank Soal UTS Lengkap (550 Soal)</h1>
+            <h1 className="uas-hero-title">Bank Soal UTS Lengkap (750 Soal)</h1>
             <p className="uas-hero-lead">
-              Seluruh bank soal UTS untuk <strong>IBD (250 soal)</strong>, <strong>Kesehatan Global (150 soal)</strong>, dan
-              <strong> FTK BAB 1–6 (150 soal)</strong> siap dikerjakan kapan saja lengkap dengan pengulangan 2× untuk soal salah.
+              Seluruh bank soal UTS untuk <strong>Komdas TM 1–7 (200 soal)</strong>, <strong>IBD (250 soal)</strong>,{' '}
+              <strong>Kesehatan Global (150 soal)</strong>, dan <strong>FTK BAB 1–6 (150 soal)</strong> siap dikerjakan kapan saja lengkap dengan pengulangan 2× untuk soal salah.
             </p>
           </div>
           <div className="uas-hero-actions">
             <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
-            <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
-              <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Buka UAS FTK (Kisi-Kisi TM 6–14)
+            <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
+              <i className="fa-solid fa-comments" aria-hidden="true" /> Buka UAS Komdas
+            </Link>
+            <Link to={PATHS.uasFtk} className="qz-row-link">
+              <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Buka UAS FTK
             </Link>
           </div>
         </div>
@@ -245,6 +282,11 @@ export default function QuizUTS() {
               {bank.slug === 'ftk' && (
                 <Link to={PATHS.uasFtk} className="qz-row-link">
                   Ke Paket UAS FTK →
+                </Link>
+              )}
+              {bank.slug === 'komdas' && (
+                <Link to={PATHS.uasKomdas} className="qz-row-link">
+                  Ke Paket UAS Komdas →
                 </Link>
               )}
             </div>

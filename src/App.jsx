@@ -15,6 +15,8 @@ import { auth, db, supabase } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 import { doc, getDoc } from '@/lib/firestoreCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { PicoAIProvider } from './components/quiz/PicoAIContext';
+import PicoAIDock from './components/quiz/PicoAIDock';
 
 /* ── Lazy load — halaman yang sudah ada & dipertahankan ── */
 const Home          = lazy(() => import('./pages/Home'));
@@ -82,6 +84,7 @@ const MenfessApp  = lazy(() => import('./pages/menfess/MenfessApp'));
 const Quiziz              = lazy(() => import('./pages/quiziz/Quiziz'));
 const QuizizUAS            = lazy(() => import('./pages/quiziz/QuizizUAS'));
 const QuizUasFTK           = lazy(() => import('./pages/quiziz/QuizUasFTK'));
+const QuizUasKomdas        = lazy(() => import('./pages/quiziz/QuizUasKomdas'));
 const QuizUTS              = lazy(() => import('./pages/quiziz/QuizUTS'));
 const QuizBahasaInggris    = lazy(() => import('./pages/quiziz/QuizBahasaInggris'));
 const MateriBahasaInggris  = lazy(() => import('./pages/quiziz/MateriBahasaInggris'));
@@ -220,7 +223,7 @@ function Layout({ user, loadingAuth }) {
   const isQuizPage = isMenfess || isQuizPath(pathname) || pathname === '/makrab' || isAnatomyLab;
 
   return (
-    <>
+    <PicoAIProvider user={user}>
       <a className="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Lewati ke konten'}</a>
       <ScrollToTop />
 
@@ -361,6 +364,7 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/profil"               element={<QuizProfil />} />
                   <Route path="/quizizuas"                    element={<QuizizUAS />} />
                   <Route path="/quizizuas/ftk"                element={<QuizUasFTK />} />
+                  <Route path="/quizizuas/komdas"             element={<QuizUasKomdas />} />
                   <Route path="/quizizuas/uts"                element={<QuizUTS />} />
                   <Route path="/quizizuas/osce"               element={<OsceHub />} />
                   <Route path="/quizizuas/osce/solo/:caseId"  element={<OsceSolo />} />
@@ -412,7 +416,8 @@ function Layout({ user, loadingAuth }) {
       </main>
 
       {!isFullscreen && <Footer t={t} lang={lang} />}
-    </>
+      <PicoAIDock />
+    </PicoAIProvider>
   );
 }
 

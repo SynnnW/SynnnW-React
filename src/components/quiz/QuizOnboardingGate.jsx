@@ -31,6 +31,7 @@ const FREE_EXACT_PATHS = new Set([
   '/quiziz/komdas',
   '/quizizuas',
   '/quizizuas/ftk',
+  '/quizizuas/komdas',
   '/quizizuas/uts',
   '/quizizuas/osce',
   '/quiziz/komdas/materi/konsep-dasar',

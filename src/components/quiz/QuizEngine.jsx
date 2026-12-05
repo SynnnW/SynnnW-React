@@ -27,9 +27,8 @@ import { questions as allQ100 } from '../../data/100soal';
 import { questions as allQ50 } from '../../data/50soal';
 import SubjectComments from '../SubjectComments';
 import SaranWebsite from '../SaranWebsite';
-import CloudeeBubble from '../CloudeeBubble';
+import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
-import Mascot from '../mascot/Mascot';
 import ThemeToggle from '../ThemeToggle';
 import QuizizRoom from './QuizizRoom';
 
@@ -250,24 +249,26 @@ const CSS = `
 .qz-root *,.qz-root *::before,.qz-root *::after { box-sizing: border-box; }
 
 
-.qz-wrap { max-width:520px; margin:0 auto; padding:0 16px 80px; position:relative; z-index:1; }
+.qz-wrap { max-width:560px; margin:0 auto; padding:0 14px 112px; position:relative; z-index:1; }
+@media (min-width: 768px) { .qz-wrap { max-width:640px; padding:0 20px 104px; } }
 
 /* ── Header ── */
 .qz-header {
   display:flex; align-items:center; gap:10px;
-  padding:16px 0 12px; border-bottom:1px solid var(--qz-border);
-  margin-bottom:20px; position:sticky; top:0;
+  padding:12px 0 10px; border-bottom:1px solid var(--qz-border);
+  margin-bottom:18px; position:sticky; top:0;
   background:var(--qz-bg); z-index:20;
 }
 .qz-header-title {
-  flex:1; font-family:var(--qz-font-display);
-  font-size:0.97rem; font-weight:700; color:var(--qz-text);
+  flex:1; min-width:0; font-family:var(--qz-font-display);
+  font-size:0.94rem; font-weight:700; color:var(--qz-text);
   display:flex; flex-direction:column; gap:1px;
+  overflow:hidden;
 }
-.qz-header-sub { font-size:0.7rem; color:var(--qz-muted); font-weight:400; }
+.qz-header-sub { font-size:0.7rem; color:var(--qz-muted); font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .qz-back-btn {
   background:none; border:1px solid var(--qz-border); color:var(--qz-muted);
-  border-radius:2px; padding:8px 14px; font-size:0.82rem;
+  border-radius:2px; padding:8px 12px; font-size:0.8rem; flex-shrink:0;
   cursor:pointer; font-family:var(--qz-font); transition:all 0.2s; white-space:nowrap;
 }
 .qz-back-btn:hover { color:var(--qz-text); border-color:var(--qz-primary); }
@@ -433,8 +434,13 @@ padding:10px 0;
 .qz-alert-warn { background:color-mix(in srgb, var(--warn) 10%, transparent); border:1px solid color-mix(in srgb, var(--warn) 30%, transparent); color:var(--qz-warning); }
 .qz-alert-err { background:color-mix(in srgb, var(--bad) 10%, transparent); border:1px solid color-mix(in srgb, var(--bad) 30%, transparent); color:var(--qz-danger); line-height:1.5; }
 
-/* ── Nav toggle (floating btn) ── */
-.qz-nav-toggle { position:fixed; bottom:20px; right:20px; z-index:30; background:var(--accent); color:var(--on-accent); border:none; border-radius:2px; padding:12px 18px; font:600 0.85rem var(--qz-font); cursor:pointer; box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); }
+/* ── Nav toggle (floating btn di kiri bawah — tidak tabrakan dengan maskot 2D di kanan bawah) ── */
+.qz-nav-toggle { position:fixed; bottom:14px; left:14px; right:auto; z-index:30; background:var(--accent); color:var(--on-accent); border:none; border-radius:999px; padding:10px 15px; min-height:42px; font:700 0.82rem var(--qz-font); cursor:pointer; box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); display:inline-flex; align-items:center; gap:6px; }
+@media (max-width: 540px) {
+  .qz-nav-toggle { bottom:10px; left:10px; padding:8px 12px; min-height:38px; font-size:0.78rem; }
+  .qz-q-text { padding:15px 14px; font-size:0.94rem; }
+  .qz-option { padding:12px 13px; font-size:0.88rem; }
+}
 
 /* ── Leaderboard ── */
 .qz-stats-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
@@ -2348,10 +2354,9 @@ export default function QuizEngine({
         <div className="qz-modal-overlay" role="dialog" aria-label="Hasil quiz" aria-modal="true">
           <div className="qz-modal-box" data-lenis-prevent>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
-              <Mascot
-                size={120}
-                mood={finalStat.correct / TOTAL >= 0.8 ? 'celebrate' : finalStat.correct / TOTAL >= 0.6 ? 'happy' : finalStat.correct / TOTAL >= 0.4 ? 'thinking' : 'sad'}
-                label={finalStat.correct / TOTAL >= 0.8 ? 'Pico merayakan hasilmu' : finalStat.correct / TOTAL >= 0.6 ? 'Pico senang dengan hasilmu' : 'Pico menyemangatimu untuk terus belajar'}
+              <TemperMascot2D
+                size={84}
+                mood={finalStat.correct / TOTAL >= 0.8 ? 'celebrate' : finalStat.correct / TOTAL >= 0.6 ? 'smug' : finalStat.correct / TOTAL >= 0.4 ? 'annoyed' : 'angry'}
               />
             </div>
             <h2 className="qz-h2" style={{ marginBottom: 4 }}>
@@ -2533,8 +2538,30 @@ export default function QuizEngine({
         document.body
       )}
 
-      {/* Cloudee — maskot interaktif: muncul di semua screen */}
-      <CloudeeBubble quizState={cloudeeState} timeLeft={timeLeft} />
+      {/* Bridge latsol ke Pico AI 2D global */}
+      <CloudeeBubble
+        quizState={cloudeeState}
+        timeLeft={timeLeft}
+        quizContext={
+          tab === 'quiz' && q
+            ? {
+                subjectName: subjectInfo?.name,
+                packLabel: typeInfo?.label,
+                questionNumber: currentQ + 1,
+                questionText: q.text,
+                options: q.options,
+                isChecked: !!isChecked,
+                correctOption: q.options?.[q.correct]
+                  ? `${OPTION_LABELS[q.correct]}. ${q.options[q.correct]}`
+                  : null,
+                explanation: q.explanation || null,
+              }
+            : {
+                subjectName: subjectInfo?.name,
+                packLabel: typeInfo?.label,
+              }
+        }
+      />
     </div>
   );
 }

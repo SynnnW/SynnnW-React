@@ -1,0 +1,541 @@
+// src/pages/quiziz/QuizUasKomdas.jsx — route: /quizizuas/komdas
+// Halaman khusus Komunikasi Dasar Keperawatan (Komdas) UAS & Per-TM:
+//   1. UAS Kisi-Kisi (TM 9–14: 150 Soal Belajar + 50 Soal Latihan/Tryout — 0% duplikat)
+//   2. Latsol Per TM (TM 1–7 & TM 9–14: 13 TM × 30 Soal = 390 Soal) — tiap TM ranking terpisah + link baca materi
+//   3. Arsip UTS Komdas (TM 1–7: 150 Soal Belajar + 50 Soal Latihan/Tryout)
+// Semua paket berjalan di QuizEngine dengan sistem pengulangan 2× untuk soal salah & maskot 2D + Chat AI.
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { doc, onSnapshot } from '@/lib/firestoreCompat';
+import QuizShell from '../../components/quiz/QuizShell';
+import QuizEngine from '../../components/quiz/QuizEngine';
+import { quizDb } from '../../components/quiz/useQuizAuth';
+import { chapters as KOMDAS_CHAPTERS } from '../../data/quiziz/komdas/manifest';
+import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
+import { questionsUAS150 } from '../../data/quiziz/komdas/uas150';
+import { questionsUAS50 } from '../../data/quiziz/komdas/uas50';
+import { questionsUTS150 } from '../../data/quiziz/komdas/uts150';
+import { questionsUTS50 } from '../../data/quiziz/komdas/uts50';
+import {
+  UAS_SCHEDULE_DOC,
+  UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_OPTIONS,
+  UAS_SUBJECTS,
+  formatExamDate,
+  getCountdownParts,
+  getSavedUasSession,
+  getSubjectExamIso,
+  getSubjectSessionTime,
+  saveUasSession,
+} from '../../data/quiziz/uasSchedule';
+import { PATHS, babPath } from '../../data/quiziz/routes';
+import '../../styles/quizUas.css';
+
+const normalizeQ = (q, idx) => ({
+  ...q,
+  id: q.id ?? idx + 1,
+  correct: q.correct ?? q.correctIndex,
+});
+
+const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
+const KOMDAS_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'komdas');
+
+export default function QuizUasKomdas() {
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm' | 'uts'
+  const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
+  const [activeQuiz, setActiveQuiz] = useState(null);
+
+  const [session, setSession] = useState(getSavedUasSession);
+  const handleSelectSession = (id) => setSession(saveUasSession(id));
+  const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
+
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [overrides, setOverrides] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
+    catch { return {}; }
+  });
+
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const unsub = onSnapshot(
+      doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
+      (snap) => {
+        if (snap.exists() && snap.data()?.dates) {
+          setOverrides(snap.data().dates);
+        }
+      },
+      () => {}
+    );
+    return unsub;
+  }, []);
+
+  const examDateIso = useMemo(
+    () => getSubjectExamIso(KOMDAS_SUBJ, session, overrides),
+    [session, overrides]
+  );
+  const examTimeLabel = getSubjectSessionTime(KOMDAS_SUBJ, session);
+  const countdown = useMemo(() => getCountdownParts(examDateIso, nowMs), [examDateIso, nowMs]);
+
+  const setTab = (nextTab) => {
+    setParams(nextTab === 'uas' ? {} : { tab: nextTab }, { replace: true });
+  };
+
+  const filteredChapters = useMemo(() => {
+    if (scopeFilter === 'uas') return KOMDAS_CHAPTERS.filter((c) => c.scope === 'uas');
+    if (scopeFilter === 'uts') return KOMDAS_CHAPTERS.filter((c) => c.scope === 'uts');
+    return KOMDAS_CHAPTERS;
+  }, [scopeFilter]);
+
+  /* ── Launchers ke QuizEngine ── */
+  const startKomdasUas = (initialType = 'uas150', initialTab = 'mulai') => {
+    setActiveQuiz({
+      key: 'komdas_uas',
+      title: 'Komdas UAS · Kisi-Kisi TM 9–14',
+      abbr: 'Komdas · UAS',
+      desc: 'Bank soal HOTS studi kasus UAS Komunikasi Dasar Keperawatan (TM 9–14) dengan pengulangan 2× untuk soal salah.',
+      storagePrefix: 'qz_komdas_uas',
+      initialType,
+      initialTab,
+      types: [
+        {
+          key: 'uas150',
+          icon: '📖',
+          label: 'Bahan Belajar UAS Komdas',
+          soalCount: questionsUAS150.length,
+          desc: '150 soal studi kasus HOTS mencakup TM 9–14 (25 soal/TM) lengkap dengan pembahasan & pengulangan 2×.',
+          typeClass: 'qz-type-learn',
+          badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
+          badgeColor: 'var(--accent-text)',
+          badgeLabel: 'BELAJAR · 150 SOAL',
+        },
+        {
+          key: 'uas50',
+          icon: '⏱️',
+          label: 'Latihan / Tryout UAS Komdas',
+          soalCount: questionsUAS50.length,
+          desc: '50 soal studi kasus HOTS TM 9–14 (100% soal berbeda dari paket Belajar 150). Cocok untuk simulasi ujian!',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--warn) 12%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--warn) 40%, transparent)',
+          badgeColor: 'var(--warn)',
+          badgeLabel: 'TRYOUT · 50 SOAL',
+        },
+      ],
+      getQuestions: (_, type) => (
+        type === 'uas150'
+          ? questionsUAS150.map(normalizeQ)
+          : questionsUAS50.map(normalizeQ)
+      ),
+    });
+  };
+
+  const startTmQuiz = (chapter, initialTab = 'mulai') => {
+    const qs = (soalPerTM[chapter.id] || []).map(normalizeQ);
+    setActiveQuiz({
+      key: `komdas_${chapter.id}`,
+      title: `Komdas · ${chapter.tmLabel} — ${chapter.title}`,
+      abbr: `Komdas · ${chapter.tmLabel}`,
+      desc: `${qs.length} soal HOTS studi kasus ${chapter.tmLabel} dengan pengulangan 2× untuk soal salah.`,
+      storagePrefix: `qz_komdas_${chapter.id}`,
+      materiUrl: babPath('komdas', 'materi', chapter.materiId),
+      initialType: 'tm30',
+      initialTab,
+      types: [
+        {
+          key: 'tm30',
+          icon: '📝',
+          label: `Latsol ${chapter.tmLabel} (${chapter.scope.toUpperCase()})`,
+          soalCount: qs.length,
+          desc: `${qs.length} soal studi kasus ${chapter.title}. Soal salah diulang 2× di tengah & akhir sesi.`,
+          typeClass: 'qz-type-learn',
+          badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
+          badgeColor: 'var(--accent-text)',
+          badgeLabel: `${chapter.tmLabel} · ${qs.length} SOAL`,
+        },
+      ],
+      getQuestions: () => qs,
+    });
+  };
+
+  const startKomdasUts = (initialType = 'uts150', initialTab = 'mulai') => {
+    setActiveQuiz({
+      key: 'uts_komdas',
+      title: 'Arsip UTS Komdas · TM 1–7',
+      abbr: 'Komdas · UTS',
+      desc: 'Bank soal UTS Komunikasi Dasar Keperawatan TM 1–7 (150 Belajar + 50 Latihan Tryout).',
+      storagePrefix: 'qz_uts_komdas',
+      initialType,
+      initialTab,
+      types: [
+        {
+          key: 'uts150',
+          icon: '📖',
+          label: 'Bahan Belajar UTS Komdas',
+          soalCount: questionsUTS150.length,
+          desc: '150 soal studi kasus HOTS TM 1–7 lengkap pembahasan (0% duplikat dengan paket Latihan 50).',
+          typeClass: 'qz-type-learn',
+          badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
+          badgeColor: 'var(--accent-text)',
+          badgeLabel: 'UTS · 150 SOAL',
+        },
+        {
+          key: 'uts50',
+          icon: '⏱️',
+          label: 'Latihan / Tryout UTS Komdas',
+          soalCount: questionsUTS50.length,
+          desc: '50 soal simulasi UTS TM 1–7 berstandar HOTS untuk uji kesiapan.',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--warn) 12%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--warn) 40%, transparent)',
+          badgeColor: 'var(--warn)',
+          badgeLabel: 'UTS · 50 SOAL',
+        },
+      ],
+      getQuestions: (_, type) => (
+        type === 'uts150'
+          ? questionsUTS150.map(normalizeQ)
+          : questionsUTS50.map(normalizeQ)
+      ),
+    });
+  };
+
+  if (activeQuiz) {
+    return (
+      <QuizEngine
+        key={`${activeQuiz.key}_${activeQuiz.initialType}_${activeQuiz.initialTab || 'mulai'}`}
+        subjects={[{
+          key: activeQuiz.key,
+          icon: '💬',
+          name: activeQuiz.title,
+          abbr: activeQuiz.abbr,
+          available: true,
+          color: 'var(--accent-text)',
+          gradient: 'var(--accent)',
+          desc: activeQuiz.desc,
+          materiLabel: 'Baca Materi Komdas',
+          materiUrl: activeQuiz.materiUrl || '/quiziz/komdas/materi',
+        }]}
+        quizTypes={activeQuiz.types}
+        storagePrefix={activeQuiz.storagePrefix}
+        questionGetter={activeQuiz.getQuestions}
+        initialSubject={activeQuiz.key}
+        initialType={activeQuiz.initialType}
+        initialTab={activeQuiz.initialTab || 'mulai'}
+        onExit={() => setActiveQuiz(null)}
+      />
+    );
+  }
+
+  return (
+    <QuizShell maxWidth={1120}>
+      <div className="uas-page">
+        {/* ── Hero Komdas UAS + Live Countdown ── */}
+        <section className="uas-hero-grid">
+          <div className="uas-hero-card">
+            <div>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-comments" aria-hidden="true" /> Komunikasi Dasar Keperawatan · UAS
+              </span>
+              <h1 className="uas-hero-title">Komdas Lengkap (790 Soal)</h1>
+              <p className="uas-hero-lead">
+                Update lengkap berbasis RPS &amp; PPT FKEP UNEJ: <strong>200 soal UAS (TM 9–14)</strong>,{' '}
+                <strong>390 soal Per-TM (13 TM × 30 soal)</strong>, dan <strong>200 soal Arsip UTS (TM 1–7)</strong>.
+                Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus materi ringkas &amp; tips ujian!
+              </p>
+            </div>
+            <div className="uas-hero-actions">
+              <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
+              <Link to="/quiziz/komdas/materi" className="qz-row-link">
+                <i className="fa-solid fa-book-open" aria-hidden="true" /> Materi Komdas (13 TM)
+              </Link>
+              <Link to={PATHS.osce} className="qz-row-link">
+                <i className="fa-solid fa-user-nurse" aria-hidden="true" /> Simulasi OSCE
+              </Link>
+            </div>
+          </div>
+
+          <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
+            <div>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-clock" aria-hidden="true" /> Countdown UAS Komdas · {activeSessionMeta.label} ({activeSessionMeta.classes})
+              </span>
+              <div className="uas-next-subject">Jadwal Ujian Komdas</div>
+              <div className="uas-next-date">
+                {KOMDAS_SUBJ?.dayLabel} · {examTimeLabel || formatExamDate(examDateIso)}
+              </div>
+            </div>
+            {countdown.state === 'upcoming' ? (
+              <div className="uas-cd-grid">
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{countdown.days}</span>
+                  <span className="uas-cd-lbl">Hari</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(countdown.hours)}</span>
+                  <span className="uas-cd-lbl">Jam</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(countdown.minutes)}</span>
+                  <span className="uas-cd-lbl">Menit</span>
+                </div>
+                <div className="uas-cd-cell">
+                  <span className="uas-cd-num">{pad2(countdown.seconds)}</span>
+                  <span className="uas-cd-lbl">Detik</span>
+                </div>
+              </div>
+            ) : (
+              <div className="uas-next-subject">
+                {countdown.state === 'ongoing' ? 'Ujian Sedang Berlangsung' : 'Jadwal telah lewat'}
+              </div>
+            )}
+            <div className="uas-hero-actions">
+              {UAS_SESSION_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className="bn-btn"
+                  aria-pressed={session === opt.id}
+                  style={{
+                    color: 'var(--on-accent)',
+                    borderColor: session === opt.id
+                      ? 'var(--on-accent)'
+                      : 'color-mix(in srgb, var(--on-accent) 35%, transparent)',
+                    background: session === opt.id
+                      ? 'color-mix(in srgb, var(--on-accent) 18%, transparent)'
+                      : 'transparent',
+                  }}
+                  onClick={() => handleSelectSession(opt.id)}
+                >
+                  {opt.label} ({opt.classes})
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Tabs Mode Komdas ── */}
+        <div className="uas-tabs" role="tablist" aria-label="Pilih paket soal Komdas">
+          <button
+            type="button"
+            role="tab"
+            className="uas-tab-btn"
+            aria-selected={tab === 'uas'}
+            onClick={() => setTab('uas')}
+          >
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (200 Soal)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="uas-tab-btn"
+            aria-selected={tab === 'pertm'}
+            onClick={() => setTab('pertm')}
+          >
+            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM (13 TM · 390 Soal)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="uas-tab-btn"
+            aria-selected={tab === 'uts'}
+            onClick={() => setTab('uts')}
+          >
+            <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS TM 1–7 (200 Soal)
+          </button>
+        </div>
+
+        {/* ── TAB 1: UAS KISI-KISI (TM 9–14) ── */}
+        {tab === 'uas' && (
+          <section className="uas-pack-grid" aria-label="Paket UAS Komdas TM 9 sampai 14">
+            <article className="uas-pack-card">
+              <div>
+                <span className="uas-pill uas-pill--accent">Kisi-Kisi UAS · TM 9–14</span>
+                <h3>Bahan Belajar UAS Komdas (150 Soal)</h3>
+                <p>
+                  150 soal HOTS studi kasus (25 soal/TM) mencakup <strong>TM 9–14</strong>: Tren &amp; Isu Pelayanan Kesehatan,
+                  Agronursing, Klien (Peplau), Keluarga (7C &amp; FCC), Kelompok, hingga Perawat–Perawat (SBAR, I-PASS, DESC, CUS).
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUas('uas150', 'mulai')}>
+                  Mulai Belajar UAS (150 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas150', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+
+            <article className="uas-pack-card">
+              <div>
+                <span className="uas-pill uas-pill--ok">Tryout Ujian · 0% Duplikat</span>
+                <h3>Latihan / Tryout UAS Komdas (50 Soal)</h3>
+                <p>
+                  50 soal studi kasus HOTS baru (100% berbeda dari paket 150) untuk simulasi ujian UAS <strong>TM 9–14</strong>{' '}
+                  dengan kunci jawaban acak merata A–E.
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUas('uas50', 'mulai')}>
+                  Mulai Tryout UAS (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas50', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+          </section>
+        )}
+
+        {/* ── TAB 2: LATSOL PER TM (13 TM × 30 SOAL) ── */}
+        {tab === 'pertm' && (
+          <section aria-label="Latsol Komdas per TM">
+            <div className="uas-sec-head" style={{ marginBottom: 14 }}>
+              <div>
+                <h2 className="uas-sec-title">Latsol Per TM — Komdas (30 Soal / TM)</h2>
+                <p className="uas-sec-sub">
+                  Catatan RPS: TM 8 adalah UTS. Tiap TM punya 30 soal HOTS studi kasus + ranking khusus TM itu sendiri.
+                </p>
+              </div>
+              <div className="qz-filters" role="group" aria-label="Filter cakupan TM Komdas">
+                {[
+                  { id: 'all', label: 'Semua (13 TM)' },
+                  { id: 'uas', label: 'UAS (TM 9–14)' },
+                  { id: 'uts', label: 'UTS (TM 1–7)' },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className="qz-fchip"
+                    aria-pressed={scopeFilter === f.id}
+                    onClick={() => setScopeFilter(f.id)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="uas-bab-grid">
+              {filteredChapters.map((ch) => (
+                <article
+                  key={ch.id}
+                  className={`uas-bab-card${ch.scope === 'uas' ? ' uas-bab-card--uas' : ''}`}
+                >
+                  <div>
+                    <div className="uas-bab-head">
+                      <span className="uas-bab-num">{ch.tmLabel}</span>
+                      <span className={`uas-pill${ch.scope === 'uas' ? ' uas-pill--accent' : ''}`}>
+                        {ch.scope === 'uas' ? 'Kisi-Kisi UAS' : 'Cakupan UTS'}
+                      </span>
+                    </div>
+                    <h3 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h3>
+                  </div>
+
+                  <div className="uas-bab-actions">
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-primary"
+                      onClick={() => startTmQuiz(ch, 'mulai')}
+                    >
+                      Coba Latsol ({ch.soalCount} Soal) →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-row-link"
+                      onClick={() => startTmQuiz(ch, 'ranking')}
+                      title={`Lihat ranking khusus ${ch.tmLabel}`}
+                    >
+                      <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                    </button>
+                    <Link to={babPath('komdas', 'materi', ch.materiId)} className="qz-row-link">
+                      Materi
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ── TAB 3: ARSIP UTS KOMDAS (TM 1–7) ── */}
+        {tab === 'uts' && (
+          <section className="uas-pack-grid" aria-label="Arsip soal UTS Komdas TM 1 sampai 7">
+            <article className="uas-pack-card">
+              <div>
+                <span className="uas-pill">Arsip UTS · TM 1–7</span>
+                <h3>Bahan Belajar UTS Komdas (150 Soal)</h3>
+                <p>
+                  150 soal studi kasus HOTS mencakup <strong>TM 1–7</strong> (Konsep Dasar, Verbal/Nonverbal, Terapeutik,
+                  Hambatan Klien, Sosial Budaya, Agronursing, &amp; Multidisiplin).
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× Aktif</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUts('uts150', 'mulai')}>
+                  Mulai Belajar UTS (150 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUts('uts150', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+
+            <article className="uas-pack-card">
+              <div>
+                <span className="uas-pill">Arsip UTS · Tryout</span>
+                <h3>Latihan / Tryout UTS Komdas (50 Soal)</h3>
+                <p>
+                  50 soal simulasi UTS <strong>TM 1–7</strong> (0% duplikat dari paket Belajar 150) lengkap dengan kunci acak merata &amp; pembahasan.
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× Aktif</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => startKomdasUts('uts50', 'mulai')}>
+                  Mulai Tryout UTS (50 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUts('uts50', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+          </section>
+        )}
+
+        <p className="qz-aibar">
+          <i className="fa-solid fa-circle-info" aria-hidden="true" />
+          <span>
+            <b>Catatan RPS Komdas:</b> TM 8 adalah UTS, sehingga materi &amp; soal Per-TM terdiri dari <strong>TM 1–7 (UTS)</strong> dan{' '}
+            <strong>TM 9–14 (UAS)</strong>. Untuk latihan praktikum interaksi perawat-pasien, coba juga <Link to={PATHS.osce}>Simulasi OSCE Komunikasi</Link>.
+          </span>
+        </p>
+      </div>
+    </QuizShell>
+  );
+}

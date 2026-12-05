@@ -44,7 +44,9 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
     <header className="qz-top">
       <Link to={PATHS.beranda} className="qz-top-logo" aria-label="Quiziz, ke beranda">
         <i className="fa-solid fa-seedling qz-top-mark" aria-hidden="true" />
-        <span className="qz-top-name">Synnn<span>W</span> · Quiziz</span>
+        <span className="qz-top-name">
+          <span className="qz-top-brand-prefix">Synnn<span>W</span> · </span>Quiziz
+        </span>
       </Link>
 
       {variant === 'full' && (
@@ -67,18 +69,18 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
           <>
             <Link
               to={PATHS.profil}
-              className="qz-top-main"
+              className="qz-top-main qz-top-profile"
               aria-current={isProfilActive ? 'page' : undefined}
               aria-label="Profil Quiziz"
               title={`Profil Quiziz · ${profile?.displayName || user.email}`}
             >
-              <i className="fa-solid fa-id-badge" aria-hidden="true" />
-              <span>{firstName}</span>
+              <i className="fa-solid fa-user-pen" aria-hidden="true" />
+              <span className="qz-top-profile-name">{firstName}</span>
             </Link>
             {isAdmin && (
               <Link
                 to="/admin-dashboard"
-                className="qz-top-main"
+                className="qz-top-main qz-top-admin"
                 aria-label="Panel Admin"
                 title={`Admin (${user.email})`}
               >
@@ -90,15 +92,15 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
         ) : (
           <Link
             to={loginHref}
-            className="qz-top-main"
+            className="qz-top-main qz-top-profile"
             aria-label="Masuk ke akun SynnnW"
             title="Masuk dengan akun utama SynnnW"
           >
             <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
-            <span>Masuk</span>
+            <span className="qz-top-profile-name">Masuk</span>
           </Link>
         )}
-        <a href="/" className="qz-top-main" aria-label="Ke website utama" title="Website utama">
+        <a href="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
           <i className="fa-solid fa-globe" aria-hidden="true" />
           <span>Website utama</span>
         </a>

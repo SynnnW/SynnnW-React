@@ -15,6 +15,7 @@ export const PATHS = {
   berandaPraktikum: '/quiziz?view=praktikum',
   uas: '/quizizuas',
   uasFtk: '/quizizuas/ftk',
+  uasKomdas: '/quizizuas/komdas',
   uasUts: '/quizizuas/uts',
   masuk: '/quiziz/masuk',
   kuesioner: '/quiziz/kuesioner',

@@ -1,21 +1,17 @@
 // src/components/quiz/LeoHomeChat.jsx
-// Chat Leo AI di bagian paling atas beranda Quiziz: pengguna bisa langsung bertanya tanpa membuka tombol mengambang.
-// - Wajah Leo = maskot Pico yang sudah ada, 2D saja (tidak memuat three.js). thinking hanya saat request benar-benar berjalan.
-// - Konteks = katalog matkul dari data nyata (data/quiziz/leoHome.js). Server menganggapnya rujukan, bukan perintah.
-// - Chip tautan dibuat dari pesan pengguna sendiri + katalog, tidak pernah dari teks balasan model.
+// Kartu chat cepat Pico AI 2D di beranda Quiziz — terhubung langsung ke PicoAIContext global
+// (riwayat chat per akun, judul otomatis, pencarian materi lintas matkul, dan persisten saat pindah halaman).
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Mascot from '../mascot/Mascot';
-import { sendChat } from './leoClient';
-import { CATALOG_TEXT, linksFor, matchSubjects } from '../../data/quiziz/leoHome';
+import { TemperMascot2D } from '../CloudeeBubble';
+import { usePicoAI } from './picoContextDef';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../styles/leoHome.css';
 
-const COOLDOWN_SEC = 5;
-const PAGE_CONTEXT = { halaman: 'beranda', matkul: '', bab: '' };
-const GREETING = 'Halo! Tanya apa saja soal materi dan latihan soal di sini, atau minta aku tunjukin harus mulai dari mana.';
-const STARTERS = ['Materi apa saja yang sudah ada?', 'Latsol mana yang bisa dikerjakan?', 'Cara pakai Quiziz gimana?'];
+const GREETING = 'Hmph, mau belajar apa hari ini? Tanya materi matkul apa aja (Komdas, FTK, IBD, KesGlob, KDK, Inggris) — aku jawab singkat & obrolannya ikut kamu jalan-jalan!';
+const STARTERS = ['Rangkum SBAR Komdas', 'Teori Dorothea Orem FTK apa?', 'Beda PHC & UHC KesGlob', 'Jadwal UAS apa aja?'];
 
-// Renderer markdown terbatas: paragraf, daftar, **tebal**, *miring*, `kode`. Tanpa HTML mentah dan tanpa tautan dari model.
+// Renderer markdown terbatas: paragraf, daftar, **tebal**, *miring*, `kode`.
 const TOKEN = /(\*\*[^*]+?\*\*|\*[^*\s][^*]*?\*|`[^`]+`)/g;
 function inline(text) {
   return String(text).split(TOKEN).filter(Boolean).map((p, i) => {
@@ -25,7 +21,8 @@ function inline(text) {
     return p;
   });
 }
-function LeoText({ text }) {
+
+function PicoHomeText({ text }) {
   const blocks = [];
   let list = null;
   String(text).split('\n').forEach((raw) => {
@@ -47,131 +44,181 @@ function LeoText({ text }) {
   });
 }
 
-const errorText = (e) => (e.status === 401 ? 'Sesi login kamu habis. Muat ulang halaman lalu login lagi.'
-  : e.status === 429 ? `Leo lagi sibuk atau kamu terlalu cepat. Coba lagi ${e.retryAfter ? `dalam ${e.retryAfter} detik` : 'sebentar lagi'}.`
-  : e.status === 503 ? 'Leo AI belum aktif di server ini.'
-  : 'Leo lagi bermasalah. Coba lagi sebentar.');
-
 export default function LeoHomeChat() {
-  const [msgs, setMsgs] = useState([]);
+  const ai = usePicoAI();
   const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [cool, setCool] = useState(0);
-  const [wave, setWave] = useState(false);
   const listRef = useRef(null);
-  const alive = useRef(true);
-  const seq = useRef(0);
-  const waveTimer = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const latest = useRef({ busy: false, cool: 0, send: null });
   const asked = useRef(null);
+  const latestRef = useRef({ busy: false, cool: 0, send: null });
 
-  useEffect(() => {
-    alive.current = true;
-    return () => { alive.current = false; clearTimeout(waveTimer.current); };
-  }, []);
+  const messages = ai?.activeThread?.messages || [];
+  const busy = Boolean(ai?.busy);
+  const cool = ai?.cool || 0;
+  const mood = ai?.mood || 'idle';
+  const threads = ai?.threads || [];
+  const activeThread = ai?.activeThread;
+  const showError = ai?.transientError && (!activeThread || ai.transientError.threadId === activeThread.id)
+    ? ai.transientError
+    : null;
 
-  useEffect(() => {
-    if (cool <= 0) return undefined;
-    const t = setTimeout(() => setCool((c) => c - 1), 1000);
-    return () => clearTimeout(t);
-  }, [cool]);
-
-  // Gulir hanya daftar pesan (bukan halaman), dan hanya setelah percakapan dimulai.
   useEffect(() => {
     const el = listRef.current;
-    if (el && msgs.length) el.scrollTop = el.scrollHeight;
-  }, [msgs, busy]);
+    if (el && messages.length) el.scrollTop = el.scrollHeight;
+  }, [messages.length, busy, showError]);
 
   const send = async (override) => {
-    const message = (override ?? text).trim();
-    if (!message || busy || cool > 0) return;
-    const history = msgs.filter((m) => !m.error && !m.failed).slice(-10).map((m) => ({ role: m.role, text: m.text }));
-    while (history.length && history[0].role !== 'user') history.shift();
-    const uid = (seq.current += 1);
-    setMsgs((p) => [...p, { id: uid, role: 'user', text: message }]);
-    setText('');
-    setBusy(true);
-    try {
-      const r = await sendChat({ message, history, pageContext: PAGE_CONTEXT, materiText: CATALOG_TEXT });
-      if (!alive.current) return;
-      const reply = { id: (seq.current += 1), role: 'model', text: r.reply || 'Jawabannya kosong. Coba tanya dengan cara lain.', links: linksFor(matchSubjects(message)) };
-      setMsgs((p) => [...p, reply]);
-      setWave(true);
-      clearTimeout(waveTimer.current);
-      waveTimer.current = setTimeout(() => setWave(false), 1800);
-    } catch (e) {
-      if (!alive.current) return;
-      const err = { id: (seq.current += 1), role: 'model', text: errorText(e), error: true };
-      setMsgs((p) => [...p.map((m) => (m.id === uid ? { ...m, failed: true } : m)), err]);
-      setText((t) => t || message); // pesan yang gagal dikembalikan ke kotak tulis supaya bisa dikirim ulang
-    } finally {
-      if (alive.current) { setBusy(false); setCool(COOLDOWN_SEC); }
-    }
+    const q = (override ?? text).trim();
+    if (!q || !ai || busy || cool > 0) return;
+    if (!override) setText('');
+    await ai.sendMessage(q);
   };
 
-  useEffect(() => { latest.current = { busy, cool, send }; });
+  useEffect(() => {
+    latestRef.current = { busy, cool, send };
+  });
 
-  // Pertanyaan dari command palette ("Tanya Leo: ..."): dikirim sekali per navigasi. Bila Leo sedang sibuk atau cooldown,
-  // teksnya dimasukkan ke kotak tulis supaya tidak hilang. State asal dibersihkan agar refresh/kembali tidak mengirim ulang.
+  // Pertanyaan dari command palette ("Tanya Pico: ...")
   useEffect(() => {
     const ask = location.state?.ask;
     if (!ask || asked.current === location.key) return;
     asked.current = location.key;
     setTimeout(() => {
       const q = String(ask).slice(0, 2000);
-      const cur = latest.current;
+      const cur = latestRef.current;
       if (cur.busy || cur.cool > 0) setText((t) => t || q);
-      else cur.send(q);
+      else cur.send?.(q);
       navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
     }, 0);
   }, [location, navigate]);
 
-  const onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
-  const mood = busy ? 'thinking' : wave ? 'wave' : 'idle';
+  const onKey = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  };
+
+  const loginUrl = buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' });
 
   return (
     <section className="qz-leo" aria-labelledby="qz-leo-title">
-      <div className="qz-leo-head">
-        <Mascot mood={mood} size={64} force2D decorative trackPointer={false} className="qz-leo-pico" />
-        <div>
-          <h1 id="qz-leo-title" className="qz-leo-title">Mau belajar apa hari ini?</h1>
-          <p className="qz-leo-lead">Tanya Leo langsung di sini, atau pilih mata kuliah di bawah.</p>
+      <div className="qz-leo-head" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+          <TemperMascot2D mood={busy ? 'annoyed' : mood} size={56} className="qz-leo-pico" />
+          <div style={{ minWidth: 0 }}>
+            <h1 id="qz-leo-title" className="qz-leo-title">
+              {activeThread?.title || 'Tanya Pico AI · Mode Sewot'}
+            </h1>
+            <p className="qz-leo-lead">
+              Bisa buka semua materi otomatis &amp; chat tetap ikut saat kamu pindah halaman.
+            </p>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+          {threads.length > 0 && (
+            <button
+              type="button"
+              className="qz-leo-chip"
+              onClick={() => {
+                ai?.setMinimized(false);
+                ai?.setChatOpen(true);
+                ai?.setHistoryOpen(true);
+              }}
+            >
+              <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" /> Riwayat ({threads.length})
+            </button>
+          )}
+          {messages.length > 0 && (
+            <button
+              type="button"
+              className="qz-leo-chip"
+              onClick={() => ai?.startNewChat()}
+            >
+              + Chat Baru
+            </button>
+          )}
         </div>
       </div>
 
-      <div className="qz-leo-list" ref={listRef} role="log" aria-label="Percakapan dengan Leo" tabIndex={0}>
-        <div className="qz-leo-turn model"><div className="qz-leo-msg model"><LeoText text={GREETING} /></div></div>
-        {msgs.map((m) => (
+      <div className="qz-leo-list" ref={listRef} role="log" aria-label="Percakapan dengan Pico AI" tabIndex={0}>
+        {messages.length === 0 && (
+          <div className="qz-leo-turn model">
+            <div className="qz-leo-msg model"><PicoHomeText text={GREETING} /></div>
+          </div>
+        )}
+
+        {messages.map((m) => (
           <div key={m.id} className={`qz-leo-turn ${m.role === 'user' ? 'user' : 'model'}`}>
-            <div className={`qz-leo-msg ${m.role === 'user' ? 'user' : 'model'}${m.error ? ' err' : ''}${m.failed ? ' failed' : ''}`}>
-              {m.role === 'user' ? m.text : <LeoText text={m.text} />}
+            <div className={`qz-leo-msg ${m.role === 'user' ? 'user' : 'model'}`}>
+              {m.role === 'user' ? m.text : <PicoHomeText text={m.text} />}
             </div>
-            {m.links?.length > 0 && (
+            {m.role === 'model' && Array.isArray(m.sources) && m.sources.length > 0 && (
               <div className="qz-leo-links">
-                {m.links.map((l) => <Link key={l.to} to={l.to} className="qz-leo-chip">{l.label}</Link>)}
+                {m.sources.map((s) => (
+                  <Link key={`${m.id}_${s.to}`} to={s.to} className="qz-leo-chip">
+                    📖 {s.matkul}{s.badge ? ` · ${s.badge}` : ''}: {s.label}
+                  </Link>
+                ))}
               </div>
             )}
           </div>
         ))}
-        {busy && <div className="qz-leo-status" role="status">Leo lagi nyiapin jawaban…</div>}
+
+        {showError && (
+          <div className="qz-leo-turn model">
+            <div className="qz-leo-msg model err">
+              <PicoHomeText text={showError.text} />
+              {showError.needLogin && (
+                <div style={{ marginTop: 8 }}>
+                  <Link to={loginUrl} className="qz-leo-chip">Masuk Akun →</Link>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {busy && <div className="qz-leo-status" role="status">Pico lagi nyari materi &amp; nyiapin jawaban singkat…</div>}
       </div>
 
-      {msgs.length === 0 && (
+      {messages.length === 0 && (
         <div className="qz-leo-starters">
-          {STARTERS.map((s) => <button key={s} type="button" className="qz-leo-chip" onClick={() => send(s)}>{s}</button>)}
+          {STARTERS.map((s) => (
+            <button key={s} type="button" className="qz-leo-chip" onClick={() => send(s)} disabled={busy || cool > 0}>
+              {s}
+            </button>
+          ))}
         </div>
       )}
 
       <div className="qz-leo-foot">
         <div className="qz-leo-row">
-          <textarea className="qz-leo-input" rows={1} value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} placeholder="Tulis pertanyaanmu…" aria-label="Pertanyaan untuk Leo" />
-          <button type="button" className="qz-leo-send" onClick={() => send()} disabled={busy || cool > 0 || !text.trim()}>
-            {busy ? 'Menjawab…' : cool > 0 ? `Tunggu ${cool}s` : 'Kirim'}
+          <textarea
+            className="qz-leo-input"
+            rows={1}
+            value={text}
+            maxLength={1200}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={onKey}
+            placeholder="Tanya materi apa aja ke Pico AI…"
+            aria-label="Pertanyaan untuk Pico AI"
+          />
+          <button
+            type="button"
+            className="qz-leo-send"
+            onClick={() => send()}
+            disabled={busy || cool > 0 || !text.trim()}
+          >
+            {busy ? 'Mikir…' : cool > 0 ? `${cool}s` : 'Kirim'}
           </button>
         </div>
-        <p className="qz-leo-note">Dijawab AI (Gemini), bisa keliru. Pesanmu diproses lewat Google, jadi jangan tulis data pribadi.</p>
+        <p className="qz-leo-note">
+          {ai?.isLoggedIn
+            ? 'Riwayat chat otomatis diberi judul & tersimpan di akunmu. Balasan dibuat singkat biar cepat dibaca.'
+            : 'Login akun utama biar riwayat chat tersimpan & bisa tanya Pico AI di seluruh halaman Quiziz.'}
+        </p>
       </div>
     </section>
   );

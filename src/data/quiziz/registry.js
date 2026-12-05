@@ -49,7 +49,12 @@ export const SUBJECTS = SUBJECT_SLUGS.map((slug) => {
     alias: meta.alias,
     materi: slug === 'bahasainggris' || babs > 0 ? { path: materiPath(slug), babs } : null,
     praktikum: modul > 0 ? { path: praktikumPath(slug), modul } : null,
-    latsol: meta.tm.length ? { path: latsolPath(slug), label: slug === 'ftk' ? `${meta.tm.length} bab` : `TM ${meta.tm.join(', ')}` } : null,
+    latsol: meta.tm.length
+      ? {
+          path: latsolPath(slug),
+          label: slug === 'ftk' ? `${meta.tm.length} bab` : slug === 'komdas' ? `${meta.tm.length} TM` : `TM ${meta.tm.join(', ')}`,
+        }
+      : null,
     paths: { latsol: latsolPath(slug) },
   };
 });
@@ -111,6 +116,7 @@ export function allPaths() {
   const out = [
     ...NAV_ITEMS.map((n) => [`nav:${n.id}`, n.to.split('?')[0]]),
     ['uasFtk', PATHS.uasFtk],
+    ['uasKomdas', PATHS.uasKomdas],
     ['uasUts', PATHS.uasUts],
     ['alias:materiHub', PATHS.materiHub],
     ['masuk', PATHS.masuk],
