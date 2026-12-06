@@ -11,7 +11,7 @@
   --bn-row: clamp(300px, 31vw, 390px);
   --bn-line: color-mix(in srgb, var(--text) 6%, transparent);
   position: relative; isolation: isolate; overflow-x: clip;
-  min-height: 100dvh; padding: 112px var(--bn-pad) 90px;
+  min-height: 100dvh; padding: clamp(24px, 4vw, 48px) var(--bn-pad) 90px;
   font-family: var(--font-body); color: var(--text);
 }
 .bn::before {

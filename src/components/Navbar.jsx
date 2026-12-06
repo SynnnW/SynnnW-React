@@ -133,33 +133,39 @@ const NAV_CSS = `
 
   @media (max-width: 1024px) {
     .nv-root {
-      height: var(--nav-h, 98px);
+      height: var(--nav-h, 92px);
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
       gap: 0;
       padding: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .nv-bar {
-      height: 52px;
+      height: 48px;
       padding: 0 var(--gutter);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
+      min-width: 0;
     }
     .nv-pill { display: none; }
-    .nv-logo-text { font-size: 1.28rem; }
-    .nv-lang-btn { height: 34px; min-width: 38px; padding: 0 10px; font-size: .66rem; }
-    .nv-cta { min-height: 34px; padding: 0 12px; font-size: .66rem; gap: 6px; }
+    .nv-logo-text { font-size: 1.22rem; }
+    .nv-logo-st { font-size: .5rem; margin-top: 2px; }
+    .nv-right { gap: 6px; }
+    .nv-lang-btn { height: 34px; min-width: 36px; padding: 0 10px; font-size: .64rem; }
+    .nv-cta { min-height: 34px; padding: 0 12px; font-size: .64rem; gap: 5px; }
 
     .nv-slidebar {
-      height: 46px;
+      height: 44px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 0 var(--gutter);
+      gap: 7px;
+      padding: 0 28px 0 var(--gutter);
       border-top: 1px solid var(--border);
       overflow-x: auto;
       overflow-y: hidden;
@@ -167,8 +173,8 @@ const NAV_CSS = `
       scrollbar-width: none;
       scroll-snap-type: x proximity;
       counter-reset: nvs;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
     }
     .nv-slidebar::-webkit-scrollbar { display: none; }
 
@@ -178,13 +184,13 @@ const NAV_CSS = `
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 32px;
+      height: 30px;
       padding: 0 12px;
       border-radius: 99px;
       border: 1px solid var(--border);
       background: var(--glass);
       font-family: var(--font-mono);
-      font-size: .68rem;
+      font-size: .66rem;
       font-weight: 600;
       letter-spacing: .06em;
       text-transform: uppercase;
@@ -200,12 +206,13 @@ const NAV_CSS = `
       color: var(--on-accent);
       border-color: var(--accent);
     }
-    .nv-slide-link--ig i { font-size: .76rem; color: var(--accent-text); }
+    .nv-slide-link--ig i { font-size: .74rem; color: var(--accent-text); }
   }
 
   @media (max-width: 400px) {
     .nv-cta-arrow { display: none; }
     .nv-cta { padding: 0 10px; }
+    .nv-logo-text { font-size: 1.15rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

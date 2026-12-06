@@ -253,35 +253,37 @@
 
 /* HP standar (<= 540px): ringkas nama brand & tombol agar semua tombol termasuk Profil muat rapi tanpa overflow */
 @media (max-width: 540px) {
-  [data-area='quiziz'] { --qz-topbar-h: 58px; }
+  [data-area='quiziz'] { --qz-topbar-h: 56px; }
   [data-area='quiziz'] .qz-top { padding: 0 10px; gap: 6px; }
   [data-area='quiziz'] .qz-top-brand-prefix { display: none; }
-  [data-area='quiziz'] .qz-top-name { font-size: 1.12rem; }
-  [data-area='quiziz'] .qz-top-actions { gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  [data-area='quiziz'] .qz-top-name { font-size: 1.08rem; }
+  [data-area='quiziz'] .qz-top-actions { gap: 5px; overflow-x: auto; scrollbar-width: none; }
   [data-area='quiziz'] .qz-top-actions::-webkit-scrollbar { display: none; }
   [data-area='quiziz'] .qz-top-search,
   [data-area='quiziz'] .qz-top-home,
   [data-area='quiziz'] .qz-top-admin,
   [data-area='quiziz'] .qz-top-help,
   [data-area='quiziz'] .qz-top .theme-toggle {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
   }
   [data-area='quiziz'] .qz-top-profile {
-    min-height: 40px;
-    padding: 0 11px;
+    min-height: 38px;
+    padding: 0 10px;
   }
-  [data-area='quiziz'] .qz-top-profile-name { max-width: 68px; }
+  [data-area='quiziz'] .qz-top-profile-name { max-width: 62px; }
+  [data-area='quiziz'] .qz-tab { font-size: .62rem; padding: 0 2px; }
+  [data-area='quiziz'] .qz-tab-ico { width: 36px; height: 24px; font-size: .86rem; }
 }
 
-/* HP sempit (<= 400px): tombol Profil tetap tampil penuh sebagai ikon bulat yang mudah disentuh; hanya tautan Website utama yang disembunyikan */
-@media (max-width: 400px) {
+/* HP sempit (<= 460px): tombol Profil tetap tampil penuh sebagai ikon bulat; sembunyikan tautan Website utama agar tidak penuh */
+@media (max-width: 460px) {
   [data-area='quiziz'] .qz-top-home { display: none; }
   [data-area='quiziz'] .qz-top-profile {
-    width: 40px;
-    min-width: 40px;
+    width: 38px;
+    min-width: 38px;
     padding: 0;
     border-radius: 50%;
   }

@@ -413,18 +413,31 @@ export default function Home({ t = {}, user = null }) {
           <section className="hm-resume" aria-label={L('Continue where you left off', 'Lanjutkan halaman terakhir')}>
             <div className="hm-resume-card">
               <div className="hm-resume-copy">
-                <div className="hm-resume-meta">
-                  <span className="hm-resume-badge">
-                    <i aria-hidden="true" />
-                    {lastPage
-                      ? (isID ? lastPage.badgeID : lastPage.badgeEN)
-                      : L('SIGNED IN', 'SUDAH LOGIN')}
-                  </span>
-                  {lastPage?.updatedAt && (
-                    <span className="hm-resume-time">
-                      {formatRelativeVisitedTime(lastPage.updatedAt, isID)}
+                <div className="hm-resume-head">
+                  <div className="hm-resume-meta">
+                    <span className="hm-resume-badge">
+                      <i aria-hidden="true" />
+                      {lastPage
+                        ? (isID ? lastPage.badgeID : lastPage.badgeEN)
+                        : L('SIGNED IN', 'SUDAH LOGIN')}
                     </span>
-                  )}
+                    {lastPage?.updatedAt && (
+                      <span className="hm-resume-time">
+                        {formatRelativeVisitedTime(lastPage.updatedAt, isID)}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="hm-resume-close hm-resume-close--sm"
+                    onClick={handleDismissResume}
+                    aria-label={L('Close reminder card', 'Tutup kartu pengingat')}
+                    title={L('Dismiss', 'Tutup')}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
+                  </button>
                 </div>
 
                 <h2 className="hm-resume-title">
@@ -503,7 +516,7 @@ export default function Home({ t = {}, user = null }) {
 
                 <button
                   type="button"
-                  className="hm-resume-close"
+                  className="hm-resume-close hm-resume-close--lg"
                   onClick={handleDismissResume}
                   aria-label={L('Close reminder card', 'Tutup kartu pengingat')}
                   title={L('Dismiss', 'Tutup')}

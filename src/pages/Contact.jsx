@@ -27,7 +27,7 @@ const CSS = `
 .cq-page {
   min-height: 100dvh;
   background: var(--bg);
-  padding-top: var(--nav-h, 64px);
+  padding-top: 0;
 }
 
 /* ════════════════════════════════════

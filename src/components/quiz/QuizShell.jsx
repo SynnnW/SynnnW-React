@@ -140,7 +140,7 @@ function TabBar({ active }) {
       {NAV_ITEMS.map((n) => (
         <Link key={n.id} to={n.to} className="qz-tab" aria-current={active === n.id ? 'page' : undefined}>
           <span className="qz-tab-ico"><i className={`fa-solid ${n.icon}`} aria-hidden="true" /></span>
-          <span>{n.label}</span>
+          <span>{n.shortLabel || n.label}</span>
         </Link>
       ))}
     </nav>

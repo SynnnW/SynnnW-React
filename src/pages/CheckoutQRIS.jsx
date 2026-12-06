@@ -8,7 +8,7 @@ const CSS = `
 .ck-page {
   min-height: 100dvh;
   background: var(--bg);
-  padding-top: var(--nav-h, 64px);
+  padding-top: 0;
   position: relative;
   overflow-x: hidden;
   font-family: var(--font-body);

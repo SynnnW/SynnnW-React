@@ -17,7 +17,7 @@ const CSS = `
 .rv-d4 { transition-delay: 0.32s; }
 
 /* ── Page ── */
-.pl-page { min-height: 100dvh; background: var(--bg); padding-top: var(--nav-h, 64px); }
+.pl-page { min-height: 100dvh; background: var(--bg); padding-top: 0; }
 
 /* ── Orbs ── */
 .pl-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(90px); }
@@ -466,7 +466,7 @@ const CSS = `
 .pl-bn .pl-section-icon { width: 46px; height: 46px; border-radius: 2px; background: var(--glass2); border: 1px solid var(--border2); color: var(--accent2); font-size: 1.05rem; }
 .pl-bn .pl-section-title { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.025em; }
 .pl-bn .pl-section-sub { font-size: 0.86rem; }
-.pl-bn .pl-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--bn-gap); }
+.pl-bn .pl-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--bn-gap); }
 .pl-bn .pl-card { border-radius: 2px; border: 1px solid var(--border2); background: var(--glass); }
 .pl-bn .pl-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: none; }
 .pl-bn .pl-card-soon:hover { transform: none; box-shadow: none; }
@@ -482,7 +482,7 @@ const CSS = `
 .pl-bn .pl-addon-card { border-radius: 2px; }
 .pl-bn .pl-compliance-disclaimer { max-width: 1180px; margin: 40px auto 0; border: 1px solid var(--border2); border-radius: 2px; padding: 22px 28px; }
 @media (max-width: 1024px) { .pl-bn .pl-currency-bar, .pl-bn .pl-notice { padding: 12px 20px; } }
-@media (max-width: 640px) { .pl-page.bn { padding-top: 96px; } .pl-bn .pl-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pl-page.bn { padding-top: 20px; } .pl-bn .pl-grid { grid-template-columns: minmax(0, 1fr); } }
 `;
 
 

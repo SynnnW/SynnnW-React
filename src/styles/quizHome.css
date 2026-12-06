@@ -57,7 +57,7 @@
 
 [data-area='quiziz'] .qz-nav-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: var(--qz-s4);
 }
 [data-area='quiziz'] .qz-nav-card {
@@ -211,4 +211,8 @@
   [data-area='quiziz'] .qz-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
   [data-area='quiziz'] .qz-row-actions .qz-btn { flex: 1 1 100%; justify-content: center; text-align: center; }
   [data-area='quiziz'] .qz-row-link { flex: 1 1 calc(50% - var(--qz-s2)); justify-content: center; }
+}
+@media (max-width: 520px) {
+  [data-area='quiziz'] .qz-beranda-hero { padding: 18px 16px; }
+  [data-area='quiziz'] .qz-beranda-actions .qz-btn { flex: 1 1 100%; justify-content: center; }
 }

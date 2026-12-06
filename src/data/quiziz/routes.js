@@ -52,7 +52,7 @@ export const NAV_ITEMS = [
   { id: 'latsol', label: 'Latsol', to: PATHS.latsolLama, icon: 'fa-list-check' },
   { id: 'uts', label: 'UTS', to: PATHS.uasUts, icon: 'fa-box-archive' },
   { id: 'uas', label: 'UAS', to: PATHS.uas, icon: 'fa-graduation-cap' },
-  { id: 'anatomy', label: 'Anatomy Lab', to: PATHS.anatomyLab, icon: 'fa-cube' },
+  { id: 'anatomy', label: 'Anatomy Lab', shortLabel: 'Anatomy', to: PATHS.anatomyLab, icon: 'fa-cube' },
 ];
 
 /**
