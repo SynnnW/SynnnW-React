@@ -58,6 +58,11 @@
 
   /* skala z-index (tanpa angka sembarang) */
   --z-base:1; --z-sticky:20; --z-nav:40; --z-float:60; --z-modal:200; --z-toast:300; --z-overlay:500; --z-cursor:600;
+  --nav-h:64px;
+}
+
+@media (max-width: 1024px) {
+  :root { --nav-h:98px; }
 }
 
 /* ═══ TOKENS — light: krem hangat ═══ */

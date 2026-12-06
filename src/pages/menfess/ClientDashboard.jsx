@@ -6,7 +6,7 @@ import { MfAuthContext } from '@/lib/menfess/useMfAuth';
 import { fetchMyPosts, fetchPublicSettings, withdrawPost } from '@/lib/menfess/api';
 import { cacheGet, cacheSet, cacheInvalidate, TTL } from '@/lib/menfess/cache';
 import { categoryLabel, renderCardBlob, cardFilename } from '@/lib/menfess/renderCard';
-import { getMfTheme, setMfTheme, saveLastPath, countUnseen, getSeenStatuses, markStatusesSeen, saveDraft, formatRelative } from '@/components/menfess/utils';
+import { saveLastPath, countUnseen, getSeenStatuses, markStatusesSeen, saveDraft, formatRelative } from '@/components/menfess/utils';
 import Composer from '@/components/menfess/Composer';
 import { Sheet, ConfirmDialog } from '@/components/menfess/ui/Sheet';
 import { Badge, Button, Callout, Chip, ChipGroup, EmptyState, ErrorState, Skeleton, StatusBadge, STATUS_LABEL, Tabs } from '@/components/menfess/ui';
@@ -207,13 +207,7 @@ export default function ClientDashboard() {
 function Account({ user, isAnon, openLogout }) {
   const { isAdmin } = useContext(MfAuthContext);
   const toast = useMfToast();
-  const [theme, setTheme] = useState(getMfTheme);
   const [linking, setLinking] = useState(false);
-
-  function pick(t) {
-    setTheme(t); setMfTheme(t);
-    supabase.auth.updateUser({ data: { mf_theme: t } }).catch(() => {});
-  }
   async function link() {
     setLinking(true);
     try {
@@ -233,13 +227,6 @@ function Account({ user, isAnon, openLogout }) {
           <div style={{ marginTop: 8 }}><Button size="sm" icon="lock" loading={linking} onClick={link}>Hubungkan Google</Button></div>
         </Callout>
       )}
-      <div className="mf-card mf-stack">
-        <h3>Tema</h3>
-        <div className="mf-row">
-          <Button variant={theme === 'pink' ? 'primary' : 'secondary'} icon="heart" onClick={() => pick('pink')} aria-pressed={theme === 'pink'}>Pink</Button>
-          <Button variant={theme === 'green' ? 'primary' : 'secondary'} icon="leaf" onClick={() => pick('green')} aria-pressed={theme === 'green'}>Hijau</Button>
-        </div>
-      </div>
       <div className="mf-card mf-stack" style={{ gap: 4 }}>
         <Button to="/26menfess/aturan" state={{ from: '/26menfess/app?tab=akun' }} variant="ghost" icon="rules">Aturan 26Menfess</Button>
         <Button href={IG} target="_blank" rel="noopener noreferrer" variant="ghost" icon="instagram">Kontak admin di Instagram</Button>

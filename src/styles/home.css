@@ -47,6 +47,134 @@
 .hm-dots button:hover::before { opacity: 1; background: var(--text); }
 [data-theme="light"] .hm-dots button.on::before { background: var(--text); }
 
+/* ══════════ RESUME CARD (di atas foto hero) ══════════ */
+.hm-resume {
+  padding: 14px clamp(10px, 2vw, 28px) 0;
+}
+.hm-resume-card {
+  position: relative;
+  margin: 7px 7px 0;
+  padding: clamp(16px, 2.4vw, 24px) clamp(18px, 3vw, 32px);
+  border-radius: var(--r-notch);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hm-resume-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.hm-resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.hm-resume-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.hm-resume-badge i {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  display: inline-block;
+}
+.hm-resume-time {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: var(--text-dim);
+}
+.hm-resume-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--text);
+}
+.hm-resume-sub {
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.hm-resume-sub strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.hm-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.hm-resume-actions .hm-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: .72rem;
+}
+.hm-resume-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text-dim);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.hm-resume-close:hover {
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--glass2);
+}
+@media (max-width: 900px) {
+  .hm-resume-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hm-resume-actions {
+    width: 100%;
+    padding-right: 52px;
+  }
+  .hm-resume-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .hm-resume-card {
+    margin: 4px 4px 0;
+    padding: 16px 16px 18px;
+  }
+  .hm-resume-actions {
+    padding-right: 0;
+  }
+  .hm-resume-actions .hm-btn {
+    flex: 1 1 auto;
+  }
+  .hm-resume-copy {
+    padding-right: 44px;
+  }
+}
+
 /* ══════════ HERO ══════════ */
 .hm-hero { padding: 16px clamp(10px, 2vw, 28px) 0; }
 .hm-hero-card {

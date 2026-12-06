@@ -96,8 +96,8 @@ const CSS = `
   .tos-mobile-tabs { display: flex !important; }
 }
 @media (max-width: 640px) {
-  .tos-page.bn { padding-top: 96px; }
-  .tos-mobile-tabs { top: 60px; }
+  .tos-page.bn { padding-top: 28px; }
+  .tos-mobile-tabs { top: var(--nav-h, 64px); }
   .tos-steps, .tos-def-table tbody { grid-template-columns: minmax(0, 1fr); }
   .tos-section { scroll-margin-top: 120px; }
   .tos-cta .bn-btn { width: 100%; }

@@ -193,7 +193,7 @@ const CSS = `
 }
 .mp-card {
   width: 100%; max-width: 560px;
-  background: #0e0e1f; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  background: var(--bg2); border: 1px solid var(--border2);
   border-radius: 2px; padding: 28px 24px;
   box-shadow: 0 24px 80px rgba(0,0,0,0.6);
   position: relative; margin: auto;
@@ -201,7 +201,7 @@ const CSS = `
 .mp-close {
   position: absolute; top: 14px; right: 14px;
   background: color-mix(in srgb, var(--nm-bg) 88%, var(--text)); border: none; border-radius: 50%;
-  width: 32px; height: 32px; cursor: pointer; color: #aaa;
+  width: 32px; height: 32px; cursor: pointer; color: var(--text-dim);
   font-size: 1rem; display: flex; align-items: center; justify-content: center;
   transition: all 0.2s;
 }
@@ -414,10 +414,10 @@ const CSS = `
 .mp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .mp-chip {
   padding: 7px 14px; border-radius: 2px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
-  border: 1.5px solid var(--border2); color: #a0a0c0; background: var(--nm-bg);
+  border: 1.5px solid var(--border2); color: var(--text-dim); background: var(--nm-bg);
   transition: all 0.15s;
 }
-.mp-chip.active { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: #c0b4ff; }
+.mp-chip.active { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent-text); }
 /* Section spacing */
 .mp-section { margin-bottom: 20px; }
 /* Passage teks untuk soal Reading */
@@ -433,7 +433,7 @@ const CSS = `
   text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
 }
 .mp-passage-text {
-  font-size: 0.82rem; color: #c8c8dc; line-height: 1.7; white-space: pre-wrap;
+  font-size: 0.82rem; color: var(--text-dim); line-height: 1.7; white-space: pre-wrap;
 }
 /* QRIS */
 .mp-qris-box {

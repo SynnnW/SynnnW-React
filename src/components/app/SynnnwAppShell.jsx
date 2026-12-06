@@ -8,7 +8,6 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { signOut } from '@/lib/authCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
-import ThemeToggle from '../ThemeToggle';
 import { StreakNavPill } from '../quiz/DailyStreakWidget';
 import { AppModeContext } from './AppModeContext';
 import AppSplashScreen from './AppSplashScreen';
@@ -226,9 +225,6 @@ export default function SynnnwAppShell({ user }) {
       <div className="sw-sidebar-foot">
         <PWAInstallButton variant="sidebar" />
         <div className="sw-sidebar-foot-row">
-          <div className="sw-theme-wrap">
-            <ThemeToggle label />
-          </div>
           <a href="/" className="sw-web-exit" title="Buka halaman portfolio website utama">
             <i className="fa-solid fa-globe" aria-hidden="true" /> Web Utama
           </a>
@@ -276,7 +272,6 @@ export default function SynnnwAppShell({ user }) {
             <div className="sw-topbar-title">{pageTitle}</div>
             <div className="sw-topbar-right">
               <StreakNavPill user={user} />
-              <ThemeToggle label={false} />
             </div>
           </header>
 

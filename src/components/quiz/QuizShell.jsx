@@ -8,7 +8,6 @@
 // QuizEngine dan reader materi masih punya header sendiri; keduanya pindah ke shell ini (variant focus) di Fase 3-4.
 import { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import ThemeToggle from '../ThemeToggle';
 import ErrorState from './ErrorState';
 import useQuizAuth, { ADMIN_EMAIL } from './useQuizAuth';
 import { SEARCH_EVENT, shortcutLabel } from './paletteBus';
@@ -130,7 +129,6 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <i className="fa-solid fa-circle-question" aria-hidden="true" />
           </button>
         )}
-        <ThemeToggle label={false} />
       </div>
     </header>
   );

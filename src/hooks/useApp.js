@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import TRANSLATIONS from '../data/translations';
-import { getTheme, applyTheme, setTheme, hasManualTheme, THEME_EVENT } from '../lib/theme';
+import { getTheme, applyTheme, subscribeSystemTheme } from '../lib/theme';
 
 /* ══════════════════════════════════════════════════════
    useTheme
-   — Auto-detect system preference (prefers-color-scheme)
-   — Saves manual override to localStorage
-   — Listens for system changes if no manual override
+   — Selalu mengikuti preferensi gelap/terang perangkat (OS)
 ══════════════════════════════════════════════════════ */
 export function useTheme() {
   const [theme, setThemeState] = useState(getTheme);
@@ -14,25 +12,10 @@ export function useTheme() {
   // Sinkronisasi ke <html data-theme="..."> + <meta theme-color>
   useEffect(() => { applyTheme(theme); }, [theme]);
 
-  // Ikuti perubahan dari tempat lain (ThemeToggle di dashboard, tab lain) dan dari OS
-  // (OS hanya dipakai bila pengguna belum memilih manual).
-  useEffect(() => {
-    const onChange = () => setThemeState(getTheme());
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSys = () => { if (!hasManualTheme()) setThemeState(getTheme()); };
-    window.addEventListener(THEME_EVENT, onChange);
-    window.addEventListener('storage', onChange);
-    mq.addEventListener('change', onSys);
-    return () => {
-      window.removeEventListener(THEME_EVENT, onChange);
-      window.removeEventListener('storage', onChange);
-      mq.removeEventListener('change', onSys);
-    };
-  }, []);
+  // Ikuti perubahan tema gelap/terang dari HP/OS secara real-time
+  useEffect(() => subscribeSystemTheme(setThemeState), []);
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
-
-  return { theme, toggleTheme };
+  return { theme };
 }
 
 /* ══════════════════════════════════════════════════════

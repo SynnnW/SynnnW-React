@@ -27,14 +27,14 @@ const CSS = `
 .cq-page {
   min-height: 100dvh;
   background: var(--bg);
-  padding-top: 64px;
+  padding-top: var(--nav-h, 64px);
 }
 
 /* ════════════════════════════════════
    WARNING SCREEN (empty cart)
 ════════════════════════════════════ */
 .cq-warn-page {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--nav-h, 64px));
   display: flex; align-items: center; justify-content: center;
   padding: 48px 24px;
   position: relative; overflow: hidden;
@@ -182,7 +182,7 @@ const CSS = `
 .cq-body {
   display: grid;
   grid-template-columns: 280px 1fr;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--nav-h, 64px));
   border-bottom: 1px solid var(--border);
 }
 
@@ -192,8 +192,8 @@ const CSS = `
 .cq-left {
   padding: 52px 32px;
   border-right: 1px solid var(--border);
-  position: sticky; top: 64px;
-  height: calc(100vh - 64px);
+  position: sticky; top: var(--nav-h, 64px);
+  height: calc(100vh - var(--nav-h, 64px));
   overflow-y: auto; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: 28px;
 }

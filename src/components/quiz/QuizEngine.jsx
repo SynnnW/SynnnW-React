@@ -29,7 +29,6 @@ import SubjectComments from '../SubjectComments';
 import SaranWebsite from '../SaranWebsite';
 import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
-import ThemeToggle from '../ThemeToggle';
 import QuizizRoom from './QuizizRoom';
 import PrintStudioModal from './PrintStudioModal';
 import { recordDailyActivity } from '../../lib/dailyStreak';
@@ -1625,7 +1624,6 @@ export default function QuizEngine({
               <Ico e={subj?.icon} /> {subj?.name}
               <span className="qz-header-sub">{subj?.abbr}</span>
             </div>
-            <ThemeToggle label={false} />
           </div>
 
           {/* Hero */}
@@ -1764,7 +1762,6 @@ export default function QuizEngine({
             <Ico e={subjectInfo?.icon} /> {subjectInfo?.abbr}
             <span className="qz-header-sub">{typeInfo?.label} · {TOTAL} Soal</span>
           </div>
-          <ThemeToggle label={false} />
         </div>
 
         {/* Tabs */}

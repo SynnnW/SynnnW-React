@@ -109,9 +109,7 @@ export default function FloatingUtils() {
         right: 64px;
         bottom: 50%;
         transform: translateY(50%);
-        background: rgba(7, 7, 9, 0.88);
-
-
+        background: var(--bg2);
         color: var(--text);
         font-family: var(--font-body);
         font-size: 0.72rem;

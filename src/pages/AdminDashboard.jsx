@@ -1,5 +1,4 @@
 import '@/styles/dashboard.css';
-import ThemeToggle from '@/components/ThemeToggle';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PengeluaranTab from './Pengeluaran';
@@ -799,7 +798,6 @@ export default function AdminDashboard() {
           ))}
 
           <div className="da-sidebar-footer">
-            <ThemeToggle />
             <button className="da-btn-logout" onClick={handleLogout}>
               <i className="fa-solid fa-sign-out-alt" /> Logout
             </button>
@@ -810,7 +808,7 @@ export default function AdminDashboard() {
         <div className="da-mobilebar">
           <div className="da-mobilebar-top">
             <b><i className="fa-solid fa-chart-line" /> <span>Syn<em>nw</em></span> Admin</b>
-            <span style={{ display: 'flex', gap: 8 }}><ThemeToggle label={false} /><button onClick={handleLogout}><i className="fa-solid fa-sign-out-alt" /> Logout</button></span>
+            <span style={{ display: 'flex', gap: 8 }}><button onClick={handleLogout}><i className="fa-solid fa-sign-out-alt" /> Logout</button></span>
           </div>
           <div className="da-mobilebar-nav">
             {NAV_ITEMS.map(item => (

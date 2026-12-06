@@ -12,6 +12,12 @@ import {
   useTransform,
 } from 'framer-motion';
 import { SHOWCASE_FILM, SHOWCASE_DESIGN, SHOWCASE_COUNT } from '../data/showcase';
+import {
+  readLastVisitedPage,
+  dismissResumeBanner,
+  isResumeBannerDismissed,
+  formatRelativeVisitedTime,
+} from '../lib/lastVisitedPage';
 import '../styles/home.css';
 
 /* ─────────────────────────────────────────
@@ -317,7 +323,7 @@ function AwardSlider({ isID, onOpen }) {
 /* ─────────────────────────────────────────
    HOME
 ───────────────────────────────────────── */
-export default function Home({ t = {} }) {
+export default function Home({ t = {}, user = null }) {
   const navigate = useNavigate();
   const isID = t?.lang === 'id';
   const L = (en, id) => (isID ? id : en);
@@ -329,6 +335,28 @@ export default function Home({ t = {} }) {
 
   const [activeDot, setActiveDot] = useState('sec-home');
   const [heroPhoto, setHeroPhoto] = useState('/assets/img/bg1.jpg');
+  const [lastPage, setLastPage] = useState(() => readLastVisitedPage());
+  const [resumeDismissed, setResumeDismissed] = useState(() => isResumeBannerDismissed());
+  const isSignedIn = Boolean(user && !user.isAnonymous);
+  const showResumeCard = !resumeDismissed && Boolean(lastPage || isSignedIn);
+
+  useEffect(() => {
+    const syncMemory = () => {
+      setLastPage(readLastVisitedPage());
+      setResumeDismissed(isResumeBannerDismissed());
+    };
+    window.addEventListener('focus', syncMemory);
+    window.addEventListener('storage', syncMemory);
+    return () => {
+      window.removeEventListener('focus', syncMemory);
+      window.removeEventListener('storage', syncMemory);
+    };
+  }, []);
+
+  const handleDismissResume = () => {
+    dismissResumeBanner();
+    setResumeDismissed(true);
+  };
 
   /* Foto profil bisa diganti admin (Supabase settings/hero) */
   useEffect(() => {
@@ -379,6 +407,115 @@ export default function Home({ t = {} }) {
             />
           ))}
         </nav>
+
+        {/* ═══════════ 00 · INGATAN HALAMAN TERAKHIR ═══════════ */}
+        {showResumeCard && (
+          <section className="hm-resume" aria-label={L('Continue where you left off', 'Lanjutkan halaman terakhir')}>
+            <div className="hm-resume-card">
+              <div className="hm-resume-copy">
+                <div className="hm-resume-meta">
+                  <span className="hm-resume-badge">
+                    <i aria-hidden="true" />
+                    {lastPage
+                      ? (isID ? lastPage.badgeID : lastPage.badgeEN)
+                      : L('SIGNED IN', 'SUDAH LOGIN')}
+                  </span>
+                  {lastPage?.updatedAt && (
+                    <span className="hm-resume-time">
+                      {formatRelativeVisitedTime(lastPage.updatedAt, isID)}
+                    </span>
+                  )}
+                </div>
+
+                <h2 className="hm-resume-title">
+                  {lastPage
+                    ? L(
+                        'Want to return to the page you last opened?',
+                        'Mau kembali ke halaman yang terakhir dibuka?'
+                      )
+                    : L(
+                        'Already signed in — jump straight to Quiziz?',
+                        'Sudah login — mau langsung lanjut ke Quiziz?'
+                      )}
+                </h2>
+
+                <p className="hm-resume-sub">
+                  {lastPage ? (
+                    <>
+                      {L('Last opened on this device: ', 'Terakhir dibuka di perangkat ini: ')}
+                      <strong>{isID ? lastPage.labelID : lastPage.labelEN}</strong>
+                    </>
+                  ) : (
+                    L(
+                      'Open Quiziz, study notes, or your account Dashboard in one tap.',
+                      'Langsung buka Quiziz, materi belajar, atau Dashboard akun kamu dalam satu klik.'
+                    )
+                  )}
+                </p>
+              </div>
+
+              <div className="hm-resume-actions">
+                {lastPage ? (
+                  <>
+                    <button
+                      type="button"
+                      className="hm-btn hm-btn--solid"
+                      onClick={() => go(lastPage.path)}
+                    >
+                      {L('Open Again', 'Buka Kembali')} <Arrow />
+                    </button>
+                    {lastPage.area !== 'quiziz' ? (
+                      <button
+                        type="button"
+                        className="hm-btn hm-btn--ghost"
+                        onClick={() => go('/quiziz')}
+                      >
+                        {L('Open Quiziz', 'Buka Quiziz')}
+                      </button>
+                    ) : isSignedIn ? (
+                      <button
+                        type="button"
+                        className="hm-btn hm-btn--ghost"
+                        onClick={() => go('/Dashboard')}
+                      >
+                        {L('Dashboard', 'Dashboard')}
+                      </button>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="hm-btn hm-btn--solid"
+                      onClick={() => go('/quiziz')}
+                    >
+                      {L('Open Quiziz', 'Buka Quiziz')} <Arrow />
+                    </button>
+                    <button
+                      type="button"
+                      className="hm-btn hm-btn--ghost"
+                      onClick={() => go('/Dashboard')}
+                    >
+                      {L('Dashboard', 'Dashboard')}
+                    </button>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  className="hm-resume-close"
+                  onClick={handleDismissResume}
+                  aria-label={L('Close reminder card', 'Tutup kartu pengingat')}
+                  title={L('Dismiss', 'Tutup')}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ═══════════ 01 · HERO ═══════════ */}
         <section id="sec-home" className="hm-hero">

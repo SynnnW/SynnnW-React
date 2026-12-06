@@ -40,7 +40,7 @@ export function Sheet({ open, onClose, title, children, footer, labelledBy }) {
   if (!open) return null;
   const tid = labelledBy || 'mf-sheet-title';
   return createPortal(
-    <div className="mf mf-overlay" data-mf-theme={document.querySelector('.mf[data-mf-theme]')?.dataset.mfTheme || 'pink'}
+    <div className="mf mf-overlay"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
       <div className="mf-sheet mf-allow" role="dialog" aria-modal="true" aria-labelledby={tid} ref={ref} tabIndex={-1}>
         <div className="mf-sheet-head">

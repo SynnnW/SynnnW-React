@@ -1,5 +1,4 @@
 import Mascot from '../components/mascot/Mascot';
-import ThemeToggle from '../components/ThemeToggle';
 import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { auth, provider, db } from '@/supabaseClient';
@@ -12,6 +11,7 @@ import {
 } from '@/lib/authCompat';
 import { doc, setDoc, getDoc } from '@/lib/firestoreCompat';
 import { safeInternalPath, detectLoginArea } from '@/lib/authRedirect';
+import { recordLoginIntent } from '@/lib/lastVisitedPage';
 
 const CSS = `
 /* ── Token: mengikuti tema global (dark/light). Hanya alias lokal yang dibutuhkan. ── */
@@ -1006,6 +1006,10 @@ export default function AuthLogin() {
   const inAppBrowser = detectInAppBrowser();
   const allowMenfessAnon = area === 'menfess' && !nextPath.toLowerCase().startsWith('/26menfess/admin');
 
+  useEffect(() => {
+    recordLoginIntent(nextPath, area);
+  }, [nextPath, area]);
+
   /* Redirect pasca login:
      1. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, dll) → langsung kembali ke sana.
      2. Jika tidak ada ?next= → /Dashboard. */
@@ -1298,7 +1302,6 @@ export default function AuthLogin() {
             <i className="fa-solid fa-arrow-left" aria-hidden="true" />
             <span>{areaMeta.backLabel}</span>
           </Link>
-          <ThemeToggle label={false} />
         </div>
         <div className="auth-card">
 

@@ -1,5 +1,4 @@
 import '@/styles/dashboard.css';
-import ThemeToggle from '@/components/ThemeToggle';
 import Mascot from '@/components/mascot/Mascot';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -1363,7 +1362,6 @@ export default function ClientDashboard() {
         </nav>
 
         <div className="db-sidebar-footer">
-          <ThemeToggle />
           <button className="db-sidebar-logout" onClick={handleLogout}>
             <i className="fa-solid fa-right-from-bracket" /> Logout
           </button>
@@ -1381,7 +1379,6 @@ export default function ClientDashboard() {
               {clock && <span style={{ marginLeft: 12, fontFamily: 'monospace', fontSize: '0.75rem', color: 'var(--accent3)', letterSpacing: '0.08em' }}>{clock}</span>}
             </p>
           </div>
-          <ThemeToggle label={false} />
           {/* Notification Bell */}
           <div className="db-notif-wrapper">
             <button className="db-notif-bell" onClick={() => setNotifOpen(o => !o)}>

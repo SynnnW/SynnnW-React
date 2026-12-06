@@ -6,7 +6,7 @@ import { supabase } from '@/supabaseClient';
 import { Icon, Logo, Button, IconButton } from './index';
 import { ConfirmDialog } from './Sheet';
 import { useMfToast } from './Toast';
-import { getMfTheme, setMfTheme, getSeenStatuses } from '../utils';
+import { getSeenStatuses } from '../utils';
 import { cacheGet } from '@/lib/menfess/cache';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { useAppMode } from '@/components/app/AppModeContext';
@@ -194,16 +194,10 @@ export default function MfShell() {
   const base = inAppShell ? '/app/menfess' : '/26menfess';
   const loc = useLocation();
   const [logout, setLogout] = useState(false);
-  const [theme, setTheme] = useState(getMfTheme);
-  useEffect(() => {
-    const on = () => setTheme(getMfTheme());
-    window.addEventListener('mf:theme', on);
-    return () => window.removeEventListener('mf:theme', on);
-  }, []);
   const showBottom = ready && !!user && (loc.pathname.startsWith(`${base}/app`) || loc.pathname === `${base}/feed`);
   const isAdminRoute = loc.pathname.startsWith(`${base}/admin`);
   return (
-    <div className="mf mf-shell" data-mf-theme={theme}>
+    <div className="mf mf-shell">
       <a className="mf-sr" href="#mf-main">Lewati ke konten</a>
       <ScrollManager />
       <TopBar onLogout={() => setLogout(true)} base={base} />
@@ -216,5 +210,3 @@ export default function MfShell() {
     </div>
   );
 }
-
-export { setMfTheme };

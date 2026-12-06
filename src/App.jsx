@@ -15,6 +15,7 @@ import { auth, db } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 import { doc, getDoc } from '@/lib/firestoreCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { recordVisitedPage } from '@/lib/lastVisitedPage';
 import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
 import PicoAIDock from './components/quiz/PicoAIDock';
@@ -192,10 +193,14 @@ function ScrollToTop() {
    LAYOUT — theme, lang, navbar, footer, routes
 ══════════════════════════════════════════════════════ */
 function Layout({ user, loadingAuth }) {
-  const { theme, toggleTheme } = useTheme();
+  useTheme();
   const { lang, t, toggleLang } = useLang();
   const location = useLocation();
-  const { pathname } = location;
+  const { pathname, search } = location;
+
+  useEffect(() => {
+    recordVisitedPage(pathname, search);
+  }, [pathname, search]);
 
   const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
 
@@ -247,20 +252,18 @@ function Layout({ user, loadingAuth }) {
           t={t}
           lang={lang}
           toggleLang={toggleLang}
-          theme={theme}
-          toggleTheme={toggleTheme}
           user={user}
         />
       )}
 
-      <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : '64px', outline: 'none' }}>
+      <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : 'var(--nav-h, 64px)', outline: 'none' }}>
         <AnimatePresence mode="wait">
           <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <Routes location={location}>
 
                 {/* ── PUBLIC PAGES ── */}
-                <Route path="/"               element={<Home t={t} lang={lang} toggleLang={toggleLang} />} />
+                <Route path="/"               element={<Home t={t} lang={lang} toggleLang={toggleLang} user={user} />} />
                 <Route path="/about"          element={<About t={t} lang={lang} toggleLang={toggleLang} />} />
                 <Route path="/cv"             element={<CV />} />
                 <Route path="/price-list"     element={<PriceList t={t} lang={lang} toggleLang={toggleLang} />} />

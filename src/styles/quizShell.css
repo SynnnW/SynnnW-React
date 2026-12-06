@@ -257,7 +257,8 @@
   [data-area='quiziz'] .qz-top { padding: 0 10px; gap: 6px; }
   [data-area='quiziz'] .qz-top-brand-prefix { display: none; }
   [data-area='quiziz'] .qz-top-name { font-size: 1.12rem; }
-  [data-area='quiziz'] .qz-top-actions { gap: 6px; }
+  [data-area='quiziz'] .qz-top-actions { gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  [data-area='quiziz'] .qz-top-actions::-webkit-scrollbar { display: none; }
   [data-area='quiziz'] .qz-top-search,
   [data-area='quiziz'] .qz-top-home,
   [data-area='quiziz'] .qz-top-admin,

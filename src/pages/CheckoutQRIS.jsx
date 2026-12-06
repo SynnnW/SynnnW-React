@@ -8,7 +8,7 @@ const CSS = `
 .ck-page {
   min-height: 100dvh;
   background: var(--bg);
-  padding-top: 64px;
+  padding-top: var(--nav-h, 64px);
   position: relative;
   overflow-x: hidden;
   font-family: var(--font-body);
@@ -49,7 +49,7 @@ const CSS = `
   grid-template-columns: 1fr 1fr;
   max-width: 1100px;
   margin: 0 auto;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--nav-h, 64px));
   gap: 0;
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);

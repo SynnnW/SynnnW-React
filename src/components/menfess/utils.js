@@ -60,16 +60,6 @@ export function setAcceptedRulesVersion(v) {
   try { localStorage.setItem(RULES_KEY, String(v)); } catch { /* ignore */ }
 }
 
-/** Tema menfess. */
-const THEME_KEY = 'mf:theme';
-export function getMfTheme() {
-  try { return localStorage.getItem(THEME_KEY) || 'pink'; } catch { return 'pink'; }
-}
-export function setMfTheme(t) {
-  try { localStorage.setItem(THEME_KEY, t); } catch { /* ignore */ }
-  try { window.dispatchEvent(new Event('mf:theme')); } catch { /* ignore */ }
-}
-
 /** Status terakhir yang dilihat (untuk titik notifikasi). */
 const SEEN_KEY = 'mf:seen';
 export function getSeenStatuses() {

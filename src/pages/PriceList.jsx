@@ -17,7 +17,7 @@ const CSS = `
 .rv-d4 { transition-delay: 0.32s; }
 
 /* ── Page ── */
-.pl-page { min-height: 100dvh; background: var(--bg); padding-top: 64px; }
+.pl-page { min-height: 100dvh; background: var(--bg); padding-top: var(--nav-h, 64px); }
 
 /* ── Orbs ── */
 .pl-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(90px); }
