@@ -20,34 +20,59 @@ import { KARDIOVASKULAR } from './systems/kardiovaskular';
 import { PERKEMIHAN } from './systems/perkemihan';
 import { INDERA } from './systems/indera';
 import { ENDOKRIN } from './systems/endokrin';
+import { FISIOLOGI_DINAMIS } from './systems/fisiologi-dinamis';
+import { BIOLOGI_SEL } from './systems/biologi-sel';
+import { CATALOG_BY_KEY } from '../../lib/anatomy3d/catalog';
+
+function attachAssetMeta(systemData) {
+  if (!systemData || !Array.isArray(systemData.structures)) return systemData;
+  return {
+    ...systemData,
+    structures: systemData.structures.map((st) => {
+      const cat = st.meshKey ? CATALOG_BY_KEY[st.meshKey] : null;
+      return {
+        ...st,
+        location: st.location || st.region || '',
+        relatedStructures: st.relatedStructures || st.relations || [],
+        learningLevel: st.learningLevel || 'intermediate',
+        assetPath: st.assetPath || cat?.assetPath || null,
+        sizeBytes: st.sizeBytes || cat?.sizeBytes || 0,
+      };
+    }),
+  };
+}
 
 export const SYSTEMS = [
-  { slug: 'skeletal', name: 'Skeletal / Rangka', icon: '🦴', hasPhysiology: false, status: 'available', data: SKELETAL,
+  { slug: 'skeletal', name: 'Skeletal / Rangka', icon: '🦴', hasPhysiology: false, status: 'available', data: attachAssetMeta(SKELETAL),
     sourceFiles: ['MODUL DAN LKP PRAKTIKUM SISTEM RANGKA.pdf'], readerBabId: 'p-rangka' },
-  { slug: 'saraf-pusat', name: 'Sistem Saraf Pusat', icon: '🧠', hasPhysiology: true, status: 'available', data: SARAF_PUSAT,
+  { slug: 'saraf-pusat', name: 'Sistem Saraf Pusat', icon: '🧠', hasPhysiology: true, status: 'available', data: attachAssetMeta(SARAF_PUSAT),
     sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
-  { slug: 'respirasi', name: 'Respirasi / Pernapasan', icon: '🫁', hasPhysiology: true, status: 'available', data: RESPIRASI,
+  { slug: 'respirasi', name: 'Respirasi / Pernapasan', icon: '🫁', hasPhysiology: true, status: 'available', data: attachAssetMeta(RESPIRASI),
     sourceFiles: ['MODUL LKP_Respirasi.docx'], readerBabId: 'p-respirasi' },
-  { slug: 'pencernaan', name: 'Pencernaan', icon: '🍽️', hasPhysiology: false, status: 'available', data: PENCERNAAN,
+  { slug: 'pencernaan', name: 'Pencernaan', icon: '🍽️', hasPhysiology: false, status: 'available', data: attachAssetMeta(PENCERNAAN),
     sourceFiles: ['MODUL DAN LEMBAR KERJA PRAKTIKUM PENCERNAAN.pdf'], readerBabId: 'p-pencernaan' },
-  { slug: 'kardiovaskular', name: 'Kardiovaskular / Jantung', icon: '❤️', hasPhysiology: true, status: 'available', data: KARDIOVASKULAR,
+  { slug: 'kardiovaskular', name: 'Kardiovaskular / Jantung', icon: '❤️', hasPhysiology: true, status: 'available', data: attachAssetMeta(KARDIOVASKULAR),
     sourceFiles: ['MODUL DAN LKP KARDIOVASKULAR.pdf'], readerBabId: 'p-kardiovaskular' },
-  { slug: 'perkemihan', name: 'Perkemihan / Urinaria', icon: '🫘', hasPhysiology: true, status: 'available', data: PERKEMIHAN,
+  { slug: 'perkemihan', name: 'Perkemihan / Urinaria', icon: '🫘', hasPhysiology: true, status: 'available', data: attachAssetMeta(PERKEMIHAN),
     sourceFiles: ['MODUL PERKEMIHAN.pdf'], readerBabId: 'p-perkemihan' },
-  { slug: 'indera', name: 'Sistem Indera', icon: '👁️', hasPhysiology: false, status: 'available', data: INDERA,
+  { slug: 'indera', name: 'Sistem Indera', icon: '👁️', hasPhysiology: false, status: 'available', data: attachAssetMeta(INDERA),
     sourceFiles: ['Salinan MODUL_DAN_LKP_SISTEM_PEGINDERAAN_revisi.docx'], readerBabId: 'p-penginderaan' },
-  { slug: 'endokrin', name: 'Endokrin', icon: '🧪', hasPhysiology: true, status: 'available', data: ENDOKRIN,
+  { slug: 'endokrin', name: 'Endokrin', icon: '🧪', hasPhysiology: true, status: 'available', data: attachAssetMeta(ENDOKRIN),
     sourceFiles: ['MODUL DAN LAPORAN KERJA PRAKTIKUM SISTEM ENDOKRINE.pdf'], readerBabId: 'p-endokrin' },
-  { slug: 'saraf-tepi', name: 'Sistem Saraf Tepi', icon: '🪢', hasPhysiology: true, status: 'available', data: SARAF_TEPI,
+  { slug: 'saraf-tepi', name: 'Sistem Saraf Tepi', icon: '🪢', hasPhysiology: true, status: 'available', data: attachAssetMeta(SARAF_TEPI),
     sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
+  { slug: 'fisiologi-dinamis', name: 'Fisiologi Dinamis & Histologi', icon: '⚡', hasPhysiology: true, status: 'available', data: attachAssetMeta(FISIOLOGI_DINAMIS),
+    sourceFiles: ['Oralis Physiology & Histology 3D (MIT)', 'BodyParts3D (CC BY 4.0)'], readerBabId: null },
+  { slug: 'biologi-sel', name: 'Biologi Sel & Molekuler', icon: '🧬', hasPhysiology: true, status: 'available', data: attachAssetMeta(BIOLOGI_SEL),
+    sourceFiles: ['3dcell Eukaryotic Cell Models (MIT)', 'LearningCell DNA Model'], readerBabId: null },
 ];
 
 export const getSystem = (slug) => SYSTEMS.find((s) => s.slug === slug) || null;
 
-/** Urutan belajar bertahap (bagian 9 MASTER PROMPT); semua sistem tetap bisa diakses manual. */
+/** Urutan belajar bertahap (bagian 9 MASTER PROMPT + 2 sistem ekspansi 3D); semua sistem tetap bisa diakses manual. */
 export const LEARNING_ORDER = [
   'skeletal', 'saraf-pusat', 'respirasi', 'pencernaan', 'kardiovaskular',
-  'perkemihan', 'indera', 'endokrin', 'saraf-tepi',
+  'perkemihan', 'indera', 'endokrin', 'saraf-tepi', 'fisiologi-dinamis', 'biologi-sel',
 ];
 
 /** Semua struktur dari sistem yang sudah `available`, digabung jadi satu array untuk Dictionary/Flashcard/Exam. */
@@ -56,3 +81,4 @@ export const getAllStructures = () =>
     .flatMap((s) => s.data.structures.map((st) => ({ ...st, systemSlug: s.slug, systemName: s.name })));
 
 export const availableSystemCount = () => SYSTEMS.filter((s) => s.status === 'available').length;
+

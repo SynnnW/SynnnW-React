@@ -16,7 +16,7 @@ export const SARAF_TEPI = {
       location: 'Seluruh sistem saraf',
       description: 'Tersusun dari badan sel, dendrit, dan akson. Badan sel (bagian terbesar) berisi inti sel, sitoplasma, mitokondria, sentrosom, badan golgi, lisosom, dan badan nisel (kumpulan retikulum endoplasma tempat sintesis protein).',
       function: 'Badan sel menerima rangsangan dari dendrit dan meneruskannya ke akson — unit dasar penghantar impuls (rangsang/tanggapan) pada sistem saraf.',
-      relatedStructures: ['st-dendrit', 'st-akson', 'st-selubung-mielin'], learningLevel: 'beginner', meshKey: null, imageReference: null,
+      relatedStructures: ['st-dendrit', 'st-akson', 'st-selubung-mielin'], learningLevel: 'beginner', meshKey: 'cell_neuron', imageReference: null,
       source: { file: 'MODUL & LKP SISTEM SARAF.pdf', page: 2, section: 'A. Sistem Saraf' },
       verificationStatus: 'verified',
     },

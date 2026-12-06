@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import { sendChat } from './leoClient';
 import { makeInstantTitle, resolveAutoMateri } from '../../data/quiziz/picoMateriSearch';
 import {
+  clearLocalThreads,
   loadRemoteThreads,
   mergeThreads,
   readLocalThreads,
@@ -26,6 +27,7 @@ function makeMsgId() {
 
 /** Tebak slug matkul dari URL aktif agar auto-materi makin akurat */
 function inferSlugFromPath(pathname = '') {
+  if (pathname.startsWith('/anatomy-lab') || pathname.startsWith('/app/anatomy')) return 'ibd';
   const m = pathname.match(/^\/quiziz(?:uas)?\/([a-z0-9-]+)/i);
   if (!m) return '';
   const seg = m[1].toLowerCase();
@@ -34,6 +36,9 @@ function inferSlugFromPath(pathname = '') {
 }
 
 function inferPageLabel(pathname = '') {
+  if (pathname.startsWith('/anatomy-lab') || pathname.startsWith('/app/anatomy')) {
+    return 'Anatomy Structured (Beta) 3D';
+  }
   if (pathname === '/quiziz') return 'Beranda Quiziz';
   if (pathname === '/quizizuas') return 'Menu UAS & Jadwal';
   if (pathname === '/quizizuas/uts') return 'Bank Soal UTS';
@@ -126,11 +131,17 @@ export function PicoAIProvider({ user, children }) {
 
       setSyncing(true);
       try {
+        const guestThreads = readLocalThreads(null);
         const remote = await loadRemoteThreads(uid);
         if (!alive) return;
-        const merged = mergeThreads(readLocalThreads(uid), remote);
+        const localCombined = mergeThreads(readLocalThreads(uid), guestThreads);
+        const merged = mergeThreads(localCombined, remote);
         setThreads(merged);
         writeLocalThreads(uid, merged);
+        if (guestThreads.length > 0) {
+          saveRemoteThreads(uid, merged);
+          clearLocalThreads(null);
+        }
         setActiveThreadId((prev) => (prev && merged.some((t) => t.id === prev) ? prev : merged[0]?.id || null));
       } finally {
         if (alive) setSyncing(false);

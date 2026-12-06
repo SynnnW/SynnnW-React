@@ -100,7 +100,7 @@ export const PERKEMIHAN = {
       location: 'Berpangkal pada kandung kemih',
       description: 'Saluran sempit. Pada pria terdiri 3 bagian: uretra prostatika (3 cm, melalui kelenjar prostat), pars membranasea (±2,5 cm, bagian terpendek & paling dangkal), pars kavernosa (±15 cm, terpanjang, di dalam korpus kavernosus).',
       function: 'Menyalurkan air kemih (urine) keluar dari kandung kemih.',
-      relatedStructures: ['perk-vesika-urinaria'], learningLevel: 'beginner', meshKey: null, imageReference: null,
+      relatedStructures: ['perk-vesika-urinaria'], learningLevel: 'beginner', meshKey: 'urethra', imageReference: null,
       source: { file: 'MODUL PERKEMIHAN.pdf', page: 10, section: 'E. Uretra' },
       verificationStatus: 'verified',
     },

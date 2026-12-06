@@ -4,14 +4,16 @@ import { createContext, useContext } from 'react';
 
 export const PicoAIContext = createContext(null);
 
-/** Cek apakah pathname berada di area Quiziz / Materi / Latsol / UAS (kecuali halaman masuk & kuesioner) */
+/** Cek apakah pathname berada di area Quiziz / Materi / Latsol / UAS / Anatomy Structured */
 export function isPicoAreaPath(pathname = '') {
   if (pathname === '/quiziz/masuk' || pathname === '/quiziz/kuesioner') return false;
   return (
     pathname === '/quiziz' ||
     pathname.startsWith('/quiziz/') ||
     pathname.startsWith('/quizizuas') ||
-    pathname.startsWith('/app/quiziz')
+    pathname.startsWith('/app/quiziz') ||
+    pathname.startsWith('/anatomy-lab') ||
+    pathname.startsWith('/app/anatomy')
   );
 }
 

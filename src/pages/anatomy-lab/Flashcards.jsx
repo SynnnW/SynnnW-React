@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { recordDailyActivity } from '../../lib/dailyStreak';
 import { SYSTEMS, getAllStructures } from '../../data/anatomy-lab/registry';
 import { markStructure } from '../../data/anatomy-lab/helpers';
 import '../../styles/anatomyLab.css';
@@ -16,6 +18,7 @@ function shuffle(arr) {
 }
 
 export default function Flashcards() {
+  const user = useQuizAuth();
   const all = useMemo(() => getAllStructures(), []);
   const [systemFilter, setSystemFilter] = useState('all');
   const [deck, setDeck] = useState(() => shuffle(all));
@@ -43,6 +46,7 @@ export default function Flashcards() {
   const next = (knewIt) => {
     if (knewIt !== null && card) {
       markStructure(card.id, knewIt);
+      recordDailyActivity(user, 'anatomy-flashcard');
       setDone((d) => ({ know: d.know + (knewIt ? 1 : 0), practice: d.practice + (knewIt ? 0 : 1) }));
     }
     setFlipped(false);

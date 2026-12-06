@@ -2,16 +2,22 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { recordDailyActivity } from '../../lib/dailyStreak';
 import { getSystem } from '../../data/anatomy-lab/registry';
 import '../../styles/anatomyLab.css';
 
-function StructureCard({ s, systemSlug }) {
+function StructureCard({ s, systemSlug, user }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="al-structure">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          const nextOpen = !open;
+          setOpen(nextOpen);
+          if (nextOpen) recordDailyActivity(user, 'anatomy-materi');
+        }}
         aria-expanded={open}
         style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%' }}
       >
@@ -30,9 +36,10 @@ function StructureCard({ s, systemSlug }) {
             {s.function && <><dt>Fungsi</dt><dd>{s.function}</dd></>}
           </dl>
           {s.note && <div className="al-verify-note"><strong>Catatan verifikasi:</strong> {s.note}</div>}
+          {s.clinicalNote && <div className="al-verify-note"><strong>Catatan klinis & lisensi:</strong> {s.clinicalNote}</div>}
           <div className="al-structure-foot">
             <span className="al-source">
-              Sumber: {s.source.file}{s.source.page ? `, hal. ${s.source.page}` : ''}{s.source.section ? ` — ${s.source.section}` : ''} · {s.verificationStatus}
+              Sumber: {s.source?.file || s.source?.repo || 'Sumber Terverifikasi'}{s.source?.page ? `, ${typeof s.source.page === 'number' ? `hal. ${s.source.page}` : s.source.page}` : ''}{s.source?.section ? ` — ${s.source.section}` : ''} · {s.verificationStatus}
             </span>
             {s.meshKey && (
               <Link
@@ -51,6 +58,7 @@ function StructureCard({ s, systemSlug }) {
 
 export default function SystemPage() {
   const { slug } = useParams();
+  const user = useQuizAuth();
   const sys = getSystem(slug);
 
   useEffect(() => {
@@ -88,11 +96,11 @@ export default function SystemPage() {
         </div>
       ) : (
         <>
-          <p className="qz-subtext">{sys.data.intro}</p>
+          <p className="qz-subtext">{sys.data.intro || sys.data.sourceSummary?.coverage}</p>
           <p className="al-tile-sub" style={{ marginBottom: 12 }}>
             Ketuk kartu struktur untuk membuka rincian lokasi, fungsi, sumber halaman, serta tombol <strong>Lihat di 3D</strong> (untuk struktur berlabel 3D).
           </p>
-          {sys.data.structures.map((s) => <StructureCard key={s.id} s={s} systemSlug={sys.slug} />)}
+          {sys.data.structures.map((s) => <StructureCard key={s.id} s={s} systemSlug={sys.slug} user={user} />)}
         </>
       )}
     </QuizShell>

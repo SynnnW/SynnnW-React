@@ -1,13 +1,16 @@
 // src/pages/anatomy-lab/Progress.jsx — route: /anatomy-lab/progress
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
 import { loadProgress } from '../../data/anatomy-lab/helpers';
 import { getAllStructures, SYSTEMS } from '../../data/anatomy-lab/registry';
+import { syncAnatomyProgressFromCloud } from '../../lib/learningProgressSync';
 import '../../styles/anatomyLab.css';
 
 export default function Progress() {
-  const prog = useMemo(() => loadProgress(), []);
+  const user = useQuizAuth();
+  const [prog, setProg] = useState(() => loadProgress());
   const all = useMemo(() => getAllStructures(), []);
   const entries = Object.entries(prog).filter(([k]) => k !== '__examHistory');
   const mastered = entries.filter(([, v]) => v.streak >= 2).length;
@@ -17,6 +20,14 @@ export default function Progress() {
   useEffect(() => {
     document.title = 'Learning Progress · Anatomy Structured (Beta)';
   }, []);
+
+  useEffect(() => {
+    let alive = true;
+    syncAnatomyProgressFromCloud(user).then((next) => {
+      if (alive && next) setProg(next);
+    });
+    return () => { alive = false; };
+  }, [user]);
 
   const bySystem = SYSTEMS.filter((s) => s.status === 'available').map((s) => {
     const ids = s.data.structures.map((x) => x.id);

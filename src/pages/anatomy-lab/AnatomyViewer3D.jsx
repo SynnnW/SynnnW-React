@@ -1,11 +1,10 @@
 // src/pages/anatomy-lab/AnatomyViewer3D.jsx
-// Viewer 3D murni Three.js + @react-three/fiber 9 (tanpa drei) untuk Open Anatomy 3D.
-// Catatan teknis GLB Open Anatomy 3D:
-//   - Semua 128–133 mesh di GLB tidak membawa material sendiri (materials: []), sehingga setiap mesh diberi
-//     MeshStandardMaterial dari warna katalog (openAnatomyCatalog.json).
-//   - Layer `skin` dibuat semi-transparan & non-blocking raycast saat layer dalam aktif, supaya pengguna
-//     langsung bisa klik organ/tulang di dalamnya tanpa terhalang permukaan kulit.
-//   - 12 titik sendi (`system: 'joints'`) bukan mesh, melainkan koordinat anchor/anchorFemale di katalog.
+// Viewer 3D murni Three.js + @react-three/fiber 9 (tanpa drei) untuk Open Anatomy 3D & Split Organ Assets.
+// Mendukung dua arsitektur pemuatan:
+//   1. viewMode="organ" (Cepat & Hemat Kuota): memuat HANYA 1 atau beberapa file organ spesifik
+//      dari public/anatomy-lab/organs/{system}/{meshKey}.glb lewat loadOrganModel.js.
+//   2. viewMode="full-body" (Seluruh Tubuh): memuat file gabungan anatomy-male.glb / anatomy-female.glb
+//      lewat loadAnatomyModel.js.
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -13,10 +12,16 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   CATALOG_BY_KEY,
   CATALOG_SYSTEMS,
+  formatBytes,
   LAYER_LABELS,
   OPEN_ANATOMY_CATALOG,
 } from '../../lib/anatomy3d/catalog';
 import { canUseWebGL, clearAnatomyModelCache, loadAnatomyModel } from '../../lib/anatomy3d/loadAnatomyModel';
+import {
+  clearOrganModelCache,
+  loadOrganModel,
+  loadOrganModels,
+} from '../../lib/anatomy3d/loadOrganModel';
 
 const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 1.02, 2.35);
 const DEFAULT_TARGET = new THREE.Vector3(0, 0.92, 0);
@@ -71,14 +76,14 @@ function getMeshMaterialParams(entry) {
       side: THREE.DoubleSide,
     };
   }
-  if (sys === 'skeleton') return { color, roughness: 0.56, metalness: 0.05 };
+  if (sys === 'skeleton') return { color, roughness: 0.52, metalness: 0.06 };
   if (sys === 'muscles') return { color, roughness: 0.62, metalness: 0.04 };
-  if (sys === 'vessels') return { color, roughness: 0.36, metalness: 0.09 };
-  if (sys === 'nerves') return { color, roughness: 0.44, metalness: 0.06 };
-  return { color, roughness: 0.42, metalness: 0.06 };
+  if (sys === 'vessels') return { color, roughness: 0.34, metalness: 0.1 };
+  if (sys === 'nerves') return { color, roughness: 0.42, metalness: 0.06 };
+  return { color, roughness: 0.4, metalness: 0.07 };
 }
 
-function CameraRig({ focusGoal, onFocusDone }) {
+function CameraRig({ focusGoal, onFocusDone, autoRotate = false }) {
   const { camera, gl } = useThree();
   const controlsRef = useRef(null);
   const animatingRef = useRef(false);
@@ -92,8 +97,9 @@ function CameraRig({ focusGoal, onFocusDone }) {
     controls.rotateSpeed = 0.78;
     controls.zoomSpeed = 0.9;
     controls.panSpeed = 0.75;
-    controls.minDistance = 0.28;
-    controls.maxDistance = 4.2;
+    controls.minDistance = 0.18;
+    controls.maxDistance = 5.0;
+    controls.autoRotateSpeed = 1.1;
     controls.target.copy(DEFAULT_TARGET);
     controls.update();
 
@@ -107,6 +113,12 @@ function CameraRig({ focusGoal, onFocusDone }) {
       controlsRef.current = null;
     };
   }, [camera, gl]);
+
+  useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotate;
+    }
+  }, [autoRotate]);
 
   useEffect(() => {
     if (!focusGoal) return;
@@ -138,6 +150,199 @@ function CameraRig({ focusGoal, onFocusDone }) {
   return null;
 }
 
+/**
+ * Scene khusus untuk mode per-organ / multi-organ terpisah (loadOrganModel.js).
+ * Menormalisasi posisi & skala ke tengah panggung bila hanya 1 organ/sel yang dimuat,
+ * atau mempertahankan koordinat anatomis bila memuat bundel sistem penuh.
+ */
+function OrganBundleScene({
+  loadedItems,
+  selectedKey,
+  hoveredKey,
+  onHoverKey,
+  onSelectKey,
+  onBoundsResolved,
+  focusTrigger,
+}) {
+  const downPosRef = useRef(null);
+
+  const prepared = useMemo(() => {
+    if (!loadedItems || loadedItems.length === 0) return null;
+    const group = new THREE.Group();
+    const meshMap = new Map();
+    const pulseList = [];
+
+    for (const item of loadedItems) {
+      if (!item?.scene) continue;
+      const cloned = item.scene.clone(true);
+      const itemEntry = item.entry || CATALOG_BY_KEY[item.meshKey] || null;
+      const preserveMat = Boolean(itemEntry?.preserveMaterials);
+      const isDynamicPhysio = item.meshKey?.startsWith('physio_');
+
+      cloned.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const rawName = obj.name || item.meshKey;
+        const resolvedKey = CATALOG_BY_KEY[rawName] ? rawName : item.meshKey;
+        const meshEntry = CATALOG_BY_KEY[resolvedKey] || itemEntry;
+
+        if (preserveMat && obj.material) {
+          obj.material = Array.isArray(obj.material)
+            ? obj.material.map((m) => m.clone())
+            : obj.material.clone();
+        } else {
+          const params = getMeshMaterialParams(meshEntry);
+          obj.material = new THREE.MeshStandardMaterial({
+            ...params,
+            emissive: new THREE.Color('#000000'),
+            emissiveIntensity: 0,
+            side: THREE.DoubleSide,
+          });
+        }
+
+        obj.userData.anatomyKey = resolvedKey;
+        obj.userData.parentOrganKey = item.meshKey;
+        obj.userData.preserveMaterials = preserveMat;
+        obj.userData.isDynamicPhysio = isDynamicPhysio;
+        obj.userData.baseColor = meshEntry?.color || '#38bdf8';
+
+        if (!meshMap.has(resolvedKey)) meshMap.set(resolvedKey, []);
+        meshMap.get(resolvedKey).push(obj);
+        if (resolvedKey !== item.meshKey) {
+          if (!meshMap.has(item.meshKey)) meshMap.set(item.meshKey, []);
+          meshMap.get(item.meshKey).push(obj);
+        }
+
+        if (isDynamicPhysio && !Array.isArray(obj.material) && obj.material?.emissive) {
+          pulseList.push(obj);
+        }
+      });
+
+      group.add(cloned);
+    }
+
+    // Normalisasi skala & pusatkan di [0, 0.92, 0] agar organ kecil (mis. lensa mata/katup jantung)
+    // maupun model sel/DNA tampil proporsional dan tajam di tengah kanvas.
+    const box = new THREE.Box3().setFromObject(group);
+    if (!box.isEmpty()) {
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+      const targetScale = 1.15 / maxDim;
+      group.scale.setScalar(targetScale);
+      group.position.set(
+        -center.x * targetScale,
+        0.92 - center.y * targetScale,
+        -center.z * targetScale
+      );
+      group.updateMatrixWorld(true);
+    }
+
+    return { rootGroup: group, meshMap, pulseList };
+  }, [loadedItems]);
+
+  // Efek denyut/aliran fisiologis dinamis untuk sistem "fisiologi-dinamis"
+  useFrame(({ clock }) => {
+    const list = prepared?.pulseList;
+    if (!list || list.length === 0) return;
+    const t = clock.getElapsedTime();
+    list.forEach((mesh, idx) => {
+      const mat = mesh.material;
+      if (!mat || !mat.emissive) return;
+      const key = mesh.userData.anatomyKey;
+      if (key === selectedKey || key === hoveredKey) return;
+      const wave = 0.5 + 0.5 * Math.sin(t * 2.6 - idx * 0.65);
+      mat.emissive.set(mesh.userData.baseColor || '#38bdf8');
+      mat.emissiveIntensity = 0.08 + wave * 0.24;
+    });
+  });
+
+  // Update highlight saat hover / selected pada mode multi-organ
+  useEffect(() => {
+    if (!prepared) return;
+    const multiCount = loadedItems?.length || 1;
+    prepared.rootGroup.traverse((obj) => {
+      if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
+      const key = obj.userData.anatomyKey;
+      const parentKey = obj.userData.parentOrganKey;
+      const isSelected = multiCount > 1 && (key === selectedKey || parentKey === selectedKey);
+      const isHovered = key === hoveredKey || parentKey === hoveredKey;
+      const mat = obj.material;
+      if (!mat.emissive) return;
+
+      if (isSelected) {
+        mat.emissive.set('#f59e0b');
+        mat.emissiveIntensity = 0.52;
+      } else if (isHovered) {
+        mat.emissive.set('#38bdf8');
+        mat.emissiveIntensity = 0.32;
+      } else if (!obj.userData.isDynamicPhysio) {
+        mat.emissive.set('#000000');
+        mat.emissiveIntensity = 0;
+      }
+      mat.needsUpdate = true;
+    });
+  }, [prepared, selectedKey, hoveredKey, loadedItems]);
+
+  // Arahkan kamera otomatis ke organ atau struktur terpilih
+  useEffect(() => {
+    if (!prepared) return;
+    const targetMeshes = (selectedKey && prepared.meshMap.get(selectedKey)) || null;
+    const box = new THREE.Box3();
+    if (targetMeshes && targetMeshes.length > 0 && (loadedItems?.length || 0) > 1) {
+      targetMeshes.forEach((m) => box.expandByObject(m));
+    } else {
+      box.setFromObject(prepared.rootGroup);
+    }
+    if (box.isEmpty()) return;
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const radius = Math.max(size.x, size.y, size.z, 0.22);
+    onBoundsResolved?.(selectedKey || 'bundle', center, radius);
+  }, [prepared, selectedKey, focusTrigger, loadedItems, onBoundsResolved]);
+
+  const handlePointerDown = useCallback((e) => {
+    downPosRef.current = { x: e.clientX, y: e.clientY };
+  }, []);
+
+  const handleMeshClick = useCallback((e) => {
+    e.stopPropagation();
+    const start = downPosRef.current;
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 7) return;
+    const key = e.object?.userData?.anatomyKey;
+    if (key) onSelectKey?.(key);
+  }, [onSelectKey]);
+
+  const handleMeshOver = useCallback((e) => {
+    e.stopPropagation();
+    const key = e.object?.userData?.anatomyKey;
+    if (key) onHoverKey?.(key);
+  }, [onHoverKey]);
+
+  const handleMeshOut = useCallback(() => {
+    onHoverKey?.(null);
+  }, [onHoverKey]);
+
+  return (
+    <>
+      <ambientLight intensity={0.76} />
+      <hemisphereLight args={['#e0f2fe', '#1e293b', 0.8]} />
+      <directionalLight position={[2.2, 2.8, 2.6]} intensity={1.35} />
+      <directionalLight position={[-2.2, 1.4, -2.0]} intensity={0.65} />
+      <directionalLight position={[0, -1.2, 1.8]} intensity={0.35} />
+
+      {prepared?.rootGroup && (
+        <primitive
+          object={prepared.rootGroup}
+          onPointerDown={handlePointerDown}
+          onClick={handleMeshClick}
+          onPointerOver={handleMeshOver}
+          onPointerOut={handleMeshOut}
+        />
+      )}
+    </>
+  );
+}
+
 function AnatomyScene({
   gltf,
   sex,
@@ -152,7 +357,6 @@ function AnatomyScene({
 }) {
   const downPosRef = useRef(null);
 
-  // Siapkan kloning scene + material katalog setiap kali gltf/sex berganti (murni, tanpa mutasi ref saat render)
   const prepared = useMemo(() => {
     if (!gltf?.scene) return null;
     const cloned = gltf.scene.clone(true);
@@ -184,7 +388,6 @@ function AnatomyScene({
     return { rootScene: cloned, meshMap, originalRaycast };
   }, [gltf]);
 
-  // Dispose material kloning saat unmount / ganti model
   useEffect(() => {
     const rootScene = prepared?.rootScene;
     if (!rootScene) return undefined;
@@ -198,7 +401,6 @@ function AnatomyScene({
     };
   }, [prepared]);
 
-  // Sinkronkan visibilitas layer, highlight hover/selected, dan mode isolasi/X-ray
   useEffect(() => {
     if (!prepared) return;
     const { rootScene, originalRaycast } = prepared;
@@ -212,10 +414,8 @@ function AnatomyScene({
       const isSelected = key === selectedKey;
       const isHovered = key === hoveredKey;
 
-      // Pastikan struktur yang dipilih selalu tampil walau layernya sedang dimatikan
       obj.visible = isSelected || !!layers[sys];
 
-      // Jangan biarkan kulit menghalangi klik organ/tulang ketika layer dalam juga aktif
       const origRaycast = originalRaycast.get(obj);
       if (sys === 'skin' && hasInnerLayers && !isSelected) {
         obj.raycast = () => {};
@@ -261,7 +461,6 @@ function AnatomyScene({
     });
   }, [prepared, layers, selectedKey, hoveredKey, isolateSelected]);
 
-  // Hitung bounding box struktur terpilih supaya kamera bisa fokus halus ketika focusTrigger berubah
   useEffect(() => {
     if (!selectedKey || !prepared || focusTrigger <= 0) return;
     const entry = CATALOG_BY_KEY[selectedKey];
@@ -292,7 +491,7 @@ function AnatomyScene({
     const start = downPosRef.current;
     if (start) {
       const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-      if (dist > 7) return; // Abaikan jika pengguna sedang menggeser orbit
+      if (dist > 7) return;
     }
     const key = e.object?.userData?.anatomyKey;
     if (key) onSelectKey?.(key);
@@ -326,7 +525,6 @@ function AnatomyScene({
         />
       )}
 
-      {/* 12 hotspot sendi (tidak ada mesh di GLB — koordinat diambil dari openAnatomyCatalog.json) */}
       {(layers.joints || (selectedKey && CATALOG_BY_KEY[selectedKey]?.system === 'joints')) && (
         <group name="anatomy-joints-hotspots">
           {JOINT_ENTRIES.map((joint) => {
@@ -376,6 +574,8 @@ const DEFAULT_LAYERS = {
 };
 
 export default function AnatomyViewer3D({
+  viewMode = 'organ', // 'organ' (per-bagian via loadOrganModel.js) | 'full-body' (gabungan via loadAnatomyModel.js)
+  organKeys = null,   // daftar meshKey untuk dimuat pada viewMode='organ'
   sex = 'male',
   selectedKey = null,
   onSelectKey,
@@ -383,18 +583,63 @@ export default function AnatomyViewer3D({
   isolateSelected = false,
   onToggleIsolate,
   focusTrigger = 0,
+  autoRotate = false,
+  hideLayerBar = false,
+  compact = false,
+  onOrganLoadProgress,
 }) {
   const [layers, setLayers] = useState(DEFAULT_LAYERS);
   const [modelState, setModelState] = useState({ sex: null, nonce: -1, gltf: null, error: null });
+  const [organState, setOrganState] = useState({ sig: '', items: [], loading: false, error: null });
   const [hoveredKey, setHoveredKey] = useState(null);
   const [focusGoal, setFocusGoal] = useState(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const goalSeqRef = useRef(0);
   const webglReady = useMemo(() => canUseWebGL(), []);
 
-  // Muat model saat sex atau reloadNonce berubah (state diupdate hanya dari callback async)
+  // Daftar meshKey aktif ketika viewMode === 'organ'
+  const effectiveOrganKeys = useMemo(() => {
+    if (viewMode !== 'organ') return [];
+    const raw = Array.isArray(organKeys) && organKeys.length > 0
+      ? organKeys
+      : (selectedKey ? [selectedKey] : ['heart']);
+    return [...new Set(raw.filter((k) => k && CATALOG_BY_KEY[k]?.assetPath))];
+  }, [viewMode, organKeys, selectedKey]);
+
+  const organSig = useMemo(
+    () => `${effectiveOrganKeys.join(',')}::${reloadNonce}`,
+    [effectiveOrganKeys, reloadNonce]
+  );
+
+  // 1) Muat model organ spesifik lewat loadOrganModel.js saat viewMode === 'organ'
   useEffect(() => {
-    if (!webglReady) return undefined;
+    if (!webglReady || viewMode !== 'organ' || effectiveOrganKeys.length === 0) return undefined;
+
+    let alive = true;
+    const promise = effectiveOrganKeys.length === 1
+      ? loadOrganModel(effectiveOrganKeys[0]).then((res) => [res])
+      : loadOrganModels(effectiveOrganKeys, { onProgress: onOrganLoadProgress });
+
+    promise
+      .then((items) => {
+        if (!alive) return;
+        setOrganState({ sig: organSig, items, error: null });
+      })
+      .catch((err) => {
+        if (!alive) return;
+        setOrganState({
+          sig: organSig,
+          items: [],
+          error: err?.message || 'Gagal memuat file organ 3D.',
+        });
+      });
+
+    return () => { alive = false; };
+  }, [webglReady, viewMode, organSig, effectiveOrganKeys, onOrganLoadProgress]);
+
+  // 2) Muat model seluruh tubuh lewat loadAnatomyModel.js saat viewMode === 'full-body'
+  useEffect(() => {
+    if (!webglReady || viewMode !== 'full-body') return undefined;
     let alive = true;
     loadAnatomyModel(sex)
       .then((loaded) => {
@@ -411,22 +656,28 @@ export default function AnatomyViewer3D({
         });
       });
     return () => { alive = false; };
-  }, [sex, reloadNonce, webglReady]);
+  }, [sex, reloadNonce, webglReady, viewMode]);
 
-  const loading = webglReady && (modelState.sex !== sex || modelState.nonce !== reloadNonce);
-  const gltf = !loading ? modelState.gltf : null;
-  const error = !loading ? modelState.error : null;
+  const isOrganMode = viewMode === 'organ';
+  const loading = webglReady && (
+    isOrganMode
+      ? (effectiveOrganKeys.length > 0 && organState.sig !== organSig)
+      : (modelState.sex !== sex || modelState.nonce !== reloadNonce)
+  );
+  const gltf = !isOrganMode && !loading ? modelState.gltf : null;
+  const loadedOrgans = isOrganMode && !loading ? organState.items : [];
+  const error = !loading ? (isOrganMode ? organState.error : modelState.error) : null;
 
   const handleBoundsResolved = useCallback((_key, center, radius) => {
-    const dist = Math.min(Math.max(radius * 2.75, 0.55), 2.1);
-    const zOffset = center.z < -0.05 ? -dist : dist;
+    const dist = Math.min(Math.max(radius * 2.15, 0.55), 2.35);
+    const zOffset = center.z < -0.05 && !isOrganMode ? -dist : dist;
     goalSeqRef.current += 1;
     setFocusGoal({
-      pos: [center.x, center.y + 0.04, center.z + zOffset],
+      pos: [center.x, center.y + 0.06, center.z + zOffset],
       target: [center.x, center.y, center.z],
       seq: goalSeqRef.current,
     });
-  }, []);
+  }, [isOrganMode]);
 
   const toggleLayer = (sys) => {
     setLayers((prev) => ({ ...prev, [sys]: !prev[sys] }));
@@ -440,7 +691,11 @@ export default function AnatomyViewer3D({
   };
 
   const handleRetry = () => {
-    clearAnatomyModelCache(sex);
+    if (isOrganMode) {
+      effectiveOrganKeys.forEach((k) => clearOrganModelCache(k));
+    } else {
+      clearAnatomyModelCache(sex);
+    }
     setReloadNonce((n) => n + 1);
   };
 
@@ -448,12 +703,25 @@ export default function AnatomyViewer3D({
     ? (labelResolver?.(hoveredKey) || CATALOG_BY_KEY[hoveredKey]?.label || hoveredKey)
     : null;
 
+  const activeOrganSizeInfo = useMemo(() => {
+    if (!isOrganMode || effectiveOrganKeys.length === 0) return null;
+    const totalBytes = effectiveOrganKeys.reduce(
+      (acc, k) => acc + (CATALOG_BY_KEY[k]?.sizeBytes || 0),
+      0
+    );
+    return {
+      count: effectiveOrganKeys.length,
+      formattedSize: formatBytes(totalBytes),
+      singlePath: effectiveOrganKeys.length === 1 ? CATALOG_BY_KEY[effectiveOrganKeys[0]]?.assetPath : null,
+    };
+  }, [isOrganMode, effectiveOrganKeys]);
+
   if (!webglReady) {
     return (
       <div className="al-3d-fallback">
         <p><strong>WebGL tidak aktif di browser ini.</strong></p>
         <p className="al-tile-sub" style={{ marginTop: 6 }}>
-          Perangkat atau browser tidak mendukung rendering WebGL 3D. Kamu tetap bisa belajar semua 9 sistem lewat daftar struktur di samping atau menu Learn by System.
+          Perangkat atau browser tidak mendukung rendering WebGL 3D. Kamu tetap bisa belajar semua sistem lewat daftar struktur di samping atau menu Learn by System.
         </p>
       </div>
     );
@@ -461,57 +729,91 @@ export default function AnatomyViewer3D({
 
   return (
     <div className="al-3d-wrap">
-      {/* Layer toggles */}
-      <div className="al-3d-layers" role="group" aria-label="Filter lapisan anatomi 3D">
-        {CATALOG_SYSTEMS.map((sys) => {
-          const active = !!layers[sys];
-          return (
-            <button
-              key={sys}
-              type="button"
-              className={`al-3d-layer-chip${active ? ' is-active' : ''}`}
-              aria-pressed={active}
-              onClick={() => toggleLayer(sys)}
-            >
-              <span className="al-3d-dot" data-sys={sys} aria-hidden="true" />
-              {LAYER_LABELS[sys] || sys}
-            </button>
-          );
-        })}
-      </div>
+      {/* Layer toggles (hanya pada mode seluruh tubuh) */}
+      {!isOrganMode && !hideLayerBar && (
+        <div className="al-3d-layers" role="group" aria-label="Filter lapisan anatomi 3D">
+          {CATALOG_SYSTEMS.map((sys) => {
+            const active = !!layers[sys];
+            return (
+              <button
+                key={sys}
+                type="button"
+                className={`al-3d-layer-chip${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => toggleLayer(sys)}
+              >
+                <span className="al-3d-dot" data-sys={sys} aria-hidden="true" />
+                {LAYER_LABELS[sys] || sys}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Info badge ringan saat mode per-organ */}
+      {isOrganMode && activeOrganSizeInfo && !compact && (
+        <div className="al-3d-layers" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <span className="al-tile-sub" style={{ fontSize: '.76rem' }}>
+            <i className="fa-solid fa-bolt" aria-hidden="true" style={{ color: '#f59e0b', marginRight: 5 }} />
+            Mode Aset Terpisah · <strong>{activeOrganSizeInfo.count} file GLB</strong> ({activeOrganSizeInfo.formattedSize})
+          </span>
+          {activeOrganSizeInfo.singlePath && (
+            <code style={{ fontSize: '.72rem', opacity: 0.78 }}>{activeOrganSizeInfo.singlePath}</code>
+          )}
+        </div>
+      )}
 
       {/* Canvas 3D */}
       <div
         className="al-3d-canvas"
-        style={{ cursor: hoveredKey ? 'pointer' : 'grab' }}
+        style={{
+          cursor: hoveredKey ? 'pointer' : 'grab',
+          ...(compact ? { minHeight: 300, height: 320 } : {}),
+        }}
       >
         <CanvasErrorBoundary onReset={handleRetry}>
           <Canvas
             dpr={[1, 2]}
-            camera={{ fov: 40, near: 0.05, far: 25, position: [0, 1.02, 2.35] }}
+            camera={{ fov: 40, near: 0.04, far: 25, position: [0, 1.02, 2.35] }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
-            onPointerMissed={() => onSelectKey?.(null)}
+            onPointerMissed={() => {
+              if (!isOrganMode) onSelectKey?.(null);
+            }}
           >
             <color attach="background" args={['#0d1117']} />
-            <CameraRig focusGoal={focusGoal} />
-            {gltf && (
-              <AnatomyScene
-                gltf={gltf}
-                sex={sex}
-                layers={layers}
-                selectedKey={selectedKey}
-                hoveredKey={hoveredKey}
-                isolateSelected={isolateSelected}
-                focusTrigger={focusTrigger}
-                onHoverKey={setHoveredKey}
-                onSelectKey={onSelectKey}
-                onBoundsResolved={handleBoundsResolved}
-              />
+            <CameraRig focusGoal={focusGoal} autoRotate={autoRotate} />
+            {isOrganMode ? (
+              loadedOrgans.length > 0 && (
+                <OrganBundleScene
+                  loadedItems={loadedOrgans}
+                  selectedKey={selectedKey}
+                  hoveredKey={hoveredKey}
+                  focusTrigger={focusTrigger}
+                  onHoverKey={setHoveredKey}
+                  onSelectKey={onSelectKey}
+                  onBoundsResolved={handleBoundsResolved}
+                />
+              )
+            ) : (
+              gltf && (
+                <AnatomyScene
+                  gltf={gltf}
+                  sex={sex}
+                  layers={layers}
+                  selectedKey={selectedKey}
+                  hoveredKey={hoveredKey}
+                  isolateSelected={isolateSelected}
+                  focusTrigger={focusTrigger}
+                  onHoverKey={setHoveredKey}
+                  onSelectKey={onSelectKey}
+                  onBoundsResolved={handleBoundsResolved}
+                />
+              )
             )}
           </Canvas>
         </CanvasErrorBoundary>
 
-        {hoveredLabel && (
+        {hoveredLabel && !compact && (
           <div className="al-3d-hover-label" role="status">
             {hoveredLabel}
           </div>
@@ -520,7 +822,11 @@ export default function AnatomyViewer3D({
         {loading && (
           <div className="al-3d-loading" role="status">
             <div className="al-3d-spinner" aria-hidden="true" />
-            <span>Memuat model 3D ({sex === 'female' ? 'Wanita' : 'Pria'})…</span>
+            <span>
+              {isOrganMode
+                ? `Memuat file organ 3D (${activeOrganSizeInfo?.formattedSize || ''})…`
+                : `Memuat model seluruh tubuh (${sex === 'female' ? 'Wanita' : 'Pria'})…`}
+            </span>
           </div>
         )}
 
@@ -534,7 +840,7 @@ export default function AnatomyViewer3D({
         )}
       </div>
 
-      {/* Kontrol kamera cepat (ramah HP & desktop) */}
+      {/* Kontrol kamera cepat */}
       <div className="al-3d-controls-bar">
         <div className="al-3d-presets" role="group" aria-label="Sudut pandang kamera 3D">
           {Object.entries(CAMERA_PRESETS).map(([k, p]) => (
@@ -543,7 +849,7 @@ export default function AnatomyViewer3D({
             </button>
           ))}
         </div>
-        {onToggleIsolate && (
+        {!isOrganMode && onToggleIsolate && (
           <button
             type="button"
             className={`al-3d-mini-btn${isolateSelected ? ' is-active' : ''}`}
@@ -556,9 +862,11 @@ export default function AnatomyViewer3D({
         )}
       </div>
 
-      <p className="al-3d-hint">
-        <i className="fa-solid fa-hand-pointer" aria-hidden="true" /> Geser untuk putar · Cubit/scroll untuk zoom · Ketuk organ atau tulang untuk melihat detail modul IBD.
-      </p>
+      {!compact && (
+        <p className="al-3d-hint">
+          <i className="fa-solid fa-hand-pointer" aria-hidden="true" /> Geser untuk putar · Cubit/scroll untuk zoom · Ketuk struktur untuk melihat detail modul IBD.
+        </p>
+      )}
     </div>
   );
 }

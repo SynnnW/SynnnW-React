@@ -291,9 +291,6 @@
 .mf-switch input { width:22px; height:22px; accent-color:var(--mf-primary); }
 .mf-saved { font-size:var(--mf-fs-1); color:var(--mf-ok); font-weight:700; }
 
-/* ── PTR (reuse makrab) harus muncul di atas ── */
-.mf .mk-ptr { z-index:calc(var(--mf-z-nav) + 10); }
-
 @media (prefers-reduced-motion:reduce){
   .mf *,.mf *::before,.mf *::after { animation:none !important; transition:none !important; }
 }

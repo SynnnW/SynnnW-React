@@ -304,6 +304,27 @@
   color: var(--ok, #16a34a);
 }
 
+.ds-unlit-status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--qzg-glass-2));
+  border: 1px dashed var(--qzg-border-1);
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--qzg-text-dim);
+}
+.ds-unlit-status i {
+  margin-top: 2px;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+.ds-unlit-status strong {
+  color: var(--qzg-text);
+}
+
 /* ── Compact Topbar Streak Pill (QuizShell) ── */
 .ds-nav-pill {
   display: inline-flex;

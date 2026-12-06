@@ -13,7 +13,7 @@ export default function LeoMascotToggle({ lang = 'id' }) {
   const en = lang === 'en';
   return (
     <button type="button" className="leo-toggle-btn" onClick={() => writeMascotHidden(!hidden)}>
-      {hidden ? (en ? 'Show Leo' : 'Tampilkan Leo') : (en ? 'Hide Leo' : 'Sembunyikan Leo')}
+      {hidden ? (en ? 'Show Pico' : 'Tampilkan Pico') : (en ? 'Hide Pico' : 'Sembunyikan Pico')}
     </button>
   );
 }

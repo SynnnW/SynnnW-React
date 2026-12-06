@@ -22,9 +22,9 @@ export default function SystemList() {
       </div>
 
       <span className="qz-eyebrow">ANATOMY STRUCTURED (BETA) · LEARN BY SYSTEM</span>
-      <h1 className="qz-heading">Sembilan Sistem Tubuh</h1>
+      <h1 className="qz-heading">{SYSTEMS.length} Sistem Tubuh &amp; Biologi Sel</h1>
       <p className="qz-subtext">
-        Urutan default mengikuti rekomendasi belajar bertahap (Skeletal &amp; Saraf Pusat dulu). Semua sistem sudah terisi dan bisa langsung dibuka.
+        Mencakup 9 sistem praktikum IBD (Skeletal, Saraf Pusat &amp; Tepi, Respirasi, Pencernaan, Kardiovaskular, Perkemihan, Indera, Endokrin) ditambah <strong>Fisiologi Dinamis &amp; Histologi</strong> serta <strong>Biologi Sel &amp; Molekuler</strong>.
       </p>
       <div className="al-grid">
         {SYSTEMS.map((s) => {

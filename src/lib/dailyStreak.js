@@ -2,8 +2,10 @@
 // Sistem Streak Harian ala Duolingo untuk area Quiziz & Belajar SynnnW.
 // Fitur: hitung hari beruntun (zona lokal perangkat), 1 Streak Freeze otomatis per 7 hari,
 // kalender mingguan Sen–Min, cache localStorage instan, dan sinkronisasi best-effort ke Supabase.
+import { supabase, isSupabaseConfigured } from '@/supabaseClient';
 import { doc, getDoc, setDoc } from '@/lib/firestoreCompat';
 import { quizDb } from '@/components/quiz/useQuizAuth';
+import { getActiveSignedInUid, savePetState } from '@/lib/learningProgressSync';
 
 export const STREAK_EVENT = 'qz:daily-streak-updated';
 const LS_PREFIX = 'qz_daily_streak_v1_';
@@ -144,8 +146,14 @@ function readLocalRaw(uid) {
   return defaultRaw();
 }
 
+function resolveUid(user) {
+  if (user && !user.isAnonymous && user.uid) return user.uid;
+  if (user === undefined) return getActiveSignedInUid();
+  return null;
+}
+
 export function readDailyStreak(user) {
-  const uid = user && !user.isAnonymous ? user.uid : null;
+  const uid = resolveUid(user);
   return evaluateStreak(readLocalRaw(uid));
 }
 
@@ -155,57 +163,128 @@ function emitUpdate(evaluated) {
   }
 }
 
-async function persistCloud(user, raw) {
-  if (!user?.uid || user.isAnonymous) return;
-  try {
-    await setDoc(doc(quizDb, 'users', user.uid), { dailyStreak: raw }, { merge: true });
-  } catch { /* best-effort */ }
+async function persistCloud(uid, raw) {
+  if (!uid) return;
+  let savedToTable = false;
+  if (isSupabaseConfigured) {
+    try {
+      const { error } = await supabase
+        .from('quiz_learning_state')
+        .upsert(
+          { user_id: uid, daily_streak: raw, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id' }
+        );
+      if (!error) savedToTable = true;
+    } catch { /* fallback ke users.data */ }
+  }
+  if (!savedToTable) {
+    try {
+      await setDoc(doc(quizDb, 'users', uid), { dailyStreak: raw }, { merge: true });
+    } catch { /* best-effort */ }
+  }
 }
 
-/** Sinkronkan streak dari akun Supabase (jika ada data lebih kaya di perangkat lain). */
-export async function syncDailyStreakFromCloud(user) {
-  if (!user?.uid || user.isAnonymous) return readDailyStreak(null);
-  const local = readLocalRaw(user.uid);
+function readExactLocalRaw(uid) {
   try {
-    const snap = await getDoc(doc(quizDb, 'users', user.uid));
-    const remote = snap.exists() ? sanitizeRaw(snap.data()?.dailyStreak) : null;
-    if (!remote || (!remote.lastActiveDate && !remote.historyDates.length)) {
-      if (local.lastActiveDate) persistCloud(user, local);
-      return evaluateStreak(local);
+    const raw = localStorage.getItem(lsKey(uid));
+    if (raw) return sanitizeRaw(JSON.parse(raw));
+  } catch { /* abaikan */ }
+  return null;
+}
+
+function mergeRawStreaks(a, b) {
+  if (!a) return b || defaultRaw();
+  if (!b) return a || defaultRaw();
+  if (!a.lastActiveDate && !a.historyDates.length) return b;
+  if (!b.lastActiveDate && !b.historyDates.length) return a;
+
+  const mergedHistory = [...new Set([...a.historyDates, ...b.historyDates])].sort().slice(-45);
+  const mergedFreeze = [...new Set([...a.usedFreezeDates, ...b.usedFreezeDates])].sort().slice(-45);
+  const pickB = (b.lastActiveDate || '') > (a.lastActiveDate || '')
+    || ((b.lastActiveDate === a.lastActiveDate) && b.currentStreak > a.currentStreak);
+  const primary = pickB ? b : a;
+
+  return sanitizeRaw({
+    ...primary,
+    longestStreak: Math.max(a.longestStreak, b.longestStreak, primary.currentStreak),
+    historyDates: mergedHistory,
+    usedFreezeDates: mergedFreeze,
+    totalActiveDays: Math.max(a.totalActiveDays, b.totalActiveDays, mergedHistory.length),
+    todayActions: a.todayDate === b.todayDate
+      ? Math.max(a.todayActions, b.todayActions)
+      : primary.todayActions,
+  });
+}
+
+/** Sinkronkan streak dari akun Supabase (`quiz_learning_state` + fallback `users.data`) serta gabungkan aktivitas tamu. */
+export async function syncDailyStreakFromCloud(user) {
+  const uid = resolveUid(user);
+  if (!uid) return readDailyStreak(null);
+
+  const guestRaw = readExactLocalRaw(null);
+  const accountLocalRaw = readExactLocalRaw(uid);
+  const hadGuest = Boolean(guestRaw && (guestRaw.lastActiveDate || guestRaw.historyDates.length));
+  const local = mergeRawStreaks(accountLocalRaw, guestRaw);
+
+  try {
+    let remote = null;
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase
+        .from('quiz_learning_state')
+        .select('daily_streak, pet_state')
+        .eq('user_id', uid)
+        .maybeSingle();
+      if (!error && data) {
+        if (data.pet_state && Object.keys(data.pet_state).length) {
+          try {
+            localStorage.setItem(`qz_pico_pet_v1_${uid}`, JSON.stringify(data.pet_state));
+          } catch { /* abaikan */ }
+        }
+        if (data.daily_streak && (data.daily_streak.lastActiveDate || data.daily_streak.historyDates?.length)) {
+          remote = sanitizeRaw(data.daily_streak);
+        }
+      }
     }
 
-    const mergedHistory = [...new Set([...local.historyDates, ...remote.historyDates])].sort().slice(-45);
-    const mergedFreeze = [...new Set([...local.usedFreezeDates, ...remote.usedFreezeDates])].sort().slice(-45);
-    const pickRemote = (remote.lastActiveDate || '') > (local.lastActiveDate || '')
-      || ((remote.lastActiveDate === local.lastActiveDate) && remote.currentStreak > local.currentStreak);
+    if (!remote) {
+      const snap = await getDoc(doc(quizDb, 'users', uid)).catch(() => null);
+      if (snap?.exists?.()) {
+        const legacy = sanitizeRaw(snap.data()?.dailyStreak);
+        if (legacy.lastActiveDate || legacy.historyDates.length) {
+          remote = legacy;
+        }
+      }
+    }
 
-    const primary = pickRemote ? remote : local;
-    const merged = sanitizeRaw({
-      ...primary,
-      longestStreak: Math.max(local.longestStreak, remote.longestStreak, primary.currentStreak),
-      historyDates: mergedHistory,
-      usedFreezeDates: mergedFreeze,
-      totalActiveDays: Math.max(local.totalActiveDays, remote.totalActiveDays, mergedHistory.length),
-      todayActions: local.todayDate === remote.todayDate
-        ? Math.max(local.todayActions, remote.todayActions)
-        : primary.todayActions,
-    });
+    const merged = mergeRawStreaks(local, remote);
+    writeLocal(uid, merged);
 
-    writeLocal(user.uid, merged);
+    const changedVsRemote = !remote || JSON.stringify(merged) !== JSON.stringify(remote);
+    if (changedVsRemote && (merged.lastActiveDate || merged.historyDates.length)) {
+      persistCloud(uid, merged);
+    }
+
+    if (hadGuest) {
+      try { localStorage.removeItem(lsKey(null)); } catch { /* abaikan */ }
+    }
+
     const evaluated = evaluateStreak(merged);
     emitUpdate(evaluated);
     return evaluated;
   } catch {
+    if (hadGuest) writeLocal(uid, local);
     return evaluateStreak(local);
   }
 }
 
+export { savePetState };
+
 /**
- * Catat aktivitas belajar hari ini (check-in / selesai latsol / selesai baca bab / latihan anatomi).
+ * Catat aktivitas belajar hari ini (mulai ujian/latsol / buka atau cek materi / latihan anatomi).
  * Mengembalikan `{ state, ignitedToday, usedFreeze, earnedFreeze, milestone }`.
  */
 export function recordDailyActivity(user, source = 'belajar') {
-  const uid = user && !user.isAnonymous ? user.uid : null;
+  const uid = resolveUid(user);
   const todayKey = getLocalDateKey();
   const prev = readLocalRaw(uid);
 
@@ -272,7 +351,7 @@ export function recordDailyActivity(user, source = 'belajar') {
   writeLocal(uid, nextRaw);
   const state = evaluateStreak(nextRaw, todayKey);
   emitUpdate(state);
-  if (uid) persistCloud(user, nextRaw);
+  if (uid) persistCloud(uid, nextRaw);
 
   const milestone = ignitedToday && [3, 7, 14, 30, 50, 100].includes(currentStreak) ? currentStreak : null;
   return { state, ignitedToday, usedFreeze, earnedFreeze, milestone };

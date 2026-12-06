@@ -33,6 +33,7 @@ import ThemeToggle from '../ThemeToggle';
 import QuizizRoom from './QuizizRoom';
 import PrintStudioModal from './PrintStudioModal';
 import { recordDailyActivity } from '../../lib/dailyStreak';
+import { saveQuizBestToCloud } from '../../lib/learningProgressSync';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -1157,6 +1158,7 @@ export default function QuizEngine({
     setQuizStarted(true);
     setShowResult(false);
     setTab('quiz');
+    recordDailyActivity(quizUser, 'ujian');
   };
 
   const saveToLeaderboard = async (stat) => {
@@ -1254,7 +1256,11 @@ export default function QuizEngine({
     const finState = pctFinal >= 70 ? 'finished-good' : pctFinal >= 40 ? 'finished-mid' : 'finished-bad';
     setCloudeeState(finState);
     setTimeout(() => setCloudeeState('idle'), 9000);
-    if (newBest) setPersonalBest({ ...stat, date: new Date().toLocaleDateString('id-ID') });
+    if (newBest) {
+      const nextBest = { ...stat, date: new Date().toLocaleDateString('id-ID') };
+      setPersonalBest(nextBest);
+      saveQuizBestToCloud(lsBestKey(pfx, selectedSubject, selectedType), nextBest, quizUser);
+    }
     // Kumpulkan soal yang salah (proses di device, upload sekali di akhir)
     const wrongQIds = Object.entries(answers)
       .filter(([idx, sel]) => sel !== activeQuestions[Number(idx)]?.correct)

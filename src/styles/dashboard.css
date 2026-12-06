@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   DASHBOARD — NEUMORPHISM SUBTLE (Admin, Client, Makrab)
+   DASHBOARD — NEUMORPHISM SUBTLE (Admin & Client)
    Scope: .dash. Token warna ikut tema global (dark charcoal / light krem).
    Prinsip:
    1. Dual-shadow = bentuk. Kontras = fungsi. Tiap elemen interaktif punya tepi hairline,
@@ -240,7 +240,3 @@
 @media (prefers-reduced-motion: reduce) {
   .dash *, .dash *::before, .dash *::after { transition: none !important; animation: none !important; }
 }
-
-/* Makrab: kursor khusus situs tidak berlaku */
-html.mk-route .cc-wrap { display: none !important; }
-html.mk-route.has-cursor, html.mk-route.has-cursor a, html.mk-route.has-cursor button { cursor: auto; }

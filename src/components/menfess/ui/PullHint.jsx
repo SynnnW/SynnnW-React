@@ -1,4 +1,4 @@
-import { THRESHOLD } from '@/components/makrab/usePullToRefresh';
+import { THRESHOLD } from '@/hooks/usePullToRefresh';
 import Icon from './Icon';
 
 const LABEL = { pulling: 'Tarik untuk menyegarkan', ready: 'Lepaskan untuk menyegarkan', loading: 'Menyegarkan…', done: 'Diperbarui' };

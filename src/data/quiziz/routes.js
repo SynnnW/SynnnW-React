@@ -23,6 +23,7 @@ export const PATHS = {
   osce: '/quizizuas/osce',
   osceSolo: '/quizizuas/osce/solo/:caseId',
   osceRoom: '/quizizuas/osce/room/:code',
+  anatomyLab: '/anatomy-lab',
 };
 
 export const osceHub = () => PATHS.osce;
@@ -49,7 +50,9 @@ export const NAV_ITEMS = [
   { id: 'beranda', label: 'Beranda', to: PATHS.beranda, icon: 'fa-house' },
   { id: 'materi', label: 'Materi', to: PATHS.berandaMateri, icon: 'fa-book-open' },
   { id: 'latsol', label: 'Latsol', to: PATHS.latsolLama, icon: 'fa-list-check' },
+  { id: 'uts', label: 'UTS', to: PATHS.uasUts, icon: 'fa-box-archive' },
   { id: 'uas', label: 'UAS', to: PATHS.uas, icon: 'fa-graduation-cap' },
+  { id: 'anatomy', label: 'Anatomy Lab', to: PATHS.anatomyLab, icon: 'fa-cube' },
 ];
 
 /**
@@ -58,7 +61,8 @@ export const NAV_ITEMS = [
  */
 export function activeNav(pathname, search = '') {
   const path = String(pathname).replace(/\/+$/, '') || '/';
-  if (path === '/anatomy-lab' || path.startsWith('/anatomy-lab/')) return 'materi';
+  if (path === PATHS.anatomyLab || path.startsWith(PATHS.anatomyLab + '/')) return 'anatomy';
+  if (path === PATHS.uasUts || path.startsWith(PATHS.uasUts + '/')) return 'uts';
   if (path === PATHS.uas || path.startsWith(PATHS.uas + '/')) return 'uas';
   if (path === PATHS.beranda) {
     const f = filterFromView(new URLSearchParams(search).get('view'));

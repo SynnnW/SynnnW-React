@@ -79,6 +79,14 @@ export function writeLocalThreads(uid, threads) {
   }
 }
 
+export function clearLocalThreads(uid) {
+  try {
+    localStorage.removeItem(storageKey(uid));
+  } catch {
+    /* abaikan */
+  }
+}
+
 export async function loadRemoteThreads(uid) {
   if (!uid) return [];
   try {

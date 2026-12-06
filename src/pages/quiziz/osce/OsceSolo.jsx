@@ -9,6 +9,7 @@ import ResultPanel from '../../../components/quiz/osce/ResultPanel';
 import { loadCase } from '../../../data/quiziz/osce';
 import { osceHub } from '../../../data/quiziz/routes';
 import * as osceApi from '../../../lib/osceApi';
+import { recordDailyActivity } from '../../../lib/dailyStreak';
 import { describeOsceError } from '../../../components/quiz/osce/osceErrors';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../../styles/quizOsce.css';
@@ -78,6 +79,7 @@ export default function OsceSolo() {
     setPhaseIdx(0);
     setHelpCount(0);
     setChatMessages([]);
+    recordDailyActivity(user, 'osce');
   };
 
   const sendChat = async (text) => {

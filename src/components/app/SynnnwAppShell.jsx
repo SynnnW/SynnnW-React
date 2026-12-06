@@ -14,6 +14,8 @@ import { AppModeContext } from './AppModeContext';
 import AppSplashScreen from './AppSplashScreen';
 import PWAInstallButton from './PWAInstallButton';
 import OfflineIndicator from './OfflineIndicator';
+import BeginnerTutorialModal from '../quiz/BeginnerTutorialModal';
+import { openBeginnerTutorial } from '../quiz/tutorialBus';
 import '../../styles/synnnwApp.css';
 
 const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
@@ -203,6 +205,17 @@ export default function SynnnwAppShell({ user }) {
           <i className="fa-solid fa-cube" aria-hidden="true" />
           <span>Anatomy Structured</span>
         </NavLink>
+        <button
+          type="button"
+          className="sw-nav-item"
+          onClick={() => {
+            closeDrawer();
+            openBeginnerTutorial(0);
+          }}
+        >
+          <i className="fa-solid fa-compass" aria-hidden="true" />
+          <span>Tutorial Pemula</span>
+        </button>
         <button type="button" className="sw-nav-item" onClick={replaySplash}>
           <i className="fa-solid fa-sparkles fa-wand-magic-sparkles" aria-hidden="true" />
           <span>Intro Pico 3D</span>
@@ -230,7 +243,7 @@ export default function SynnnwAppShell({ user }) {
         {showSplash && <AppSplashScreen onDone={finishSplash} />}
 
         {/* Sidebar Permanen Desktop (>= 1024px) */}
-        <aside className="sw-sidebar" aria-label="Sidebar SynnnW Studio">
+        <aside className="sw-sidebar" data-tour="app-sidebar" aria-label="Sidebar SynnnW Studio">
           {sidebarContent}
         </aside>
 
@@ -271,7 +284,7 @@ export default function SynnnwAppShell({ user }) {
             <Outlet />
           </div>
 
-          <nav className="sw-bottombar" aria-label="Navigasi bawah SynnnW Studio">
+          <nav className="sw-bottombar" data-tour="app-bottombar" aria-label="Navigasi bawah SynnnW Studio">
             <Link
               to="/app"
               className={`sw-btab${activeSection === 'dashboard' ? ' is-active' : ''}`}
@@ -309,6 +322,7 @@ export default function SynnnwAppShell({ user }) {
         </div>
 
         <OfflineIndicator />
+        <BeginnerTutorialModal autoOpen={!showSplash && !isSignedIn} />
       </div>
     </AppModeContext.Provider>
   );

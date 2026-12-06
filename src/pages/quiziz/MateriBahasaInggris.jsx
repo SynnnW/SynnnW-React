@@ -7,6 +7,9 @@ import { useReadPosition, useReaderPrefs } from '../../components/quiz/useReader
 import { ChapterFooter, ReaderMeta, ReaderTools } from '../../components/quiz/ReaderParts';
 import LeoAIChat from '../../components/quiz/LeoAIChat';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { recordDailyActivity } from '../../lib/dailyStreak';
+import { saveMateriProgressToCloud, syncMateriProgressFromCloud } from '../../lib/learningProgressSync';
 import '../../styles/reader.css';
 import { topics as NAV_ITEMS, readingExamples } from '../../data/quiziz/bahasaInggris/tm01/materi';
 import Ico from '../../components/Ico';
@@ -1290,6 +1293,7 @@ function LandingDashboard({ onSelectTopic, progress, navigate }) {
    MAIN PAGE
 ────────────────────────────────────────────────────────── */
 export default function BahasaInggrisMateri() {
+  const user = useQuizAuth();
   const navigate = useNavigate();
   const { babId } = useParams();
   const [params] = useSearchParams();
@@ -1306,6 +1310,23 @@ export default function BahasaInggrisMateri() {
   // URL adalah sumber kebenaran topik yang dibuka (refresh, back/forward, dan tautan dibagikan membuka topik yang sama).
   const activeTopic = babId && TOPIC_COMPONENTS[babId] ? babId : null;
   useReadPosition({ slug: 'bahasainggris', mode: 'materi', babId: activeTopic, ready: !!activeTopic });
+
+  const recordedTopicRef = useRef(null);
+
+  useEffect(() => {
+    let alive = true;
+    syncMateriProgressFromCloud('bi_materi_progress', user).then((merged) => {
+      if (alive && merged) setProgress(merged);
+    });
+    return () => { alive = false; };
+  }, [user]);
+
+  useEffect(() => {
+    if (activeTopic && recordedTopicRef.current !== activeTopic) {
+      recordedTopicRef.current = activeTopic;
+      recordDailyActivity(user, 'materi');
+    }
+  }, [activeTopic, user]);
 
   // Inject CSS
   useEffect(() => {
@@ -1339,9 +1360,11 @@ export default function BahasaInggrisMateri() {
       const next = { ...prev };
       if (value) next[id] = true; else delete next[id];
       try { localStorage.setItem('bi_materi_progress', JSON.stringify(next)); } catch { /* abaikan */ }
+      saveMateriProgressToCloud('bi_materi_progress', next, user);
       return next;
     });
-  }, []);
+    if (value) recordDailyActivity(user, 'materi');
+  }, [user]);
 
   const legacy = params.get('bab');
   if (!babId && legacy && TOPIC_COMPONENTS[legacy]) return <Navigate to={babPath('bahasainggris', 'materi', legacy)} replace />;

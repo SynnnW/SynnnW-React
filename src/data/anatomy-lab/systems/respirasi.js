@@ -11,7 +11,7 @@ export const RESPIRASI = {
       location: 'Pintu masuk udara dari luar',
       description: 'Berlapis selaput lendir yang mengandung kelenjar minyak (sebasea) dan kelenjar keringat (sudorifera). Ada rambut pendek-tebal penyaring partikel kotoran, dan konka yang punya banyak kapiler darah.',
       function: 'Selaput lendir menangkap benda asing; rambut menyaring partikel kotoran; konka menghangatkan udara yang masuk.',
-      relatedStructures: ['resp-faring'], learningLevel: 'beginner', meshKey: null, imageReference: null,
+      relatedStructures: ['resp-faring'], learningLevel: 'beginner', meshKey: 'nasal_concha', imageReference: null,
       source: { file: 'MODUL LKP_Respirasi.docx', page: null, section: 'Rongga Hidung (Cavum Nasalis)' },
       verificationStatus: 'verified',
     },

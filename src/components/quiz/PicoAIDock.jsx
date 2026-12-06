@@ -913,13 +913,17 @@ export default function PicoAIDock() {
     clearTimeout(shakeTimer.current);
   }, []);
 
+  const isAnatomyPage = ai?.pathname?.startsWith('/anatomy-lab') || ai?.pathname?.startsWith('/app/anatomy');
+
   const quickPrompts = quizContext?.questionText
     ? quizContext.isChecked
       ? ['Kenapa jawaban ini benar?', 'Beda sama opsi lain?', 'Trik cepat hafal']
       : ['Kasih clue soal ini dong', 'Bocorin jawaban + alasan', 'Trik cepat hafal']
     : activeMateri?.bab
       ? ['Ringkas bab ini 3 poin', 'Istilah penting bab ini', 'Kasih 1 contoh soal singkat']
-      : ['Rangkum SBAR Komdas', 'Teori Orem FTK apa?', 'Beda PHC & UHC KesGlob', 'Jadwal UAS'];
+      : isAnatomyPage
+        ? ['Fungsi katup jantung?', 'Beda sel hewan & neuron', 'Tips hafal saraf kranial', 'Ringkas sistem rangka']
+        : ['Rangkum SBAR Komdas', 'Teori Orem FTK apa?', 'Beda PHC & UHC KesGlob', 'Jadwal UAS'];
 
   if (!ai || !inPicoArea) return null;
 

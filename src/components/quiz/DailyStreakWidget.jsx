@@ -1,17 +1,19 @@
 // src/components/quiz/DailyStreakWidget.jsx
 // Widget Streak Harian ala Duolingo dengan Pico 2D kartun yang bisa emote gerak-gerak sendiri!
 // Menyediakan:
-//   - <DailyStreakCard />  : kartu streak penuh (Beranda Quiziz, Profil, dan isi modal)
+//   - <DailyStreakCard />  : kartu streak penuh (Beranda Quiziz, Dashboard App, Profil, dan isi modal)
 //   - <StreakNavPill />    : tombol api mungil di topbar QuizShell yang membuka modal streak
+// Catatan: Streak TIDAK dinyalakan secara manual, melainkan otomatis menyala saat menekan
+// tombol mulai Ujian / Latsol / Simulasi atau membuka / mengecek Materi.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import MascotSprite from '../mascot/MascotSprite';
 import {
   STREAK_EVENT,
   getWeekCalendar,
   readDailyStreak,
-  recordDailyActivity,
   syncDailyStreakFromCloud,
 } from '../../lib/dailyStreak';
+import { readPetState, savePetState } from '../../lib/learningProgressSync';
 import '../../styles/dailyStreak.css';
 
 /* Daftar emote otomatis saat streak HARI INI SUDAH NYALA */
@@ -25,18 +27,18 @@ const LIT_EMOTES = [
 
 /* Daftar emote otomatis ala burung hijau Duolingo saat HARI INI BELUM NYALA */
 const UNLIT_EMOTES = [
-  { mood: 'wave',     sticker: '👋', line: 'Halo! Api streak hari ini belum dinyalain nih~' },
-  { mood: 'thinking', sticker: '⏰', line: 'Hmm… hari makin jalan, yuk nyalain dulu!' },
-  { mood: 'angry',    sticker: '💢', line: 'WOI! Jangan bikin apiku padam dong!!' },
+  { mood: 'wave',     sticker: '👋', line: 'Halo! Buka materi atau mulai ujian buat nyalain apimu~' },
+  { mood: 'thinking', sticker: '⏰', line: 'Hmm… hari makin jalan, yuk cek materi atau latsol!' },
+  { mood: 'angry',    sticker: '💢', line: 'WOI! Gas mulai ujian atau baca materi biar apiku nyala!' },
   { mood: 'sad',      sticker: '🥺', line: 'Masa streak-nya mau dianggurin hari ini…' },
-  { mood: 'sleepy',   sticker: '💤', line: 'Nungguin kamu belajar sampai ngantuk nih…' },
+  { mood: 'sleepy',   sticker: '💤', line: 'Nungguin kamu buka materi atau ujian sampai ngantuk nih…' },
 ];
 
 /* Reaksi kocak saat Pico dicolek / di-tap langsung */
 const POKE_REACTIONS = [
   { mood: 'happy',     sticker: '💚', line: 'Hehe geli tau! Ayo gas belajar!' },
   { mood: 'celebrate', sticker: '⚡', line: 'BZZT! Energi penuh 100%!' },
-  { mood: 'angry',     sticker: '💢', line: 'Jangan colek-colek doang, kerjain soal sana!' },
+  { mood: 'angry',     sticker: '💢', line: 'Jangan colek-colek doang, buka materi atau ujian sana!' },
   { mood: 'proud',     sticker: '✨', line: 'Pico mode kartun siap nemenin UAS!' },
   { mood: 'fire',      sticker: '🔥', line: 'Semangat membara! Gaskeun!' },
 ];
@@ -100,14 +102,13 @@ function useDailyStreak(user) {
 export function DailyStreakCard({ user, compact = false }) {
   const streak = useDailyStreak(user);
   const week = useMemo(() => getWeekCalendar(streak), [streak]);
+  const initialPet = useMemo(() => readPetState(user), [user]);
 
   const [emoteIdx, setEmoteIdx] = useState(0);
-  const [manualMood, setManualMood] = useState('auto');
+  const [manualMood, setManualMood] = useState(() => initialPet.selectedEmote || 'auto');
   const [pokeToast, setPokeToast] = useState(null);
   const [burstKey, setBurstKey] = useState(0);
-  const [celebrateBanner, setCelebrateBanner] = useState('');
   const pokeTimerRef = useRef(0);
-  const bannerTimerRef = useRef(0);
 
   // Siklus emote otomatis (gerak-gerak sendiri tiap 4,4 detik)
   useEffect(() => {
@@ -120,7 +121,6 @@ export function DailyStreakCard({ user, compact = false }) {
 
   useEffect(() => () => {
     window.clearTimeout(pokeTimerRef.current);
-    window.clearTimeout(bannerTimerRef.current);
   }, []);
 
   const pool = streak.todayActive ? LIT_EMOTES : UNLIT_EMOTES;
@@ -132,7 +132,7 @@ export function DailyStreakCard({ user, compact = false }) {
           mood: manualMood,
           sticker: QUICK_EMOTES.find((q) => q.id === manualMood)?.ico || '✨',
           line: manualMood === 'angry'
-            ? 'Mode sewot aktif! Buruan nyalain streak 💢'
+            ? 'Mode sewot aktif! Buruan buka materi atau ujian 💢'
             : manualMood === 'sleepy'
               ? 'Zzz… bangun dong, jangan rebahan terus~'
               : manualMood === 'celebrate'
@@ -147,37 +147,19 @@ export function DailyStreakCard({ user, compact = false }) {
     const nextReaction = POKE_REACTIONS[(burstKey + emoteIdx) % POKE_REACTIONS.length];
     setPokeToast(nextReaction);
     setBurstKey((k) => k + 1);
-    window.clearTimeout(pokeTimerRef.current);
-    pokeTimerRef.current = window.setTimeout(() => setPokeToast(null), 2600);
-  }, [burstKey, emoteIdx]);
-
-  const handleCheckIn = () => {
-    const res = recordDailyActivity(user, 'checkin');
-    setManualMood('auto');
-    setBurstKey((k) => k + 1);
-    setPokeToast({
-      mood: 'fire',
-      sticker: '🔥',
-      line: res.usedFreeze
-        ? 'Streak diselamatkan Freeze ❄️ & api nyala lagi!'
-        : res.milestone
-          ? `GOKIL! Tembus ${res.milestone} hari beruntun!! 🏆`
-          : res.ignitedToday
-            ? `WOOHOO! Api hari ke-${res.state.effectiveStreak} menyala!`
-            : 'Mantap! Tambah poin semangat hari ini 🔥',
+    const curPet = readPetState(user);
+    savePetState(user, {
+      pokeCount: (curPet.pokeCount || 0) + 1,
+      lastPokedAt: new Date().toISOString(),
     });
     window.clearTimeout(pokeTimerRef.current);
-    pokeTimerRef.current = window.setTimeout(() => setPokeToast(null), 3600);
+    pokeTimerRef.current = window.setTimeout(() => setPokeToast(null), 2600);
+  }, [burstKey, emoteIdx, user]);
 
-    if (res.ignitedToday) {
-      setCelebrateBanner(
-        res.earnedFreeze
-          ? `Streak ${res.state.effectiveStreak} hari! Dapat bonus +1 Streak Freeze ❄️`
-          : `Api streak hari ke-${res.state.effectiveStreak} berhasil dinyalakan!`
-      );
-      window.clearTimeout(bannerTimerRef.current);
-      bannerTimerRef.current = window.setTimeout(() => setCelebrateBanner(''), 4200);
-    }
+  const handleSelectEmote = (id) => {
+    setPokeToast(null);
+    setManualMood(id);
+    savePetState(user, { selectedEmote: id });
   };
 
   const count = streak.effectiveStreak;
@@ -185,6 +167,7 @@ export function DailyStreakCard({ user, compact = false }) {
 
   return (
     <section
+      data-tour="streak"
       className={`ds-card${streak.todayActive ? ' is-lit' : ''}${compact ? ' ds-card--compact' : ''}`}
       aria-label="Streak Harian Pico"
     >
@@ -217,7 +200,7 @@ export function DailyStreakCard({ user, compact = false }) {
               type="button"
               className={`ds-emote-chip${manualMood === em.id ? ' is-active' : ''}`}
               aria-pressed={manualMood === em.id}
-              onClick={() => { setPokeToast(null); setManualMood(em.id); }}
+              onClick={() => handleSelectEmote(em.id)}
               title={`Emote ${em.label}`}
             >
               <span aria-hidden="true">{em.ico}</span>
@@ -227,7 +210,7 @@ export function DailyStreakCard({ user, compact = false }) {
         </div>
       </div>
 
-      {/* Kanan: Angka Streak + Kalender 7 Hari + Aksi */}
+      {/* Kanan: Angka Streak + Kalender 7 Hari + Status Otomatis */}
       <div className="ds-info">
         <div className="ds-top-row">
           <div className="ds-counter-wrap">
@@ -241,10 +224,10 @@ export function DailyStreakCard({ user, compact = false }) {
                 {streak.todayActive
                   ? `Api hari ini menyala · ${streak.todayActions} aktivitas · Rekor: ${streak.longestStreak} hari`
                   : isFrozenRisk
-                    ? `Kemarin bolong 1 hari — nyalain sekarang, Streak Freeze ❄️ siap menyelamatkan!`
+                    ? `Kemarin bolong 1 hari — mulai ujian atau cek materi hari ini agar Streak Freeze ❄️ menyelamatkan apimu!`
                     : count > 0
-                      ? `Api belum nyala hari ini · Rekor terbaik: ${streak.longestStreak} hari`
-                      : 'Nyalakan api pertamamu hari ini, lalu jaga tiap hari ala Duolingo!'}
+                      ? `Api belum menyala hari ini · Rekor terbaik: ${streak.longestStreak} hari`
+                      : 'Nyalakan api pertamamu hari ini dengan mulai ujian/latsol atau membuka materi!'}
               </p>
             </div>
           </div>
@@ -274,21 +257,19 @@ export function DailyStreakCard({ user, compact = false }) {
           ))}
         </div>
 
-        {celebrateBanner && (
-          <div className="ds-banner-ok" role="status">
-            <i className="fa-solid fa-fire-flame-curved" aria-hidden="true" /> {celebrateBanner}
-          </div>
-        )}
-
         <div className="ds-actions">
-          {!streak.todayActive ? (
-            <button type="button" className="ds-ignite-btn" onClick={handleCheckIn}>
-              <i className="fa-solid fa-fire" aria-hidden="true" /> Nyalakan Api Hari Ini
-            </button>
-          ) : (
+          {streak.todayActive ? (
             <div className="ds-lit-status">
               <i className="fa-solid fa-circle-check" aria-hidden="true" />
-              <span>Streak hari ini aman! Otomatis tercatat saat selesai Latsol atau baca Materi.</span>
+              <span>Api hari ini sudah menyala! Tercatat otomatis saat kamu mulai ujian atau cek materi.</span>
+            </div>
+          ) : (
+            <div className="ds-unlit-status">
+              <i className="fa-solid fa-bolt" aria-hidden="true" />
+              <span>
+                Belum menyala hari ini — tekan tombol <strong>Mulai Quiz / Simulasi Ujian</strong> atau buka{' '}
+                <strong>Materi</strong> untuk menyalakan api secara otomatis.
+              </span>
             </div>
           )}
         </div>
@@ -316,7 +297,7 @@ export function StreakNavPill({ user }) {
         className={`ds-nav-pill${streak.todayActive ? ' is-lit' : ''}`}
         onClick={() => setOpen(true)}
         aria-label={`Streak harian ${streak.effectiveStreak} hari${streak.todayActive ? ', sudah menyala hari ini' : ', belum menyala hari ini'}`}
-        title={streak.todayActive ? `Streak ${streak.effectiveStreak} hari (aman hari ini)` : 'Streak harian — klik untuk nyalakan api hari ini'}
+        title={streak.todayActive ? `Streak ${streak.effectiveStreak} hari (aman hari ini)` : 'Streak harian — nyalakan dengan mulai ujian atau cek materi'}
       >
         <FlameIcon active={streak.todayActive} frozen={streak.status === 'freeze_ready'} size={18} />
         <span className="ds-nav-num">{streak.effectiveStreak}</span>

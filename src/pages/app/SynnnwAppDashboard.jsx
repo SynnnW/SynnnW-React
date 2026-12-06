@@ -9,6 +9,7 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile } from '@/lib/quizProfile';
 import Mascot from '@/components/mascot/Mascot';
 import { DailyStreakCard } from '@/components/quiz/DailyStreakWidget';
+import { openBeginnerTutorial } from '@/components/quiz/tutorialBus';
 import PWAInstallButton from '@/components/app/PWAInstallButton';
 
 const ClientDashboard = lazy(() => import('../ClientDashboard'));
@@ -62,12 +63,13 @@ export default function SynnnwAppDashboard({ user }) {
 
           <div className="sw-dash-hero-actions">
             {!isSignedIn ? (
-              <Link to={loginHref} className="sw-primary-btn">
+              <Link to={loginHref} data-tour="app-auth" className="sw-primary-btn">
                 <i className="fa-solid fa-right-to-bracket" aria-hidden="true" /> Masuk Akun Sekarang
               </Link>
             ) : (
               <button
                 type="button"
+                data-tour="app-auth"
                 className="sw-primary-btn"
                 onClick={() => setView(isAdmin ? (activeView === 'admin' ? 'ringkasan' : 'admin') : (activeView === 'client' ? 'ringkasan' : 'client'))}
               >
@@ -78,6 +80,14 @@ export default function SynnnwAppDashboard({ user }) {
               </button>
             )}
             <PWAInstallButton variant="card" />
+            <button
+              type="button"
+              className="sw-ghost-btn"
+              onClick={() => openBeginnerTutorial(0)}
+              style={{ minHeight: 42, padding: '0 16px' }}
+            >
+              <i className="fa-solid fa-compass" aria-hidden="true" /> Panduan Pemula
+            </button>
           </div>
         </div>
 
@@ -133,7 +143,7 @@ export default function SynnnwAppDashboard({ user }) {
             </div>
 
             <div className="sw-module-grid" style={{ marginTop: 12 }}>
-              <Link to="/app/quiziz" className="sw-module-card">
+              <Link to="/app/quiziz" data-tour="app-quiziz" className="sw-module-card">
                 <div className="sw-module-ico">
                   <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
                 </div>
@@ -144,7 +154,7 @@ export default function SynnnwAppDashboard({ user }) {
                 </span>
               </Link>
 
-              <Link to="/app/menfess" className="sw-module-card">
+              <Link to="/app/menfess" data-tour="app-menfess" className="sw-module-card">
                 <div className="sw-module-ico">
                   <i className="fa-solid fa-paper-plane" aria-hidden="true" />
                 </div>
@@ -155,7 +165,7 @@ export default function SynnnwAppDashboard({ user }) {
                 </span>
               </Link>
 
-              <Link to="/app/anatomy" className="sw-module-card">
+              <Link to="/app/anatomy" data-tour="app-anatomy" className="sw-module-card">
                 <div className="sw-module-ico">
                   <i className="fa-solid fa-cube" aria-hidden="true" />
                 </div>

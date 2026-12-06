@@ -2,6 +2,7 @@
 // Fungsi generik yang dipakai lintas halaman Anatomy Lab: pencarian, localStorage progress,
 // dan generator soal (flashcard/identifikasi/simulasi ujian). Tidak ada data akademik di sini.
 import { SYSTEMS, getAllStructures } from './registry';
+import { saveAnatomyProgressToCloud } from '@/lib/learningProgressSync';
 
 const STORE_KEY = 'anatomylab_progress_v1';
 
@@ -15,6 +16,7 @@ export function loadProgress() {
 
 export function saveProgress(next) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch { /* abaikan */ }
+  saveAnatomyProgressToCloud(next);
 }
 
 /** mastery: -1 belum dicoba, 0..n kali "sudah tahu" berturut-turut (dipakai flashcard spaced-ish). */

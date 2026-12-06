@@ -1,6 +1,6 @@
 // src/lib/authRedirect.js
 // Helper terpusat untuk route login tunggal (/login) di seluruh website SynnnW
-// (Web Utama, Admin, 26Menfess, Quiziz/UAS/OSCE, dan Makrab).
+// (Web Utama, Admin, 26Menfess, dan Quiziz/UAS/OSCE).
 // Mencegah open-redirect dan redirect loop secara konsisten.
 
 const BLOCKED_PREFIXES = ['/login', '/26menfess/masuk', '/quiziz/masuk'];
@@ -43,13 +43,11 @@ export function detectLoginArea(fromParam = '', nextPath = '') {
   const f = String(fromParam || '').toLowerCase();
   if (f === 'menfess' || f === '26menfess') return 'menfess';
   if (f === 'quiziz' || f === 'uas' || f === 'osce') return 'quiziz';
-  if (f === 'makrab') return 'makrab';
   if (f === 'admin') return 'admin';
 
   const n = String(nextPath || '').toLowerCase();
   if (n.startsWith('/26menfess')) return 'menfess';
   if (n.startsWith('/quiziz')) return 'quiziz';
-  if (n.startsWith('/makrab')) return 'makrab';
   if (n.startsWith('/admin-dashboard')) return 'admin';
   return 'main';
 }

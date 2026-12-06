@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { auth, supabase } from '@/supabaseClient';
+import { auth } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 
 /* ─────────────────────────────────────────
@@ -107,15 +107,6 @@ const NAV_CSS = `
   .nv-cta:hover, .nv-drawer-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px var(--shadow); }
   .nv-cta:active, .nv-drawer-cta:active { transform: translateY(0); }
   .nv-cta i, .nv-drawer-cta i { font-size: .7rem; }
-  .nv-makrab, .nv-drawer-makrab {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; cursor: pointer; white-space: nowrap;
-    background: transparent; color: var(--text); border: 1px solid var(--border2); border-radius: var(--r-notch);
-    font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
-  }
-  .nv-makrab:hover, .nv-drawer-makrab:hover { border-color: var(--text); background: var(--glass2); }
-  .nv-makrab i, .nv-drawer-makrab i { font-size: .8rem; color: var(--accent-text); }
-  .nv-drawer-makrab { width: 100%; margin-bottom: 10px; min-height: 48px; }
 
   /* ── Hamburger ── */
   .nv-hamburger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; background: transparent; border: 1px solid var(--border2); color: var(--text); border-radius: var(--r-s); font-size: 1rem; }
@@ -153,7 +144,7 @@ const NAV_CSS = `
 
   @media (max-width: 1024px) { .nv-pill { gap: 0; } .nv-link { padding: 8px 10px; } .nv-link::before { display: none; } }
   @media (max-width: 768px) {
-    .nv-pill, .nv-cta, .nv-makrab { display: none !important; }
+    .nv-pill, .nv-cta { display: none !important; }
     .nv-hamburger { display: flex !important; }
   }
   @media (prefers-reduced-motion: reduce) { .nv-root, .nv-drawer, .nv-dropdown { animation: none !important; transition: none !important; } }
@@ -172,18 +163,6 @@ export default function Navbar({ t, lang, toggleLang, theme, toggleTheme }) {
     const unsub = onAuthStateChanged(auth, u => setUser(u));
     return () => unsub();
   }, []);
-
-  /* ── Tombol Makrab: hanya untuk yang sudah login DAN terdaftar di makrab_members ── */
-  const [makrabUid, setMakrabUid] = useState(null);
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    supabase.from('makrab_members').select('id').limit(1)
-      .then(({ data }) => { if (alive && data && data.length > 0) setMakrabUid(user.uid); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, [user]);
-  const showMakrab = !!user && makrabUid === user.uid;
 
   /* ── Navbar: sembunyi saat scroll turun, muncul saat naik ── */
   useEffect(() => {
@@ -364,12 +343,6 @@ export default function Navbar({ t, lang, toggleLang, theme, toggleTheme }) {
 
         {/* ── Right section: CTA + Hamburger ── */}
         <div className="nv-right">
-          {showMakrab && (
-            <button className="nv-makrab" onClick={() => navigate('/makrab')}>
-              <i className="fa-solid fa-people-group" /> Makrab
-            </button>
-          )}
-
           {/* CTA — auth-aware */}
           <button
             className="nv-cta"
@@ -482,12 +455,6 @@ export default function Navbar({ t, lang, toggleLang, theme, toggleTheme }) {
                   : <><i className="fa-solid fa-moon" /> Dark</>}
               </button>
             </div>
-
-            {showMakrab && (
-              <button className="nv-drawer-makrab" onClick={() => { navigate('/makrab'); setMenuOpen(false); }}>
-                <i className="fa-solid fa-people-group" /> Makrab 2026
-              </button>
-            )}
 
             {/* CTA button in drawer */}
             <button

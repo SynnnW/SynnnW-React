@@ -40,6 +40,7 @@ export default function ExamSimulation() {
     setLeft(DURATION);
     setFinished(false);
     recordedRef.current = false;
+    recordDailyActivity(user, 'anatomy-ujian');
   };
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import Mascot from '../components/mascot/Mascot';
 import ThemeToggle from '../components/ThemeToggle';
 import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { auth, provider, db, supabase } from '@/supabaseClient';
+import { auth, provider, db } from '@/supabaseClient';
 import {
   signInWithPopup,
   signInWithEmailAndPassword,
@@ -958,7 +958,7 @@ const AREA_META = {
   main: {
     badge: 'Satu Akun SynnnW',
     icon: 'fa-shield-halved',
-    subLogin: 'Satu akun untuk Dashboard, Quiziz UAS, 26Menfess & Makrab',
+    subLogin: 'Satu akun untuk Dashboard, Quiziz UAS, & 26Menfess',
     subRegister: 'Buat satu akun untuk mengakses seluruh fitur SynnnW',
     backTo: '/',
     backLabel: 'Beranda',
@@ -978,14 +978,6 @@ const AREA_META = {
     subRegister: 'Daftar sekali, progres Quiziz & fitur SynnnW otomatis tersimpan',
     backTo: '/quizizuas',
     backLabel: 'Quiziz UAS',
-  },
-  makrab: {
-    badge: 'Makrab 2026 · Login Utama',
-    icon: 'fa-people-group',
-    subLogin: 'Masuk dengan email yang sudah didaftarkan koordinator divisi',
-    subRegister: 'Daftar dengan email yang didaftarkan di kepanitiaan Makrab',
-    backTo: '/',
-    backLabel: 'Beranda',
   },
   admin: {
     badge: 'Akses Admin · Login Utama',
@@ -1015,18 +1007,10 @@ export default function AuthLogin() {
   const allowMenfessAnon = area === 'menfess' && !nextPath.toLowerCase().startsWith('/26menfess/admin');
 
   /* Redirect pasca login:
-     1. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, Makrab, dll) → langsung kembali ke sana.
-     2. Jika tidak ada ?next=: anggota Makrab → /makrab, lainnya → /Dashboard. */
-  const goAfterLogin = useCallback(async () => {
-    if (nextPath) {
-      navigate(nextPath, { replace: true });
-      return;
-    }
-    try {
-      const { data } = await supabase.from('makrab_members').select('id').limit(1);
-      if (data && data.length) { navigate('/makrab', { replace: true }); return; }
-    } catch { /* abaikan */ }
-    navigate('/Dashboard', { replace: true });
+     1. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, dll) → langsung kembali ke sana.
+     2. Jika tidak ada ?next= → /Dashboard. */
+  const goAfterLogin = useCallback(() => {
+    navigate(nextPath || '/Dashboard', { replace: true });
   }, [navigate, nextPath]);
 
   // Mode & loading

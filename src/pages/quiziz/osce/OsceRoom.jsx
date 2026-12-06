@@ -12,6 +12,7 @@ import ResultPanel from '../../../components/quiz/osce/ResultPanel';
 import { loadCase } from '../../../data/quiziz/osce';
 import { osceHub } from '../../../data/quiziz/routes';
 import * as osceApi from '../../../lib/osceApi';
+import { recordDailyActivity } from '../../../lib/dailyStreak';
 import '../../../styles/quizOsce.css';
 
 export default function OsceRoom() {
@@ -39,6 +40,14 @@ export default function OsceRoom() {
   useEffect(() => { document.title = 'Sesi Multiplayer OSCE · Quiziz UAS'; }, []);
 
   const isParticipant = !!room && !!user?.uid && (room.host_id === user.uid || room.guest_id === user.uid);
+  const streakLitRef = useRef(false);
+
+  useEffect(() => {
+    if (isParticipant && room?.status === 'active' && !streakLitRef.current) {
+      streakLitRef.current = true;
+      recordDailyActivity(user, 'osce');
+    }
+  }, [isParticipant, room?.status, user]);
 
   useEffect(() => {
     if (!room?.case_id) return;

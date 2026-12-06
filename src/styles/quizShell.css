@@ -128,7 +128,8 @@
 }
 
 /* Tombol tema: satu bentuk dengan tombol lain di bar, tidak bergantung CSS dashboard (yang tidak dimuat di Quiziz). */
-[data-area='quiziz'] .qz-top .theme-toggle {
+[data-area='quiziz'] .qz-top .theme-toggle,
+[data-area='quiziz'] .qz-top-help {
   display: inline-grid;
   place-items: center;
   width: 42px;
@@ -142,10 +143,13 @@
   box-shadow: var(--nm-raise-sm);
   cursor: pointer;
   flex-shrink: 0;
+  font-size: 1rem;
   transition: color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
-[data-area='quiziz'] .qz-top .theme-toggle:hover { color: var(--accent-text); }
-[data-area='quiziz'] .qz-top .theme-toggle:active { box-shadow: var(--nm-inset-sm); }
+[data-area='quiziz'] .qz-top .theme-toggle:hover,
+[data-area='quiziz'] .qz-top-help:hover { color: var(--accent-text); }
+[data-area='quiziz'] .qz-top .theme-toggle:active,
+[data-area='quiziz'] .qz-top-help:active { box-shadow: var(--nm-inset-sm); }
 
 /* Tombol cari: kolom kecil bergaya inset (kotak cari) di desktop; ikon bulat di layar lebih sempit. */
 [data-area='quiziz'] .qz-top-search {
@@ -196,9 +200,9 @@
   position: fixed;
   inset: auto 0 0 0;
   z-index: var(--z-nav);
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--qz-s1);
-  padding: 6px var(--qz-s2) calc(6px + var(--qz-safe-bottom));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px var(--qz-s1) calc(6px + var(--qz-safe-bottom));
   background: var(--qzg-bg);
   border-top: 1px solid var(--qzg-border-1);
   box-shadow: 0 -8px 20px -16px var(--nm-lo);
@@ -211,18 +215,22 @@
   gap: 2px;
   min-height: 48px;
   border-radius: var(--r-s);
-  font-size: var(--fs-meta);
+  font-size: .68rem;
   font-weight: 600;
   color: var(--qzg-text-dim);
   text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 [data-area='quiziz'] .qz-tab-ico {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 28px;
+  width: 42px;
+  height: 26px;
   border-radius: var(--qzg-r-pill);
-  font-size: 1rem;
+  font-size: .92rem;
   transition: background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 [data-area='quiziz'] .qz-tab[aria-current='page'] { color: var(--qzg-text); font-weight: 700; }
@@ -253,6 +261,7 @@
   [data-area='quiziz'] .qz-top-search,
   [data-area='quiziz'] .qz-top-home,
   [data-area='quiziz'] .qz-top-admin,
+  [data-area='quiziz'] .qz-top-help,
   [data-area='quiziz'] .qz-top .theme-toggle {
     width: 40px;
     height: 40px;

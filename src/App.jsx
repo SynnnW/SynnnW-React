@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import QuizOnboardingGate from './components/quiz/QuizOnboardingGate';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -11,10 +11,11 @@ import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
 import FloatingUtils from './components/FloatingUtils';
 
-import { auth, db, supabase } from '@/supabaseClient';
+import { auth, db } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 import { doc, getDoc } from '@/lib/firestoreCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
 import PicoAIDock from './components/quiz/PicoAIDock';
 
@@ -70,8 +71,7 @@ const WorkDetail28 = lazy(() => import('./pages/WorkDetail28'));
 /* ── 404 & Pengeluaran ── */
 const NotFound    = lazy(() => import('./pages/NotFound'));
 
-/* ── Makrab 2026 & 26Menfess ── */
-const Makrab            = lazy(() => import('./pages/Makrab'));
+/* ── 26Menfess ── */
 const MenfessApp        = lazy(() => import('./pages/menfess/MenfessApp'));
 
 /* ── SynnnW Studio Android PWA App (/app/*) ── */
@@ -145,6 +145,7 @@ const isQuizPath = (p) => p === '/quiziz' || p.startsWith('/quiziz/') || p.start
 export default function App() {
   const [user, setUser] = useState(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
+  const syncedUidRef = useRef(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -153,6 +154,18 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Gabungkan progres belajar tamu di localStorage ke akun Supabase begitu login
+  useEffect(() => {
+    const uid = user && !user.isAnonymous ? user.uid : null;
+    if (!uid) {
+      syncedUidRef.current = null;
+      return;
+    }
+    if (syncedUidRef.current === uid) return;
+    syncedUidRef.current = uid;
+    syncAllGuestLearningToCloud(user);
+  }, [user]);
 
   return (
     <>
@@ -192,16 +205,10 @@ function Layout({ user, loadingAuth }) {
   useEffect(() => {
     if (!user || user.isAnonymous) return undefined;
     let alive = true;
-    getDoc(doc(db, 'users', user.uid)).then(async snap => {
+    getDoc(doc(db, 'users', user.uid)).then(snap => {
       if (!alive) return;
       if (snap.exists() && snap.data()?.phone) { setUserProfileComplete(true); return; }
-      // Anggota Makrab (login Google dll.) tidak dipaksa mengisi profil klien
-      let member = false;
-      try {
-        const { data } = await supabase.from('makrab_members').select('id').limit(1);
-        member = !!(data && data.length);
-      } catch { /* abaikan: dianggap bukan anggota */ }
-      if (alive) setUserProfileComplete(member);
+      setUserProfileComplete(false);
     }).catch(() => {
       if (alive) setUserProfileComplete(true);
     });
@@ -221,11 +228,10 @@ function Layout({ user, loadingAuth }) {
     '/admin-dashboard',
     '/login',
     '/complete-profile',
-    '/makrab',
   ].includes(pathname) || isQuizPath(pathname) || isAnatomyLab;
 
   /* ── Halaman app/quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
-  const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || pathname === '/makrab' || isAnatomyLab;
+  const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || isAnatomyLab;
 
   return (
     <PicoAIProvider user={user}>
@@ -417,9 +423,6 @@ function Layout({ user, loadingAuth }) {
 
                 {/* ── 26MENFESS — menfess anonim FKEP 2026 ── */}
                 <Route path="/26menfess/*" element={<MenfessApp />} />
-
-                {/* ── MAKRAB 2026 — privat; akses dicek di dalam halaman (RLS) ── */}
-                <Route path="/makrab" element={<Makrab />} />
 
                 {/* ── 404 — selalu paling bawah ── */}
                 <Route path="*" element={<NotFound lang={lang} />} />

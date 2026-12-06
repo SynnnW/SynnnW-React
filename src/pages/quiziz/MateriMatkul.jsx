@@ -3,7 +3,7 @@
 // refresh, back/forward, dan tautan yang dibagikan membuka tempat yang benar; `?bab=` (alias lama) dialihkan ke bentuk path.
 // Isi bab hanya tampil bila sudah dimuat UNTUK bab yang sedang aktif (lihat useBabLoader), jadi pindah bab cepat tidak pernah
 // menampilkan isi bab lama di bawah judul bab baru, dan Leo tidak pernah menerima judul dan isi dari bab yang berbeda.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { MATERI } from '../../data/quiziz/materi/registry';
 import { getSubject } from '../../data/quiziz/registry';
@@ -18,6 +18,7 @@ import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import { hasSubjectLatsol } from '../../components/quiz/printHelpers';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
 import { recordDailyActivity } from '../../lib/dailyStreak';
+import { saveMateriProgressToCloud, syncMateriProgressFromCloud } from '../../lib/learningProgressSync';
 import '../../styles/reader.css';
 
 export default function MateriMatkul({ slug, mode = 'materi' }) {
@@ -53,12 +54,34 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
   const toc = useMemo(() => headingItems(ids), [ids]);
   const minutes = bab ? readingMinutes(countWords(babText)) : 0;
 
-  const go = useCallback((id) => { setSidebarOpen(false); navigate(babPath(slug, mode, id)); }, [navigate, slug, mode]);
+  const recordedBabRef = useRef(null);
+
+  useEffect(() => {
+    let alive = true;
+    syncMateriProgressFromCloud(storeKey, user).then((merged) => {
+      if (alive && merged) setProgress(merged);
+    });
+    return () => { alive = false; };
+  }, [storeKey, user]);
+
+  useEffect(() => {
+    if (activeId && ready && !error && bab && recordedBabRef.current !== activeId) {
+      recordedBabRef.current = activeId;
+      recordDailyActivity(user, 'materi');
+    }
+  }, [activeId, ready, error, bab, user]);
+
+  const go = useCallback((id) => {
+    setSidebarOpen(false);
+    navigate(babPath(slug, mode, id));
+  }, [navigate, slug, mode]);
+
   const setDone = useCallback((id, value) => {
     setProgress((prev) => {
       const next = { ...prev };
       if (value) next[id] = true; else delete next[id];
       try { localStorage.setItem(storeKey, JSON.stringify(next)); } catch { /* abaikan */ }
+      saveMateriProgressToCloud(storeKey, next, user);
       return next;
     });
     if (value) recordDailyActivity(user, 'materi');
@@ -204,7 +227,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
                   <strong style={{ fontSize: '1.02rem' }}>Anatomy Structured (Beta)</strong>
                 </div>
                 <p className="bim-muted" style={{ margin: 0, lineHeight: 1.55 }}>
-                  Jelajahi model 3D anatomi tubuh manusia (Pria/Wanita · Open Anatomy 3D) yang terhubung ke 9 sistem modul praktikum IBD, lengkap dengan kamus istilah, flashcard, latihan identifikasi, &amp; simulasi ujian.
+                  Jelajahi model 3D anatomi tubuh manusia, biologi sel &amp; DNA, serta histologi yang terhubung ke 11 sistem (9 modul praktikum IBD + Fisiologi Dinamis &amp; Biologi Sel), lengkap dengan kamus istilah, flashcard, latihan tebak organ 3D, &amp; simulasi ujian.
                 </p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button

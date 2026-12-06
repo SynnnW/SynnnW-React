@@ -2,9 +2,10 @@
 export const MASCOT_KEY = 'leo.mascot.hidden';
 export const MASCOT_EVENT = 'leo-mascot-change';
 
-// Lower-cased path prefixes where the mascot never appears (quiz has its own mascot, private/dashboard pages).
+// Lower-cased path prefixes where the public (no-AI) floating mascot stays hidden
+// (Quiziz & Anatomy Lab mount PicoAIDock; /app, /26menfess, and dashboards have dedicated shells).
 const HIDDEN_PREFIXES = [
-  '/quiz', '/makrab', '/admin', '/dashboard', '/login', '/complete-profile', '/checkout', '/print',
+  '/quiz', '/anatomy-lab', '/app', '/26menfess', '/admin', '/dashboard', '/login', '/complete-profile', '/checkout', '/print',
 ];
 
 export const isMascotRouteHidden = (pathname = '') => {

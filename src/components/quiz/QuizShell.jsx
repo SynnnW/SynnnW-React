@@ -17,6 +17,9 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
 import { StreakNavPill } from './DailyStreakWidget';
 import { useAppMode } from '../app/AppModeContext';
+import { useQuizSession } from './quizOnboarding';
+import BeginnerTutorialModal from './BeginnerTutorialModal';
+import { openBeginnerTutorial } from './tutorialBus';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -72,6 +75,7 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
           <>
             <Link
               to={PATHS.profil}
+              data-tour="auth"
               className="qz-top-main qz-top-profile"
               aria-current={isProfilActive ? 'page' : undefined}
               aria-label="Profil Quiziz"
@@ -95,6 +99,7 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
         ) : (
           <Link
             to={loginHref}
+            data-tour="auth"
             className="qz-top-main qz-top-profile"
             aria-label="Masuk ke akun SynnnW"
             title="Masuk dengan akun utama SynnnW"
@@ -113,6 +118,17 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <i className="fa-solid fa-globe" aria-hidden="true" />
             <span>Website utama</span>
           </a>
+        )}
+        {variant === 'full' && (
+          <button
+            type="button"
+            className="qz-top-help"
+            onClick={() => openBeginnerTutorial(0)}
+            aria-label="Buka tutorial cara pakai untuk pemula"
+            title="Tutorial & Cara Pakai"
+          >
+            <i className="fa-solid fa-circle-question" aria-hidden="true" />
+          </button>
         )}
         <ThemeToggle label={false} />
       </div>
@@ -146,9 +162,11 @@ class PageBoundary extends Component {
 export default function QuizShell({ children, maxWidth = 720, variant = 'full' }) {
   const { pathname, search } = useLocation();
   const { inAppShell } = useAppMode();
+  const { ready: sessionReady, user: sessionUser } = useQuizSession();
   const [searchOpen, setSearchOpen] = useState(false);
   const full = variant === 'full';
   const active = full ? activeNav(pathname, search) : null;
+  const isGuest = sessionReady && (!sessionUser || sessionUser.isAnonymous);
 
   useEffect(() => {
     if (!full) return undefined;
@@ -192,6 +210,9 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
         <Suspense fallback={null}>
           <CommandPalette onClose={() => setSearchOpen(false)} />
         </Suspense>
+      )}
+      {!inAppShell && (
+        <BeginnerTutorialModal autoOpen={full && pathname === '/quiziz' && !search && isGuest} />
       )}
     </div>
   );
