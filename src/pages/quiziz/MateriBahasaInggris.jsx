@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getSubject } from '../../data/quiziz/registry';
 import { PATHS, babPath, materiPath } from '../../data/quiziz/routes';
@@ -12,6 +12,7 @@ import { recordDailyActivity } from '../../lib/dailyStreak';
 import { saveMateriProgressToCloud, syncMateriProgressFromCloud } from '../../lib/learningProgressSync';
 import '../../styles/reader.css';
 import { topics as NAV_ITEMS, readingExamples } from '../../data/quiziz/bahasaInggris/tm01/materi';
+import { shuffleQuestionOptions } from '../../lib/shuffleQuizOptions';
 import Ico from '../../components/Ico';
 
 /* ──────────────────────────────────────────────────────────
@@ -394,7 +395,18 @@ function Badge({ children, color }) {
 function SampleQuestion({ num, question, options, correctIdx, explanation, passage }) {
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
-  const reset = () => { setSelected(null); setChecked(false); };
+  const [retrySeed, setRetrySeed] = useState(0);
+
+  const shuffled = useMemo(() => {
+    void retrySeed;
+    return shuffleQuestionOptions({ options, correctIndex: correctIdx }).question;
+  }, [options, correctIdx, retrySeed]);
+
+  const reset = () => {
+    setSelected(null);
+    setChecked(false);
+    setRetrySeed((s) => s + 1);
+  };
 
   return (
     <div className="bim-q-wrap">
@@ -404,18 +416,18 @@ function SampleQuestion({ num, question, options, correctIdx, explanation, passa
         {question}
       </div>
       <div className="bim-q-opts">
-        {options.map((opt, i) => {
+        {shuffled.options.map((opt, i) => {
           let cls = 'bim-q-opt';
           if (checked) {
             cls += ' locked';
-            if (i === correctIdx) cls += ' correct';
+            if (i === shuffled.correct) cls += ' correct';
             else if (i === selected) cls += ' wrong';
           } else if (selected === i) cls += ' selected';
           return (
             <button key={i} className={cls} onClick={() => !checked && setSelected(i)}>
               <strong>{String.fromCharCode(65 + i)}.</strong> {opt}
-              {checked && i === correctIdx && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-check" aria-hidden="true" /></span>}
-              {checked && i === selected && i !== correctIdx && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-xmark" aria-hidden="true" /></span>}
+              {checked && i === shuffled.correct && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-check" aria-hidden="true" /></span>}
+              {checked && i === selected && i !== shuffled.correct && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-xmark" aria-hidden="true" /></span>}
             </button>
           );
         })}

@@ -19,6 +19,7 @@ import { questions as allQ100 } from '../../data/100soal';
 import { grammarQuestions }    from '../../data/bi-grammar';
 import { vocabularyQuestions } from '../../data/bi-vocabulary';
 import { readingQuestions }    from '../../data/bi-reading';
+import { shuffleQuestionsOptions } from '../../lib/shuffleQuizOptions';
 
 /* ════════════════════════════════════════════════
    FIREBASE
@@ -591,8 +592,9 @@ export default function MultiplayerRoom({ user, onClose }) {
     if (['quiz', 'waiting', 'results'].includes(screenRef.current)) return;
     unsubRef.current?.(); // stop lobby listener
     submittedRef.current = false; // reset guard submit
-    const qs = getQsByIds(data.subject, data.questionIds || []);
-    if (!qs.length) return; // soal belum siap, abaikan
+    const rawQs = getQsByIds(data.subject, data.questionIds || []);
+    if (!rawQs.length) return; // soal belum siap, abaikan
+    const qs = shuffleQuestionsOptions(rawQs).questions;
     setQuestions(qs);
     setCurrentQ(0);
     setSelected(null);

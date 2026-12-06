@@ -33,6 +33,7 @@ import QuizizRoom from './QuizizRoom';
 import PrintStudioModal from './PrintStudioModal';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 import { saveQuizBestToCloud } from '../../lib/learningProgressSync';
+import { shuffleQuestionsOptions, extractOptionOrders } from '../../lib/shuffleQuizOptions';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -152,16 +153,6 @@ const getLbKey = (subject, type) => {
   if (type === '100') return `lb_${subject}_p100`;
   if (type === '50') return `lb_${subject}_l50`;
   return `lb_${subject}_${type}`;
-};
-
-/** Fisher-Yates shuffle (returns new array) */
-const shuffleArray = (arr) => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 };
 
 /** Ambil soal berdasar mata pelajaran + tipe, map correctIndex → correct
@@ -728,11 +719,13 @@ export default function QuizEngine({
         if (saved.questionIds && saved.questionIds.length === qs.length) {
           const idMap = Object.fromEntries(qs.map(q => [q.id, q]));
           const restored = saved.questionIds.map(id => idMap[id]).filter(Boolean);
-          if (restored.length === qs.length) return restored;
+          if (restored.length === qs.length) {
+            return shuffleQuestionsOptions(restored, saved.optionOrders || 'identity').questions;
+          }
         }
       }
     } catch { /* ignore */ }
-    return qs;
+    return shuffleQuestionsOptions(qs).questions;
   };
 
   const [screen, setScreen]                   = useState(() => (initialSubject && initialType ? 'quiz' : initialSubject ? 'quiz-type' : 'subjects'));
@@ -896,7 +889,7 @@ export default function QuizEngine({
     } catch { setSavedProgress(null); }
   }, [screen, selectedSubject, selectedType]);
 
-  // Autosave progress (termasuk isPaused & checkpoint refleksi agar bisa dipulihkan)
+  // Autosave progress (termasuk isPaused, optionOrders & checkpoint refleksi agar bisa dipulihkan)
   useEffect(() => {
     if (!quizStarted || !selectedSubject || !selectedType) return;
     try {
@@ -906,11 +899,12 @@ export default function QuizEngine({
           answers, currentQ, mode, deadline, startTime, checkedSet,
           refleksiShown, refleksiDone,
           questionIds: activeQuestions.map(q => q.id),
+          optionOrders: extractOptionOrders(activeQuestions),
           pausedAt: isPaused ? pauseTimeRef.current : null,
         })
       );
     } catch { /* ignore */ }
-  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused]);
+  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused, activeQuestions, pfx]);
 
   // Sinkronisasi deadlineRef ← deadline state (agar bisa dibaca di dalam closure timer)
   useEffect(() => { deadlineRef.current = deadline; }, [deadline]);
@@ -1051,8 +1045,8 @@ export default function QuizEngine({
   };
 
   const handleSelectType = (typeKey) => {
-    const qs = questionGetter(selectedSubject, typeKey);
-    // Cek apakah ada progress tersimpan dengan urutan soal
+    const qs = questionGetter(selectedSubject, typeKey) || [];
+    // Cek apakah ada progress tersimpan dengan urutan soal & opsi
     let finalQs = null;
     try {
       const raw = localStorage.getItem(lsProgKey(pfx, selectedSubject, typeKey));
@@ -1061,12 +1055,14 @@ export default function QuizEngine({
         if (saved.questionIds && saved.questionIds.length === qs.length) {
           const idMap = Object.fromEntries(qs.map(q => [q.id, q]));
           const restored = saved.questionIds.map(id => idMap[id]).filter(Boolean);
-          if (restored.length === qs.length) finalQs = restored; // pulihkan urutan tersimpan
+          if (restored.length === qs.length) {
+            finalQs = shuffleQuestionsOptions(restored, saved.optionOrders || 'identity').questions;
+          }
         }
       }
     } catch { /* ignore */ }
-    // Jika tidak ada saved order → gunakan urutan asli soal (tidak diacak)
-    if (!finalQs) finalQs = qs;
+    // Jika tidak ada saved order → urutan soal asli dipertahankan, hanya opsi A/B/C/D/E yang diacak
+    if (!finalQs) finalQs = shuffleQuestionsOptions(qs).questions;
     setSelectedType(typeKey);
     setActiveQuestions(finalQs);
     // Reset semua quiz state
@@ -1125,6 +1121,19 @@ export default function QuizEngine({
   /* ─────── QUIZ HANDLERS ─────── */
   const startQuiz = (resumeData) => {
     if (resumeData) {
+      // Pulihkan urutan soal & permutasi opsi tersimpan bila ada
+      if (selectedSubject && selectedType && Array.isArray(resumeData.questionIds)) {
+        const baseQs = questionGetter(selectedSubject, selectedType) || [];
+        if (resumeData.questionIds.length === baseQs.length) {
+          const idMap = Object.fromEntries(baseQs.map(q => [q.id, q]));
+          const restored = resumeData.questionIds.map(id => idMap[id]).filter(Boolean);
+          if (restored.length === baseQs.length) {
+            setActiveQuestions(
+              shuffleQuestionsOptions(restored, resumeData.optionOrders || 'identity').questions
+            );
+          }
+        }
+      }
       // Jika browser ditutup saat timer sedang dijeda, tambahkan waktu yang terlewat ke deadline
       let adj = resumeData.deadline || null;
       if (resumeData.mode === 'hard' && adj && resumeData.pausedAt) {
@@ -1144,6 +1153,14 @@ export default function QuizEngine({
       setShowRefleksiBanner(false);
       setIsPaused(false);
     } else {
+      // Acak opsi A/B/C/D/E untuk sesi baru tanpa mengubah urutan soal
+      let nextTotal = TOTAL;
+      if (selectedSubject && selectedType) {
+        const rawQs = questionGetter(selectedSubject, selectedType) || [];
+        const freshQs = shuffleQuestionsOptions(rawQs).questions;
+        setActiveQuestions(freshQs);
+        nextTotal = freshQs.length;
+      }
       const now = Date.now();
       setAnswers({}); setCurrentQ(0); setCheckedSet({});
       setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
@@ -1151,7 +1168,7 @@ export default function QuizEngine({
       setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
       setRefleksiNextTarget(null); setShowRefleksiBanner(false);
       setStartTime(now);
-      if (mode === 'hard') setDeadline(now + hardModeMinutesFor(TOTAL) * 60 * 1000);
+      if (mode === 'hard') setDeadline(now + hardModeMinutesFor(nextTotal) * 60 * 1000);
       else setDeadline(null);
     }
     setQuizStarted(true);

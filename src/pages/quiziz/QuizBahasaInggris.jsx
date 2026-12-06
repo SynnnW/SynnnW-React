@@ -89,15 +89,7 @@ export function AiDisclaimer() {
 /* ══════════════════════════════════════════════════════════════
    HELPERS
 ══════════════════════════════════════════════════════════════ */
-const shuffle = (arr) => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const mapQ = (q) => ({ ...q, correct: q.correctIndex });
+const mapQ = (q, i) => ({ ...q, id: q.id ?? i + 1, correct: q.correctIndex });
 
 /* ══════════════════════════════════════════════════════════════
    KONFIGURASI TM 1 — template buat TM lain nanti
@@ -120,10 +112,10 @@ const SUBJECTS_TM01 = [
 const getQuestionsTM01 = (subject, type) => {
   try {
     if (type === '100') {
-      return shuffle(soalBelajar.map(mapQ)).map((q, i) => ({ ...q, id: i + 1 }));
+      return soalBelajar.map(mapQ);
     }
     if (type === '50') {
-      return shuffle(soalLatihan.map(mapQ)).map((q, i) => ({ ...q, id: i + 1 }));
+      return soalLatihan.map(mapQ);
     }
     return [];
   } catch {

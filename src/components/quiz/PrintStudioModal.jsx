@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { readQuizProfile } from '@/lib/quizProfile';
+import { shuffleQuestionsOptions } from '@/lib/shuffleQuizOptions';
 import {
   OPTION_LETTERS,
   normalizePrintQuestion,
@@ -349,11 +350,12 @@ export default function PrintStudioModal({
 }) {
   const [step, setStep] = useState(showChoiceFirst && mode === 'quiz' ? 'choice' : 'config');
 
-  // Quiz print state
-  const normalizedAll = useMemo(
-    () => (Array.isArray(questions) ? questions.map(normalizePrintQuestion).filter(Boolean) : []),
-    [questions]
-  );
+  // Quiz print state (acak opsi jawaban A-E deterministik per buka modal, urutan soal tetap)
+  const [optionSeed] = useState(() => Math.floor(Math.random() * 0x7ffffffe) + 1);
+  const normalizedAll = useMemo(() => {
+    const base = Array.isArray(questions) ? questions.map(normalizePrintQuestion).filter(Boolean) : [];
+    return shuffleQuestionsOptions(base, null, optionSeed).questions;
+  }, [questions, optionSeed]);
   const totalQ = normalizedAll.length;
 
   const [answerKeyMode, setAnswerKeyMode] = useState('end-table'); // 'end-table' | 'end-full' | 'inline' | 'none'

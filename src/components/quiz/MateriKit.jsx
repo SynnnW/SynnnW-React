@@ -9,8 +9,9 @@
 //   {t:'quiz', id, q, opts:[], ans:<index>, exp?:string}
 // Teks inline boleh memakai **tebal**, *miring*, `kode`.
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { explainQuestion } from './leoClient';
+import { shuffleQuestionOptions } from '../../lib/shuffleQuizOptions';
 
 export const MATERI_CSS = `
 /* ─── Layout ─── */
@@ -408,15 +409,26 @@ export function blocksToText(blocks = []) {
 export function LatihanSoal({ q, num, ctx }) {
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
+  const [retrySeed, setRetrySeed] = useState(0);
   const [aiExp, setAiExp] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
   const [aiErr, setAiErr] = useState('');
-  const reset = () => { setSelected(null); setChecked(false); };
+
+  const shuffledQ = useMemo(() => {
+    void retrySeed;
+    return shuffleQuestionOptions(q).question;
+  }, [q, retrySeed]);
+
+  const reset = () => {
+    setSelected(null);
+    setChecked(false);
+    setRetrySeed((s) => s + 1);
+  };
 
   const askLeo = async () => {
     setAiBusy(true); setAiErr('');
     try {
-      const r = await explainQuestion({ questionId: q.id, question: q.q, options: q.opts, correctIndex: q.ans, pageContext: ctx });
+      const r = await explainQuestion({ questionId: shuffledQ.id, question: shuffledQ.q, options: shuffledQ.opts, correctIndex: shuffledQ.ans, pageContext: ctx });
       setAiExp(r.explanation || '');
     } catch (e) {
       setAiErr(e?.status === 429 ? 'Leo AI lagi sibuk. Coba lagi sebentar.' : 'Penjelasan belum bisa dimuat. Coba lagi nanti.');
@@ -425,17 +437,17 @@ export function LatihanSoal({ q, num, ctx }) {
 
   return (
     <div className="bim-q-wrap">
-      <div className="bim-q-text"><Badge>Latihan {num}</Badge> <Inline text={q.q} /></div>
+      <div className="bim-q-text"><Badge>Latihan {num}</Badge> <Inline text={shuffledQ.q} /></div>
       <div className="bim-q-opts">
-        {q.opts.map((opt, i) => {
+        {shuffledQ.opts.map((opt, i) => {
           let cls = 'bim-q-opt';
-          if (checked) { cls += ' locked'; if (i === q.ans) cls += ' correct'; else if (i === selected) cls += ' wrong'; }
+          if (checked) { cls += ' locked'; if (i === shuffledQ.ans) cls += ' correct'; else if (i === selected) cls += ' wrong'; }
           else if (selected === i) cls += ' selected';
           return (
             <button key={i} className={cls} onClick={() => !checked && setSelected(i)}>
               <strong>{String.fromCharCode(65 + i)}.</strong> <Inline text={opt} />
-              {checked && i === q.ans && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-check" aria-hidden="true" /></span>}
-              {checked && i === selected && i !== q.ans && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-xmark" aria-hidden="true" /></span>}
+              {checked && i === shuffledQ.ans && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-check" aria-hidden="true" /></span>}
+              {checked && i === selected && i !== shuffledQ.ans && <span style={{ marginLeft: 'auto' }}><i className="fa-solid fa-circle-xmark" aria-hidden="true" /></span>}
             </button>
           );
         })}
