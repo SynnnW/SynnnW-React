@@ -10,6 +10,7 @@ import { ADMIN_EMAIL } from '../../components/quiz/useQuizAuth';
 import { useQuizSession } from '../../components/quiz/quizOnboarding';
 import { signOut } from '@/lib/authCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import {
   QUIZ_KELAS_OPTIONS,
   readQuizProfile,
@@ -20,7 +21,7 @@ import '../../styles/quizUas.css';
 
 export default function QuizProfil() {
   const { ready, user } = useQuizSession();
-  const isSignedIn = !!(user && !user.isAnonymous);
+  const isSignedIn = isGoogleQuizUser(user);
   const isAdmin = isSignedIn && user.email === ADMIN_EMAIL;
 
   useEffect(() => {

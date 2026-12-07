@@ -149,7 +149,6 @@ export default function QuizKomdas() {
           <AiDisclaimer />
 
           <KomdasUasUrgentBanner
-            defaultExpanded
             onStartUas60={() => promptUas60(false)}
             onPrintUas60={() => promptUas60(true)}
           />

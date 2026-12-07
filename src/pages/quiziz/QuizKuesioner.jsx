@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import { useQuizSession, fetchOnboardingStatus, saveOnboarding, safeNext, GATE_ACK_KEY } from '../../components/quiz/quizOnboarding';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import '../../styles/quizGate.css';
 
 const Q1 = [
@@ -27,17 +28,18 @@ export default function QuizKuesioner() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const { ready, user } = useQuizSession();
+  const isGoogle = isGoogleQuizUser(user);
   const [q1, setQ1] = useState(''); const [q2, setQ2] = useState('');
   const [q3, setQ3] = useState([]); const [q3text, setQ3text] = useState('');
   const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
 
   useEffect(() => {
-    if (!ready || !user) return;
+    if (!ready || !isGoogle || !user?.uid) return;
     fetchOnboardingStatus(user.uid).then((s) => { if (s === 'done' || s === 'open') navigate(next, { replace: true }); });
-  }, [ready, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, isGoogle, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ready) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
-  if (!user || user.isAnonymous) return <Navigate to={buildLoginUrl({ next, from: 'quiziz' })} replace />;
+  if (!isGoogle) return <Navigate to={buildLoginUrl({ next, from: 'quiziz' })} replace />;
 
   const toggle = (k) => setQ3((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
   const valid = q1 && q2 && (q3.length > 0 || q3text.trim().length > 0);

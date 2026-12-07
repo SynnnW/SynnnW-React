@@ -58,6 +58,8 @@ function mapUser(u) {
     photoURL: u.user_metadata?.avatar_url || u.user_metadata?.picture || null,
     emailVerified: !!u.email_confirmed_at,
     isAnonymous: Boolean(u.is_anonymous),
+    provider: u.app_metadata?.provider || null,
+    providers: Array.isArray(u.app_metadata?.providers) ? u.app_metadata.providers : [],
     raw: u,
   };
 }

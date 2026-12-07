@@ -6,8 +6,12 @@
 // Semua hasil cetak dirender via React Portal (tanpa window.open / innerHTML).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { readQuizProfile } from '@/lib/quizProfile';
 import { shuffleQuestionsOptions } from '@/lib/shuffleQuizOptions';
+import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
+import { useQuizSession } from './quizOnboarding';
 import {
   OPTION_LETTERS,
   normalizePrintQuestion,
@@ -348,6 +352,11 @@ export default function PrintStudioModal({
   babs = [],
   currentBabId = null,
 }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { ready: sessionReady, user: sessionUser } = useQuizSession();
+  const isGoogleUser = isGoogleQuizUser(sessionUser);
+  const quizBlockedByAuth = mode === 'quiz' && sessionReady && !isGoogleUser;
   const [step, setStep] = useState(showChoiceFirst && mode === 'quiz' ? 'choice' : 'config');
 
   // Quiz print state (acak opsi jawaban A-E deterministik per buka modal, urutan soal tetap)
@@ -540,8 +549,44 @@ export default function PrintStudioModal({
               </button>
             </div>
 
-            {/* ── STEP 1: PILIH ONLINE ATAU OFFLINE (PRINT) ── */}
-            {step === 'choice' && mode === 'quiz' ? (
+            {/* ── GATE WAJIB GOOGLE (Khusus pengerjaan / cetak soal Quiziz) ── */}
+            {quizBlockedByAuth ? (
+              <>
+                <div className="qp-body">
+                  <div className="qp-sec" style={{ textAlign: 'center', padding: '18px 8px' }}>
+                    <div className="qp-choice-ico" style={{ margin: '0 auto 12px' }}>
+                      <i className="fa-brands fa-google" aria-hidden="true" />
+                    </div>
+                    <h3 style={{ margin: '0 0 8px' }}>Wajib Masuk dengan Google</h3>
+                    <p className="qp-sec-hint" style={{ maxWidth: 460, margin: '0 auto 18px' }}>
+                      {sessionUser?.isAnonymous
+                        ? 'Sesi anonim tidak dapat digunakan di Quiziz. Masuk dengan akun Google untuk mengerjakan atau mencetak latihan soal.'
+                        : sessionUser
+                          ? `Akun email biasa (${sessionUser.email || 'non-Google'}) tidak didukung di Quiziz. Masuk dengan akun Google untuk melanjutkan.`
+                          : 'Khusus Quiziz wajib masuk dengan akun Google sebelum mengerjakan soal secara online maupun mencetak soal.'}
+                    </p>
+                    <button
+                      type="button"
+                      className="qp-btn qp-btn-primary"
+                      onClick={() => {
+                        onClose?.();
+                        navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
+                      }}
+                    >
+                      <i className="fa-brands fa-google" aria-hidden="true" /> Masuk dengan Google →
+                    </button>
+                  </div>
+                </div>
+                <div className="qp-foot">
+                  <span className="qp-choice-meta">
+                    Login anonim dan login email/password biasa dinonaktifkan untuk area Quiziz.
+                  </span>
+                  <button type="button" className="qp-btn qp-btn-sm" onClick={onClose}>
+                    Tutup
+                  </button>
+                </div>
+              </>
+            ) : step === 'choice' && mode === 'quiz' ? (
               <>
                 <div className="qp-body">
                   <div className="qp-choice-grid">

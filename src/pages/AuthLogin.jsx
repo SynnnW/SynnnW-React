@@ -12,6 +12,7 @@ import {
 import { doc, setDoc, getDoc } from '@/lib/firestoreCompat';
 import { safeInternalPath, detectLoginArea } from '@/lib/authRedirect';
 import { recordLoginIntent } from '@/lib/lastVisitedPage';
+import { isGoogleQuizUser, shouldAutoRedirectAfterLogin } from '@/lib/quizAuth';
 
 const CSS = `
 /* ── Token: mengikuti tema global (dark/light). Hanya alias lokal yang dibutuhkan. ── */
@@ -972,12 +973,12 @@ const AREA_META = {
     backLabel: '26Menfess',
   },
   quiziz: {
-    badge: 'Quiziz & UAS · Login Utama',
+    badge: 'Quiziz & UAS · Wajib Google',
     icon: 'fa-graduation-cap',
-    subLogin: 'Masuk untuk menyimpan progres belajar, OSCE, leaderboard & akses UAS',
-    subRegister: 'Daftar sekali, progres Quiziz & fitur SynnnW otomatis tersimpan',
-    backTo: '/quizizuas',
-    backLabel: 'Quiziz UAS',
+    subLogin: 'Khusus area Quiziz wajib masuk dengan akun Google (akun anonim & login email biasa tidak didukung)',
+    subRegister: 'Lengkapi profil akun Google kamu untuk mengakses seluruh fitur Quiziz & SynnnW',
+    backTo: '/quiziz',
+    backLabel: 'Quiziz',
   },
   admin: {
     badge: 'Akses Admin · Login Utama',
@@ -1022,6 +1023,7 @@ export default function AuthLogin() {
   const [loading, setLoading] = useState(false);
   const [anonLoading, setAnonLoading] = useState(false);
   const [anonSession, setAnonSession] = useState(false);
+  const [nonGoogleUser, setNonGoogleUser] = useState(null);
 
   // Login fields
   const [email, setEmail] = useState('');
@@ -1059,21 +1061,27 @@ export default function AuthLogin() {
     };
   }, []);
 
-  // Redirect otomatis hanya untuk akun penuh (bukan sesi anonim),
-  // agar pengguna anonim tetap bisa masuk dengan Google/Email/Admin dari /login.
+  // Redirect otomatis hanya jika akun memenuhi syarat area tujuan.
+  // Khusus area 'quiziz', hanya akun Google penuh yang boleh masuk (sesi anonim & email-only ditahan di /login).
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && !user.isAnonymous) {
+      if (shouldAutoRedirectAfterLogin(area, user, Boolean(googleUser))) {
         setAnonSession(false);
+        setNonGoogleUser(null);
         goAfterLogin();
       } else if (user && user.isAnonymous) {
         setAnonSession(true);
+        setNonGoogleUser(null);
+      } else if (user && area === 'quiziz' && !isGoogleQuizUser(user)) {
+        setAnonSession(false);
+        setNonGoogleUser(user);
       } else {
         setAnonSession(false);
+        setNonGoogleUser(null);
       }
     });
     return () => unsubscribe();
-  }, [goAfterLogin]);
+  }, [area, googleUser, goAfterLogin]);
 
   // ── Switch mode helper ──
   const switchMode = (m) => {
@@ -1085,6 +1093,10 @@ export default function AuthLogin() {
   // ── LOGIN ──
   const handleEmailLogin = async (e) => {
     e.preventDefault();
+    if (area === 'quiziz') {
+      setError('Khusus area Quiziz hanya bisa login menggunakan akun Google.');
+      return;
+    }
     if (!email || !password) {
       setError('Email dan password harus diisi.');
       return;
@@ -1254,8 +1266,12 @@ export default function AuthLogin() {
     }
   };
 
-  // ── MASUK ANONIM (khusus 26Menfess) ──
+  // ── MASUK ANONIM (khusus 26Menfess — dilarang di Quiziz) ──
   const handleAnonLogin = async () => {
+    if (!allowMenfessAnon) {
+      setError('Login anonim tidak diizinkan untuk area ini. Silakan masuk dengan Google.');
+      return;
+    }
     setAnonLoading(true);
     setError('');
     try {
@@ -1310,21 +1326,23 @@ export default function AuthLogin() {
             <span>{areaMeta.badge}</span>
           </div>
 
-          {/* Tabs */}
-          <div className="auth-tabs">
-            <button
-              className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
-              onClick={() => switchMode('login')}
-            >
-              Masuk
-            </button>
-            <button
-              className={`auth-tab ${mode === 'register' ? 'active' : ''}`}
-              onClick={() => { setGoogleUser(null); switchMode('register'); }}
-            >
-              Daftar
-            </button>
-          </div>
+          {/* Tabs — disembunyikan untuk area Quiziz sebelum Google login karena khusus Google saja */}
+          {!(area === 'quiziz' && !googleUser) && (
+            <div className="auth-tabs">
+              <button
+                className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
+                onClick={() => switchMode('login')}
+              >
+                Masuk
+              </button>
+              <button
+                className={`auth-tab ${mode === 'register' ? 'active' : ''}`}
+                onClick={() => { setGoogleUser(null); switchMode('register'); }}
+              >
+                Daftar
+              </button>
+            </div>
+          )}
 
           <div className="auth-mascot">
             <Mascot
@@ -1334,7 +1352,9 @@ export default function AuthLogin() {
             />
           </div>
           <h1 className="auth-title">
-            {mode === 'login' ? 'Masuk' : 'Buat Akun'}
+            {area === 'quiziz' && !googleUser
+              ? 'Masuk dengan Google'
+              : mode === 'login' ? 'Masuk' : 'Buat Akun'}
           </h1>
           <p className="auth-sub">
             {mode === 'login' ? areaMeta.subLogin : areaMeta.subRegister}
@@ -1343,7 +1363,9 @@ export default function AuthLogin() {
           {anonSession && (
             <div className="auth-info-banner" role="status">
               <span>
-                Kamu sedang memakai <strong>sesi anonim</strong>. Masuk dengan Google atau Email di bawah untuk mengakses akun penuh / admin.
+                {area === 'quiziz'
+                  ? <>Sesi <strong>anonim tidak dapat digunakan</strong> untuk login maupun mengerjakan soal di Quiziz. Silakan masuk dengan <strong>Google</strong> di bawah.</>
+                  : <>Kamu sedang memakai <strong>sesi anonim</strong>. Masuk dengan Google atau Email di bawah untuk mengakses akun penuh / admin.</>}
               </span>
               {allowMenfessAnon && (
                 <button
@@ -1355,6 +1377,14 @@ export default function AuthLogin() {
                   Lanjutkan sesi anonim ke 26Menfess →
                 </button>
               )}
+            </div>
+          )}
+
+          {area === 'quiziz' && nonGoogleUser && !anonSession && (
+            <div className="auth-info-banner" role="status">
+              <span>
+                Kamu sedang login dengan akun email biasa (<strong>{nonGoogleUser.email || 'non-Google'}</strong>). Khusus area <strong>Quiziz</strong> wajib login menggunakan <strong>Google</strong> untuk bisa masuk dan mengerjakan soal.
+              </span>
             </div>
           )}
 
@@ -1370,9 +1400,33 @@ export default function AuthLogin() {
           {success && <div className="auth-success" role="status">{success}</div>}
 
           {/* ══════════════════════════════════════
-              LOGIN MODE
+              QUIZIZ GOOGLE-ONLY LOGIN GATE
           ══════════════════════════════════════ */}
-          {mode === 'login' && (
+          {area === 'quiziz' && !googleUser && (
+            <>
+              <div className="auth-info-banner" role="note" style={{ marginBottom: 14 }}>
+                <span>
+                  <i className="fa-brands fa-google" aria-hidden="true" />{' '}
+                  <strong>Khusus Quiziz:</strong> Hanya akun <strong>Google</strong> yang dapat login dan mengerjakan semua latihan soal, UTS, UAS, maupun OSCE. Akun anonim dan login email/password biasa dinonaktifkan.
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="auth-btn auth-btn-google"
+                onClick={handleGoogleRegister}
+                disabled={loading || anonLoading}
+              >
+                <i className={loading ? 'fa-solid fa-spinner fa-spin' : 'fa-brands fa-google'} />
+                {loading ? 'Menghubungkan ke Google...' : 'Masuk dengan Google'}
+              </button>
+            </>
+          )}
+
+          {/* ══════════════════════════════════════
+              LOGIN MODE (Non-Quiziz areas)
+          ══════════════════════════════════════ */}
+          {area !== 'quiziz' && mode === 'login' && (
             <>
               <form className="auth-form" onSubmit={handleEmailLogin}>
                 <div>
@@ -1443,9 +1497,9 @@ export default function AuthLogin() {
           )}
 
           {/* ══════════════════════════════════════
-              REGISTER MODE
+              REGISTER MODE (hanya non-Quiziz, atau Google profile completion)
           ══════════════════════════════════════ */}
-          {mode === 'register' && (
+          {mode === 'register' && (area !== 'quiziz' || Boolean(googleUser)) && (
             <>
               {/* Google banner jika register via Google */}
               {googleUser && (

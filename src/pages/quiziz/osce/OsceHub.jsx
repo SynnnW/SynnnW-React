@@ -14,6 +14,7 @@ import { listTipe, loadCasesByTipe } from '../../../data/quiziz/osce';
 import * as osceApi from '../../../lib/osceApi';
 import { describeOsceError } from '../../../components/quiz/osce/osceErrors';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import '../../../styles/quizOsce.css';
 
 const ACK_KEY = 'osce_rules_ack';
@@ -24,9 +25,9 @@ export default function OsceHub() {
   const user = useQuizAuth();
   const [params, setParams] = useSearchParams();
 
-  // Multiplayer (buat/gabung room) selalu butuh akun -- solo tidak.
+  // Semua sesi OSCE (solo maupun multiplayer) di Quiziz wajib masuk dengan akun Google.
   const requireLogin = useCallback(() => {
-    if (user?.uid && !user.isAnonymous) return true;
+    if (isGoogleQuizUser(user)) return true;
     navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
     return false;
   }, [user, location, navigate]);
@@ -73,6 +74,7 @@ export default function OsceHub() {
   const pickTipe = (id) => { setTipeId(id); goStep('kasus'); };
 
   const pickCase = (caseId) => {
+    if (!requireLogin()) return;
     setPickedCaseId(caseId);
     if (mode === 'solo') { navigate(osceSoloPath(caseId)); return; }
     goStep('role');

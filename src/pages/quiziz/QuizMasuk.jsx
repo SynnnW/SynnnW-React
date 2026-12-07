@@ -6,15 +6,17 @@ import { useEffect } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuizSession, fetchOnboardingStatus, safeNext } from '../../components/quiz/quizOnboarding';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 
 export default function QuizMasuk() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const { ready, user } = useQuizSession();
+  const isGoogle = isGoogleQuizUser(user);
 
   useEffect(() => {
-    if (!ready || !user || user.isAnonymous) return;
+    if (!ready || !isGoogle || !user?.uid) return;
     let alive = true;
     fetchOnboardingStatus(user.uid).then((s) => {
       if (!alive) return;
@@ -22,10 +24,10 @@ export default function QuizMasuk() {
       else navigate(`/quiziz/kuesioner?next=${encodeURIComponent(next)}`, { replace: true });
     });
     return () => { alive = false; };
-  }, [ready, user, next, navigate]);
+  }, [ready, isGoogle, user?.uid, next, navigate]);
 
   if (!ready) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
-  if (!user || user.isAnonymous) {
+  if (!isGoogle) {
     return <Navigate to={buildLoginUrl({ next, from: 'quiziz' })} replace />;
   }
   return <div className="qg-loading" role="status">Mengarahkan ke Quiziz…</div>;

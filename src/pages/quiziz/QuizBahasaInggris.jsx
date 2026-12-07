@@ -5,9 +5,12 @@
 // tata letaknya di matkul lain, cukup diganti data & nama matkulnya.
 // ─────────────────────────────────────────────────────────────
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getAuth, onAuthStateChanged } from '@/lib/authCompat';
 import { getFirestore, doc, getDoc } from '@/lib/firestoreCompat';
+import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
 
 import TMPicker from '../../components/quiz/TMPicker';
 import QuizEngine from '../../components/quiz/QuizEngine';
@@ -44,7 +47,7 @@ function useHasCompleted100(lbKeyPrefix) {
   const [status, setStatus] = useState('checking'); // checking | loggedout | locked | unlocked
   useEffect(() => {
     const unsub = onAuthStateChanged(quizAuth, async (u) => {
-      if (!u) { setStatus('loggedout'); return; }
+      if (!isGoogleQuizUser(u)) { setStatus('loggedout'); return; }
       try {
         const snap = await getDoc(doc(quizDb, `lb_${lbKeyPrefix}_p100`, u.uid));
         setStatus(snap.exists() ? 'unlocked' : 'locked');
@@ -128,8 +131,18 @@ const getQuestionsTM01 = (subject, type) => {
 ══════════════════════════════════════════════════════════════ */
 export default function QuizBahasaInggris() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const user = useQuizAuth();
   const [tm, setTm] = useState(null);
   const lockStatus = useHasCompleted100(LB_KEY_PREFIX);
+
+  const handleSelectTM = (pickedTm) => {
+    if (!isGoogleQuizUser(user)) {
+      navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
+      return;
+    }
+    setTm(pickedTm);
+  };
 
   const quizTypes = [
     {
@@ -147,7 +160,7 @@ export default function QuizBahasaInggris() {
       badgeLabel: 'LATIHAN',
       locked: lockStatus !== 'unlocked',
       lockedMsg: lockStatus === 'loggedout'
-        ? 'Login dulu, lalu selesaikan "Bahan Belajar" untuk membuka ini.'
+        ? 'Masuk dengan Google dulu, lalu selesaikan "Bahan Belajar" untuk membuka ini.'
         : 'Selesaikan "Bahan Belajar" (100 soal) dulu untuk membuka ini.',
     },
   ];
@@ -161,7 +174,7 @@ export default function QuizBahasaInggris() {
             subjectName="Bahasa Inggris"
             subjectSlug="bahasaInggris"
             availableTM={availableTM}
-            onSelectTM={setTm}
+            onSelectTM={handleSelectTM}
             milestones={BI_MILESTONES}
             tmInfo={BI_TM_INFO}
           />

@@ -19,6 +19,7 @@ import { useAppMode } from '../app/AppModeContext';
 import { useQuizSession } from './quizOnboarding';
 import BeginnerTutorialModal from './BeginnerTutorialModal';
 import { openBeginnerTutorial } from './tutorialBus';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -35,7 +36,7 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
     return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onUpdate);
   }, []);
 
-  const isSignedIn = !!(user && !user.isAnonymous);
+  const isSignedIn = isGoogleQuizUser(user);
   const isAdmin = isSignedIn && user.email === ADMIN_EMAIL;
   const loginHref = buildLoginUrl({ next: `${pathname}${search}`, from: 'quiziz' });
   const profile = isSignedIn ? readQuizProfile(user) : null;
@@ -164,7 +165,7 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
   const [searchOpen, setSearchOpen] = useState(false);
   const full = variant === 'full';
   const active = full ? activeNav(pathname, search) : null;
-  const isGuest = sessionReady && (!sessionUser || sessionUser.isAnonymous);
+  const isGuest = sessionReady && !isGoogleQuizUser(sessionUser);
 
   useEffect(() => {
     if (!full) return undefined;

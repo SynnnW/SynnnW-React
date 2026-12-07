@@ -1,9 +1,8 @@
 // src/pages/quiziz/osce/OsceSolo.jsx — route: /quizizuas/osce/solo/:caseId
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import QuizShell from '../../../components/quiz/QuizShell';
 import ErrorState from '../../../components/quiz/ErrorState';
-import useQuizAuth from '../../../components/quiz/useQuizAuth';
 import CaseSession from '../../../components/quiz/osce/CaseSession';
 import ResultPanel from '../../../components/quiz/osce/ResultPanel';
 import { loadCase } from '../../../data/quiziz/osce';
@@ -11,16 +10,13 @@ import { osceHub } from '../../../data/quiziz/routes';
 import * as osceApi from '../../../lib/osceApi';
 import { recordDailyActivity } from '../../../lib/dailyStreak';
 import { describeOsceError } from '../../../components/quiz/osce/osceErrors';
+import { useQuizSession } from '../../../components/quiz/quizOnboarding';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import '../../../styles/quizOsce.css';
 
 const SESSION_MAX_AGE_MS = 4 * 60 * 60 * 1000; // 4 jam
 const sKey = (caseId) => `osce_solo_${caseId}`;
-// Chat AI boleh dicoba 1x tanpa login (localStorage, bukan sessionStorage, supaya
-// jatahnya memang "sekali seumur browser" bukan "sekali per tab/sesi").
-const AI_TRIAL_KEY = 'osce_ai_trial_used';
-const aiTrialAvailable = () => { try { return localStorage.getItem(AI_TRIAL_KEY) !== '1'; } catch { return true; } };
-const markAiTrialUsed = () => { try { localStorage.setItem(AI_TRIAL_KEY, '1'); } catch { /* localStorage tidak tersedia, abaikan */ } };
 
 function loadSession(caseId) {
   try {
@@ -38,7 +34,8 @@ export default function OsceSolo() {
   const { caseId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const user = useQuizAuth();
+  const { ready: authReady, user: sessionUser } = useQuizSession();
+  const user = isGoogleQuizUser(sessionUser) ? sessionUser : null;
 
   const [caseData, setCaseData] = useState(undefined); // undefined = loading, null = tidak ditemukan
   const [started, setStarted] = useState(false);
@@ -73,6 +70,10 @@ export default function OsceSolo() {
   }, [started, startedAt, phaseIdx, helpCount, chatMessages, caseId]);
 
   const doStart = () => {
+    if (!isGoogleQuizUser(sessionUser)) {
+      navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
+      return;
+    }
     const now = Date.now();
     setStarted(true);
     setStartedAt(now);
@@ -83,8 +84,7 @@ export default function OsceSolo() {
   };
 
   const sendChat = async (text) => {
-    // Belum login: hanya 1x percobaan chat AI seumur browser, setelah itu wajib login.
-    if ((!user?.uid || user.isAnonymous) && !aiTrialAvailable()) {
+    if (!isGoogleQuizUser(sessionUser)) {
       navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
       return;
     }
@@ -105,7 +105,6 @@ export default function OsceSolo() {
         message: text,
       });
       setChatMessages((cur) => [...cur, { role: 'lawan', text: reply }]);
-      if (!user?.uid) markAiTrialUsed();
     } catch (e) {
       setChatError(describeOsceError(e));
     } finally {
@@ -150,6 +149,13 @@ export default function OsceSolo() {
     title: caseData.title, tipeLabel: caseData.tipe.label, level: caseData.level, durationMin: caseData.durationMin,
   } : null, [caseData]);
 
+  if (!authReady) {
+    return <QuizShell variant="focus" maxWidth={860}><div className="qz-state" role="status"><p className="qz-state-text">Memeriksa sesi Google…</p></div></QuizShell>;
+  }
+  if (!user) {
+    return <Navigate to={buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' })} replace />;
+  }
+
   if (caseData === undefined) {
     return <QuizShell variant="focus" maxWidth={860}><div className="qz-state" role="status"><p className="qz-state-text">Memuat kasus…</p></div></QuizShell>;
   }
@@ -191,9 +197,7 @@ export default function OsceSolo() {
             onSend: sendChat,
             sending: chatSending,
             disabled: chatSending,
-            placeholder: chatError
-              || (!user?.uid && aiTrialAvailable() ? 'Belum login: ini jatah 1x coba chat AI gratis…' : undefined)
-              || 'Ketik pesanmu sebagai perawat…',
+            placeholder: chatError || 'Ketik pesanmu sebagai perawat…',
           }}
         />
       )}

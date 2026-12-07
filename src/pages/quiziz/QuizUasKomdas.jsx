@@ -331,7 +331,6 @@ export default function QuizUasKomdas() {
       <div className="uas-page">
         {/* ── Pengumuman Mendesak + 7 Kisi-Kisi Resmi UAS Komdas (50 Soal Kasus · Bobot CPMK 15%) ── */}
         <KomdasUasUrgentBanner
-          defaultExpanded
           onStartUas60={() => promptKomdasUas('uas60', false)}
           onPrintUas60={() => promptKomdasUas('uas60', true)}
         />

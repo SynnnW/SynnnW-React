@@ -12,10 +12,11 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import {
-  getAuth, signInAnonymously, onAuthStateChanged, signOut,
+  getAuth, onAuthStateChanged, signOut,
   setPersistence, browserLocalPersistence,
 } from '@/lib/authCompat';
 import { buildLoginUrl } from '@/lib/authRedirect';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
 import { PATHS } from '../../data/quiziz/routes';
 import {
@@ -44,7 +45,6 @@ const MAX_SCORE         = 2000;
 const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 50: 60, 100: 100, 150: 150, 200: 180 };
 const hardModeMinutesFor = (total) => HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1));
 const PINNED_TOP        = { name: 'Mr Leo', score: 10000 };
-const LS_NICK           = 'qz_nickname';
 
 // ── Konfigurasi Mata Pelajaran ──
 const SUBJECTS = [
@@ -738,11 +738,11 @@ export default function QuizEngine({
   const [quizUser, setQuizUser]       = useState(null);
   const [displayName, setDisplayName] = useState('');
   const [userKelas, setUserKelas]     = useState('');
-  const [nickname, setNickname]       = useState('');
   const [authLoading, setAuthLoading] = useState(true);
   const [authAlert, setAuthAlert]     = useState('');
   const [authErrType, setAuthErrType] = useState('');
   const [isAdminUser, setIsAdminUser] = useState(false);
+  const isGoogleUser                  = isGoogleQuizUser(quizUser);
 
   /* ── Gerbang "Cara Penggunaan" — wajib discroll sampai bawah sekali per perangkat ── */
   const [hasReadRules, setHasReadRules] = useState(() => {
@@ -842,18 +842,14 @@ export default function QuizEngine({
     return () => meta.remove();
   }, []);
 
-  // Auth observer — setPersistence sudah dipanggil di module level
+  // Auth observer — khusus Quiziz hanya akun Google yang diizinkan masuk/mengerjakan
   useEffect(() => {
     let currentUser = null;
     const applyProfile = (u) => {
-      if (u && !u.isAnonymous) {
+      if (isGoogleQuizUser(u)) {
         const prof = readQuizProfile(u);
         setDisplayName((prof.displayName || u.displayName || '').slice(0, 24));
         setUserKelas(prof.kelas || '');
-      } else if (u) {
-        const name = (u.displayName || localStorage.getItem(LS_NICK) || 'Anonim').slice(0, 24);
-        setDisplayName(name);
-        setUserKelas('');
       } else {
         setDisplayName('');
         setUserKelas('');
@@ -867,7 +863,7 @@ export default function QuizEngine({
       setAuthLoading(false);
     });
     const onProfileUpdate = (e) => {
-      if (!currentUser || currentUser.isAnonymous) return;
+      if (!isGoogleQuizUser(currentUser)) return;
       const next = e?.detail || readQuizProfile(currentUser);
       if (next?.displayName) setDisplayName(String(next.displayName).slice(0, 24));
       setUserKelas(next?.kelas || '');
@@ -1012,26 +1008,12 @@ export default function QuizEngine({
     return { total: lb.length, avgScore: avg };
   }, [lb]);
 
-  /* ─────── AUTH HANDLERS ─────── */
+  /* ─────── AUTH HANDLERS (Khusus Quiziz: Wajib Google) ─────── */
   const handleMainLogin = () => {
     navigate(buildLoginUrl({ next: location.pathname + location.search, from: 'quiziz' }));
   };
 
-  const handleAnonLogin = async () => {
-    setAuthAlert(''); setAuthErrType('');
-    const name = nickname.trim();
-    if (name.length < 2 || name.length > 24) { setAuthAlert('Nickname harus 2–24 karakter.'); setAuthErrType('err'); return; }
-    if (isNsLeo(name)) { setAuthAlert('Nama "Mr Leo" sudah dicadangkan. Pakai nama lain ya '); setAuthErrType('err'); return; }
-    try {
-      const cred = await signInAnonymously(quizAuth);
-      localStorage.setItem(LS_NICK, name);
-      setDisplayName(name);
-      setQuizUser({ ...cred.user, _nickname: name });
-      setCloudeeState('login-anon'); setTimeout(() => setCloudeeState('idle'), 6000);
-    } catch (err) { setAuthAlert('Gagal masuk anonim: ' + err.message); setAuthErrType('err'); }
-  };
-
-  const handleSignOut = async () => { await signOut(quizAuth); setDisplayName(''); setNickname(''); };
+  const handleSignOut = async () => { await signOut(quizAuth); setDisplayName(''); setAuthAlert(''); };
 
   /* ─────── SCREEN HANDLERS ─────── */
   const handleSelectSubject = (key) => {
@@ -1120,6 +1102,12 @@ export default function QuizEngine({
 
   /* ─────── QUIZ HANDLERS ─────── */
   const startQuiz = (resumeData) => {
+    if (!isGoogleQuizUser(quizUser)) {
+      setAuthAlert('Khusus Quiziz wajib masuk dengan akun Google sebelum mengerjakan soal.');
+      setAuthErrType('err');
+      setTab('mulai');
+      return;
+    }
     if (resumeData) {
       // Pulihkan urutan soal & permutasi opsi tersimpan bila ada
       if (selectedSubject && selectedType && Array.isArray(resumeData.questionIds)) {
@@ -1178,7 +1166,7 @@ export default function QuizEngine({
   };
 
   const saveToLeaderboard = async (stat) => {
-    if (!quizUser || !lbCollection) return;
+    if (!isGoogleQuizUser(quizUser) || !lbCollection) return;
     setSaveStatus('saving');
     const uid = quizUser.uid;
     const name = (displayName || 'Peserta').slice(0, 24);
@@ -1203,7 +1191,7 @@ export default function QuizEngine({
         score: stat.score, correct: stat.correct, total: stat.total,
         mode: stat.mode, durationSec: stat.durationSec,
         subject: selectedSubject, quizType: selectedType,
-        isAnonymous: quizUser.isAnonymous ?? true,
+        isAnonymous: false,
         updatedAt: serverTimestamp(),
       };
       if (quizUser.photoURL) payload.photoURL = quizUser.photoURL;
@@ -1836,9 +1824,10 @@ export default function QuizEngine({
                 <div className="qz-resume-btns">
                   <button
                     className="qz-btn qz-btn-primary"
+                    disabled={!isGoogleUser}
                     onClick={() => { const p = savedProgress; setSavedProgress(null); startQuiz(p); }}
                   >
-                    ▶ Lanjutkan
+                    {isGoogleUser ? '▶ Lanjutkan' : 'Masuk Google untuk lanjut'}
                   </button>
                   <button
                     className="qz-btn qz-btn-secondary"
@@ -1892,12 +1881,12 @@ export default function QuizEngine({
               </button>
             )}
 
-            {/* Auth */}
+            {/* Auth — Khusus Quiziz hanya akun Google yang dapat login dan mengerjakan */}
             <div className="qz-auth-section">
-              <h4>LOGIN UNTUK RANKING</h4>
+              <h4>MASUK DENGAN GOOGLE (WAJIB)</h4>
               {authLoading ? (
                 <p className="qz-muted qz-loading">Memuat...</p>
-              ) : quizUser ? (
+              ) : isGoogleUser ? (
                 <>
                   <div className="qz-user-info">
                     {quizUser.photoURL ? (
@@ -1910,7 +1899,6 @@ export default function QuizEngine({
                     <span className="qz-user-name">
                       Halo, {displayName}
                       {userKelas ? ` · Kelas ${userKelas}` : ''}
-                      {quizUser.isAnonymous ? ' (Anonim)' : ''}
                       {isAdminUser && <span className="qz-admin-tag">ADMIN</span>}
                     </span>
                   </div>
@@ -1918,16 +1906,14 @@ export default function QuizEngine({
                     <div className={`qz-alert ${authErrType === 'err' ? 'qz-alert-err' : 'qz-alert-warn'}`}>{authAlert}</div>
                   )}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {!quizUser.isAnonymous && (
-                      <button
-                        type="button"
-                        className="qz-btn qz-btn-secondary qz-btn-sm"
-                        onClick={() => navigate(PATHS.profil)}
-                        style={{ marginBottom: 0 }}
-                      >
-                        <i className="fa-solid fa-user-pen" aria-hidden="true" /> Edit Profil
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-secondary qz-btn-sm"
+                      onClick={() => navigate(PATHS.profil)}
+                      style={{ marginBottom: 0 }}
+                    >
+                      <i className="fa-solid fa-user-pen" aria-hidden="true" /> Edit Profil
+                    </button>
                     <button className="qz-btn qz-btn-secondary qz-btn-sm" onClick={handleSignOut} style={{ marginBottom: 0 }}>
                       Ganti Akun / Keluar
                     </button>
@@ -1935,26 +1921,25 @@ export default function QuizEngine({
                 </>
               ) : (
                 <>
+                  {quizUser && (
+                    <div className="qz-alert qz-alert-warn" style={{ marginBottom: 10 }}>
+                      {quizUser.isAnonymous
+                        ? 'Sesi anonim tidak bisa digunakan untuk login atau mengerjakan soal di Quiziz. Silakan masuk dengan akun Google.'
+                        : `Akun email biasa (${quizUser.email || 'non-Google'}) tidak didukung di Quiziz. Silakan masuk dengan akun Google.`}
+                    </div>
+                  )}
                   {authAlert && (
                     <div className={`qz-alert ${authErrType === 'inapp' ? 'qz-alert-warn' : 'qz-alert-err'}`}>{authAlert}</div>
                   )}
-                  <button className="qz-btn qz-btn-primary" style={{ marginBottom: 10 }} onClick={handleMainLogin}>
-                    <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
-                    Masuk dengan Akun SynnnW (Google / Email)
+                  <button className="qz-btn qz-btn-primary" style={{ marginBottom: quizUser ? 8 : 0 }} onClick={handleMainLogin}>
+                    <i className="fa-brands fa-google" aria-hidden="true" />{' '}
+                    Masuk dengan Google
                   </button>
-                  <div className="qz-divider">atau</div>
-                  <input
-                    className="qz-input"
-                    type="text" maxLength={24}
-                    placeholder="Nickname kamu (2-24 karakter)"
-                    value={nickname}
-                    onChange={e => setNickname(e.target.value)}
-                    onKeyDown={e => e.key === 'Enter' && handleAnonLogin()}
-                    aria-label="Nickname untuk main anonim"
-                  />
-                  <button className="qz-btn qz-btn-secondary" onClick={handleAnonLogin}>
-                    <i className="fa-solid fa-user" aria-hidden="true" /> Main Anonim
-                  </button>
+                  {quizUser && (
+                    <button className="qz-btn qz-btn-secondary qz-btn-sm" onClick={handleSignOut} style={{ marginBottom: 0 }}>
+                      Keluar dari sesi saat ini
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -1974,8 +1959,7 @@ export default function QuizEngine({
                 <li>Gunakan tombol navigator soal (<i className="fa-solid fa-clipboard-list" aria-hidden="true" />) untuk loncat ke soal lain</li>
                 <li><i className="fa-solid fa-repeat" aria-hidden="true" /> <strong>Refleksi 2× (Tengah &amp; Akhir):</strong> soal yang salah akan otomatis diulang <strong>2 kali</strong> — sekali di pertengahan dan sekali lagi tepat sebelum latsol selesai agar makin nempel di ingatan. Jawab benar = tanpa penalti; salah lagi = skor dikurangi {REFLEKSI_PENALTY} poin!</li>
                 <li>Skor terbaikmu tersimpan otomatis di leaderboard</li>
-                <li>Login Google = data ingatan bertahan permanen <i className="fa-solid fa-cloud" aria-hidden="true" /></li>
-                <li>Anonim = data tersimpan di cache browser <i className="fa-solid fa-desktop" aria-hidden="true" /></li>
+                <li>Khusus Quiziz wajib masuk dengan <strong>akun Google</strong> (anonim &amp; login email biasa tidak diizinkan) <i className="fa-brands fa-google" aria-hidden="true" /></li>
               </ol>
               {!hasReadRules && (
                 <button type="button" className="qz-btn qz-btn-secondary qz-btn-sm" style={{ marginTop: 10 }} onClick={markRulesRead}>
@@ -1986,10 +1970,10 @@ export default function QuizEngine({
 
             <button
               className="qz-btn qz-btn-primary"
-              disabled={!quizUser || !hasReadRules}
+              disabled={!isGoogleUser || !hasReadRules}
               onClick={() => { clearProgress(); setSavedProgress(null); startQuiz(null); }}
             >
-              {!quizUser ? 'Login dulu untuk mulai' : !hasReadRules ? 'Baca Cara Penggunaan dulu' : 'Mulai Quiz'}
+              {!isGoogleUser ? 'Masuk dengan Google dulu untuk mulai' : !hasReadRules ? 'Baca Cara Penggunaan dulu' : 'Mulai Quiz'}
             </button>
           </div>
         )}

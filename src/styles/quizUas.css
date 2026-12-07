@@ -989,78 +989,91 @@
   [data-area='quiziz'] .qzp-avatar { width: 54px; height: 54px; font-size: 1.1rem; }
 }
 
-/* ── Pengumuman Mendesak UAS Komdas + Rincian 7 Kisi-Kisi Resmi ── */
+/* ── Pengumuman Ringkas UAS Komdas + Tombol Tutup + 7 Kisi-Kisi Resmi ── */
 [data-area='quiziz'] .uas-urgent-banner {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: clamp(18px, 2.4vw, 24px);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--warn, #d97706) 15%, var(--nm-bg)),
-    color-mix(in srgb, var(--accent) 12%, var(--nm-bg))
-  );
-  border: 1.5px solid color-mix(in srgb, var(--warn, #d97706) 55%, var(--nm-edge));
+  gap: 12px;
+  padding: clamp(14px, 2vw, 18px);
+  background: color-mix(in srgb, var(--warn, #d97706) 8%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--warn, #d97706) 40%, var(--nm-edge));
   border-radius: var(--r-m);
   box-shadow: var(--nm-raise-sm);
 }
 [data-area='quiziz'] .uas-urgent-banner--compact {
-  padding: 16px 18px;
+  padding: 13px 16px;
+  gap: 10px;
 }
-[data-area='quiziz'] .uas-urgent-top {
+[data-area='quiziz'] .uas-urgent-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-[data-area='quiziz'] .uas-urgent-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1 1 520px;
-}
-[data-area='quiziz'] .uas-urgent-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-[data-area='quiziz'] .uas-urgent-pill {
+[data-area='quiziz'] .uas-urgent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--qzg-text-dim);
+}
+[data-area='quiziz'] .uas-urgent-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: .7rem;
   font-weight: 700;
-  letter-spacing: .05em;
-  background: var(--nm-bg);
-  border: 1px solid var(--nm-edge);
-  color: var(--qzg-text-dim);
-}
-[data-area='quiziz'] .uas-urgent-pill--live {
-  background: color-mix(in srgb, var(--warn, #d97706) 20%, var(--nm-bg));
-  border-color: color-mix(in srgb, var(--warn, #d97706) 60%, var(--nm-edge));
+  letter-spacing: .04em;
+  text-transform: uppercase;
   color: var(--warn, #d97706);
 }
-[data-area='quiziz'] .uas-urgent-pill--timer {
-  background: color-mix(in srgb, var(--accent) 18%, var(--nm-bg));
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--nm-edge));
+[data-area='quiziz'] .uas-urgent-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
   color: var(--accent-text);
+}
+[data-area='quiziz'] .uas-urgent-sched {
+  color: var(--qzg-text-dim);
+}
+[data-area='quiziz'] .uas-urgent-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-edge);
+  background: var(--nm-bg);
+  color: var(--qzg-text-dim);
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+[data-area='quiziz'] .uas-urgent-close:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--nm-bg));
+}
+[data-area='quiziz'] .uas-urgent-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 [data-area='quiziz'] .uas-urgent-title {
   margin: 0;
-  font-size: clamp(1.1rem, 2.3vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 [data-area='quiziz'] .uas-urgent-desc {
   margin: 0;
-  font-size: .88rem;
-  line-height: 1.55;
+  font-size: .84rem;
+  line-height: 1.5;
   color: var(--qzg-text-dim);
 }
 [data-area='quiziz'] .uas-urgent-actions {

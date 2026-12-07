@@ -12,6 +12,7 @@ import {
   getFirestore, collection, addDoc, onSnapshot,
   query, orderBy, serverTimestamp, deleteDoc, doc,
 } from '@/lib/firestoreCompat';
+import { isGoogleQuizUser } from '@/lib/quizAuth';
 const getDb = () => getFirestore();
 
 const CSS = `
@@ -107,8 +108,8 @@ function CommentItem({ c, user, onDelete }) {
 }
 
 function CommentForm({ user, text, setText, sending, onSend }) {
-  if (!user) {
-    return <div className="qzc-login-note"><i className="fa-solid fa-lock" aria-hidden="true" /> Login dulu untuk ikut berkomentar</div>;
+  if (!isGoogleQuizUser(user)) {
+    return <div className="qzc-login-note"><i className="fa-brands fa-google" aria-hidden="true" /> Masuk dengan Google dulu untuk ikut berkomentar</div>;
   }
   return (
     <div>
@@ -170,14 +171,14 @@ export default function SubjectComments({
   }, [youtubeStyle, open]);
 
   const handleSend = async () => {
-    if (!text.trim() || !user) return;
+    if (!text.trim() || !isGoogleQuizUser(user)) return;
     setSending(true);
     try {
       await addDoc(collection(db, `quizComments_${subjectKey}`), {
         uid:       user.uid,
-        nickname:  user._nickname || user.displayName || 'Anonim',
+        nickname:  user.displayName || 'Peserta',
         text:      text.trim().slice(0, 300),
-        isAnon:    user.isAnonymous,
+        isAnon:    false,
         createdAt: serverTimestamp(),
       });
       setText('');
