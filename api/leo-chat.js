@@ -6,17 +6,29 @@
 //   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (atau VITE_SUPABASE_PUBLISHABLE_KEY)
 //   SUPABASE_SERVICE_ROLE_KEY    opsional — cache penjelasan soal di quiz_ai_explanations
 //   GEMINI_MODEL                 opsional — override model utama
-//   LEO_GLOBAL_RPM               opsional — batas permintaan/menit per instance (default 18)
+//   LEO_GLOBAL_RPM               opsional — batas permintaan/menit per instance (default 30)
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
-const MIN_INTERVAL_MS = 3500; // jarak minimum antar permintaan per pengguna (hemat kuota free tier)
-const DAILY_CAP = 50;         // batas permintaan per pengguna per 24 jam
+const MIN_INTERVAL_MS = 2000; // jarak minimum antar permintaan per pengguna
+const DAILY_CAP = 80;         // batas permintaan per pengguna per 24 jam
 const perUser = new Map();
 let globalWin = { start: 0, n: 0 };
 
 let cachedAi = null;
 let cachedKey = '';
+let cachedWorkingModel = '';
+
+export const DEFAULT_MODEL_CANDIDATES = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-3.1-flash-lite-preview',
+  'gemini-flash-latest',
+  'gemini-flash-lite-latest',
+  'gemini-4-hydrogen',
+  'gemini-3.1-flash-lite',
+];
 
 function getEnv() {
   const clean = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -29,21 +41,15 @@ function getEnv() {
       clean(process.env.VITE_SUPABASE_ANON_KEY) ||
       clean(process.env.VITE_SUPABASE_PUBLISHABLE_KEY),
     serviceKey: clean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-    globalRpm: Number(process.env.LEO_GLOBAL_RPM) || 10,
+    globalRpm: Number(process.env.LEO_GLOBAL_RPM) || 30,
   };
 }
 
 function getAI(apiKey) {
   if (cachedAi && cachedKey === apiKey) return cachedAi;
   cachedKey = apiKey;
-  cachedAi = new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  cachedWorkingModel = '';
+  cachedAi = new GoogleGenAI({ apiKey });
   return cachedAi;
 }
 
@@ -183,74 +189,183 @@ function extractStatus(err) {
   return m ? Number(m[1]) : 502;
 }
 
-function buildConfigForModel(model, system) {
+export function buildCandidateModels({ modelOverride = '', cachedModel = '' } = {}) {
+  return [
+    modelOverride,
+    cachedModel,
+    ...DEFAULT_MODEL_CANDIDATES,
+  ]
+    .map((m) => String(m || '').replace(/^models\//, '').trim())
+    .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+}
+
+const EXCLUDE_MODEL_RE = /(image|imagen|tts|audio|live|transcribe|embed|veo|lyria|robotics|computer-use|deep-research|aqa|bisociat)/i;
+
+export function pickDynamicGeminiModels(models = [], exclude = new Set()) {
+  const scored = [];
+  for (const m of models) {
+    const rawName = String(m?.name || '').replace(/^models\//, '').trim();
+    if (!rawName || exclude.has(rawName)) continue;
+    const actions = Array.isArray(m?.supportedActions)
+      ? m.supportedActions
+      : Array.isArray(m?.supportedGenerationMethods)
+        ? m.supportedGenerationMethods
+        : null;
+    if (actions && !actions.includes('generateContent')) continue;
+    if (EXCLUDE_MODEL_RE.test(rawName)) continue;
+
+    let score = 0;
+    if (rawName.startsWith('gemini-')) score += 100;
+    else if (rawName.startsWith('gemma-')) score += 20;
+    else continue;
+
+    if (rawName.includes('flash-lite')) score += 45;
+    else if (rawName.includes('flash')) score += 35;
+    else if (rawName.includes('hydrogen')) score += 30;
+    else if (rawName.includes('pro')) score += 10;
+
+    if (rawName.includes('2.5')) score += 14;
+    if (rawName.includes('3.') || rawName.includes('gemini-3-')) score += 12;
+    if (rawName.includes('4-') || rawName.includes('gemini-4')) score += 10;
+    if (rawName.includes('latest')) score += 8;
+    if (rawName.includes('2.0')) score -= 12;
+    if (rawName.includes('1.5') || rawName.includes('1.0')) score -= 30;
+    if (rawName.includes('exp')) score -= 8;
+
+    scored.push({ name: rawName, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  return scored.slice(0, 5).map((s) => s.name);
+}
+
+function buildConfigForModel(model, system, includeThinking = true) {
   const config = { systemInstruction: system };
-  if (model.startsWith('gemini-4-')) {
-    config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
-  } else if (model.startsWith('gemini-3.1-flash-lite')) {
-    config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
+  if (includeThinking) {
+    if (model.startsWith('gemini-4-')) {
+      config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+    } else if (model.startsWith('gemini-3.1-flash-lite')) {
+      config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
+    }
   }
   return config;
 }
 
+async function generateWithSafeConfig(ai, model, contents, system) {
+  try {
+    return await ai.models.generateContent({
+      model,
+      contents,
+      config: buildConfigForModel(model, system, true),
+    });
+  } catch (err) {
+    const status = extractStatus(err);
+    const msg = String(err?.message || '');
+    if (status === 400 && /thinking|budget|level/i.test(msg)) {
+      return await ai.models.generateContent({
+        model,
+        contents,
+        config: buildConfigForModel(model, system, false),
+      });
+    }
+    throw err;
+  }
+}
+
+async function discoverModelsForKey(ai, triedSet) {
+  try {
+    const pager = await ai.models.list();
+    const collected = [];
+    for await (const item of pager) {
+      collected.push(item);
+      if (collected.length >= 120) break;
+    }
+    return pickDynamicGeminiModels(collected, triedSet);
+  } catch {
+    return [];
+  }
+}
+
 /**
- * Panggil Gemini hemat kuota free tier dengan failover otomatis.
- * Urutan: GEMINI_MODEL (jika diset) -> gemini-3.1-flash-lite (paling ringan & hemat free tier) -> gemini-4-hydrogen -> gemini-2.5-flash.
+ * Panggil Gemini hemat kuota free tier dengan failover otomatis + auto-discovery daftar model aktif dari API key.
  */
 async function callGemini(env, system, contents) {
   const ai = getAI(env.apiKey);
-  const candidates = [
-    env.modelOverride,
-    'gemini-3.1-flash-lite',
-    'gemini-4-hydrogen',
-    'gemini-2.5-flash',
-  ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+  const candidates = buildCandidateModels({
+    modelOverride: env.modelOverride,
+    cachedModel: cachedWorkingModel,
+  });
 
   let lastErr = null;
-  for (const model of candidates) {
-    try {
-      const response = await ai.models.generateContent({
-        model,
-        contents,
-        config: buildConfigForModel(model, system),
-      });
-      const text = (response?.text || '').trim();
-      if (text) return { text, model };
-      const emptyErr = new Error('Respons AI kosong');
-      emptyErr.status = 502;
-      lastErr = emptyErr;
-    } catch (err) {
-      lastErr = err;
-      const status = extractStatus(err);
-      const msg = String(err?.message || '');
-      // Jangan coba model lain kalau API key memang tidak valid / ditolak
-      if ((status === 400 || status === 403) && /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
-        break;
+  let lastModel = '';
+  const tried = new Set();
+  let authFailed = false;
+
+  const tryList = async (list) => {
+    for (const model of list) {
+      if (tried.has(model)) continue;
+      tried.add(model);
+      lastModel = model;
+      try {
+        const response = await generateWithSafeConfig(ai, model, contents, system);
+        const text = (response?.text || '').trim();
+        if (text) {
+          cachedWorkingModel = model;
+          return { text, model };
+        }
+        const emptyErr = new Error('Respons AI kosong');
+        emptyErr.status = 502;
+        lastErr = emptyErr;
+      } catch (err) {
+        lastErr = err;
+        const status = extractStatus(err);
+        const msg = String(err?.message || '');
+        if ((status === 400 || status === 403) && /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
+          authFailed = true;
+          return null;
+        }
+        if ([400, 404, 429, 500, 502, 503, 504].includes(status)) {
+          continue;
+        }
+        return null;
       }
-      // Untuk 404 (model belum tersedia di key tsb), 429 (kuota model), 503/500/502 (high demand), lanjut fallback!
-      if ([404, 429, 500, 502, 503, 504].includes(status)) {
-        continue;
-      }
-      break;
+    }
+    return null;
+  };
+
+  const firstTry = await tryList(candidates);
+  if (firstTry) return firstTry;
+
+  // Jika semua model statis 404/limit/gagal (mis. Google merilis nama model baru atau mengganti model lama),
+  // tanya langsung ke ai.models.list() milik API key tersebut!
+  if (!authFailed && [400, 404, 429, 500, 502, 503, 504].includes(extractStatus(lastErr))) {
+    const discovered = await discoverModelsForKey(ai, tried);
+    if (discovered.length > 0) {
+      const secondTry = await tryList(discovered);
+      if (secondTry) return secondTry;
     }
   }
 
+  if (lastErr && lastModel && !lastErr.triedModel) {
+    lastErr.triedModel = lastModel;
+  }
   throw lastErr || new Error('Pico AI gagal menjawab.');
 }
 
 function sendGeminiError(res, err) {
   const status = extractStatus(err);
   const rawMsg = String(err?.message || '');
+  const modelHint = err?.triedModel ? ` (model: ${err.triedModel})` : '';
 
   if ((status === 400 || status === 403) && /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(rawMsg)) {
     return res.status(502).json({
-      error: 'API Key Gemini ditolak/tidak valid. Cek lagi GEMINI_API_KEY di Vercel (tanpa spasi) lalu klik Redeploy.',
+      error: 'API Key Gemini ditolak/tidak valid. Pastikan Generative Language API aktif dan Redeploy Vercel setelah update key.',
       code: status,
     });
   }
   if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(rawMsg)) {
     return res.status(429).json({
-      error: 'Kuota API Gemini lagi penuh/kena limit. Tunggu sebentar lalu coba kirim lagi.',
+      error: `Kuota API Gemini untuk project API key ini lagi habis / limit${modelHint}. Coba tunggu sebentar atau cek Rate Limits di Google AI Studio.`,
       retryAfter: 20,
       code: 429,
     });
@@ -263,12 +378,12 @@ function sendGeminiError(res, err) {
   }
   if (status === 404 || /NOT_FOUND/i.test(rawMsg)) {
     return res.status(502).json({
-      error: 'Model Gemini tidak ditemukan untuk API key ini. Kosongkan GEMINI_MODEL di env Vercel lalu Redeploy.',
+      error: `Model Gemini tidak ditemukan untuk API key ini${modelHint}. Cek GEMINI_MODEL di Vercel (kosongkan jika salah ketik) lalu Redeploy.`,
       code: 404,
     });
   }
   return res.status(502).json({
-    error: 'Pico AI lagi gagal terhubung ke Gemini. Coba kirim ulang sebentar lagi.',
+    error: `Pico AI lagi gagal terhubung ke Gemini${modelHint}. Coba kirim ulang sebentar lagi.`,
     code: status,
   });
 }
