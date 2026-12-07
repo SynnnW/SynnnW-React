@@ -7,9 +7,11 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
+import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import { AiDisclaimer } from './QuizBahasaInggris';
 import { chapters } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
+import { questionsUAS60 } from '../../data/quiziz/komdas/uas60Kisi';
 import { PATHS, babPath } from '../../data/quiziz/routes';
 import '../../styles/quizGlass.css';
 import '../../styles/quizUas.css';
@@ -17,13 +19,27 @@ import '../../styles/quizUas.css';
 const normalizeQ = (q, idx) => ({
   ...q,
   id: q.id ?? idx + 1,
+  text: q.text ?? q.question,
   correct: q.correct ?? q.correctIndex,
 });
 
 export default function QuizKomdas() {
   const [selectedChapter, setSelectedChapter] = useState(null);
+  const [activeUas60, setActiveUas60] = useState(false);
   const [choiceModal, setChoiceModal] = useState(null);
   const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
+
+  const promptUas60 = (directPrint = false) => {
+    const qs = questionsUAS60.map(normalizeQ);
+    setChoiceModal({
+      key: `komdas_uas60_${directPrint ? 'p' : 'c'}`,
+      showChoiceFirst: !directPrint,
+      title: 'Paket Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS Tambahan)',
+      subtitle: 'Komunikasi Dasar Keperawatan · 7 Topik Kisi-Kisi Resmi TM 9–14 (Proporsi 50 Soal Kasus · Bobot CPMK 15%)',
+      questions: qs,
+      onStartOnline: () => setActiveUas60(true),
+    });
+  };
 
   const promptChapter = (ch, directPrint = false) => {
     const qs = (soalPerTM[ch.id] || []).map(normalizeQ);
@@ -36,6 +52,47 @@ export default function QuizKomdas() {
       onStartOnline: () => setSelectedChapter({ chapter: ch, initialTab: 'mulai' }),
     });
   };
+
+  if (activeUas60) {
+    const qs = questionsUAS60.map(normalizeQ);
+    return (
+      <QuizEngine
+        key="komdas_uas_uas60"
+        subjects={[{
+          key: 'komdas_uas',
+          icon: '💬',
+          name: 'Komdas UAS · Kisi-Kisi Resmi (60 Soal HOTS)',
+          abbr: 'Komdas · UAS 60',
+          available: true,
+          color: 'var(--accent-text)',
+          gradient: 'var(--accent)',
+          desc: '60 soal studi kasus HOTS sesuai 7 poin kisi-kisi resmi UAS Komdas (TM 9–14) dengan pengulangan 2× untuk soal salah.',
+          materiLabel: 'Baca Materi Komdas',
+          materiUrl: '/quiziz/komdas/materi',
+        }]}
+        quizTypes={[
+          {
+            key: 'uas60',
+            icon: '🔥',
+            label: 'Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS)',
+            soalCount: qs.length,
+            desc: '60 soal studi kasus HOTS tambahan yang disusun persis mengikuti 7 poin kisi-kisi resmi dosen (50 soal berbasis kasus · total bobot CPMK 15%).',
+            typeClass: 'qz-type-practice',
+            badgeBg: 'color-mix(in srgb, var(--warn) 15%, transparent)',
+            badgeBorder: 'color-mix(in srgb, var(--warn) 45%, transparent)',
+            badgeColor: 'var(--warn)',
+            badgeLabel: 'KISI-KISI RESMI · 60 SOAL',
+          },
+        ]}
+        storagePrefix="qz_komdas_uas"
+        questionGetter={() => qs}
+        initialSubject="komdas_uas"
+        initialType="uas60"
+        initialTab="mulai"
+        onExit={() => setActiveUas60(false)}
+      />
+    );
+  }
 
   if (selectedChapter) {
     const ch = selectedChapter.chapter;
@@ -91,20 +148,26 @@ export default function QuizKomdas() {
         <div className="uas-page">
           <AiDisclaimer />
 
+          <KomdasUasUrgentBanner
+            defaultExpanded
+            onStartUas60={() => promptUas60(false)}
+            onPrintUas60={() => promptUas60(true)}
+          />
+
           {/* Banner cepat ke UAS Komdas & OSCE */}
           <div className="uas-home-banner">
             <div className="uas-home-banner-copy">
               <span className="uas-home-kicker">
-                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Bank Soal Komdas Lengkap (790 Soal)
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Bank Soal Komdas Lengkap (850 Soal)
               </span>
-              <h2>Mau langsung ke paket UAS TM 9–14 atau Simulasi OSCE?</h2>
+              <h2>Mau langsung ke paket UAS TM 9–14 (260 Soal) atau Simulasi OSCE?</h2>
               <p>
-                Paket UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE sudah siap dengan ranking terpisah per paket.
+                Paket Kisi-Kisi Resmi 60 Soal HOTS + UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE sudah siap dengan ranking terpisah per paket.
               </p>
             </div>
             <div className="uas-home-actions">
               <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
-                Buka UAS Komdas →
+                Buka UAS Komdas (260 Soal) →
               </Link>
               <Link to={`${PATHS.uasKomdas}?tab=uts`} className="qz-row-link">
                 Arsip UTS TM 1–7

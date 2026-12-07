@@ -5,10 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useTheme, useLang } from './hooks/useApp';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import LoadingScreen from './components/LoadingScreen';
 import PageTransition from './components/PageTransition';
-import CustomCursor from './components/CustomCursor';
-import Preloader from './components/Preloader';
 import FloatingUtils from './components/FloatingUtils';
 
 import { auth, db } from '@/supabaseClient';
@@ -20,8 +17,17 @@ import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
 import PicoAIDock from './components/quiz/PicoAIDock';
 
-/* ── Lazy load — halaman yang sudah ada & dipertahankan ── */
-const Home          = lazy(() => import('./pages/Home'));
+/* ── Static load halaman utama & inti Quiziz/UAS agar perpindahan halaman 100% instan tanpa loading kedua ── */
+import Home from './pages/Home';
+import Quiziz from './pages/quiziz/Quiziz';
+import QuizizUAS from './pages/quiziz/QuizizUAS';
+import QuizUasFTK from './pages/quiziz/QuizUasFTK';
+import QuizUasKomdas from './pages/quiziz/QuizUasKomdas';
+import QuizUTS from './pages/quiziz/QuizUTS';
+import QuizKomdas from './pages/quiziz/QuizKomdas';
+import QuizFTK from './pages/quiziz/QuizFTK';
+import MateriMatkul from './pages/quiziz/MateriMatkul';
+
 const Journal       = lazy(() => import('./pages/Journal'));
 const JournalKarya1 = lazy(() => import('./pages/JournalKarya1'));
 const Contact       = lazy(() => import('./pages/Contact'));
@@ -79,35 +85,20 @@ const MenfessApp        = lazy(() => import('./pages/menfess/MenfessApp'));
 const SynnnwAppShell     = lazy(() => import('./components/app/SynnnwAppShell'));
 const SynnnwAppDashboard = lazy(() => import('./pages/app/SynnnwAppDashboard'));
 
-/* ── Quiz pages — fullscreen, tidak ada di navbar ──
- *  Untuk menambah quiz baru:
- *  1. Buat file di src/pages/ (contoh: FarmakologiQuiz.jsx)
- *  2. Import lazy di bawah ini
- *  3. Tambah path ke QUIZ_PATHS
- *  4. Tambah <Route> di bagian QUIZ PAGES
- * ─────────────────────────────────────────────────── */
-const Quiziz              = lazy(() => import('./pages/quiziz/Quiziz'));
-const QuizizUAS            = lazy(() => import('./pages/quiziz/QuizizUAS'));
-const QuizUasFTK           = lazy(() => import('./pages/quiziz/QuizUasFTK'));
-const QuizUasKomdas        = lazy(() => import('./pages/quiziz/QuizUasKomdas'));
-const QuizUTS              = lazy(() => import('./pages/quiziz/QuizUTS'));
-const QuizBahasaInggris    = lazy(() => import('./pages/quiziz/QuizBahasaInggris'));
-const MateriBahasaInggris  = lazy(() => import('./pages/quiziz/MateriBahasaInggris'));
-const QuizFTK               = lazy(() => import('./pages/quiziz/QuizFTK'));
-const QuizPAI                = lazy(() => import('./pages/quiziz/QuizPAI'));
-const QuizKDK                = lazy(() => import('./pages/quiziz/QuizKDK'));
-const QuizPancasila          = lazy(() => import('./pages/quiziz/QuizPancasila'));
-const QuizKesglob            = lazy(() => import('./pages/quiziz/QuizKesglob'));
-const QuizIBD                = lazy(() => import('./pages/quiziz/QuizIBD'));
-const QuizKomdas             = lazy(() => import('./pages/quiziz/QuizKomdas'));
-const OsceHub                = lazy(() => import('./pages/quiziz/osce/OsceHub'));
-const OsceSolo                = lazy(() => import('./pages/quiziz/osce/OsceSolo'));
-const OsceRoom                = lazy(() => import('./pages/quiziz/osce/OsceRoom'));
-const QuizMasuk              = lazy(() => import('./pages/quiziz/QuizMasuk'));
-const QuizKuesioner          = lazy(() => import('./pages/quiziz/QuizKuesioner'));
-const QuizProfil             = lazy(() => import('./pages/quiziz/QuizProfil'));
-const MateriMatkul           = lazy(() => import('./pages/quiziz/MateriMatkul'));
-// const FarmakologiQuiz = lazy(() => import('./pages/FarmakologiQuiz')); // ← contoh tambah baru
+/* ── Quiz pages lainnya ── */
+const QuizBahasaInggris   = lazy(() => import('./pages/quiziz/QuizBahasaInggris'));
+const MateriBahasaInggris = lazy(() => import('./pages/quiziz/MateriBahasaInggris'));
+const QuizPAI             = lazy(() => import('./pages/quiziz/QuizPAI'));
+const QuizKDK             = lazy(() => import('./pages/quiziz/QuizKDK'));
+const QuizPancasila       = lazy(() => import('./pages/quiziz/QuizPancasila'));
+const QuizKesglob         = lazy(() => import('./pages/quiziz/QuizKesglob'));
+const QuizIBD             = lazy(() => import('./pages/quiziz/QuizIBD'));
+const OsceHub             = lazy(() => import('./pages/quiziz/osce/OsceHub'));
+const OsceSolo            = lazy(() => import('./pages/quiziz/osce/OsceSolo'));
+const OsceRoom            = lazy(() => import('./pages/quiziz/osce/OsceRoom'));
+const QuizMasuk           = lazy(() => import('./pages/quiziz/QuizMasuk'));
+const QuizKuesioner       = lazy(() => import('./pages/quiziz/QuizKuesioner'));
+const QuizProfil          = lazy(() => import('./pages/quiziz/QuizProfil'));
 
 const MascotMount = lazy(() => import('./components/MascotMount'));
 
@@ -135,7 +126,6 @@ const QUIZ_PATHS = [
   '/quiziz/kesglob',
   '/quiziz/ibd',
   '/quiziz/komdas',
-  // '/quiz-farmakologi', // ← tambahkan di sini juga
 ];
 /** Semua halaman Quiziz (termasuk masuk, kuesioner, materi, praktikum, OSCE) tampil fullscreen */
 const isQuizPath = (p) => p === '/quiziz' || p.startsWith('/quiziz/') || p.startsWith('/quizizuas') || QUIZ_PATHS.includes(p);
@@ -169,14 +159,9 @@ export default function App() {
   }, [user]);
 
   return (
-    <>
-      <CustomCursor />
-      <Preloader />
-      {loadingAuth && <LoadingScreen />}
-      <BrowserRouter>
-        <Layout user={user} loadingAuth={loadingAuth} />
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <Layout user={user} loadingAuth={loadingAuth} />
+    </BrowserRouter>
   );
 }
 
@@ -185,7 +170,10 @@ export default function App() {
 ══════════════════════════════════════════════════════ */
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    window.__lenis?.scrollTo(0, { immediate: true });
+  }, [pathname]);
   return null;
 }
 
@@ -443,13 +431,8 @@ function Layout({ user, loadingAuth }) {
 }
 
 /* ══════════════════════════════════════════════════════
-   PAGE LOADER — fallback saat lazy load
+   PAGE LOADER — non-blocking fallback saat lazy load
 ══════════════════════════════════════════════════════ */
 function PageLoader() {
-  return (
-    <div className="pgl" role="status" aria-live="polite">
-      <div className="pgl-bar" aria-hidden="true" />
-      <span className="pgl-cap">Memuat…</span>
-    </div>
-  );
+  return null;
 }

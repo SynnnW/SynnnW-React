@@ -8,6 +8,7 @@ import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth, { ADMIN_EMAIL, quizDb } from '../../components/quiz/useQuizAuth';
 import QuizShell from '../../components/quiz/QuizShell';
+import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import Ico from '../../components/Ico';
 import {
   UAS_SCHEDULE_DOC,
@@ -133,6 +134,9 @@ export default function QuizizUAS() {
   return (
     <QuizShell maxWidth={1180}>
       <div className="uas-page">
+        {/* ── Pengumuman Mendesak UAS Komdas ── */}
+        <KomdasUasUrgentBanner />
+
         {/* ── Hero + Countdown Ujian Terdekat ── */}
         <section className="uas-hero-grid" aria-label="Ringkasan UAS">
           <div className="uas-hero-card">
@@ -143,12 +147,12 @@ export default function QuizizUAS() {
               <h1 className="uas-hero-title">Persiapan UAS Keperawatan</h1>
               <p className="uas-hero-lead">
                 Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>Komdas (790 soal)</strong> dan <strong>FTK (620 soal)</strong> sudah sesuai kisi-kisi UAS plus latsol per TM dengan pengulangan 2× untuk soal salah.
+                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>Komdas (850 soal · +60 Soal Kisi-Kisi Resmi)</strong> dan <strong>FTK (620 soal)</strong> sudah sesuai kisi-kisi UAS plus latsol per TM dengan pengulangan 2× untuk soal salah.
               </p>
             </div>
             <div className="uas-hero-actions">
               <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
-                <i className="fa-solid fa-comments" aria-hidden="true" /> UAS Komdas (790 Soal)
+                <i className="fa-solid fa-comments" aria-hidden="true" /> UAS Komdas (850 Soal)
               </Link>
               <Link to={PATHS.uasFtk} className="qz-row-link">
                 <i className="fa-solid fa-stethoscope" aria-hidden="true" /> UAS FTK (Kisi-Kisi)

@@ -207,10 +207,6 @@ button { font: inherit; color: inherit; }
 .reveal { clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease-in-out); }
 .reveal.visible { clip-path: inset(0 0 0 0); }
 
-/* custom cursor */
-html.has-cursor .cc-wrap { display: block !important; }
-html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
-
 /* ══════════════════════════════════════════════════════
    REDUCED MOTION — satu aturan untuk seluruh situs
 ══════════════════════════════════════════════════════ */

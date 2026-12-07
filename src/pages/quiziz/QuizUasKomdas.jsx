@@ -10,9 +10,11 @@ import { doc, onSnapshot } from '@/lib/firestoreCompat';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KOMDAS_CHAPTERS } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
+import { questionsUAS60 } from '../../data/quiziz/komdas/uas60Kisi';
 import { questionsUAS150 } from '../../data/quiziz/komdas/uas150';
 import { questionsUAS50 } from '../../data/quiziz/komdas/uas50';
 import { questionsUTS150 } from '../../data/quiziz/komdas/uts150';
@@ -35,6 +37,7 @@ import '../../styles/quizUas.css';
 const normalizeQ = (q, idx) => ({
   ...q,
   id: q.id ?? idx + 1,
+  text: q.text ?? q.question,
   correct: q.correct ?? q.correctIndex,
 });
 
@@ -44,6 +47,7 @@ const KOMDAS_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'komdas');
 export default function QuizUasKomdas() {
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm' | 'uts'
+  const autoPack = params.get('auto');
   const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
   const [activeQuiz, setActiveQuiz] = useState(null);
   const [choiceModal, setChoiceModal] = useState(null);
@@ -94,16 +98,28 @@ export default function QuizUasKomdas() {
   }, [scopeFilter]);
 
   /* ── Launchers ke QuizEngine ── */
-  const startKomdasUas = (initialType = 'uas150', initialTab = 'mulai') => {
+  const startKomdasUas = (initialType = 'uas60', initialTab = 'mulai') => {
     setActiveQuiz({
       key: 'komdas_uas',
       title: 'Komdas UAS · Kisi-Kisi TM 9–14',
       abbr: 'Komdas · UAS',
-      desc: 'Bank soal HOTS studi kasus UAS Komunikasi Dasar Keperawatan (TM 9–14) dengan pengulangan 2× untuk soal salah.',
+      desc: 'Bank soal HOTS studi kasus UAS Komunikasi Dasar Keperawatan (TM 9–14: 60 Soal Kisi-Kisi Resmi + 150 Belajar + 50 Tryout) dengan pengulangan 2× untuk soal salah.',
       storagePrefix: 'qz_komdas_uas',
       initialType,
       initialTab,
       types: [
+        {
+          key: 'uas60',
+          icon: '🔥',
+          label: 'Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS)',
+          soalCount: questionsUAS60.length,
+          desc: '60 soal studi kasus HOTS tambahan yang disusun persis mengikuti 7 poin kisi-kisi resmi dosen (50 soal berbasis kasus · total bobot CPMK 15%).',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--warn) 15%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--warn) 45%, transparent)',
+          badgeColor: 'var(--warn)',
+          badgeLabel: 'KISI-KISI RESMI · 60 SOAL',
+        },
         {
           key: 'uas150',
           icon: '📖',
@@ -129,11 +145,11 @@ export default function QuizUasKomdas() {
           badgeLabel: 'TRYOUT · 50 SOAL',
         },
       ],
-      getQuestions: (_, type) => (
-        type === 'uas150'
-          ? questionsUAS150.map(normalizeQ)
-          : questionsUAS50.map(normalizeQ)
-      ),
+      getQuestions: (_, type) => {
+        if (type === 'uas60') return questionsUAS60.map(normalizeQ);
+        if (type === 'uas150') return questionsUAS150.map(normalizeQ);
+        return questionsUAS50.map(normalizeQ);
+      },
     });
   };
 
@@ -210,18 +226,53 @@ export default function QuizUasKomdas() {
   };
 
   /* ── Prompt Online vs Offline Print ── */
-  const promptKomdasUas = (type, directPrint = false) => {
-    const is150 = type === 'uas150';
-    const qs = (is150 ? questionsUAS150 : questionsUAS50).map(normalizeQ);
-    setChoiceModal({
+  const buildUasChoiceModal = (type, directPrint = false) => {
+    const metaByType = {
+      uas60: {
+        qs: questionsUAS60,
+        title: 'Paket Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS Tambahan)',
+        subtitle: 'Komunikasi Dasar Keperawatan · 7 Topik Kisi-Kisi Resmi TM 9–14 (Proporsi 50 Soal Kasus · Bobot CPMK 15%)',
+      },
+      uas150: {
+        qs: questionsUAS150,
+        title: 'Bahan Belajar UAS Komdas (150 Soal)',
+        subtitle: 'Komunikasi Dasar Keperawatan · Kisi-Kisi UAS TM 9–14',
+      },
+      uas50: {
+        qs: questionsUAS50,
+        title: 'Latihan / Tryout UAS Komdas (50 Soal)',
+        subtitle: 'Komunikasi Dasar Keperawatan · Kisi-Kisi UAS TM 9–14',
+      },
+    };
+    const picked = metaByType[type] || metaByType.uas60;
+    const qs = picked.qs.map(normalizeQ);
+    return {
       key: `komdas_${type}_${directPrint ? 'p' : 'c'}`,
       showChoiceFirst: !directPrint,
-      title: is150 ? 'Bahan Belajar UAS Komdas (150 Soal)' : 'Latihan / Tryout UAS Komdas (50 Soal)',
-      subtitle: 'Komunikasi Dasar Keperawatan · Kisi-Kisi UAS TM 9–14',
+      title: picked.title,
+      subtitle: picked.subtitle,
       questions: qs,
       onStartOnline: () => startKomdasUas(type, 'mulai'),
-    });
+    };
   };
+
+  const promptKomdasUas = (type, directPrint = false) => {
+    setChoiceModal(buildUasChoiceModal(type, directPrint));
+  };
+
+  useEffect(() => {
+    if (autoPack === 'uas60') {
+      const id = setTimeout(() => {
+        const next = new URLSearchParams(params);
+        next.delete('auto');
+        setParams(next, { replace: true });
+        setChoiceModal(buildUasChoiceModal('uas60', false));
+      }, 0);
+      return () => clearTimeout(id);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPack]);
 
   const promptTmQuiz = (chapter, directPrint = false) => {
     const qs = (soalPerTM[chapter.id] || []).map(normalizeQ);
@@ -278,6 +329,13 @@ export default function QuizUasKomdas() {
   return (
     <QuizShell maxWidth={1120}>
       <div className="uas-page">
+        {/* ── Pengumuman Mendesak + 7 Kisi-Kisi Resmi UAS Komdas (50 Soal Kasus · Bobot CPMK 15%) ── */}
+        <KomdasUasUrgentBanner
+          defaultExpanded
+          onStartUas60={() => promptKomdasUas('uas60', false)}
+          onPrintUas60={() => promptKomdasUas('uas60', true)}
+        />
+
         {/* ── Hero Komdas UAS + Live Countdown ── */}
         <section className="uas-hero-grid">
           <div className="uas-hero-card">
@@ -285,14 +343,23 @@ export default function QuizUasKomdas() {
               <span className="uas-hero-kicker">
                 <i className="fa-solid fa-comments" aria-hidden="true" /> Komunikasi Dasar Keperawatan · UAS
               </span>
-              <h1 className="uas-hero-title">Komdas Lengkap (790 Soal)</h1>
+              <h1 className="uas-hero-title">Komdas Lengkap (850 Soal)</h1>
               <p className="uas-hero-lead">
-                Update lengkap berbasis RPS &amp; PPT FKEP UNEJ: <strong>200 soal UAS (TM 9–14)</strong>,{' '}
+                Update lengkap berbasis Kisi-Kisi Resmi, RPS &amp; PPT FKEP UNEJ:{' '}
+                <strong>60 soal HOTS Kisi-Kisi Resmi UAS (7 Topik)</strong>,{' '}
+                <strong>200 soal UAS TM 9–14 (150 Belajar + 50 Tryout)</strong>,{' '}
                 <strong>390 soal Per-TM (13 TM × 30 soal)</strong>, dan <strong>200 soal Arsip UTS (TM 1–7)</strong>.
-                Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus materi ringkas &amp; tips ujian!
+                Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus opsi A–E diacak otomatis!
               </p>
             </div>
             <div className="uas-hero-actions">
+              <button
+                type="button"
+                className="qz-btn qz-btn-primary"
+                onClick={() => promptKomdasUas('uas60', false)}
+              >
+                <i className="fa-solid fa-bolt" aria-hidden="true" /> Kerjakan 60 Soal Kisi-Kisi Resmi →
+              </button>
               <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
               <Link to="/quiziz/komdas/materi" className="qz-row-link">
                 <i className="fa-solid fa-book-open" aria-hidden="true" /> Materi Komdas (13 TM)
@@ -371,7 +438,7 @@ export default function QuizUasKomdas() {
             aria-selected={tab === 'uas'}
             onClick={() => setTab('uas')}
           >
-            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (200 Soal)
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (260 Soal · +60 Kisi-Kisi Resmi)
           </button>
           <button
             type="button"
@@ -396,6 +463,40 @@ export default function QuizUasKomdas() {
         {/* ── TAB 1: UAS KISI-KISI (TM 9–14) ── */}
         {tab === 'uas' && (
           <section className="uas-pack-grid" aria-label="Paket UAS Komdas TM 9 sampai 14">
+            <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  <span className="uas-pill uas-pill--urgent">BARU · KISI-KISI RESMI DOSEN</span>
+                  <span className="uas-pill uas-pill--accent">7 Topik · Proporsi 50 Soal Kasus (CPMK 15%)</span>
+                </div>
+                <h3>Paket Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS Tambahan)</h3>
+                <p>
+                  60 soal studi kasus HOTS terbaru yang dipetakan langsung ke <strong>7 topik kisi-kisi resmi UAS</strong>:
+                  (1) Perspektif, Trend &amp; Isu Yankes [10 soal / bobot 8], (2) Lingkup Agronursing [10 soal / bobot 8],
+                  (3) Interpersonal Klien [8 soal / bobot 7], (4) Interpersonal Keluarga [8 soal / bobot 7],
+                  (5) Interpersonal Kelompok [7 soal / bobot 6], (6) Interpersonal Perawat [8 soal / bobot 7], dan
+                  (7) Interpersonal Tenaga Kesehatan Lain [9 soal / bobot 7].
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 60 Soal HOTS Kasus</span>
+                <span><i className="fa-solid fa-shuffle" aria-hidden="true" /> Opsi A–E Diacak Otomatis</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Khusus Kisi-Kisi 60</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUas('uas60', false)}>
+                  Mulai 60 Soal Kisi-Kisi Resmi →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUas('uas60', true)} title="Print / simpan PDF 60 soal kisi-kisi resmi + kunci jawaban">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print 60 Soal
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas60', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+
             <article className="uas-pack-card">
               <div>
                 <span className="uas-pill uas-pill--accent">Kisi-Kisi UAS · TM 9–14</span>

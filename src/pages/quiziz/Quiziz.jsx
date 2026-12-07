@@ -9,6 +9,7 @@ import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
 import QuizShell from '../../components/quiz/QuizShell';
+import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
 import { CourseRow, FilterChips, SearchButton, UasRow } from '../../components/quiz/Catalog';
 import { FILTERS, SUBJECTS } from '../../data/quiziz/registry';
@@ -50,7 +51,7 @@ const BERANDA_CARDS = [
     badge: 'Countdown & Kisi-Kisi',
     icon: 'fa-graduation-cap',
     to: PATHS.uas,
-    desc: 'Pantau jadwal countdown UAS 8 mata kuliah, kerjakan paket sesuai kisi-kisi (FTK TM 6–14, Komdas TM 9–14, IBD, KDK), dan simulasi OSCE.',
+    desc: 'Pantau jadwal countdown UAS 8 mata kuliah, kerjakan paket sesuai kisi-kisi (Komdas 60 Soal Kisi-Kisi Resmi + TM 9–14, FTK TM 6–14, IBD, KDK), dan simulasi OSCE.',
     cta: 'Masuk Pusat UAS',
     featured: true,
   },
@@ -81,11 +82,13 @@ export default function Quiziz() {
     setParams({ view: mapped || 'all' }, { replace: true });
   };
 
-  // 1) Tampilan Beranda (/quiziz): Hero singkat + Streak Harian Pico + Grid Navigasi Besar ke 5 menu utama
+  // 1) Tampilan Beranda (/quiziz): Pengumuman UAS Komdas + Hero singkat + Streak Harian Pico + Grid Navigasi Besar ke 5 menu utama
   if (isBerandaRoot) {
     return (
       <QuizShell maxWidth={1180}>
         <div className="qz-home">
+          <KomdasUasUrgentBanner />
+
           <section className="qz-beranda-hero" aria-labelledby="qz-beranda-heading">
             <span className="qz-beranda-kicker">
               <i className="fa-solid fa-compass" aria-hidden="true" /> SynnnW Quiziz · Ruang Belajar Terpadu
@@ -169,6 +172,8 @@ export default function Quiziz() {
   return (
     <QuizShell maxWidth={1180}>
       <div className="qz-home">
+        <KomdasUasUrgentBanner compact />
+
         <section className="qz-catalog" aria-labelledby="qz-catalog-title">
           <div className="qz-catalog-head">
             <div>
