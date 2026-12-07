@@ -22,6 +22,7 @@ const FREE_EXACT_PATHS = new Set([
   '/quiziz/kesglob',
   '/quiziz/ibd',
   '/quiziz/komdas',
+  '/quiziz/anfis',
   '/quizizuas',
   '/quizizuas/ftk',
   '/quizizuas/komdas',

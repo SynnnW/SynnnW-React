@@ -216,3 +216,63 @@
   [data-area='quiziz'] .qz-beranda-hero { padding: 18px 16px; }
   [data-area='quiziz'] .qz-beranda-actions .qz-btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ── Kartu Akses Khusus (minimalis, kode 200408) ── */
+[data-area='quiziz'] .qz-nav-card--code {
+  cursor: default;
+  justify-content: flex-start;
+  gap: 16px;
+}
+[data-area='quiziz'] .qz-nav-card--code:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--accent-text) 35%, var(--nm-edge));
+}
+[data-area='quiziz'] .qz-nav-card--code:active {
+  transform: none;
+  box-shadow: var(--nm-raise-sm);
+}
+[data-area='quiziz'] .qz-code-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+[data-area='quiziz'] .qz-code-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+[data-area='quiziz'] .qz-code-input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--text);
+  background: var(--nm-bg);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, var(--nm-edge));
+  border-radius: var(--r-s);
+  box-shadow: var(--nm-inset-sm);
+}
+[data-area='quiziz'] .qz-code-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent-text);
+}
+[data-area='quiziz'] .qz-code-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-area='quiziz'] .qz-code-err {
+  margin: 0;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--bad);
+}
+

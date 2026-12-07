@@ -163,6 +163,8 @@ function OrganBundleScene({
   onSelectKey,
   onBoundsResolved,
   focusTrigger,
+  highlightSingle = false,
+  highlightColor = '#f59e0b',
 }) {
   const downPosRef = useRef(null);
 
@@ -256,7 +258,7 @@ function OrganBundleScene({
     });
   });
 
-  // Update highlight saat hover / selected pada mode multi-organ
+  // Update highlight saat hover / selected pada mode multi-organ (atau single-organ bila highlightSingle=true)
   useEffect(() => {
     if (!prepared) return;
     const multiCount = loadedItems?.length || 1;
@@ -264,14 +266,14 @@ function OrganBundleScene({
       if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
       const key = obj.userData.anatomyKey;
       const parentKey = obj.userData.parentOrganKey;
-      const isSelected = multiCount > 1 && (key === selectedKey || parentKey === selectedKey);
+      const isSelected = (multiCount > 1 || highlightSingle) && (key === selectedKey || parentKey === selectedKey);
       const isHovered = key === hoveredKey || parentKey === hoveredKey;
       const mat = obj.material;
       if (!mat.emissive) return;
 
       if (isSelected) {
-        mat.emissive.set('#f59e0b');
-        mat.emissiveIntensity = 0.52;
+        mat.emissive.set(highlightColor);
+        mat.emissiveIntensity = highlightSingle ? 0.62 : 0.52;
       } else if (isHovered) {
         mat.emissive.set('#38bdf8');
         mat.emissiveIntensity = 0.32;
@@ -281,7 +283,7 @@ function OrganBundleScene({
       }
       mat.needsUpdate = true;
     });
-  }, [prepared, selectedKey, hoveredKey, loadedItems]);
+  }, [prepared, selectedKey, hoveredKey, loadedItems, highlightSingle, highlightColor]);
 
   // Arahkan kamera otomatis ke organ atau struktur terpilih
   useEffect(() => {
@@ -587,6 +589,8 @@ export default function AnatomyViewer3D({
   hideLayerBar = false,
   compact = false,
   onOrganLoadProgress,
+  highlightSingle = false,
+  highlightColor = '#f59e0b',
 }) {
   const [layers, setLayers] = useState(DEFAULT_LAYERS);
   const [modelState, setModelState] = useState({ sex: null, nonce: -1, gltf: null, error: null });
@@ -789,6 +793,8 @@ export default function AnatomyViewer3D({
                   selectedKey={selectedKey}
                   hoveredKey={hoveredKey}
                   focusTrigger={focusTrigger}
+                  highlightSingle={highlightSingle}
+                  highlightColor={highlightColor}
                   onHoverKey={setHoveredKey}
                   onSelectKey={onSelectKey}
                   onBoundsResolved={handleBoundsResolved}

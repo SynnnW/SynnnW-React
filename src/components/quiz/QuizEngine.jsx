@@ -703,6 +703,7 @@ export default function QuizEngine({
   initialType    = null,
   initialTab     = 'mulai',
   onExit         = null,
+  renderQuestionMedia = null,
 } = {}) {
   // shorthand agar kode di bawah tidak perlu diubah banyak
   const pfx = storagePrefix;
@@ -2087,6 +2088,8 @@ export default function QuizEngine({
                       <div className="qz-stat-pill qz-score"><span>{currentScore}</span><i className="fa-solid fa-star" aria-hidden="true" /></div>
                     </div>
 
+                    {renderQuestionMedia ? renderQuestionMedia(refleksiQ, { isRevealed: refleksiChk }) : null}
+
                     <div className="qz-q-text">{refleksiQ?.text}</div>
 
                     <div className="qz-options" role="group" aria-label="Pilihan jawaban refleksi">
@@ -2181,6 +2184,9 @@ export default function QuizEngine({
                     <div className="qz-passage-text">{q.passage}</div>
                   </div>
                 )}
+
+                {/* Ilustrasi opsional per soal (mis. 2D/3D ANFIS) */}
+                {renderQuestionMedia ? renderQuestionMedia(q, { isRevealed: isChecked }) : null}
 
                 {/* Soal */}
                 <div className="qz-q-text">{q.text}</div>

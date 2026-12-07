@@ -1240,3 +1240,469 @@
     min-height: 44px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   ANFIS 200 (Prodi Lain) — Lock Gate, Mode 3D / Cepat, & Visual Per-Soal
+   Catatan: .anfis-vis-* sengaja tidak dikunci ke [data-area='quiziz'] agar
+   tampil rapi baik di QuizShell maupun di dalam QuizEngine (.qz-root).
+   ═══════════════════════════════════════════════════════ */
+[data-area='quiziz'] .anfis-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+[data-area='quiziz'] .anfis-page .uas-hero-actions .qz-row-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+[data-area='quiziz'] .anfis-gate-wrap {
+  max-width: 480px;
+  margin: clamp(16px, 5vw, 48px) auto 0;
+  width: 100%;
+}
+
+[data-area='quiziz'] .anfis-gate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(22px, 3vw, 30px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .anfis-gate-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-area='quiziz'] .anfis-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-area='quiziz'] .anfis-gate-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--text);
+  background: var(--nm-bg);
+  border: 1px solid color-mix(in srgb, var(--text) 24%, var(--nm-edge));
+  border-radius: var(--r-s);
+  box-shadow: var(--nm-inset-sm);
+}
+
+[data-area='quiziz'] .anfis-gate-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent-text);
+}
+
+[data-area='quiziz'] .anfis-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+[data-area='quiziz'] .anfis-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 20px);
+}
+
+[data-area='quiziz'] .anfis-mode-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2.6vw, 28px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .anfis-mode-card--3d {
+  border-color: color-mix(in srgb, #facc15 50%, var(--nm-edge));
+  background: linear-gradient(155deg, color-mix(in srgb, #facc15 9%, var(--nm-bg)), var(--nm-bg));
+}
+
+[data-area='quiziz'] .anfis-mode-card--fast {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--nm-edge));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 10%, var(--nm-bg)), var(--nm-bg));
+}
+
+[data-area='quiziz'] .anfis-mode-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-area='quiziz'] .anfis-mode-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-s);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  box-shadow: var(--nm-inset-sm);
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+[data-area='quiziz'] .anfis-mode-card--3d .anfis-mode-ico {
+  color: #eab308;
+}
+
+[data-area='quiziz'] .anfis-mode-tag {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--nm-edge);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+}
+
+[data-area='quiziz'] .anfis-mode-title {
+  margin: 10px 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-area='quiziz'] .anfis-mode-desc {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.58;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .anfis-mode-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: .83rem;
+  color: var(--text);
+}
+
+[data-area='quiziz'] .anfis-mode-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-area='quiziz'] .anfis-mode-btn {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+}
+
+[data-area='quiziz'] .anfis-preload-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.8vw, 28px);
+  background: var(--nm-bg);
+  border: 1px solid color-mix(in srgb, #facc15 55%, var(--nm-edge));
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .anfis-preload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+[data-area='quiziz'] .anfis-preload-pct {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #eab308;
+}
+
+[data-area='quiziz'] .anfis-progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  box-shadow: var(--nm-inset-sm);
+  overflow: hidden;
+}
+
+[data-area='quiziz'] .anfis-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #eab308, #facc15);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+[data-area='quiziz'] .anfis-preload-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .78rem;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .anfis-scope-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2.2vw, 22px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .anfis-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+[data-area='quiziz'] .anfis-scope-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 48px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  font-size: .82rem;
+  color: var(--text);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-s);
+  box-shadow: var(--nm-raise-sm);
+  cursor: pointer;
+}
+
+[data-area='quiziz'] .anfis-scope-btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--nm-bg));
+  border-color: var(--accent-text);
+  box-shadow: var(--nm-inset-sm);
+}
+
+[data-area='quiziz'] .anfis-scope-btn small {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .7rem;
+  color: var(--qzg-text-dim);
+}
+
+@media (max-width: 760px) {
+  [data-area='quiziz'] .anfis-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Kartu visual anatomi per-soal (inside QuizEngine & preview) ── */
+.anfis-vis-card {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--nm-bg, #12171f);
+  border: 1px solid var(--nm-edge, rgba(255, 255, 255, 0.14));
+  border-radius: var(--r-m, 14px);
+  box-shadow: var(--nm-inset-sm, inset 0 2px 6px rgba(0, 0, 0, 0.12));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anfis-vis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anfis-vis-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text, #e5e7eb);
+}
+
+.anfis-vis-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #facc15;
+  border: 1.5px solid #ca8a04;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+  flex-shrink: 0;
+}
+
+.anfis-vis-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text, #e5e7eb);
+  background: var(--nm-bg, #18202c);
+  border: 1px solid var(--nm-edge, rgba(255, 255, 255, 0.18));
+  border-radius: var(--r-s, 8px);
+  box-shadow: var(--nm-raise-sm, none);
+  cursor: pointer;
+}
+
+.anfis-vis-switch:hover {
+  border-color: #facc15;
+}
+
+.anfis-vis-2d-frame {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  background: #0d131d;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: var(--r-s, 10px);
+}
+
+.anfis-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  max-height: 270px;
+  display: block;
+}
+
+.anfis-vis-3d-frame {
+  width: 100%;
+  border-radius: var(--r-s, 10px);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: #0d1117;
+}
+
+.anfis-vis-3d-frame .al-3d-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.anfis-vis-3d-frame .al-3d-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  height: 300px;
+  background: #0d1117;
+}
+
+.anfis-vis-3d-frame .al-3d-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #111827;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.anfis-vis-3d-frame .al-3d-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.anfis-vis-3d-frame .al-3d-mini-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.anfis-vis-3d-frame .al-3d-mini-btn:hover {
+  border-color: #facc15;
+}
+
+.anfis-vis-3d-frame .al-3d-loading,
+.anfis-vis-3d-frame .al-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  color: #e2e8f0;
+  background: rgba(13, 17, 23, 0.85);
+  font-size: .84rem;
+}
+
+.anfis-vis-3d-frame .al-3d-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(250, 204, 21, 0.25);
+  border-top-color: #facc15;
+  animation: anfis-spin 0.8s linear infinite;
+}
+
+@keyframes anfis-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .anfis-svg {
+    max-height: 220px;
+  }
+  .anfis-vis-3d-frame .al-3d-canvas {
+    min-height: 240px;
+    height: 250px;
+  }
+}
+
