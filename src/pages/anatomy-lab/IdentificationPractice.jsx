@@ -17,6 +17,11 @@ import {
   formatBytes,
 } from '../../lib/anatomy3d/catalog';
 import { loadOrganModel, loadOrganModels } from '../../lib/anatomy3d/loadOrganModel';
+import AnfisDiagram2D from '../../components/quiz/AnfisDiagrams2D';
+import {
+  HIGHLIGHT_YELLOW,
+  resolveStructure2DDiagram,
+} from '../../lib/anatomy3d/organContextBundles';
 import '../../styles/anatomyLab.css';
 
 const AnatomyViewer3D = lazy(() => import('./AnatomyViewer3D'));
@@ -524,6 +529,34 @@ export default function IdentificationPractice() {
               Yang benar adalah <strong>{correctOpt.nameId}</strong> ({correctOpt.nameLatin}): {correctOpt.function || correctOpt.description}
             </>
           )}
+
+          {(() => {
+            const diag = resolveStructure2DDiagram(correctOpt || structure);
+            if (!diag) return null;
+            return (
+              <div
+                style={{
+                  marginTop: 10,
+                  padding: '10px 12px',
+                  borderRadius: 10,
+                  background: 'rgba(15, 23, 42, 0.72)',
+                  border: `1px solid ${HIGHLIGHT_YELLOW}`,
+                }}
+              >
+                <div style={{ fontSize: '.76rem', fontWeight: 700, color: HIGHLIGHT_YELLOW, marginBottom: 6 }}>
+                  <i className="fa-solid fa-vector-square" aria-hidden="true" style={{ marginRight: 6 }} />
+                  Skema 2D &amp; Nama Ilmiah: {diag.label}
+                </div>
+                <AnfisDiagram2D
+                  diagram={diag.diagram}
+                  part={diag.part}
+                  interactive={true}
+                  showLegend={true}
+                />
+              </div>
+            );
+          })()}
+
           {correctOpt?.meshKey && (
             <div style={{ marginTop: 8 }}>
               <Link

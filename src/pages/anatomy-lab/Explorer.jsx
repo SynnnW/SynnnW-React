@@ -13,6 +13,11 @@ import {
 } from '../../lib/anatomy3d/catalog';
 import { OPEN_ANATOMY_ATTRIBUTION } from '../../lib/anatomy3d/loadAnatomyModel';
 import { loadOrganModels } from '../../lib/anatomy3d/loadOrganModel';
+import AnfisDiagram2D from '../../components/quiz/AnfisDiagrams2D';
+import {
+  HIGHLIGHT_YELLOW,
+  resolveStructure2DDiagram,
+} from '../../lib/anatomy3d/organContextBundles';
 import '../../styles/anatomyLab.css';
 
 const AnatomyViewer3D = lazy(() => import('./AnatomyViewer3D'));
@@ -392,6 +397,44 @@ export default function Explorer() {
                     )}
                   </div>
                 </div>
+
+                {(() => {
+                  const diag = resolveStructure2DDiagram(selectedIbdList[0] || selectedKey);
+                  if (!diag) return null;
+                  return (
+                    <div
+                      style={{
+                        marginTop: 12,
+                        padding: '10px 12px',
+                        borderRadius: 12,
+                        background: 'rgba(15, 23, 42, 0.72)',
+                        border: '1px solid rgba(250, 204, 21, 0.28)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: 6,
+                          marginBottom: 6,
+                        }}
+                      >
+                        <span style={{ fontSize: '.76rem', fontWeight: 700, color: HIGHLIGHT_YELLOW }}>
+                          <i className="fa-solid fa-vector-square" aria-hidden="true" style={{ marginRight: 6 }} />
+                          Skema Detail 2D: {diag.label}
+                        </span>
+                      </div>
+                      <AnfisDiagram2D
+                        diagram={diag.diagram}
+                        part={diag.part}
+                        interactive={true}
+                        showLegend={true}
+                      />
+                    </div>
+                  );
+                })()}
 
                 {selectedIbdList.length > 0 ? (
                   <div style={{ marginTop: 12 }}>

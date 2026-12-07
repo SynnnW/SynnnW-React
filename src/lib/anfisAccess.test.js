@@ -12,6 +12,17 @@ import {
   writeAnfisUnlocked,
 } from './anfisAccess.js';
 
+import { getAllStructures } from '../data/anatomy-lab/registry.js';
+import {
+  findSubpartMeta,
+  getScientificBaseColor,
+  getSubpartsConfig,
+  HIGHLIGHT_YELLOW,
+  isMeshSelectedForTarget,
+  resolveOrganContextKeys,
+  resolveStructure2DDiagram,
+} from './anatomy3d/organContextBundles.js';
+
 const EXPECTED_DIAGRAMS = new Set([
   'eye',
   'eye_accessory',
@@ -36,6 +47,25 @@ const EXPECTED_DIAGRAMS = new Set([
   'pancreas',
   'colon',
   'colon_histology',
+  'heart_chambers_valves',
+  'heart_conduction',
+  'blood_circulation',
+  'blood_vessels',
+  'cell_animal',
+  'cell_plant',
+  'cell_neuron',
+  'cell_muscle',
+  'cell_wbc',
+  'cell_dna',
+  'histology_tooth',
+  'bone_histology',
+  'skeleton_axial_appendicular',
+  'joints_synovial',
+  'brain_cns',
+  'cranial_spinal_nerves',
+  'autonomic_nervous',
+  'digestive_tract',
+  'hepatobiliary_pancreas',
 ]);
 
 test('validates access code 200408 strictly', () => {
@@ -102,3 +132,82 @@ test('every visual mapping references a valid 2D diagram and real GLB manifest k
   assert.ok(summary.withDiagram >= 130);
   assert.ok(summary.with3D >= 100);
 });
+
+test('3D heart valve context bundle includes chambers and valves while stripping opaque heart shell', () => {
+  const valveBundle = resolveOrganContextKeys(['valve_tricuspid'], 'valve_tricuspid');
+  assert.ok(valveBundle.includes('valve_tricuspid'));
+  assert.ok(valveBundle.includes('valve_mitral'));
+  assert.ok(valveBundle.includes('heart_atrium_r'));
+  assert.ok(valveBundle.includes('heart_ventricle_r'));
+  assert.equal(valveBundle.includes('heart'), false);
+
+  assert.equal(isMeshSelectedForTarget('valve_tricuspid', 'valve_tricuspid', 'valve_tricuspid'), true);
+  assert.equal(isMeshSelectedForTarget('heart_atrium_r', 'heart_atrium_r', 'valve_tricuspid'), false);
+});
+
+test('getScientificBaseColor never returns yellow (#facc15) for unselected structures', () => {
+  const forbiddenYellows = new Set(['#facc15', '#fde047', '#eab308', '#f59e0b', '#fef08a', '#f2c14e', '#f2d27a']);
+  const keys = [
+    'heart',
+    'heart_atrium_r',
+    'heart_ventricle_l',
+    'valve_tricuspid',
+    'valve_mitral',
+    'valve_pulmonary',
+    'valve_aortic',
+    'eye_lens_l',
+    'eye_retina_l',
+    'optic_nerve_l',
+    'adrenal_l',
+    'cranial_nerves',
+  ];
+  for (const k of keys) {
+    const col = getScientificBaseColor(k, '#facc15').toLowerCase();
+    assert.equal(forbiddenYellows.has(col), false, `Key ${k} returned yellow base color ${col}`);
+    assert.notEqual(col, HIGHLIGHT_YELLOW);
+  }
+});
+
+test('all cell, DNA, dental histology, and isolated organ models have color-coded subparts with Latin names', () => {
+  const segmentedModels = [
+    'cell_animal',
+    'cell_plant',
+    'cell_neuron',
+    'cell_muscle',
+    'cell_wbc',
+    'cell_dna',
+    'organ_heart_isolated',
+    'organ_kidney_isolated',
+    'physio_histology_tooth',
+  ];
+
+  for (const key of segmentedModels) {
+    const cfg = getSubpartsConfig(key);
+    assert.ok(cfg, `Missing subparts config for ${key}`);
+    assert.ok(Array.isArray(cfg.parts) && cfg.parts.length >= 4, `Too few parts for ${key}`);
+    for (const p of cfg.parts) {
+      assert.ok(p.subKey && p.nameId && p.nameLatin && p.color && p.role, `Incomplete part on ${key}`);
+      assert.equal(findSubpartMeta(p.subKey)?.nameLatin, p.nameLatin);
+    }
+    if (cfg.mode === 'spatial') {
+      const sample = cfg.classify(0, 0, 0);
+      assert.ok(cfg.parts.some((p) => p.subKey === sample), `Invalid classify output ${sample} for ${key}`);
+    }
+  }
+});
+
+test('100% of structures across all 11 Anatomy Lab systems resolve to a valid 2D scientific diagram', () => {
+  const allStructures = getAllStructures();
+  assert.ok(allStructures.length >= 130);
+
+  for (const st of allStructures) {
+    const resolved = resolveStructure2DDiagram(st);
+    assert.ok(resolved, `Missing 2D diagram mapping for structure ${st.id} (${st.nameId})`);
+    assert.ok(
+      EXPECTED_DIAGRAMS.has(resolved.diagram),
+      `Unknown 2D diagram "${resolved.diagram}" for structure ${st.id}`
+    );
+    assert.ok(resolved.part, `Missing 2D part for structure ${st.id}`);
+  }
+});
+

@@ -3,6 +3,8 @@
 // Mendukung dua arsitektur pemuatan:
 //   1. viewMode="organ" (Cepat & Hemat Kuota): memuat HANYA 1 atau beberapa file organ spesifik
 //      dari public/anatomy-lab/organs/{system}/{meshKey}.glb lewat loadOrganModel.js.
+//      Otomatis menyertakan bundel konteks anatomis (misal katup jantung di dalam 4 ruang jantung X-ray)
+//      dan melakukan segmentasi organel berwarna + nama ilmiah Latin pada model sel & histologi.
 //   2. viewMode="full-body" (Seluruh Tubuh): memuat file gabungan anatomy-male.glb / anatomy-female.glb
 //      lewat loadAnatomyModel.js.
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -22,6 +24,15 @@ import {
   loadOrganModel,
   loadOrganModels,
 } from '../../lib/anatomy3d/loadOrganModel';
+import {
+  findSubpartMeta,
+  getScientificBaseColor,
+  getSubpartsConfig,
+  HIGHLIGHT_YELLOW,
+  HIGHLIGHT_YELLOW_EMISSIVE,
+  isMeshSelectedForTarget,
+  resolveOrganContextKeys,
+} from '../../lib/anatomy3d/organContextBundles';
 
 const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 1.02, 2.35);
 const DEFAULT_TARGET = new THREE.Vector3(0, 0.92, 0);
@@ -62,8 +73,9 @@ class CanvasErrorBoundary extends Component {
   }
 }
 
-function getMeshMaterialParams(entry) {
-  const color = entry?.color || '#cbd5e1';
+function getMeshMaterialParams(entry, meshKeyOverride = null) {
+  const key = meshKeyOverride || entry?.key || null;
+  const color = getScientificBaseColor(key, entry?.color || '#cbd5e1');
   const sys = entry?.system || 'organs';
   if (sys === 'skin') {
     return {
@@ -81,6 +93,101 @@ function getMeshMaterialParams(entry) {
   if (sys === 'vessels') return { color, roughness: 0.34, metalness: 0.1 };
   if (sys === 'nerves') return { color, roughness: 0.42, metalness: 0.06 };
   return { color, roughness: 0.4, metalness: 0.07 };
+}
+
+/**
+ * Memecah mesh tunggal (misal cell_animal.glb, cell_neuron.glb, organ_heart_isolated.glb)
+ * menjadi beberapa THREE.Mesh per sub-bagian organel/wilayah berdasarkan fungsi classify(nx, ny, nz)
+ * dengan mempartisi triangle index buffer (geometry.index). Sangat cepat (<2 ms) dan hemat memori.
+ */
+function partitionMeshBySpatialConfig(sourceMesh, parentKey, subConfig) {
+  const geom = sourceMesh.geometry;
+  const posAttr = geom?.attributes?.position;
+  if (!geom || !posAttr || !subConfig?.parts?.length || typeof subConfig.classify !== 'function') {
+    return null;
+  }
+
+  geom.computeBoundingBox();
+  const bbox = geom.boundingBox;
+  if (!bbox || bbox.isEmpty()) return null;
+
+  const center = bbox.getCenter(new THREE.Vector3());
+  const size = bbox.getSize(new THREE.Vector3());
+  const halfX = Math.max(size.x * 0.5, 1e-5);
+  const halfY = Math.max(size.y * 0.5, 1e-5);
+  const halfZ = Math.max(size.z * 0.5, 1e-5);
+
+  const buckets = new Map();
+  for (const part of subConfig.parts) {
+    buckets.set(part.subKey, []);
+  }
+  const fallbackSubKey = subConfig.parts[0].subKey;
+
+  const indexAttr = geom.index;
+  const triCount = indexAttr ? Math.floor(indexAttr.count / 3) : Math.floor(posAttr.count / 3);
+
+  for (let t = 0; t < triCount; t += 1) {
+    const i0 = indexAttr ? indexAttr.getX(t * 3) : t * 3;
+    const i1 = indexAttr ? indexAttr.getX(t * 3 + 1) : t * 3 + 1;
+    const i2 = indexAttr ? indexAttr.getX(t * 3 + 2) : t * 3 + 2;
+
+    const cx = (posAttr.getX(i0) + posAttr.getX(i1) + posAttr.getX(i2)) / 3;
+    const cy = (posAttr.getY(i0) + posAttr.getY(i1) + posAttr.getY(i2)) / 3;
+    const cz = (posAttr.getZ(i0) + posAttr.getZ(i1) + posAttr.getZ(i2)) / 3;
+
+    const nx = (cx - center.x) / halfX;
+    const ny = (cy - center.y) / halfY;
+    const nz = (cz - center.z) / halfZ;
+
+    const chosen = subConfig.classify(nx, ny, nz);
+    const list = buckets.get(chosen) || buckets.get(fallbackSubKey);
+    list.push(i0, i1, i2);
+  }
+
+  const baseMat = Array.isArray(sourceMesh.material) ? sourceMesh.material[0] : sourceMesh.material;
+  const baseMap = baseMat?.map || null;
+  const indexArrayCtor = posAttr.count > 65535 ? Uint32Array : Uint16Array;
+
+  const container = new THREE.Group();
+  container.name = `${sourceMesh.name || parentKey}_segmented`;
+  container.position.copy(sourceMesh.position);
+  container.quaternion.copy(sourceMesh.quaternion);
+  container.scale.copy(sourceMesh.scale);
+
+  const createdMeshes = [];
+  for (const part of subConfig.parts) {
+    const indices = buckets.get(part.subKey);
+    if (!indices || indices.length === 0) continue;
+
+    const subGeom = new THREE.BufferGeometry();
+    subGeom.setAttribute('position', posAttr);
+    if (geom.attributes.normal) subGeom.setAttribute('normal', geom.attributes.normal);
+    if (geom.attributes.uv) subGeom.setAttribute('uv', geom.attributes.uv);
+    subGeom.setIndex(new THREE.BufferAttribute(new indexArrayCtor(indices), 1));
+    subGeom.computeBoundingSphere();
+
+    const subMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(part.color),
+      map: baseMap || null,
+      roughness: 0.36,
+      metalness: 0.08,
+      emissive: new THREE.Color(part.color),
+      emissiveIntensity: 0.12,
+      side: THREE.DoubleSide,
+    });
+
+    const subMesh = new THREE.Mesh(subGeom, subMat);
+    subMesh.name = part.subKey;
+    subMesh.userData.anatomyKey = part.subKey;
+    subMesh.userData.parentOrganKey = parentKey;
+    subMesh.userData.subpartMeta = part;
+    subMesh.userData.baseColor = part.color;
+    subMesh.userData.isSegmentedSubpart = true;
+    container.add(subMesh);
+    createdMeshes.push(subMesh);
+  }
+
+  return { container, createdMeshes };
 }
 
 function CameraRig({ focusGoal, onFocusDone, autoRotate = false }) {
@@ -152,8 +259,11 @@ function CameraRig({ focusGoal, onFocusDone, autoRotate = false }) {
 
 /**
  * Scene khusus untuk mode per-organ / multi-organ terpisah (loadOrganModel.js).
- * Menormalisasi posisi & skala ke tengah panggung bila hanya 1 organ/sel yang dimuat,
- * atau mempertahankan koordinat anatomis bila memuat bundel sistem penuh.
+ * Menormalisasi posisi & skala ke tengah panggung serta menerapkan:
+ *   - Sorotan kuning terang (#facc15) murni pada struktur/sub-bagian yang sedang dipilih.
+ *   - Efek X-Ray transparan (opacity 0.24) pada struktur konteks sekitar agar bagian dalam
+ *     (seperti katup trikuspid/mitral di dalam jantung atau retina di dalam mata) terlihat sangat jelas.
+ *   - Segmentasi sub-bagian berwarna ilmiah + pin interaktif pada sel, DNA, dan histologi gigi.
  */
 function OrganBundleScene({
   loadedItems,
@@ -164,7 +274,7 @@ function OrganBundleScene({
   onBoundsResolved,
   focusTrigger,
   highlightSingle = false,
-  highlightColor = '#f59e0b',
+  highlightColor = HIGHLIGHT_YELLOW,
 }) {
   const downPosRef = useRef(null);
 
@@ -173,6 +283,13 @@ function OrganBundleScene({
     const group = new THREE.Group();
     const meshMap = new Map();
     const pulseList = [];
+    const pinMarkers = [];
+
+    const registerMeshKey = (key, meshObj) => {
+      if (!key) return;
+      if (!meshMap.has(key)) meshMap.set(key, []);
+      meshMap.get(key).push(meshObj);
+    };
 
     for (const item of loadedItems) {
       if (!item?.scene) continue;
@@ -180,44 +297,108 @@ function OrganBundleScene({
       const itemEntry = item.entry || CATALOG_BY_KEY[item.meshKey] || null;
       const preserveMat = Boolean(itemEntry?.preserveMaterials);
       const isDynamicPhysio = item.meshKey?.startsWith('physio_');
+      const subConfig = getSubpartsConfig(item.meshKey);
 
-      cloned.traverse((obj) => {
-        if (!obj.isMesh) return;
-        const rawName = obj.name || item.meshKey;
-        const resolvedKey = CATALOG_BY_KEY[rawName] ? rawName : item.meshKey;
-        const meshEntry = CATALOG_BY_KEY[resolvedKey] || itemEntry;
+      if (subConfig && subConfig.mode === 'spatial') {
+        const meshesToSegment = [];
+        cloned.traverse((obj) => {
+          if (obj.isMesh) meshesToSegment.push(obj);
+        });
 
-        if (preserveMat && obj.material) {
-          obj.material = Array.isArray(obj.material)
-            ? obj.material.map((m) => m.clone())
-            : obj.material.clone();
-        } else {
-          const params = getMeshMaterialParams(meshEntry);
+        for (const origMesh of meshesToSegment) {
+          const parentNode = origMesh.parent || cloned;
+          const partitioned = partitionMeshBySpatialConfig(origMesh, item.meshKey, subConfig);
+          if (partitioned && partitioned.createdMeshes.length > 0) {
+            parentNode.remove(origMesh);
+            parentNode.add(partitioned.container);
+            for (const subM of partitioned.createdMeshes) {
+              registerMeshKey(subM.userData.anatomyKey, subM);
+              registerMeshKey(item.meshKey, subM);
+            }
+          }
+        }
+
+        for (const part of subConfig.parts) {
+          if (Array.isArray(part.markerPos) && part.markerPos.length === 3) {
+            pinMarkers.push({
+              subKey: part.subKey,
+              parentKey: item.meshKey,
+              color: part.color,
+              localOffset: part.markerPos,
+            });
+          }
+        }
+      } else if (subConfig && subConfig.mode === 'submesh') {
+        cloned.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const rawName = obj.name || '';
+          const mappedSubKey =
+            subConfig.meshNameMap?.[rawName] ||
+            subConfig.meshNameMap?.[rawName.toLowerCase()] ||
+            subConfig.parts[0]?.subKey ||
+            item.meshKey;
+          const partMeta =
+            subConfig.parts.find((p) => p.subKey === mappedSubKey) || subConfig.parts[0];
+          const baseColor = partMeta?.color || '#38bdf8';
+
           obj.material = new THREE.MeshStandardMaterial({
-            ...params,
-            emissive: new THREE.Color('#000000'),
-            emissiveIntensity: 0,
+            color: new THREE.Color(baseColor),
+            roughness: 0.36,
+            metalness: 0.06,
+            emissive: new THREE.Color(baseColor),
+            emissiveIntensity: 0.08,
+            vertexColors: false,
             side: THREE.DoubleSide,
           });
-        }
 
-        obj.userData.anatomyKey = resolvedKey;
-        obj.userData.parentOrganKey = item.meshKey;
-        obj.userData.preserveMaterials = preserveMat;
-        obj.userData.isDynamicPhysio = isDynamicPhysio;
-        obj.userData.baseColor = meshEntry?.color || '#38bdf8';
+          obj.userData.anatomyKey = mappedSubKey;
+          obj.userData.parentOrganKey = item.meshKey;
+          obj.userData.subpartMeta = partMeta;
+          obj.userData.baseColor = baseColor;
+          obj.userData.isSegmentedSubpart = true;
 
-        if (!meshMap.has(resolvedKey)) meshMap.set(resolvedKey, []);
-        meshMap.get(resolvedKey).push(obj);
-        if (resolvedKey !== item.meshKey) {
-          if (!meshMap.has(item.meshKey)) meshMap.set(item.meshKey, []);
-          meshMap.get(item.meshKey).push(obj);
-        }
+          registerMeshKey(mappedSubKey, obj);
+          registerMeshKey(item.meshKey, obj);
+        });
+      } else {
+        cloned.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const rawName = obj.name || item.meshKey;
+          const resolvedKey = CATALOG_BY_KEY[rawName] ? rawName : item.meshKey;
+          const meshEntry = CATALOG_BY_KEY[resolvedKey] || itemEntry;
+          const scientificColor = getScientificBaseColor(resolvedKey, meshEntry?.color || '#38bdf8');
 
-        if (isDynamicPhysio && !Array.isArray(obj.material) && obj.material?.emissive) {
-          pulseList.push(obj);
-        }
-      });
+          if (preserveMat && obj.material) {
+            obj.material = Array.isArray(obj.material)
+              ? obj.material.map((m) => m.clone())
+              : obj.material.clone();
+          } else {
+            const params = getMeshMaterialParams(meshEntry, resolvedKey);
+            obj.material = new THREE.MeshStandardMaterial({
+              ...params,
+              color: new THREE.Color(scientificColor),
+              emissive: new THREE.Color('#000000'),
+              emissiveIntensity: 0,
+              side: THREE.DoubleSide,
+            });
+          }
+
+          obj.userData.anatomyKey = resolvedKey;
+          obj.userData.parentOrganKey = item.meshKey;
+          obj.userData.preserveMaterials = preserveMat;
+          obj.userData.isDynamicPhysio = isDynamicPhysio;
+          obj.userData.baseColor = scientificColor;
+
+          registerMeshKey(resolvedKey, obj);
+          if (resolvedKey !== item.meshKey) {
+            registerMeshKey(item.meshKey, obj);
+          }
+
+          if (isDynamicPhysio && !Array.isArray(obj.material) && obj.material?.emissive) {
+            pulseList.push(obj);
+          }
+        });
+      }
 
       group.add(cloned);
     }
@@ -239,8 +420,36 @@ function OrganBundleScene({
       group.updateMatrixWorld(true);
     }
 
-    return { rootGroup: group, meshMap, pulseList };
+    const worldPins = pinMarkers.map((pin) => ({
+      ...pin,
+      position: [
+        pin.localOffset[0],
+        0.92 + pin.localOffset[1],
+        pin.localOffset[2],
+      ],
+    }));
+
+    return { rootGroup: group, meshMap, pulseList, worldPins };
   }, [loadedItems]);
+
+  // Dispose cloned geometries/materials on unmount or change
+  useEffect(() => {
+    const rootGroup = prepared?.rootGroup;
+    if (!rootGroup) return undefined;
+    return () => {
+      rootGroup.traverse((obj) => {
+        if (obj.isMesh) {
+          if (obj.userData?.isSegmentedSubpart && obj.geometry) {
+            obj.geometry.dispose();
+          }
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+            else obj.material.dispose();
+          }
+        }
+      });
+    };
+  }, [prepared]);
 
   // Efek denyut/aliran fisiologis dinamis untuk sistem "fisiologi-dinamis"
   useFrame(({ clock }) => {
@@ -258,28 +467,90 @@ function OrganBundleScene({
     });
   });
 
-  // Update highlight saat hover / selected pada mode multi-organ (atau single-organ bila highlightSingle=true)
+  // Update highlight kuning (#facc15) & X-ray konteks transparan saat hover / selected
   useEffect(() => {
     if (!prepared) return;
     const multiCount = loadedItems?.length || 1;
+    const isSubpartSelection = Boolean(selectedKey && selectedKey.includes('__'));
+
+    let anyMeshMatchesSelection = false;
+    if (selectedKey) {
+      prepared.rootGroup.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const key = obj.userData.anatomyKey;
+        const parentKey = obj.userData.parentOrganKey;
+        if (isSubpartSelection) {
+          if (key === selectedKey) anyMeshMatchesSelection = true;
+        } else if (isMeshSelectedForTarget(key, parentKey, selectedKey)) {
+          anyMeshMatchesSelection = true;
+        }
+      });
+    }
+
+    const totalDistinctKeys = prepared.meshMap.size;
+    const shouldIsolateContext =
+      anyMeshMatchesSelection && (multiCount > 1 || isSubpartSelection || totalDistinctKeys > 1);
+
     prepared.rootGroup.traverse((obj) => {
       if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
       const key = obj.userData.anatomyKey;
       const parentKey = obj.userData.parentOrganKey;
-      const isSelected = (multiCount > 1 || highlightSingle) && (key === selectedKey || parentKey === selectedKey);
-      const isHovered = key === hoveredKey || parentKey === hoveredKey;
+
+      let isSelected = false;
+      if (selectedKey) {
+        if (isSubpartSelection) {
+          isSelected = key === selectedKey;
+        } else if (multiCount > 1 || highlightSingle) {
+          isSelected = isMeshSelectedForTarget(key, parentKey, selectedKey);
+        }
+      }
+
+      const isHovered = key === hoveredKey || (!hoveredKey?.includes('__') && parentKey === hoveredKey);
       const mat = obj.material;
-      if (!mat.emissive) return;
+      const baseColor = obj.userData.baseColor || '#38bdf8';
 
       if (isSelected) {
-        mat.emissive.set(highlightColor);
-        mat.emissiveIntensity = highlightSingle ? 0.62 : 0.52;
+        if (mat.color) mat.color.set(highlightColor || HIGHLIGHT_YELLOW);
+        if (mat.emissive) {
+          mat.emissive.set(HIGHLIGHT_YELLOW_EMISSIVE);
+          mat.emissiveIntensity = 0.56;
+        }
+        mat.transparent = false;
+        mat.opacity = 1.0;
+        mat.depthWrite = true;
+        obj.renderOrder = 10;
       } else if (isHovered) {
-        mat.emissive.set('#38bdf8');
-        mat.emissiveIntensity = 0.32;
-      } else if (!obj.userData.isDynamicPhysio) {
-        mat.emissive.set('#000000');
-        mat.emissiveIntensity = 0;
+        if (mat.color) mat.color.set(baseColor);
+        if (mat.emissive) {
+          mat.emissive.set('#38bdf8');
+          mat.emissiveIntensity = 0.35;
+        }
+        mat.transparent = shouldIsolateContext;
+        mat.opacity = shouldIsolateContext ? 0.52 : 1.0;
+        mat.depthWrite = !shouldIsolateContext;
+        obj.renderOrder = 5;
+      } else {
+        if (mat.color) mat.color.set(baseColor);
+        if (mat.emissive && !obj.userData.isDynamicPhysio) {
+          if (obj.userData.isSegmentedSubpart && !shouldIsolateContext) {
+            mat.emissive.set(baseColor);
+            mat.emissiveIntensity = 0.1;
+          } else {
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
+          }
+        }
+        if (shouldIsolateContext) {
+          mat.transparent = true;
+          mat.opacity = obj.userData.isSegmentedSubpart ? 0.28 : 0.22;
+          mat.depthWrite = false;
+          obj.renderOrder = 1;
+        } else {
+          mat.transparent = false;
+          mat.opacity = 1.0;
+          mat.depthWrite = true;
+          obj.renderOrder = 2;
+        }
       }
       mat.needsUpdate = true;
     });
@@ -290,7 +561,11 @@ function OrganBundleScene({
     if (!prepared) return;
     const targetMeshes = (selectedKey && prepared.meshMap.get(selectedKey)) || null;
     const box = new THREE.Box3();
-    if (targetMeshes && targetMeshes.length > 0 && (loadedItems?.length || 0) > 1) {
+    if (
+      targetMeshes &&
+      targetMeshes.length > 0 &&
+      ((loadedItems?.length || 0) > 1 || Boolean(selectedKey?.includes('__')))
+    ) {
       targetMeshes.forEach((m) => box.expandByObject(m));
     } else {
       box.setFromObject(prepared.rootGroup);
@@ -298,7 +573,7 @@ function OrganBundleScene({
     if (box.isEmpty()) return;
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
-    const radius = Math.max(size.x, size.y, size.z, 0.22);
+    const radius = Math.max(size.x, size.y, size.z, 0.24);
     onBoundsResolved?.(selectedKey || 'bundle', center, radius);
   }, [prepared, selectedKey, focusTrigger, loadedItems, onBoundsResolved]);
 
@@ -326,11 +601,11 @@ function OrganBundleScene({
 
   return (
     <>
-      <ambientLight intensity={0.76} />
-      <hemisphereLight args={['#e0f2fe', '#1e293b', 0.8]} />
+      <ambientLight intensity={0.78} />
+      <hemisphereLight args={['#e0f2fe', '#1e293b', 0.82]} />
       <directionalLight position={[2.2, 2.8, 2.6]} intensity={1.35} />
-      <directionalLight position={[-2.2, 1.4, -2.0]} intensity={0.65} />
-      <directionalLight position={[0, -1.2, 1.8]} intensity={0.35} />
+      <directionalLight position={[-2.2, 1.4, -2.0]} intensity={0.68} />
+      <directionalLight position={[0, -1.2, 1.8]} intensity={0.38} />
 
       {prepared?.rootGroup && (
         <primitive
@@ -340,6 +615,42 @@ function OrganBundleScene({
           onPointerOver={handleMeshOver}
           onPointerOut={handleMeshOut}
         />
+      )}
+
+      {prepared?.worldPins?.length > 0 && (
+        <group name="anatomy-subpart-pins">
+          {prepared.worldPins.map((pin) => {
+            const isSelected = selectedKey === pin.subKey;
+            const isHovered = hoveredKey === pin.subKey;
+            return (
+              <mesh
+                key={pin.subKey}
+                position={pin.position}
+                renderOrder={15}
+                onPointerDown={handlePointerDown}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const start = downPosRef.current;
+                  if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 7) return;
+                  onSelectKey?.(pin.subKey);
+                }}
+                onPointerOver={(e) => {
+                  e.stopPropagation();
+                  onHoverKey?.(pin.subKey);
+                }}
+                onPointerOut={() => onHoverKey?.(null)}
+              >
+                <sphereGeometry args={[isSelected ? 0.042 : isHovered ? 0.036 : 0.028, 20, 20]} />
+                <meshStandardMaterial
+                  color={isSelected ? HIGHLIGHT_YELLOW : pin.color}
+                  emissive={isSelected ? HIGHLIGHT_YELLOW_EMISSIVE : isHovered ? '#38bdf8' : pin.color}
+                  emissiveIntensity={isSelected ? 0.85 : isHovered ? 0.55 : 0.35}
+                  roughness={0.25}
+                />
+              </mesh>
+            );
+          })}
+        </group>
       )}
     </>
   );
@@ -369,7 +680,7 @@ function AnatomyScene({
       if (!obj.isMesh) return;
       const key = obj.name;
       const entry = CATALOG_BY_KEY[key] || null;
-      const params = getMeshMaterialParams(entry);
+      const params = getMeshMaterialParams(entry, key);
       const mat = new THREE.MeshStandardMaterial({
         ...params,
         emissive: new THREE.Color('#000000'),
@@ -378,6 +689,7 @@ function AnatomyScene({
       obj.material = mat;
       obj.userData.anatomyKey = key;
       obj.userData.anatomySystem = entry?.system || 'organs';
+      obj.userData.baseColor = params.color;
       obj.userData.baseOpacity = params.opacity ?? 1;
       obj.userData.baseTransparent = !!params.transparent;
       obj.userData.baseDepthWrite = params.depthWrite ?? true;
@@ -429,12 +741,14 @@ function AnatomyScene({
       if (!mat) return;
 
       if (isSelected) {
-        mat.emissive.set('#f59e0b');
-        mat.emissiveIntensity = 0.55;
+        mat.color.set(HIGHLIGHT_YELLOW);
+        mat.emissive.set(HIGHLIGHT_YELLOW_EMISSIVE);
+        mat.emissiveIntensity = 0.58;
         mat.transparent = false;
         mat.opacity = 1;
         mat.depthWrite = true;
       } else if (isHovered) {
+        mat.color.set(obj.userData.baseColor || '#cbd5e1');
         mat.emissive.set('#38bdf8');
         mat.emissiveIntensity = 0.3;
         if (isolating) {
@@ -447,11 +761,12 @@ function AnatomyScene({
           mat.depthWrite = obj.userData.baseDepthWrite;
         }
       } else {
+        mat.color.set(obj.userData.baseColor || '#cbd5e1');
         mat.emissive.set('#000000');
         mat.emissiveIntensity = 0;
         if (isolating && sys !== 'skin') {
           mat.transparent = true;
-          mat.opacity = 0.13;
+          mat.opacity = 0.15;
           mat.depthWrite = false;
         } else {
           mat.transparent = obj.userData.baseTransparent;
@@ -551,8 +866,8 @@ function AnatomyScene({
               >
                 <sphereGeometry args={[isSelected ? 0.03 : isHovered ? 0.026 : 0.02, 16, 16]} />
                 <meshStandardMaterial
-                  color={isSelected ? '#fbbf24' : joint.color || '#ff9a3c'}
-                  emissive={isSelected ? '#f59e0b' : isHovered ? '#38bdf8' : '#7c2d12'}
+                  color={isSelected ? HIGHLIGHT_YELLOW : joint.color || '#ff9a3c'}
+                  emissive={isSelected ? HIGHLIGHT_YELLOW_EMISSIVE : isHovered ? '#38bdf8' : '#7c2d12'}
                   emissiveIntensity={isSelected ? 0.75 : isHovered ? 0.45 : 0.25}
                   roughness={0.35}
                 />
@@ -590,25 +905,45 @@ export default function AnatomyViewer3D({
   compact = false,
   onOrganLoadProgress,
   highlightSingle = false,
-  highlightColor = '#f59e0b',
+  highlightColor = HIGHLIGHT_YELLOW,
+  autoContext = true, // otomatis muat bundel konteks organ (mis. katup di dalam 4 ruang jantung)
+  hideScientificLegend = false,
 }) {
   const [layers, setLayers] = useState(DEFAULT_LAYERS);
   const [modelState, setModelState] = useState({ sex: null, nonce: -1, gltf: null, error: null });
   const [organState, setOrganState] = useState({ sig: '', items: [], loading: false, error: null });
   const [hoveredKey, setHoveredKey] = useState(null);
+  const [subpartSelection, setSubpartSelection] = useState({ parentSelectedKey: null, subKey: null });
   const [focusGoal, setFocusGoal] = useState(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const goalSeqRef = useRef(0);
   const webglReady = useMemo(() => canUseWebGL(), []);
 
-  // Daftar meshKey aktif ketika viewMode === 'organ'
+  const localSubpartKey =
+    subpartSelection.parentSelectedKey === selectedKey ? subpartSelection.subKey : null;
+  const effectiveSelectedKey = localSubpartKey || selectedKey;
+
+  // Daftar meshKey aktif ketika viewMode === 'organ' (dengan auto-context anatomis)
   const effectiveOrganKeys = useMemo(() => {
     if (viewMode !== 'organ') return [];
+    const baseSelected = selectedKey && selectedKey.includes('__')
+      ? selectedKey.split('__')[0]
+      : selectedKey;
     const raw = Array.isArray(organKeys) && organKeys.length > 0
       ? organKeys
-      : (selectedKey ? [selectedKey] : ['heart']);
-    return [...new Set(raw.filter((k) => k && CATALOG_BY_KEY[k]?.assetPath))];
-  }, [viewMode, organKeys, selectedKey]);
+      : (baseSelected ? [baseSelected] : ['heart']);
+    const expanded = autoContext ? resolveOrganContextKeys(raw, baseSelected) : raw;
+    return [...new Set(expanded.filter((k) => k && CATALOG_BY_KEY[k]?.assetPath))];
+  }, [viewMode, organKeys, selectedKey, autoContext]);
+
+  const activeSubpartsConfig = (() => {
+    if (viewMode !== 'organ') return null;
+    for (const k of effectiveOrganKeys) {
+      const cfg = getSubpartsConfig(k);
+      if (cfg) return { meshKey: k, ...cfg };
+    }
+    return null;
+  })();
 
   const organSig = useMemo(
     () => `${effectiveOrganKeys.join(',')}::${reloadNonce}`,
@@ -683,6 +1018,22 @@ export default function AnatomyViewer3D({
     });
   }, [isOrganMode]);
 
+  const clearLocalSubpart = useCallback(() => {
+    setSubpartSelection({ parentSelectedKey: selectedKey, subKey: null });
+  }, [selectedKey]);
+
+  const handleInternalSelectKey = useCallback((key) => {
+    if (key && key.includes('__')) {
+      setSubpartSelection((prev) => ({
+        parentSelectedKey: selectedKey,
+        subKey: prev.parentSelectedKey === selectedKey && prev.subKey === key ? null : key,
+      }));
+      return;
+    }
+    setSubpartSelection({ parentSelectedKey: selectedKey, subKey: null });
+    onSelectKey?.(key);
+  }, [onSelectKey, selectedKey]);
+
   const toggleLayer = (sys) => {
     setLayers((prev) => ({ ...prev, [sys]: !prev[sys] }));
   };
@@ -703,9 +1054,16 @@ export default function AnatomyViewer3D({
     setReloadNonce((n) => n + 1);
   };
 
-  const hoveredLabel = hoveredKey
-    ? (labelResolver?.(hoveredKey) || CATALOG_BY_KEY[hoveredKey]?.label || hoveredKey)
-    : null;
+  const hoveredSubpart = useMemo(() => findSubpartMeta(hoveredKey), [hoveredKey]);
+  const selectedSubpart = useMemo(() => findSubpartMeta(effectiveSelectedKey), [effectiveSelectedKey]);
+
+  const hoveredLabel = useMemo(() => {
+    if (!hoveredKey) return null;
+    if (hoveredSubpart) {
+      return `${hoveredSubpart.nameId} (${hoveredSubpart.nameLatin})`;
+    }
+    return labelResolver?.(hoveredKey) || CATALOG_BY_KEY[hoveredKey]?.label || hoveredKey;
+  }, [hoveredKey, hoveredSubpart, labelResolver]);
 
   const activeOrganSizeInfo = useMemo(() => {
     if (!isOrganMode || effectiveOrganKeys.length === 0) return null;
@@ -758,8 +1116,13 @@ export default function AnatomyViewer3D({
       {isOrganMode && activeOrganSizeInfo && !compact && (
         <div className="al-3d-layers" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <span className="al-tile-sub" style={{ fontSize: '.76rem' }}>
-            <i className="fa-solid fa-bolt" aria-hidden="true" style={{ color: '#f59e0b', marginRight: 5 }} />
+            <i className="fa-solid fa-bolt" aria-hidden="true" style={{ color: HIGHLIGHT_YELLOW, marginRight: 5 }} />
             Mode Aset Terpisah · <strong>{activeOrganSizeInfo.count} file GLB</strong> ({activeOrganSizeInfo.formattedSize})
+            {effectiveOrganKeys.length > 1 && effectiveSelectedKey && (
+              <span style={{ marginLeft: 8, color: HIGHLIGHT_YELLOW, fontWeight: 700 }}>
+                · Sorotan Kuning Aktif (X-Ray Konteks)
+              </span>
+            )}
           </span>
           {activeOrganSizeInfo.singlePath && (
             <code style={{ fontSize: '.72rem', opacity: 0.78 }}>{activeOrganSizeInfo.singlePath}</code>
@@ -781,7 +1144,11 @@ export default function AnatomyViewer3D({
             camera={{ fov: 40, near: 0.04, far: 25, position: [0, 1.02, 2.35] }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
             onPointerMissed={() => {
-              if (!isOrganMode) onSelectKey?.(null);
+              if (localSubpartKey) {
+                clearLocalSubpart();
+              } else if (!isOrganMode) {
+                onSelectKey?.(null);
+              }
             }}
           >
             <color attach="background" args={['#0d1117']} />
@@ -790,13 +1157,13 @@ export default function AnatomyViewer3D({
               loadedOrgans.length > 0 && (
                 <OrganBundleScene
                   loadedItems={loadedOrgans}
-                  selectedKey={selectedKey}
+                  selectedKey={effectiveSelectedKey}
                   hoveredKey={hoveredKey}
                   focusTrigger={focusTrigger}
                   highlightSingle={highlightSingle}
                   highlightColor={highlightColor}
                   onHoverKey={setHoveredKey}
-                  onSelectKey={onSelectKey}
+                  onSelectKey={handleInternalSelectKey}
                   onBoundsResolved={handleBoundsResolved}
                 />
               )
@@ -806,12 +1173,12 @@ export default function AnatomyViewer3D({
                   gltf={gltf}
                   sex={sex}
                   layers={layers}
-                  selectedKey={selectedKey}
+                  selectedKey={effectiveSelectedKey}
                   hoveredKey={hoveredKey}
                   isolateSelected={isolateSelected}
                   focusTrigger={focusTrigger}
                   onHoverKey={setHoveredKey}
-                  onSelectKey={onSelectKey}
+                  onSelectKey={handleInternalSelectKey}
                   onBoundsResolved={handleBoundsResolved}
                 />
               )
@@ -819,7 +1186,7 @@ export default function AnatomyViewer3D({
           </Canvas>
         </CanvasErrorBoundary>
 
-        {hoveredLabel && !compact && (
+        {hoveredLabel && (
           <div className="al-3d-hover-label" role="status">
             {hoveredLabel}
           </div>
@@ -855,6 +1222,16 @@ export default function AnatomyViewer3D({
             </button>
           ))}
         </div>
+        {localSubpartKey && (
+          <button
+            type="button"
+            className="al-3d-mini-btn is-active"
+            onClick={clearLocalSubpart}
+            title="Tampilkan kembali seluruh organel dengan warna ilmiah masing-masing"
+          >
+            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Tampilkan Semua Warna
+          </button>
+        )}
         {!isOrganMode && onToggleIsolate && (
           <button
             type="button"
@@ -868,9 +1245,115 @@ export default function AnatomyViewer3D({
         )}
       </div>
 
+      {/* Legenda Interaktif Warna Ilmiah & Nama Latin untuk Sel / Histologi / Organ High-Detail */}
+      {isOrganMode && !hideScientificLegend && activeSubpartsConfig && (
+        <div
+          className="al-3d-subparts-panel"
+          style={{
+            marginTop: 8,
+            padding: '10px 12px',
+            borderRadius: 12,
+            background: 'rgba(15, 23, 42, 0.85)',
+            border: '1px solid rgba(148, 163, 184, 0.22)',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 6,
+              marginBottom: 8,
+            }}
+          >
+            <span style={{ fontSize: '.76rem', fontWeight: 700, color: '#e2e8f0' }}>
+              <i className="fa-solid fa-palette" aria-hidden="true" style={{ color: HIGHLIGHT_YELLOW, marginRight: 6 }} />
+              {activeSubpartsConfig.title}
+            </span>
+            <span style={{ fontSize: '.7rem', color: '#94a3b8' }}>
+              Klik bagian/pin 3D untuk sorot <strong style={{ color: HIGHLIGHT_YELLOW }}>Kuning #facc15</strong>
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: 6,
+            }}
+          >
+            {activeSubpartsConfig.parts.map((part) => {
+              const isPartActive = effectiveSelectedKey === part.subKey;
+              return (
+                <button
+                  key={part.subKey}
+                  type="button"
+                  onClick={() => handleInternalSelectKey(part.subKey)}
+                  onMouseEnter={() => setHoveredKey(part.subKey)}
+                  onMouseLeave={() => setHoveredKey(null)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 8,
+                    padding: '7px 9px',
+                    borderRadius: 9,
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    background: isPartActive ? 'rgba(250, 204, 21, 0.16)' : 'rgba(30, 41, 59, 0.72)',
+                    border: isPartActive
+                      ? `1.5px solid ${HIGHLIGHT_YELLOW}`
+                      : '1px solid rgba(148, 163, 184, 0.18)',
+                    color: '#f8fafc',
+                    transition: 'background 0.15s ease, border-color 0.15s ease',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 12,
+                      height: 12,
+                      borderRadius: '50%',
+                      marginTop: 3,
+                      flexShrink: 0,
+                      background: isPartActive ? HIGHLIGHT_YELLOW : part.color,
+                      boxShadow: isPartActive ? `0 0 8px ${HIGHLIGHT_YELLOW}` : 'none',
+                    }}
+                  />
+                  <span style={{ display: 'block', lineHeight: 1.28 }}>
+                    <strong style={{ display: 'block', fontSize: '.75rem', color: isPartActive ? HIGHLIGHT_YELLOW : '#f1f5f9' }}>
+                      {part.nameId}
+                    </strong>
+                    <em style={{ display: 'block', fontSize: '.69rem', color: '#94a3b8' }}>
+                      {part.nameLatin}
+                    </em>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedSubpart && (
+            <div
+              style={{
+                marginTop: 8,
+                padding: '7px 10px',
+                borderRadius: 8,
+                background: 'rgba(250, 204, 21, 0.1)',
+                borderLeft: `3px solid ${HIGHLIGHT_YELLOW}`,
+                fontSize: '.74rem',
+                color: '#fef08a',
+              }}
+            >
+              <strong>{selectedSubpart.nameId}</strong> (<em>{selectedSubpart.nameLatin}</em>): {selectedSubpart.role}
+            </div>
+          )}
+        </div>
+      )}
+
       {!compact && (
         <p className="al-3d-hint">
-          <i className="fa-solid fa-hand-pointer" aria-hidden="true" /> Geser untuk putar · Cubit/scroll untuk zoom · Ketuk struktur untuk melihat detail modul IBD.
+          <i className="fa-solid fa-hand-pointer" aria-hidden="true" /> Geser untuk putar · Cubit/scroll untuk zoom · Ketuk struktur untuk sorot kuning (#facc15) & detail nama ilmiah.
         </p>
       )}
     </div>

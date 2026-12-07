@@ -6,6 +6,8 @@ import QuizShell from '../../components/quiz/QuizShell';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 import { buildExam, recordExamResult } from '../../data/anatomy-lab/helpers';
+import AnfisDiagram2D from '../../components/quiz/AnfisDiagrams2D';
+import { resolveStructure2DDiagram } from '../../lib/anatomy3d/organContextBundles';
 import '../../styles/anatomyLab.css';
 
 const DURATION = 10 * 60;
@@ -108,6 +110,7 @@ export default function ExamSimulation() {
           const correctOpt = q.options.find((o) => o.id === q.correctId);
           const given = q.options.find((o) => o.id === answers[idx]);
           const ok = answers[idx] === q.correctId;
+          const diag = resolveStructure2DDiagram(correctOpt || q.structure);
           return (
             <div key={`${q.structure.id}-${idx}`} className="al-structure">
               <p className="al-tile-sub">Soal {idx + 1} · {q.structure.systemName}</p>
@@ -116,6 +119,25 @@ export default function ExamSimulation() {
                 Jawabanmu: <strong>{given ? given.nameId : '(kosong)'}</strong> {ok ? '✅' : '❌'}
                 {!ok && <> — Benar: <strong>{correctOpt.nameId}</strong> ({correctOpt.nameLatin})</>}
               </p>
+              {diag && (
+                <div
+                  style={{
+                    marginTop: 8,
+                    marginBottom: 8,
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    background: 'rgba(15, 23, 42, 0.72)',
+                    border: '1px solid rgba(250, 204, 21, 0.25)',
+                  }}
+                >
+                  <AnfisDiagram2D
+                    diagram={diag.diagram}
+                    part={diag.part}
+                    interactive={true}
+                    showLegend={true}
+                  />
+                </div>
+              )}
               {correctOpt?.meshKey && (
                 <Link
                   to={`/anatomy-lab/explorer?key=${encodeURIComponent(correctOpt.meshKey)}&system=${encodeURIComponent(correctOpt.systemSlug)}`}

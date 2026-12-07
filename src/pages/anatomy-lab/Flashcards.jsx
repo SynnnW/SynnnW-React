@@ -6,6 +6,8 @@ import useQuizAuth from '../../components/quiz/useQuizAuth';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 import { SYSTEMS, getAllStructures } from '../../data/anatomy-lab/registry';
 import { markStructure } from '../../data/anatomy-lab/helpers';
+import AnfisDiagram2D from '../../components/quiz/AnfisDiagrams2D';
+import { resolveStructure2DDiagram } from '../../lib/anatomy3d/organContextBundles';
 import '../../styles/anatomyLab.css';
 
 function shuffle(arr) {
@@ -119,6 +121,32 @@ export default function Flashcards() {
               ) : (
                 <p style={{ fontSize: '.86rem', marginTop: 6 }}>{card.description}</p>
               )}
+
+              {(() => {
+                const diag = resolveStructure2DDiagram(card);
+                if (!diag) return null;
+                return (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    style={{
+                      marginTop: 10,
+                      marginBottom: 8,
+                      padding: '8px 10px',
+                      borderRadius: 10,
+                      background: 'rgba(15, 23, 42, 0.72)',
+                      border: '1px solid rgba(250, 204, 21, 0.28)',
+                    }}
+                  >
+                    <AnfisDiagram2D
+                      diagram={diag.diagram}
+                      part={diag.part}
+                      interactive={true}
+                      showLegend={true}
+                    />
+                  </div>
+                );
+              })()}
+
               <div className="al-structure-foot">
                 <span className="al-source">
                   Sumber: {card.source.file}{card.source.page ? `, hal. ${card.source.page}` : ''}

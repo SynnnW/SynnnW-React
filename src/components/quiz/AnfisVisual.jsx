@@ -51,11 +51,18 @@ export default function AnfisVisual({ question, mode = ANFIS_MODES.FAST, isRevea
             compact={true}
             hideLayerBar={true}
             autoRotate={false}
+            autoContext={true}
+            hideScientificLegend={!isRevealed}
           />
         </div>
       ) : (
         <div className="anfis-vis-2d-frame">
-          <AnfisDiagram2D diagram={v.diagram} part={v.part} />
+          <AnfisDiagram2D
+            diagram={v.diagram}
+            part={v.part}
+            showLegend={isRevealed}
+            interactive={isRevealed}
+          />
         </div>
       )}
     </figure>

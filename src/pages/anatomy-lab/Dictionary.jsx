@@ -4,6 +4,11 @@ import { Link } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import { searchStructures } from '../../data/anatomy-lab/helpers';
 import { availableSystemCount, SYSTEMS } from '../../data/anatomy-lab/registry';
+import AnfisDiagram2D from '../../components/quiz/AnfisDiagrams2D';
+import {
+  HIGHLIGHT_YELLOW,
+  resolveStructure2DDiagram,
+} from '../../lib/anatomy3d/organContextBundles';
 import '../../styles/anatomyLab.css';
 
 export default function Dictionary() {
@@ -52,30 +57,64 @@ export default function Dictionary() {
         </p>
       )}
       <div style={{ marginTop: 16 }}>
-        {results.map((s) => (
-          <div key={s.id} className="al-structure">
-            <h3>
-              <span>{s.nameId}</span>
-              <span className="al-latin">· {s.nameLatin}</span>
-              {s.meshKey && <span className="al-badge al-badge-3d">3D</span>}
-            </h3>
-            <p className="al-tile-sub">{s.systemName}{s.location ? ` · ${s.location}` : ''}</p>
-            <p style={{ fontSize: '.86rem', color: 'var(--qzg-text-dim)', marginTop: 6 }}>{s.description}</p>
-            <div className="al-structure-foot">
-              <Link to={`/anatomy-lab/sistem/${s.systemSlug}`} className="al-tile-sub">
-                Buka di Learn by System &rarr;
-              </Link>
-              {s.meshKey && (
-                <Link
-                  to={`/anatomy-lab/explorer?key=${encodeURIComponent(s.meshKey)}&system=${encodeURIComponent(s.systemSlug)}`}
-                  className="al-btn al-btn-sm al-btn-primary"
+        {results.map((s) => {
+          const diag = resolveStructure2DDiagram(s);
+          return (
+            <div key={s.id} className="al-structure">
+              <h3>
+                <span>{s.nameId}</span>
+                <span className="al-latin">· {s.nameLatin}</span>
+                {s.meshKey && <span className="al-badge al-badge-3d">3D</span>}
+                {diag && (
+                  <span
+                    className="al-badge"
+                    style={{
+                      background: 'rgba(250, 204, 21, 0.16)',
+                      color: HIGHLIGHT_YELLOW,
+                      border: `1px solid ${HIGHLIGHT_YELLOW}`,
+                      marginLeft: 6,
+                    }}
+                  >
+                    2D Detail
+                  </span>
+                )}
+              </h3>
+              <p className="al-tile-sub">{s.systemName}{s.location ? ` · ${s.location}` : ''}</p>
+              <p style={{ fontSize: '.86rem', color: 'var(--qzg-text-dim)', marginTop: 6 }}>{s.description}</p>
+              {diag && (
+                <div
+                  style={{
+                    marginTop: 10,
+                    padding: '10px 12px',
+                    borderRadius: 10,
+                    background: 'rgba(15, 23, 42, 0.72)',
+                    border: '1px solid rgba(250, 204, 21, 0.25)',
+                  }}
                 >
-                  <i className="fa-solid fa-cube" aria-hidden="true" /> Lihat di 3D
-                </Link>
+                  <AnfisDiagram2D
+                    diagram={diag.diagram}
+                    part={diag.part}
+                    interactive={true}
+                    showLegend={true}
+                  />
+                </div>
               )}
+              <div className="al-structure-foot">
+                <Link to={`/anatomy-lab/sistem/${s.systemSlug}`} className="al-tile-sub">
+                  Buka di Learn by System &rarr;
+                </Link>
+                {s.meshKey && (
+                  <Link
+                    to={`/anatomy-lab/explorer?key=${encodeURIComponent(s.meshKey)}&system=${encodeURIComponent(s.systemSlug)}`}
+                    className="al-btn al-btn-sm al-btn-primary"
+                  >
+                    <i className="fa-solid fa-cube" aria-hidden="true" /> Lihat di 3D
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </QuizShell>
   );
