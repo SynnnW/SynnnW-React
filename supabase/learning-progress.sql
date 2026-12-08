@@ -18,11 +18,15 @@ create table if not exists public.quiz_learning_state (
   anatomy_progress jsonb       not null default '{}'::jsonb,
   materi_progress  jsonb       not null default '{}'::jsonb,
   quiz_best        jsonb       not null default '{}'::jsonb,
+  uas_rapot        jsonb       not null default '{}'::jsonb,
   updated_at       timestamptz not null default now()
 );
 
 alter table if exists public.quiz_learning_state
   add column if not exists quiz_best jsonb not null default '{}'::jsonb;
+
+alter table if exists public.quiz_learning_state
+  add column if not exists uas_rapot jsonb not null default '{}'::jsonb;
 
 alter table public.quiz_learning_state enable row level security;
 

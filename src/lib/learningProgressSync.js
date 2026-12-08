@@ -389,12 +389,16 @@ export async function syncAllGuestLearningToCloud(user) {
   if (!uid || !isSupabaseConfigured || typeof localStorage === 'undefined') return;
 
   try {
-    const { syncDailyStreakFromCloud } = await import('./dailyStreak');
+    const [{ syncDailyStreakFromCloud }, { syncUasRapotFromSupabase }] = await Promise.all([
+      import('./dailyStreak'),
+      import('./uasRapotCloudSync'),
+    ]);
     await Promise.all([
       syncDailyStreakFromCloud(user),
       syncPetStateFromCloud(user),
       syncAnatomyProgressFromCloud(user),
       syncQuizBestFromCloud(user),
+      syncUasRapotFromSupabase(user),
     ]);
 
     // Gabungkan semua progress materi yang sempat disimpan saat mode Tamu

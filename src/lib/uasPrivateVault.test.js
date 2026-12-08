@@ -4,6 +4,11 @@ import {
   normalizeUasScoreInput,
   letterGradeForScore,
   readUasVault,
+  readAllRapotTerms,
+  writeAllRapotTerms,
+  mergeRapotTerms,
+  computeMultiYearRapotSummary,
+  RAPOT_TERMS_2026_2030,
   saveUasScoreEntry,
   removeUasScoreEntry,
   computeUasVaultSummary,
@@ -114,6 +119,46 @@ test('saveUasScoreEntry, removeUasScoreEntry, and computeUasVaultSummary persist
   const afterRemove = removeUasScoreEntry('komdas', storage);
   assert.equal(Boolean(afterRemove.komdas), false);
   assert.equal(Boolean(afterRemove.kesglob), true);
+});
+
+test('Rapot 2026-2030 multi-semester storage & Supabase cloud merge restore scores when local cache is cleared', () => {
+  assert.equal(RAPOT_TERMS_2026_2030.length, 8);
+  assert.equal(RAPOT_TERMS_2026_2030[0].code, '2026-S1');
+  assert.equal(RAPOT_TERMS_2026_2030[7].code, '2030-S8');
+
+  const storage = createMemoryStorage();
+  // Save in Semester 1 (2026-S1) and Semester 2 (2027-S2)
+  saveUasScoreEntry('kesglob', { score: 92, note: 'Sem 1 A', termCode: '2026-S1' }, storage);
+  saveUasScoreEntry('ftk', { score: 86, note: 'Sem 1 A', termCode: '2026-S1' }, storage);
+  saveUasScoreEntry('komdas', { score: 88, note: 'Sem 2 A', termCode: '2027-S2' }, storage);
+
+  const cloudSnapshot = readAllRapotTerms(storage);
+  assert.equal(cloudSnapshot['2026-S1'].kesglob.score, 92);
+  assert.equal(cloudSnapshot['2027-S2'].komdas.score, 88);
+
+  // Simulate user clearing browser cache (fresh empty storage)
+  const wipedStorage = createMemoryStorage();
+  assert.deepEqual(readUasVault(wipedStorage, '2026-S1'), {});
+
+  // Restore from Supabase cloud snapshot using mergeRapotTerms + writeAllRapotTerms
+  const merged = mergeRapotTerms(readAllRapotTerms(wipedStorage), cloudSnapshot);
+  writeAllRapotTerms(merged, wipedStorage);
+
+  // Verify scores are 100% restored into local storage even after cache wipe
+  const restoredSem1 = readUasVault(wipedStorage, '2026-S1');
+  const restoredSem2 = readUasVault(wipedStorage, '2027-S2');
+  assert.equal(restoredSem1.kesglob.score, 92);
+  assert.equal(restoredSem1.ftk.score, 86);
+  assert.equal(restoredSem2.komdas.score, 88);
+
+  const multiYear = computeMultiYearRapotSummary(readAllRapotTerms(wipedStorage), [
+    { slug: 'kesglob', name: 'KesGlob', short: 'KesGlob' },
+    { slug: 'ftk', name: 'FTK', short: 'FTK' },
+    { slug: 'komdas', name: 'Komdas', short: 'Komdas' },
+  ]);
+  assert.equal(multiYear.totalRecordedCourses, 3);
+  assert.equal(multiYear.cumulativeGpa, 4);
+  assert.equal(multiYear.activeSemestersCount, 2);
 });
 
 test('buildShareCardSvgString generates Cloud-Blue Aurora Mesh, 3 distinct animated 2D Picos, and all 3 YouTube Recap Story slides', () => {

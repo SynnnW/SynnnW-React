@@ -5,6 +5,27 @@
 
 export const UAS_VAULT_LS_KEY = 'qz_uas_private_scores_v1';
 export const UAS_VAULT_META_LS_KEY = 'qz_uas_private_meta_v1';
+export const UAS_RAPOT_ALL_TERMS_LS_KEY = 'qz_uas_rapot_2026_2030_v1';
+export const DEFAULT_RAPOT_TERM = '2026-S1';
+
+/** Daftar 8 Semester Perjalanan Kuliah & Recap 2026 – 2030 */
+export const RAPOT_TERMS_2026_2030 = [
+  { code: '2026-S1', academicYear: 2026, semesterNo: 1, label: 'Semester 1 · 2026/2027 (Ganjil)', shortLabel: '2026 · Sem 1' },
+  { code: '2027-S2', academicYear: 2027, semesterNo: 2, label: 'Semester 2 · 2026/2027 (Genap)', shortLabel: '2027 · Sem 2' },
+  { code: '2027-S3', academicYear: 2027, semesterNo: 3, label: 'Semester 3 · 2027/2028 (Ganjil)', shortLabel: '2027 · Sem 3' },
+  { code: '2028-S4', academicYear: 2028, semesterNo: 4, label: 'Semester 4 · 2027/2028 (Genap)', shortLabel: '2028 · Sem 4' },
+  { code: '2028-S5', academicYear: 2028, semesterNo: 5, label: 'Semester 5 · 2028/2029 (Ganjil)', shortLabel: '2028 · Sem 5' },
+  { code: '2029-S6', academicYear: 2029, semesterNo: 6, label: 'Semester 6 · 2028/2029 (Genap)', shortLabel: '2029 · Sem 6' },
+  { code: '2029-S7', academicYear: 2029, semesterNo: 7, label: 'Semester 7 · 2029/2030 (Ganjil)', shortLabel: '2029 · Sem 7' },
+  { code: '2030-S8', academicYear: 2030, semesterNo: 8, label: 'Semester 8 · 2029/2030 (Lulus 2030)', shortLabel: '2030 · Sem 8' },
+];
+
+export function getRapotTermMeta(termCode = DEFAULT_RAPOT_TERM) {
+  return (
+    RAPOT_TERMS_2026_2030.find((t) => t.code === termCode) ||
+    RAPOT_TERMS_2026_2030[0]
+  );
+}
 
 /** Daftar Tema Warna Aurora Mesh untuk IG Story Recap */
 export const STORY_MESH_THEMES = [
@@ -233,24 +254,187 @@ export function computeUasVaultSummary(entriesBySlug = {}, subjects = []) {
   };
 }
 
-/** Baca data nilai UAS dari localStorage */
-export function readUasVault(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+/** Baca seluruh data Rapot Multi-Semester (2026 - 2030) dari localStorage */
+export function readAllRapotTerms(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
   if (!storage) return {};
+  let allTerms = {};
   try {
-    const raw = storage.getItem(UAS_VAULT_LS_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    const rawAll = storage.getItem(UAS_RAPOT_ALL_TERMS_LS_KEY);
+    const parsedAll = rawAll ? JSON.parse(rawAll) : null;
+    if (parsedAll && typeof parsedAll === 'object' && !Array.isArray(parsedAll)) {
+      allTerms = { ...parsedAll };
+    }
   } catch {
-    return {};
+    allTerms = {};
   }
+
+  // Migrasi/sinkronisasi otomatis dengan key lama (UAS_VAULT_LS_KEY) untuk semester default 2026-S1
+  try {
+    const rawLegacy = storage.getItem(UAS_VAULT_LS_KEY);
+    const parsedLegacy = rawLegacy ? JSON.parse(rawLegacy) : null;
+    if (parsedLegacy && typeof parsedLegacy === 'object' && !Array.isArray(parsedLegacy)) {
+      allTerms[DEFAULT_RAPOT_TERM] = {
+        ...(allTerms[DEFAULT_RAPOT_TERM] || {}),
+        ...parsedLegacy,
+      };
+    }
+  } catch {
+    /* ignore */
+  }
+  return allTerms;
 }
 
-/** Simpan nilai 1 mata kuliah ke brankas lokal */
+/** Simpan seluruh data Rapot Multi-Semester (2026 - 2030) ke localStorage */
+export function writeAllRapotTerms(
+  allTermsMap = {},
+  storage = typeof localStorage !== 'undefined' ? localStorage : null
+) {
+  if (!storage) return allTermsMap;
+  const cleanAll = allTermsMap && typeof allTermsMap === 'object' ? allTermsMap : {};
+  try {
+    storage.setItem(UAS_RAPOT_ALL_TERMS_LS_KEY, JSON.stringify(cleanAll));
+    const defaultSlice =
+      cleanAll[DEFAULT_RAPOT_TERM] && typeof cleanAll[DEFAULT_RAPOT_TERM] === 'object'
+        ? cleanAll[DEFAULT_RAPOT_TERM]
+        : {};
+    storage.setItem(UAS_VAULT_LS_KEY, JSON.stringify(defaultSlice));
+  } catch {
+    /* ignore quota error */
+  }
+  return cleanAll;
+}
+
+/** Gabungkan data Rapot lokal & cloud Supabase berdasarkan timestamp updatedAt terbaru (anti hilang walau cache terhapus) */
+export function mergeRapotTerms(localTerms = {}, remoteTerms = {}) {
+  const loc = localTerms && typeof localTerms === 'object' ? localTerms : {};
+  const rem = remoteTerms && typeof remoteTerms === 'object' ? remoteTerms : {};
+  const termKeys = new Set([...Object.keys(loc), ...Object.keys(rem)]);
+  const merged = {};
+
+  for (const tCode of termKeys) {
+    const lSubj = loc[tCode] && typeof loc[tCode] === 'object' ? loc[tCode] : {};
+    const rSubj = rem[tCode] && typeof rem[tCode] === 'object' ? rem[tCode] : {};
+    const slugs = new Set([...Object.keys(lSubj), ...Object.keys(rSubj)]);
+    const outSubj = {};
+
+    for (const slug of slugs) {
+      const a = lSubj[slug];
+      const b = rSubj[slug];
+      const aValid = a && typeof a.score === 'number' && Number.isFinite(a.score);
+      const bValid = b && typeof b.score === 'number' && Number.isFinite(b.score);
+      if (aValid && bValid) {
+        const aTime = Date.parse(a.updatedAt || '') || 0;
+        const bTime = Date.parse(b.updatedAt || '') || 0;
+        outSubj[slug] = aTime >= bTime ? a : b;
+      } else if (aValid) {
+        outSubj[slug] = a;
+      } else if (bValid) {
+        outSubj[slug] = b;
+      }
+    }
+
+    if (Object.keys(outSubj).length > 0) {
+      merged[tCode] = outSubj;
+    }
+  }
+  return merged;
+}
+
+/** Hitung ringkasan Rapot Kumulatif 2026–2030 lintas semester (IPK Kumulatif, Total Matkul, Breakdown per Semester) */
+export function computeMultiYearRapotSummary(allTermsMap = {}, subjects = []) {
+  const safeAll = allTermsMap && typeof allTermsMap === 'object' ? allTermsMap : {};
+  const termSummaries = [];
+  let totalCourses = 0;
+  let totalScoreSum = 0;
+  let totalWeightSum = 0;
+  let bestOverall = null;
+
+  for (const term of RAPOT_TERMS_2026_2030) {
+    const slice = safeAll[term.code] && typeof safeAll[term.code] === 'object' ? safeAll[term.code] : {};
+    const entries = Object.values(slice).filter(
+      (e) => e && typeof e.score === 'number' && Number.isFinite(e.score)
+    );
+    const count = entries.length;
+    if (count > 0) {
+      const sumScore = entries.reduce((acc, e) => acc + e.score, 0);
+      const sumWeight = entries.reduce((acc, e) => {
+        const g = letterGradeForScore(e.score);
+        return acc + (typeof e.weight === 'number' ? e.weight : g.weight);
+      }, 0);
+      totalCourses += count;
+      totalScoreSum += sumScore;
+      totalWeightSum += sumWeight;
+
+      for (const e of entries) {
+        if (!bestOverall || e.score > bestOverall.score) {
+          const subjMeta = subjects.find((s) => s.slug === e.slug);
+          bestOverall = {
+            ...e,
+            termCode: term.code,
+            termLabel: term.shortLabel,
+            name: subjMeta?.name || e.subjectName || e.slug,
+            short: subjMeta?.short || e.slug,
+          };
+        }
+      }
+
+      const ipsVal = Math.round((sumWeight / count) * 100) / 100;
+      termSummaries.push({
+        ...term,
+        count,
+        avgScore: Math.round((sumScore / count) * 10) / 10,
+        ips: ipsVal,
+        avgGpa: ipsVal,
+      });
+    } else {
+      termSummaries.push({
+        ...term,
+        count: 0,
+        avgScore: 0,
+        ips: 0,
+        avgGpa: 0,
+      });
+    }
+  }
+
+  const activeTermsCount = termSummaries.filter((t) => t.count > 0).length;
+  const cumulativeAvgScore = totalCourses > 0 ? Math.round((totalScoreSum / totalCourses) * 10) / 10 : 0;
+  const cumulativeIpk = totalCourses > 0 ? Math.round((totalWeightSum / totalCourses) * 100) / 100 : 0;
+
+  return {
+    totalCourses,
+    totalRecordedCourses: totalCourses,
+    activeTermsCount,
+    activeSemestersCount: activeTermsCount,
+    cumulativeAvgScore,
+    cumulativeIpk,
+    cumulativeGpa: cumulativeIpk,
+    bestOverall,
+    termSummaries,
+  };
+}
+
+/** Baca data nilai UAS dari localStorage (mendukung parameter termCode untuk Semester 1..8 tahun 2026-2030) */
+export function readUasVault(
+  storage = typeof localStorage !== 'undefined' ? localStorage : null,
+  termCode = DEFAULT_RAPOT_TERM
+) {
+  if (!storage) return {};
+  const targetTerm = termCode || DEFAULT_RAPOT_TERM;
+  const allTerms = readAllRapotTerms(storage);
+  if (allTerms[targetTerm] && typeof allTerms[targetTerm] === 'object') {
+    return allTerms[targetTerm];
+  }
+  return {};
+}
+
+/** Simpan nilai 1 mata kuliah ke brankas lokal (dan multi-semester Rapot 2026-2030) */
 export function saveUasScoreEntry(
   slug,
   rawScoreOrObj,
   rawNoteOrStorage = '',
-  maybeStorage = typeof localStorage !== 'undefined' ? localStorage : null
+  maybeStorage = typeof localStorage !== 'undefined' ? localStorage : null,
+  termCode = DEFAULT_RAPOT_TERM
 ) {
   const cleanSlug = String(slug || '').trim();
   if (!cleanSlug) return { ok: false, error: 'Mata kuliah tidak valid.' };
@@ -258,21 +442,30 @@ export function saveUasScoreEntry(
   let rawScore = rawScoreOrObj;
   let rawNote = rawNoteOrStorage;
   let storage = maybeStorage;
+  let activeTerm = termCode || DEFAULT_RAPOT_TERM;
+  let subjectName = '';
 
   if (rawScoreOrObj && typeof rawScoreOrObj === 'object' && !Array.isArray(rawScoreOrObj)) {
     rawScore = rawScoreOrObj.score;
     rawNote = rawScoreOrObj.note ?? '';
+    if (rawScoreOrObj.termCode) activeTerm = rawScoreOrObj.termCode;
+    if (rawScoreOrObj.subjectName) subjectName = String(rawScoreOrObj.subjectName);
     if (rawNoteOrStorage && typeof rawNoteOrStorage === 'object' && typeof rawNoteOrStorage.getItem === 'function') {
       storage = rawNoteOrStorage;
+    } else if (typeof rawNoteOrStorage === 'string' && rawNoteOrStorage.startsWith('20')) {
+      activeTerm = rawNoteOrStorage;
     }
   }
 
   const norm = normalizeUasScoreInput(rawScore, rawNote);
   if (!norm.valid) return { ok: false, error: norm.error };
 
-  const current = readUasVault(storage);
+  const allTerms = readAllRapotTerms(storage);
+  const current = allTerms[activeTerm] && typeof allTerms[activeTerm] === 'object' ? allTerms[activeTerm] : {};
   const nextEntry = {
     slug: cleanSlug,
+    ...(subjectName ? { subjectName } : {}),
+    termCode: activeTerm,
     score: norm.score,
     letter: norm.letter,
     weight: norm.weight,
@@ -281,30 +474,31 @@ export function saveUasScoreEntry(
     updatedAt: new Date().toISOString(),
   };
   const nextVault = { ...current, [cleanSlug]: nextEntry };
+  const nextAllTerms = { ...allTerms, [activeTerm]: nextVault };
+
   if (storage) {
-    try {
-      storage.setItem(UAS_VAULT_LS_KEY, JSON.stringify(nextVault));
-    } catch {
-      /* ignore quota error */
-    }
+    writeAllRapotTerms(nextAllTerms, storage);
   }
-  return { ok: true, entry: nextEntry, vault: nextVault };
+  return { ok: true, entry: nextEntry, vault: nextVault, allTerms: nextAllTerms, termCode: activeTerm };
 }
 
-/** Hapus nilai 1 mata kuliah dari brankas lokal */
+/** Hapus nilai 1 mata kuliah dari brankas lokal & Rapot 2026-2030 */
 export function removeUasScoreEntry(
   slug,
-  storage = typeof localStorage !== 'undefined' ? localStorage : null
+  storage = typeof localStorage !== 'undefined' ? localStorage : null,
+  termCode = DEFAULT_RAPOT_TERM
 ) {
-  const current = readUasVault(storage);
+  const activeTerm = termCode || DEFAULT_RAPOT_TERM;
+  const allTerms = readAllRapotTerms(storage);
+  const current = allTerms[activeTerm] && typeof allTerms[activeTerm] === 'object' ? allTerms[activeTerm] : {};
   const nextVault = { ...current };
   delete nextVault[slug];
+  const nextAllTerms = { ...allTerms, [activeTerm]: nextVault };
+  if (Object.keys(nextVault).length === 0) {
+    delete nextAllTerms[activeTerm];
+  }
   if (storage) {
-    try {
-      storage.setItem(UAS_VAULT_LS_KEY, JSON.stringify(nextVault));
-    } catch {
-      /* ignore */
-    }
+    writeAllRapotTerms(nextAllTerms, storage);
   }
   return nextVault;
 }

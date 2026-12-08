@@ -1,14 +1,18 @@
 // src/components/quiz/UasScoreVaultSection.jsx
-// Fitur Input Nilai UAS Pasca-Countdown (Brankas Pribadi 100% Lokal + Disclaimer Privasi)
+// Fitur Input Nilai UAS Pasca-Countdown (Brankas Pribadi Cloud Supabase + Lokal + Rapot Recap 2026-2030)
 // & Studio Pamer Hasil / YouTube Recap IG Story SVG (9:16 Cloud-Blue Aurora Mesh + 3 Pico 2D Beda Emot & Gerak-Gerak).
 
 import { memo, useEffect, useMemo, useState } from 'react';
 import Ico from '../Ico';
 import {
+  DEFAULT_RAPOT_TERM,
+  RAPOT_TERMS_2026_2030,
   STORY_MESH_THEMES,
   UAS_VAULT_META_LS_KEY,
   buildShareCardSvgString,
+  computeMultiYearRapotSummary,
   computeUasVaultSummary,
+  getRapotTermMeta,
   letterGradeForScore,
 } from '../../lib/uasPrivateVault';
 
@@ -30,6 +34,67 @@ const VAULT_CSS = `
   color: var(--ok);
   font-size: 15px;
   margin-top: 2px;
+}
+.uv-cloud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  margin-bottom: 0.9rem;
+  background: color-mix(in srgb, #38bdf8 10%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, #38bdf8 34%, var(--border));
+  font-size: 12.5px;
+}
+.uv-term-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.uv-term-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--nm-bg) 92%, #000 8%);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.uv-term-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.uv-term-btn.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--nm-bg));
+}
+.uv-term-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.uv-term-sub {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.uv-journey-card {
+  margin-bottom: 1.1rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: color-mix(in srgb, var(--nm-bg) 93%, var(--accent) 7%);
 }
 .uv-inline-box {
   margin-top: 0.75rem;
@@ -285,6 +350,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
   subject,
   countdownState,
   savedEntry,
+  termCode = DEFAULT_RAPOT_TERM,
   onSaveScore,
   onDeleteScore,
   onOpenShare,
@@ -297,6 +363,13 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
   const [errMsg, setErrMsg] = useState('');
   const [flashOk, setFlashOk] = useState(false);
 
+  // Sinkronkan input saat berganti semester (2026-2030) atau saat data nilai dipulihkan dari Cloud Supabase
+  useEffect(() => {
+    setScoreInput(savedEntry?.score != null ? String(savedEntry.score) : '');
+    setNoteInput(savedEntry?.note || '');
+    if (savedEntry) setExpanded(true);
+  }, [termCode, savedEntry?.score, savedEntry?.note, savedEntry?.updatedAt, savedEntry]);
+
   const previewGrade = useMemo(() => {
     const num = Number(String(scoreInput).replace(',', '.'));
     return Number.isFinite(num) && scoreInput !== '' ? letterGradeForScore(num) : null;
@@ -304,7 +377,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
 
   const handleSave = (e) => {
     e.preventDefault();
-    const res = onSaveScore(subject.slug, scoreInput, noteInput);
+    const res = onSaveScore(subject.slug, scoreInput, noteInput, termCode);
     if (!res.ok) {
       setErrMsg(res.error);
       setFlashOk(false);
@@ -323,7 +396,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
           className="uv-btn-ghost"
           onClick={() => setExpanded(true)}
         >
-          <i className="fa-solid fa-lock" aria-hidden="true" /> Catat Nilai UAS Pribadi / Pamer Hasil
+          <i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" /> Catat Nilai Rapot / Pamer Hasil
         </button>
         {savedEntry && (
           <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--accent-text, var(--accent))' }}>
@@ -338,10 +411,10 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
     <div className="uv-inline-box" aria-label={`Catatan Nilai Pribadi ${subject.name}`}>
       <div className="uv-inline-head">
         <span className="uv-inline-tag">
-          <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+          <i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" />
           {isCountdownDone
-            ? 'Countdown UAS Selesai · Catat Nilai Pribadimu'
-            : 'Brankas Nilai UAS Pribadi (Hanya di Perangkatmu)'}
+            ? 'Countdown UAS Selesai · Catat Nilai ke Rapot Cloud'
+            : 'Brankas Nilai Rapot Pribadi (Cloud Supabase + Lokal)'}
         </span>
         {savedEntry ? (
           <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--ok)' }}>
@@ -376,7 +449,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
         />
         <button type="submit" className="uv-btn-save">
           <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
-          {flashOk ? 'Tersimpan!' : 'Simpan'}
+          {flashOk ? 'Tersimpan di Cloud!' : 'Simpan'}
         </button>
         {savedEntry && (
           <button
@@ -392,11 +465,11 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
             type="button"
             className="uv-btn-ghost"
             onClick={() => {
-              onDeleteScore(subject.slug);
+              onDeleteScore(subject.slug, termCode);
               setScoreInput('');
               setNoteInput('');
             }}
-            title="Hapus nilai dari perangkat ini"
+            title="Hapus nilai dari rapot semester ini"
           >
             Hapus
           </button>
@@ -410,7 +483,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
       )}
 
       <div className="uv-inline-note">
-        <i className="fa-solid fa-lock" aria-hidden="true" /> <strong>Disclaimer Privasi:</strong> Nilai ini TIDAK dibagikan ke siapa pun (tidak masuk server/admin) dan otomatis disimpan khusus buat kamu sendiri.
+        <i className="fa-solid fa-lock" aria-hidden="true" /> <strong>Privasi 100% &amp; Anti-Hilang:</strong> Setiap klik Simpan, nilai langsung tersimpan ke akun Supabase pribadimu (RLS terkunci khusus kamu) &amp; perangkat agar tidak hilang walau cache terhapus.
       </div>
     </div>
   );
@@ -773,7 +846,7 @@ export const UasShareCardModal = memo(function UasShareCardModal({
             <div className="uv-disclaimer" style={{ marginTop: '1rem', marginBottom: 0 }}>
               <i className="fa-solid fa-user-shield" aria-hidden="true" />
               <span>
-                <strong>100% Privasi &amp; Animasi Hidup:</strong> Ketiga karakter Pico 2D punya ekspresi berbeda (Mata Bintang + Mahkota, Kacamata Cool Smug, dan Ketawa Bahagia di Pojok Bawah) dengan animasi gerak &amp; gradien awan biru yang berdenyut. Nilai kamu hanya tersimpan di perangkatmu sendiri.
+                <strong>100% Privasi &amp; Animasi Hidup:</strong> Ketiga karakter Pico 2D punya ekspresi berbeda (Mata Bintang + Mahkota, Kacamata Cool Smug, dan Ketawa Bahagia di Pojok Bawah) dengan animasi gerak &amp; gradien awan biru yang berdenyut. Nilai kamu tersimpan privat di akun Supabase &amp; perangkatmu sendiri.
               </span>
             </div>
           </div>
@@ -796,10 +869,16 @@ export const UasShareCardModal = memo(function UasShareCardModal({
   );
 });
 
-/** Bagian Utama Brankas Nilai UAS Pribadi di halaman /quizizuas */
+/** Bagian Utama Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) di halaman /quizizuas */
 const UasScoreVaultSection = memo(function UasScoreVaultSection({
   subjects = [],
   vault = {},
+  activeTermCode = DEFAULT_RAPOT_TERM,
+  onSelectTermCode,
+  allTermsRapot = {},
+  cloudSyncStatus = { state: 'idle', mode: 'local', lastSyncedAt: null },
+  user = null,
+  onManualCloudSync,
   onSaveScore,
   onDeleteScore,
   onOpenShare,
@@ -807,20 +886,27 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
 }) {
   useVaultStyles();
   const handleOpenShare = onOpenShare || onOpenShareModal || (() => {});
+  const activeTermMeta = useMemo(() => getRapotTermMeta(activeTermCode), [activeTermCode]);
   const summary = useMemo(() => computeUasVaultSummary(vault, subjects), [vault, subjects]);
+  const multiYearSummary = useMemo(
+    () => computeMultiYearRapotSummary(allTermsRapot, subjects),
+    [allTermsRapot, subjects]
+  );
+
+  const isLoggedInUser = Boolean(user && !user.isAnonymous && user.uid);
 
   return (
     <section className="uv-vault-sec" data-testid="uas-score-vault-section" aria-labelledby="uv-vault-heading">
       <div className="uas-sec-head" style={{ marginBottom: 10 }}>
         <div>
           <span className="uv-inline-tag">
-            <i className="fa-solid fa-vault" aria-hidden="true" /> Fitur Pasca-Countdown · Brankas Nilai UAS Pribadi &amp; YouTube Recap Story
+            <i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" /> Fitur Pasca-Countdown · Rapot Cloud Supabase 2026–2030 &amp; YouTube Recap Story
           </span>
           <h2 id="uv-vault-heading" className="uas-sec-title" style={{ marginTop: 4 }}>
-            Tempat Catat Nilai UAS &amp; Pamer Recap IG Story (Pico 2D Animasi)
+            Brankas Rapot UAS 2026–2030 (Auto-Save Supabase) &amp; Studio Recap IG Story
           </h2>
           <p className="uas-sec-sub">
-            Setelah countdown ujian selesai, catat nilai UAS-mu di bawah ini atau langsung di tiap kartu mata kuliah, lalu buka Studio YouTube Recap IG Story 9:16 dengan 3 Pico 2D beranimasi!
+            Setiap kali kamu menekan tombol <strong>Simpan</strong>, nilai otomatis disinkronkan ke <strong>Supabase Cloud Pribadimu</strong> sekaligus <code>localStorage</code>. Walau cache browser terhapus atau kamu ganti perangkat hingga lulus tahun 2030, nilai rapotmu tetap aman &amp; langsung kembali!
           </p>
         </div>
 
@@ -833,36 +919,130 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
         </button>
       </div>
 
-      {/* Disclaimer Privasi Eksplisit */}
+      {/* Status Sinkronisasi Cloud Supabase */}
+      <div className="uv-cloud-bar" data-testid="uas-rapot-cloud-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <i
+            className={`fa-solid ${
+              cloudSyncStatus?.state === 'syncing'
+                ? 'fa-arrows-rotate fa-spin'
+                : isLoggedInUser
+                ? 'fa-cloud-arrow-up'
+                : 'fa-hard-drive'
+            }`}
+            style={{ color: isLoggedInUser ? 'var(--ok)' : '#38bdf8', fontSize: 15 }}
+            aria-hidden="true"
+          />
+          {isLoggedInUser ? (
+            <span>
+              <strong>Cloud Rapot Supabase Aktif ({user.email || user.displayName || 'Akunmu'}):</strong>{' '}
+              {cloudSyncStatus?.state === 'syncing'
+                ? 'Sedang menyimpan & menyinkronkan nilai ke Supabase...'
+                : 'Nilai otomatis tersimpan di Supabase setiap klik Simpan (anti-hilang walau cache terhapus).'}
+            </span>
+          ) : (
+            <span>
+              <strong>Mode Cache Perangkat Lokal:</strong> Nilai tersimpan di browser ini. Login akun Google di pojok atas agar Rapot 2026–2030 kamu otomatis di-backup ke database Supabase!
+            </span>
+          )}
+        </div>
+
+        {onManualCloudSync && (
+          <button
+            type="button"
+            className="uv-btn-ghost"
+            onClick={onManualCloudSync}
+            data-testid="uas-rapot-sync-btn"
+          >
+            <i className="fa-solid fa-rotate" aria-hidden="true" /> Sinkronkan Cloud
+          </button>
+        )}
+      </div>
+
+      {/* Disclaimer Privasi Eksplisit (RLS Pribadi) */}
       <div className="uv-disclaimer" role="note">
         <i className="fa-solid fa-lock" aria-hidden="true" />
         <div>
-          <strong>Disclaimer Privasi 100%:</strong> Nilai UAS yang kamu tulis di sini <strong>TIDAK dibagikan ke siapa pun</strong> (tidak dikirim ke publik, ranking umum, maupun dashboard admin) dan <strong>otomatis disimpan khusus buat kamu doang</strong> di perangkat ini (<code>localStorage</code>).
+          <strong>Disclaimer Privasi 100% (RLS Supabase Terkunci):</strong> Nilai rapot yang kamu simpan di sini <strong>TIDAK dibagikan ke siapa pun</strong> (tidak tampil di publik maupun akun orang lain) karena dilindungi <em>Row-Level Security</em> (<code>auth.uid() = user_id</code>) khusus untuk akunmu sendiri.
         </div>
       </div>
 
-      {/* Ringkasan Statistik Pribadi */}
+      {/* Pemilih Semester Rapot 2026 - 2030 (8 Semester Perjalanan Kuliah) */}
+      <div className="uv-journey-card" data-testid="uas-rapot-journey-2026-2030">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+          <div>
+            <span className="uv-inline-tag">
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Arsip &amp; Recap Perjalanan Kuliah 2026 – 2030 (Semester 1 s/d 8)
+            </span>
+            <div style={{ fontSize: 13, fontWeight: 700, marginTop: 2 }}>
+              Sedang Membuka: <strong>{activeTermMeta.label}</strong> · Tahun Akademik {activeTermMeta.yearLabel}
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', fontSize: 12.5 }}>
+            <span>
+              Total Lintas Semester: <strong>{multiYearSummary.totalRecordedCourses} nilai</strong>
+            </span>
+            <span>
+              IPK Kumulatif (2026–2030):{' '}
+              <strong style={{ color: 'var(--accent-text, var(--accent))' }}>
+                {multiYearSummary.totalRecordedCourses > 0 ? multiYearSummary.cumulativeGpa.toFixed(2) : '—'}
+              </strong>
+            </span>
+          </div>
+        </div>
+
+        <div className="uv-term-strip" role="tablist" aria-label="Pilih Semester Rapot 2026 hingga 2030">
+          {multiYearSummary.termSummaries.map((tm) => {
+            const isActive = tm.code === activeTermCode;
+            return (
+              <button
+                key={tm.code}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`uv-term-btn${isActive ? ' is-active' : ''}`}
+                onClick={() => onSelectTermCode && onSelectTermCode(tm.code)}
+                data-testid={`rapot-term-btn-${tm.code}`}
+              >
+                <div className="uv-term-top">
+                  <span>{tm.shortLabel}</span>
+                  {tm.count > 0 && (
+                    <span className="uas-pill uas-pill--accent" style={{ fontSize: 10, padding: '1px 6px' }}>
+                      IPS {tm.avgGpa.toFixed(2)}
+                    </span>
+                  )}
+                </div>
+                <span className="uv-term-sub">
+                  {tm.count > 0 ? `${tm.count} matkul · Rata ${tm.avgScore}` : `TA ${tm.yearLabel} · Kosong`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Ringkasan Statistik Semester Aktif */}
       <div className="uv-stats-row">
         <div className="uv-stat-card">
-          <div className="uv-stat-lbl">Matkul Tercatat</div>
+          <div className="uv-stat-lbl">Matkul ({activeTermMeta.shortLabel})</div>
           <div className="uv-stat-val">
             {summary.count} / {summary.totalSubjects}
           </div>
         </div>
         <div className="uv-stat-card">
-          <div className="uv-stat-lbl">Rata-rata Nilai UAS</div>
+          <div className="uv-stat-lbl">Rata-rata Semester Ini</div>
           <div className="uv-stat-val">
             {summary.count > 0 ? summary.avgScore : '—'}
           </div>
         </div>
         <div className="uv-stat-card">
-          <div className="uv-stat-lbl">Estimasi IPS UAS (4.00)</div>
+          <div className="uv-stat-lbl">Estimasi IPS ({activeTermMeta.shortLabel})</div>
           <div className="uv-stat-val">
             {summary.count > 0 ? summary.avgGpa.toFixed(2) : '—'}
           </div>
         </div>
         <div className="uv-stat-card">
-          <div className="uv-stat-lbl">Nilai Tertinggi Kamu</div>
+          <div className="uv-stat-lbl">Nilai Tertinggi ({activeTermMeta.shortLabel})</div>
           <div className="uv-stat-val" style={{ fontSize: '1.15rem' }}>
             {summary.bestSubject
               ? `${summary.bestSubject.short}: ${summary.bestSubject.score} (${summary.bestSubject.letter})`
@@ -875,7 +1055,7 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '0.75rem' }}>
         {subjects.map((s) => (
           <div
-            key={s.slug}
+            key={`${activeTermCode}_${s.slug}`}
             style={{
               padding: '0.85rem 0.95rem',
               borderRadius: 5,
@@ -896,6 +1076,7 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
             <UasSubjectScoreBox
               subject={s}
               countdownState="done"
+              termCode={activeTermCode}
               savedEntry={vault[s.slug]}
               onSaveScore={onSaveScore}
               onDeleteScore={onDeleteScore}
@@ -909,3 +1090,4 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
 });
 
 export default UasScoreVaultSection;
+

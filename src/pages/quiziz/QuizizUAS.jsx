@@ -26,10 +26,18 @@ import {
 } from '../../data/quiziz/uasSchedule';
 import { PATHS } from '../../data/quiziz/routes';
 import {
+  DEFAULT_RAPOT_TERM,
+  readAllRapotTerms,
   readUasVault,
   removeUasScoreEntry,
   saveUasScoreEntry,
 } from '../../lib/uasPrivateVault';
+import {
+  UAS_RAPOT_SYNC_EVENT,
+  deleteUasScoreFromSupabase,
+  saveUasScoreToSupabase,
+  syncUasRapotFromSupabase,
+} from '../../lib/uasRapotCloudSync';
 import UasScoreVaultSection, {
   UasShareCardModal,
   UasSubjectScoreBox,
@@ -58,22 +66,119 @@ export default function QuizizUAS() {
   };
   const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
 
-  // Brankas Nilai UAS Pribadi (100% lokal di perangkat pengguna) + modal Pamer Kartu SVG
-  const [scoreVault, setScoreVault] = useState(() => readUasVault());
+  // Brankas Nilai UAS & Rapot Multi-Semester 2026–2030 (Lokal + Cloud Supabase) + modal Pamer Kartu SVG
+  const [activeTermCode, setActiveTermCode] = useState(DEFAULT_RAPOT_TERM);
+  const [allTermsRapot, setAllTermsRapot] = useState(() => readAllRapotTerms());
+  const [cloudSyncStatus, setCloudSyncStatus] = useState(() => ({
+    state: 'idle',
+    mode: 'local',
+    lastSyncedAt: null,
+  }));
   const [shareModalSlug, setShareModalSlug] = useState(null);
 
-  const handleSaveUasScore = useCallback((slug, rawScore, rawNote) => {
-    const res = saveUasScoreEntry(slug, { score: rawScore, note: rawNote });
+  const scoreVault = useMemo(
+    () => allTermsRapot[activeTermCode] || readUasVault(undefined, activeTermCode),
+    [allTermsRapot, activeTermCode]
+  );
+
+  // Otomatis tarik & sinkronkan Rapot 2026-2030 dari Supabase saat halaman dibuka / user login (anti-hilang walau cache terhapus)
+  const handleManualCloudSync = useCallback(async () => {
+    if (!user || user.isAnonymous || !user.uid) {
+      setAllTermsRapot(readAllRapotTerms());
+      setCloudSyncStatus({ state: 'guest', mode: 'local', lastSyncedAt: null });
+      return;
+    }
+    setCloudSyncStatus((prev) => ({ ...prev, state: 'syncing' }));
+    const res = await syncUasRapotFromSupabase(user);
+    if (res?.allTerms) {
+      setAllTermsRapot({ ...res.allTerms });
+    }
+    setCloudSyncStatus({
+      state: res?.ok ? 'synced' : 'local',
+      mode: res?.mode || 'cloud',
+      lastSyncedAt: new Date().toISOString(),
+    });
+  }, [user]);
+
+  useEffect(() => {
+    handleManualCloudSync();
+  }, [handleManualCloudSync]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onRapotSynced = (ev) => {
+      if (ev?.detail?.allTerms) {
+        setAllTermsRapot({ ...ev.detail.allTerms });
+      } else {
+        setAllTermsRapot(readAllRapotTerms());
+      }
+      setCloudSyncStatus((prev) => ({
+        state: user && !user.isAnonymous ? 'synced' : prev.state,
+        mode: user && !user.isAnonymous ? 'cloud' : 'local',
+        lastSyncedAt: new Date().toISOString(),
+      }));
+    };
+    window.addEventListener(UAS_RAPOT_SYNC_EVENT, onRapotSynced);
+    return () => window.removeEventListener(UAS_RAPOT_SYNC_EVENT, onRapotSynced);
+  }, [user]);
+
+  const handleSaveUasScore = useCallback((slug, rawScore, rawNote, customTermCode) => {
+    const term = customTermCode || activeTermCode;
+    const subjObj = UAS_SUBJECTS.find((s) => s.slug === slug);
+    const res = saveUasScoreEntry(slug, {
+      score: rawScore,
+      note: rawNote,
+      termCode: term,
+      subjectName: subjObj?.name || slug,
+    });
     if (res.ok) {
-      setScoreVault({ ...res.vault });
+      setAllTermsRapot({ ...res.allTerms });
+      if (user && !user.isAnonymous && user.uid) {
+        setCloudSyncStatus((prev) => ({ ...prev, state: 'syncing' }));
+        saveUasScoreToSupabase(user, {
+          termCode: term,
+          slug,
+          subjectName: subjObj?.name || slug,
+          entry: res.entry,
+          allTermsMap: res.allTerms,
+        }).then((syncRes) => {
+          setCloudSyncStatus({
+            state: syncRes?.ok ? 'synced' : 'local',
+            mode: syncRes?.mode || 'local',
+            lastSyncedAt: new Date().toISOString(),
+          });
+        });
+      } else {
+        setCloudSyncStatus({
+          state: 'guest',
+          mode: 'local',
+          lastSyncedAt: new Date().toISOString(),
+        });
+      }
     }
     return res;
-  }, []);
+  }, [activeTermCode, user]);
 
-  const handleDeleteUasScore = useCallback((slug) => {
-    const next = removeUasScoreEntry(slug);
-    setScoreVault({ ...next });
-  }, []);
+  const handleDeleteUasScore = useCallback((slug, customTermCode) => {
+    const term = customTermCode || activeTermCode;
+    removeUasScoreEntry(slug, undefined, term);
+    const nextAll = readAllRapotTerms();
+    setAllTermsRapot({ ...nextAll });
+    if (user && !user.isAnonymous && user.uid) {
+      setCloudSyncStatus((prev) => ({ ...prev, state: 'syncing' }));
+      deleteUasScoreFromSupabase(user, {
+        termCode: term,
+        slug,
+        allTermsMap: nextAll,
+      }).then((syncRes) => {
+        setCloudSyncStatus({
+          state: syncRes?.ok ? 'synced' : 'local',
+          mode: syncRes?.mode || 'local',
+          lastSyncedAt: new Date().toISOString(),
+        });
+      });
+    }
+  }, [activeTermCode, user]);
 
   const handleOpenShare = useCallback((slug) => {
     setShareModalSlug(slug);
@@ -410,6 +515,7 @@ export default function QuizizUAS() {
                   <UasSubjectScoreBox
                     subject={s}
                     countdownState={s.countdown.state}
+                    termCode={activeTermCode}
                     savedEntry={scoreVault[s.slug]}
                     onSaveScore={handleSaveUasScore}
                     onDeleteScore={handleDeleteUasScore}
@@ -421,10 +527,16 @@ export default function QuizizUAS() {
           </div>
         </section>
 
-        {/* ── Brankas Nilai UAS Pribadi & Studio Pamer Kartu SVG (IG Story / Sosmed) ── */}
+        {/* ── Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) & Studio Pamer Kartu SVG ── */}
         <UasScoreVaultSection
           subjects={subjectsWithSchedule}
           vault={scoreVault}
+          activeTermCode={activeTermCode}
+          onSelectTermCode={setActiveTermCode}
+          allTermsRapot={allTermsRapot}
+          cloudSyncStatus={cloudSyncStatus}
+          user={user}
+          onManualCloudSync={handleManualCloudSync}
           onSaveScore={handleSaveUasScore}
           onDeleteScore={handleDeleteUasScore}
           onOpenShareModal={handleOpenShare}
