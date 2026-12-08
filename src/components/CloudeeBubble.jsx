@@ -182,6 +182,18 @@ export default function CloudeeBubble({ quizState, timeLeft, quizContext }) {
   const setLatsolBridge = ai?.setLatsolBridge;
   const prevSigRef = useRef('');
 
+  // Bucket timeLeft agar tidak memicu re-render global PicoAIContext setiap 1 detik
+  const timeBucket =
+    timeLeft == null
+      ? null
+      : timeLeft <= 0
+        ? 0
+        : timeLeft <= 60
+          ? 60
+          : timeLeft <= 300
+            ? 300
+            : 999;
+
   const sig = JSON.stringify([
     quizState?.answerTick ?? null,
     quizState?.lastCorrect ?? null,
@@ -189,7 +201,7 @@ export default function CloudeeBubble({ quizState, timeLeft, quizContext }) {
     quizState?.wrongStreak ?? null,
     quizState?.inRefleksi ?? null,
     quizState?.result?.pct ?? null,
-    timeLeft ?? null,
+    timeBucket,
     quizContext?.subjectName ?? null,
     quizContext?.packLabel ?? null,
     quizContext?.questionNumber ?? null,
@@ -201,9 +213,9 @@ export default function CloudeeBubble({ quizState, timeLeft, quizContext }) {
     if (!setLatsolBridge) return undefined;
     if (prevSigRef.current === sig) return undefined;
     prevSigRef.current = sig;
-    setLatsolBridge({ quizState, timeLeft, quizContext });
+    setLatsolBridge({ quizState, timeLeft: timeBucket, quizContext });
     return undefined;
-  }, [setLatsolBridge, sig, quizState, timeLeft, quizContext]);
+  }, [setLatsolBridge, sig, quizState, timeBucket, quizContext]);
 
   useEffect(() => () => {
     prevSigRef.current = '';

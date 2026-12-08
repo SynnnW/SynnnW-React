@@ -8,7 +8,7 @@ import { useState } from 'react';
 import TMPicker from '../../components/quiz/TMPicker';
 import QuizShell from '../../components/quiz/QuizShell';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
-import { AiDisclaimer } from './QuizBahasaInggris';
+import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { availableTM } from '../../data/quiziz/pancasila/manifest';
 
 export default function QuizPancasila() {

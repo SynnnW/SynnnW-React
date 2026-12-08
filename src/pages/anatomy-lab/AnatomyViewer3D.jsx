@@ -508,6 +508,8 @@ function OrganBundleScene({
       const isHovered = key === hoveredKey || (!hoveredKey?.includes('__') && parentKey === hoveredKey);
       const mat = obj.material;
       const baseColor = obj.userData.baseColor || '#38bdf8';
+      const prevTransparent = mat.transparent;
+      const prevDepthWrite = mat.depthWrite;
 
       if (isSelected) {
         if (mat.color) mat.color.set(highlightColor || HIGHLIGHT_YELLOW);
@@ -552,7 +554,9 @@ function OrganBundleScene({
           obj.renderOrder = 2;
         }
       }
-      mat.needsUpdate = true;
+      if (mat.transparent !== prevTransparent || mat.depthWrite !== prevDepthWrite) {
+        mat.needsUpdate = true;
+      }
     });
   }, [prepared, selectedKey, hoveredKey, loadedItems, highlightSingle, highlightColor]);
 
@@ -739,6 +743,8 @@ function AnatomyScene({
 
       const mat = obj.material;
       if (!mat) return;
+      const prevTransparent = mat.transparent;
+      const prevDepthWrite = mat.depthWrite;
 
       if (isSelected) {
         mat.color.set(HIGHLIGHT_YELLOW);
@@ -774,7 +780,9 @@ function AnatomyScene({
           mat.depthWrite = obj.userData.baseDepthWrite;
         }
       }
-      mat.needsUpdate = true;
+      if (mat.transparent !== prevTransparent || mat.depthWrite !== prevDepthWrite) {
+        mat.needsUpdate = true;
+      }
     });
   }, [prepared, layers, selectedKey, hoveredKey, isolateSelected]);
 
@@ -1034,6 +1042,10 @@ export default function AnatomyViewer3D({
     onSelectKey?.(key);
   }, [onSelectKey, selectedKey]);
 
+  const handleHoverKey = useCallback((nextKey) => {
+    setHoveredKey((prev) => (prev === nextKey ? prev : nextKey));
+  }, []);
+
   const toggleLayer = (sys) => {
     setLayers((prev) => ({ ...prev, [sys]: !prev[sys] }));
   };
@@ -1140,7 +1152,7 @@ export default function AnatomyViewer3D({
       >
         <CanvasErrorBoundary onReset={handleRetry}>
           <Canvas
-            dpr={[1, 2]}
+            dpr={[1, 1.5]}
             camera={{ fov: 40, near: 0.04, far: 25, position: [0, 1.02, 2.35] }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
             onPointerMissed={() => {
@@ -1162,7 +1174,7 @@ export default function AnatomyViewer3D({
                   focusTrigger={focusTrigger}
                   highlightSingle={highlightSingle}
                   highlightColor={highlightColor}
-                  onHoverKey={setHoveredKey}
+                  onHoverKey={handleHoverKey}
                   onSelectKey={handleInternalSelectKey}
                   onBoundsResolved={handleBoundsResolved}
                 />
@@ -1177,7 +1189,7 @@ export default function AnatomyViewer3D({
                   hoveredKey={hoveredKey}
                   isolateSelected={isolateSelected}
                   focusTrigger={focusTrigger}
-                  onHoverKey={setHoveredKey}
+                  onHoverKey={handleHoverKey}
                   onSelectKey={handleInternalSelectKey}
                   onBoundsResolved={handleBoundsResolved}
                 />

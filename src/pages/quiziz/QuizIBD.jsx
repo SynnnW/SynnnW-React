@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import TMPicker from '../../components/quiz/TMPicker';
 import QuizShell from '../../components/quiz/QuizShell';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
-import { AiDisclaimer } from './QuizBahasaInggris';
+import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { availableTM } from '../../data/quiziz/ibd/manifest';
 import { PATHS } from '../../data/quiziz/routes';
 import '../../styles/quizUas.css';

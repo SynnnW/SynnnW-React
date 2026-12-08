@@ -8,7 +8,7 @@
 // Dibuat dengan bantuan AI: ChatGPT · Claude AI CLI · Gemini CLI 
 // ─────────────────────────────────────────────────────────────
 
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import {
@@ -30,9 +30,10 @@ import SubjectComments from '../SubjectComments';
 import SaranWebsite from '../SaranWebsite';
 import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
-import QuizizRoom from './QuizizRoom';
-import PrintStudioModal from './PrintStudioModal';
 import { recordDailyActivity } from '../../lib/dailyStreak';
+
+const QuizizRoom = lazy(() => import('./QuizizRoom'));
+const PrintStudioModal = lazy(() => import('./PrintStudioModal'));
 import { saveQuizBestToCloud } from '../../lib/learningProgressSync';
 import { shuffleQuestionsOptions, extractOptionOrders } from '../../lib/shuffleQuizOptions';
 import {
@@ -893,22 +894,34 @@ export default function QuizEngine({
     } catch { setSavedProgress(null); }
   }, [screen, selectedSubject, selectedType]);
 
+  const memoQuestionIds = useMemo(() => activeQuestions.map(q => q.id), [activeQuestions]);
+  const memoOptionOrders = useMemo(() => extractOptionOrders(activeQuestions), [activeQuestions]);
+
   // Autosave progress (termasuk isPaused, optionOrders & checkpoint refleksi agar bisa dipulihkan)
   useEffect(() => {
-    if (!quizStarted || !selectedSubject || !selectedType) return;
-    try {
-      localStorage.setItem(
-        lsProgKey(pfx, selectedSubject, selectedType),
-        JSON.stringify({
-          answers, currentQ, mode, deadline, startTime, checkedSet,
-          refleksiShown, refleksiDone,
-          questionIds: activeQuestions.map(q => q.id),
-          optionOrders: extractOptionOrders(activeQuestions),
-          pausedAt: isPaused ? pauseTimeRef.current : null,
-        })
-      );
-    } catch { /* ignore */ }
-  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused, activeQuestions, pfx]);
+    if (!quizStarted || !selectedSubject || !selectedType) return undefined;
+    const key = lsProgKey(pfx, selectedSubject, selectedType);
+    const payload = {
+      answers, currentQ, mode, deadline, startTime, checkedSet,
+      refleksiShown, refleksiDone,
+      questionIds: memoQuestionIds,
+      optionOrders: memoOptionOrders,
+      pausedAt: isPaused ? pauseTimeRef.current : null,
+    };
+    let flushed = false;
+    const flush = () => {
+      if (flushed) return;
+      flushed = true;
+      try {
+        localStorage.setItem(key, JSON.stringify(payload));
+      } catch { /* ignore */ }
+    };
+    const timer = setTimeout(flush, 180);
+    return () => {
+      clearTimeout(timer);
+      flush();
+    };
+  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused, memoQuestionIds, memoOptionOrders, pfx]);
 
   // Sinkronisasi deadlineRef ← deadline state (agar bisa dibaca di dalam closure timer)
   useEffect(() => { deadlineRef.current = deadline; }, [deadline]);
@@ -1632,7 +1645,9 @@ export default function QuizEngine({
 
       {/* VS Multiplayer Room */}
       {showMultiplayer && (
-        <QuizizRoom user={quizUser} onClose={() => setShowMultiplayer(false)} />
+        <Suspense fallback={null}>
+          <QuizizRoom user={quizUser} onClose={() => setShowMultiplayer(false)} />
+        </Suspense>
       )}
       </>
     );
@@ -1760,17 +1775,19 @@ export default function QuizEngine({
         </div>
 
         {printModal && (
-          <PrintStudioModal
-            key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
-            open={true}
-            onClose={() => setPrintModal(null)}
-            mode="quiz"
-            showChoiceFirst={printModal.showChoiceFirst}
-            onStartOnline={() => handleSelectType(printModal.typeKey)}
-            title={printModal.title}
-            subtitle={printModal.subtitle}
-            questions={printModal.questions}
-          />
+          <Suspense fallback={null}>
+            <PrintStudioModal
+              key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
+              open={true}
+              onClose={() => setPrintModal(null)}
+              mode="quiz"
+              showChoiceFirst={printModal.showChoiceFirst}
+              onStartOnline={() => handleSelectType(printModal.typeKey)}
+              title={printModal.title}
+              subtitle={printModal.subtitle}
+              questions={printModal.questions}
+            />
+          </Suspense>
         )}
       </div>
     );
@@ -2676,17 +2693,19 @@ export default function QuizEngine({
 
       {/* Print & Offline Studio Modal (Screen 3) */}
       {printModal && (
-        <PrintStudioModal
-          key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
-          open={true}
-          onClose={() => setPrintModal(null)}
-          mode="quiz"
-          showChoiceFirst={printModal.showChoiceFirst}
-          onStartOnline={printModal.showChoiceFirst ? () => handleSelectType(printModal.typeKey) : undefined}
-          title={printModal.title}
-          subtitle={printModal.subtitle}
-          questions={printModal.questions}
-        />
+        <Suspense fallback={null}>
+          <PrintStudioModal
+            key={`${printModal.title}_${printModal.showChoiceFirst ? 'choice' : 'cfg'}`}
+            open={true}
+            onClose={() => setPrintModal(null)}
+            mode="quiz"
+            showChoiceFirst={printModal.showChoiceFirst}
+            onStartOnline={printModal.showChoiceFirst ? () => handleSelectType(printModal.typeKey) : undefined}
+            title={printModal.title}
+            subtitle={printModal.subtitle}
+            questions={printModal.questions}
+          />
+        </Suspense>
       )}
 
       {/* Bridge latsol ke Pico AI 2D global */}

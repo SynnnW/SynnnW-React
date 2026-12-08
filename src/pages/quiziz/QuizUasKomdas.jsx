@@ -63,11 +63,6 @@ export default function QuizUasKomdas() {
   });
 
   useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  useEffect(() => {
     const unsub = onSnapshot(
       doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
       (snap) => {
@@ -86,6 +81,15 @@ export default function QuizUasKomdas() {
   );
   const examTimeLabel = getSubjectSessionTime(KOMDAS_SUBJ, session);
   const countdown = useMemo(() => getCountdownParts(examDateIso, nowMs), [examDateIso, nowMs]);
+
+  useEffect(() => {
+    if (activeQuiz || (countdown.state !== 'upcoming' && countdown.state !== 'ongoing')) return undefined;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [activeQuiz, countdown.state]);
 
   const setTab = (nextTab) => {
     setParams(nextTab === 'uas' ? {} : { tab: nextTab }, { replace: true });

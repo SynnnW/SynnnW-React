@@ -15,18 +15,17 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 import { recordVisitedPage } from '@/lib/lastVisitedPage';
 import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
-import PicoAIDock from './components/quiz/PicoAIDock';
-
-/* ── Static load halaman utama & inti Quiziz/UAS agar perpindahan halaman 100% instan tanpa loading kedua ── */
 import Home from './pages/Home';
-import Quiziz from './pages/quiziz/Quiziz';
-import QuizizUAS from './pages/quiziz/QuizizUAS';
-import QuizUasFTK from './pages/quiziz/QuizUasFTK';
-import QuizUasKomdas from './pages/quiziz/QuizUasKomdas';
-import QuizUTS from './pages/quiziz/QuizUTS';
-import QuizKomdas from './pages/quiziz/QuizKomdas';
-import QuizFTK from './pages/quiziz/QuizFTK';
-import MateriMatkul from './pages/quiziz/MateriMatkul';
+
+const PicoAIDock    = lazy(() => import('./components/quiz/PicoAIDock'));
+const Quiziz        = lazy(() => import('./pages/quiziz/Quiziz'));
+const QuizizUAS     = lazy(() => import('./pages/quiziz/QuizizUAS'));
+const QuizUasFTK    = lazy(() => import('./pages/quiziz/QuizUasFTK'));
+const QuizUasKomdas = lazy(() => import('./pages/quiziz/QuizUasKomdas'));
+const QuizUTS       = lazy(() => import('./pages/quiziz/QuizUTS'));
+const QuizKomdas    = lazy(() => import('./pages/quiziz/QuizKomdas'));
+const QuizFTK       = lazy(() => import('./pages/quiziz/QuizFTK'));
+const MateriMatkul  = lazy(() => import('./pages/quiziz/MateriMatkul'));
 
 const Journal       = lazy(() => import('./pages/Journal'));
 const JournalKarya1 = lazy(() => import('./pages/JournalKarya1'));
@@ -427,7 +426,7 @@ function Layout({ user, loadingAuth }) {
       </main>
 
       {!isFullscreen && <Footer t={t} lang={lang} />}
-      <PicoAIDock />
+      <Suspense fallback={null}><PicoAIDock /></Suspense>
     </PicoAIProvider>
   );
 }

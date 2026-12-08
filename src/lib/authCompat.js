@@ -198,12 +198,26 @@ export async function signOut() {
 }
 
 export function onAuthStateChanged(_authHandle, callback) {
+  let lastSig = undefined;
+  let lastMapped = undefined;
+
+  const emit = (rawUser) => {
+    const mapped = mapUser(rawUser);
+    const sig = mapped
+      ? `${mapped.uid}|${mapped.email || ''}|${mapped.displayName || ''}|${mapped.photoURL || ''}|${mapped.isAnonymous}|${mapped.provider || ''}`
+      : 'null';
+    if (sig === lastSig) return;
+    lastSig = sig;
+    lastMapped = mapped;
+    callback(lastMapped);
+  };
+
   supabase.auth
     .getSession()
-    .then(({ data }) => callback(mapUser(data.session?.user)))
-    .catch(() => callback(null));
+    .then(({ data }) => emit(data.session?.user))
+    .catch(() => emit(null));
   const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-    callback(mapUser(session?.user));
+    emit(session?.user);
   });
   return () => sub.subscription.unsubscribe();
 }

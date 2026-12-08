@@ -3,7 +3,7 @@
 // Menampilkan countdown live, 7 rincian Kisi-Kisi Resmi (collapsible), serta pintasan ke 60 Soal HOTS.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { KOMDAS_UAS_KISI_META, questionsUAS60 } from '../../data/quiziz/komdas/uas60Kisi';
+import { KOMDAS_UAS_KISI_META } from '../../data/quiziz/komdas/uas60Meta';
 import {
   UAS_SCHEDULE_LS_KEY,
   UAS_SUBJECTS,
@@ -31,12 +31,6 @@ export default function KomdasUasUrgentBanner({
   const [nowMs, setNowMs] = useState(() => Date.now());
   const session = getSavedUasSession();
 
-  useEffect(() => {
-    if (dismissed) return undefined;
-    const id = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [dismissed]);
-
   const overrides = useMemo(() => {
     try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
     catch { return {}; }
@@ -48,6 +42,16 @@ export default function KomdasUasUrgentBanner({
   );
   const sessionTime = getSubjectSessionTime(KOMDAS_SUBJ, session);
   const cd = useMemo(() => getCountdownParts(examIso, nowMs), [examIso, nowMs]);
+  const isCounting = cd.state === 'upcoming' || cd.state === 'ongoing';
+
+  useEffect(() => {
+    if (dismissed || !isCounting) return undefined;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [dismissed, isCounting]);
 
   if (dismissed) return null;
 
@@ -98,11 +102,11 @@ export default function KomdasUasUrgentBanner({
 
       <div className="uas-urgent-body">
         <h2 className="uas-urgent-title">
-          Kisi-Kisi Resmi UAS Komdas (50 Soal Kasus · CPMK 15%) + {questionsUAS60.length} Soal HOTS Tambahan
+          Kisi-Kisi Resmi UAS Komdas (50 Soal Kasus · CPMK 15%) + {KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS Tambahan
         </h2>
         <p className="uas-urgent-desc">
           Update resmi <strong>7 pokok bahasan (TM 9–14)</strong> plus paket baru{' '}
-          <strong>{questionsUAS60.length} Soal HOTS</strong>. Paket 150 Belajar &amp; 50 Tryout tetap tersedia.
+          <strong>{KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS</strong>. Paket 150 Belajar &amp; 50 Tryout tetap tersedia.
         </p>
       </div>
 

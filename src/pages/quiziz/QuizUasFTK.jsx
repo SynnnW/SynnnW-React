@@ -64,11 +64,6 @@ export default function QuizUasFTK() {
   });
 
   useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  useEffect(() => {
     const unsub = onSnapshot(
       doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
       (snap) => {
@@ -87,6 +82,15 @@ export default function QuizUasFTK() {
   );
   const ftkTimeLabel = getSubjectSessionTime(FTK_SUBJ, session);
   const countdown = useMemo(() => getCountdownParts(ftkDateIso, nowMs), [ftkDateIso, nowMs]);
+
+  useEffect(() => {
+    if (activeQuiz || (countdown.state !== 'upcoming' && countdown.state !== 'ongoing')) return undefined;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [activeQuiz, countdown.state]);
 
   const setTab = (nextTab) => {
     setParams(nextTab === 'uas' ? {} : { tab: nextTab }, { replace: true });

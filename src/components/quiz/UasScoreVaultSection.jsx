@@ -2,7 +2,7 @@
 // Fitur Input Nilai UAS Pasca-Countdown (Brankas Pribadi 100% Lokal + Disclaimer Privasi)
 // & Studio Pamer Hasil / YouTube Recap IG Story SVG (9:16 Cloud-Blue Aurora Mesh + 3 Pico 2D Beda Emot & Gerak-Gerak).
 
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import Ico from '../Ico';
 import {
   STORY_MESH_THEMES,
@@ -281,7 +281,7 @@ function useVaultStyles() {
 }
 
 /** Kotak Input Nilai Pribadi di dalam tiap Kartu Matkul (Otomatis terbuka saat Countdown Selesai) */
-export function UasSubjectScoreBox({
+export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
   subject,
   countdownState,
   savedEntry,
@@ -414,7 +414,7 @@ export function UasSubjectScoreBox({
       </div>
     </div>
   );
-}
+});
 
 const RECAP_SLIDES = [
   { id: 'single', label: 'Slide 1 · Kartu Nilai & 3 Pico (Desain Cloud Blue)' },
@@ -423,7 +423,7 @@ const RECAP_SLIDES = [
 ];
 
 /** Modal Preview & Download SVG Share Card (9:16 IG Story & 1:1 Feed ala YouTube Recap) */
-export function UasShareCardModal({
+export const UasShareCardModal = memo(function UasShareCardModal({
   open,
   onClose,
   subjects = [],
@@ -794,10 +794,10 @@ export function UasShareCardModal({
       </div>
     </div>
   );
-}
+});
 
 /** Bagian Utama Brankas Nilai UAS Pribadi di halaman /quizizuas */
-export default function UasScoreVaultSection({
+const UasScoreVaultSection = memo(function UasScoreVaultSection({
   subjects = [],
   vault = {},
   onSaveScore,
@@ -906,4 +906,6 @@ export default function UasScoreVaultSection({
       </div>
     </section>
   );
-}
+});
+
+export default UasScoreVaultSection;

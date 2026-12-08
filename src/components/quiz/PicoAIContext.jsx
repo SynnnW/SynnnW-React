@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { sendChat } from './leoClient';
-import { makeInstantTitle, resolveAutoMateri } from '../../data/quiziz/picoMateriSearch';
 import {
   clearLocalThreads,
   loadRemoteThreads,
@@ -16,6 +15,18 @@ import {
 import { PicoAIContext, isPicoAreaPath } from './picoContextDef';
 
 const COOLDOWN_SEC = 4;
+
+function makeInstantTitle(message, fallbackMatkul = '') {
+  const cleaned = String(message || '')
+    .replace(/^(tolong|bantu|coba|jelasin|jelaskan|kasih|apa\s+itu|apa\s+sih|gimana|bagaimana|kenapa|mengapa|dong|ya|plis|please|pico|ai)\b[\s,:-]*/gi, '')
+    .replace(/[?!.]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const base = cleaned || (fallbackMatkul ? `Tanya ${fallbackMatkul}` : 'Obrolan Baru');
+  const words = base.split(' ').slice(0, 5).join(' ');
+  const titled = words.charAt(0).toUpperCase() + words.slice(1);
+  return titled.length > 38 ? `${titled.slice(0, 37).trim()}…` : titled;
+}
 
 function makeThreadId() {
   return `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -300,6 +311,7 @@ export function PicoAIProvider({ user, children }) {
 
       try {
         // 1. Pencarian materi otomatis lintas matkul (bahkan saat di luar halaman materi)
+        const { resolveAutoMateri } = await import('../../data/quiziz/picoMateriSearch');
         const { materiText, sources } = await resolveAutoMateri({
           query: message,
           activeMateri,

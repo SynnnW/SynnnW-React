@@ -1,9 +1,29 @@
-// src/components/SmoothScroll.jsx — Lenis satu RAF, mati di reduced-motion.
-// Halaman privat (Makrab, <html class="mk-route">) memakai scroll native: Lenis DIHANCURKAN di sana.
-// (lenis.stop() tidak cocok: saat stopped Lenis memanggil preventDefault pada wheel/touch sehingga halaman tidak bisa di-scroll.)
+// src/components/SmoothScroll.jsx — Lenis satu RAF, mati di reduced-motion, perangkat sentuh, dan route aplikasi/quiz.
+// Halaman aplikasi (Quiziz, Anatomy 3D, Menfess, Dashboard, Makrab) memakai scroll native agar hemat CPU & bebas lag.
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { prefersReduced } from '../lib/motion';
+
+function shouldDisableLenis() {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia?.('(pointer: coarse)')?.matches) return true;
+  const root = document.documentElement;
+  if (root.classList.contains('mk-route')) return true;
+  const p = window.location.pathname || '/';
+  return (
+    p === '/quiziz' ||
+    p.startsWith('/quiziz/') ||
+    p.startsWith('/quizizuas') ||
+    p.startsWith('/anatomy-lab') ||
+    p.startsWith('/26menfess') ||
+    p === '/app' ||
+    p.startsWith('/app/') ||
+    p.startsWith('/admin-dashboard') ||
+    p.startsWith('/Dashboard') ||
+    p === '/login' ||
+    p === '/complete-profile'
+  );
+}
 
 export default function SmoothScroll({ children }) {
   const containerRef = useRef(null);
@@ -12,7 +32,14 @@ export default function SmoothScroll({ children }) {
     const root = document.documentElement;
     let lenis = null;
     let id = 0;
-    const raf = (time) => { lenis?.raf(time); id = requestAnimationFrame(raf); };
+    const raf = (time) => {
+      if (!document.hidden && lenis) {
+        lenis.raf(time);
+      }
+      if (lenis) {
+        id = requestAnimationFrame(raf);
+      }
+    };
     const create = () => {
       if (lenis) return;
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
@@ -26,11 +53,30 @@ export default function SmoothScroll({ children }) {
       lenis = null;
       delete window.__lenis;
     };
-    const sync = () => (root.classList.contains('mk-route') ? destroy() : create());
+    const sync = () => (shouldDisableLenis() ? destroy() : create());
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-    return () => { mo.disconnect(); destroy(); };
+    window.addEventListener('popstate', sync);
+    const origPush = history.pushState;
+    const origReplace = history.replaceState;
+    history.pushState = function (...args) {
+      const r = origPush.apply(this, args);
+      sync();
+      return r;
+    };
+    history.replaceState = function (...args) {
+      const r = origReplace.apply(this, args);
+      sync();
+      return r;
+    };
+    return () => {
+      mo.disconnect();
+      window.removeEventListener('popstate', sync);
+      history.pushState = origPush;
+      history.replaceState = origReplace;
+      destroy();
+    };
   }, []);
   return <div ref={containerRef}>{children}</div>;
 }

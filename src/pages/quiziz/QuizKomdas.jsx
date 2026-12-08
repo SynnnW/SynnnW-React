@@ -8,7 +8,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
-import { AiDisclaimer } from './QuizBahasaInggris';
+import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { chapters } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
 import { questionsUAS60 } from '../../data/quiziz/komdas/uas60Kisi';

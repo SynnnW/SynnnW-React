@@ -7,7 +7,7 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
-import { AiDisclaimer } from './QuizBahasaInggris';
+import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { chapters } from '../../data/quiziz/ftk/manifest';
 import { chapterQuestionsByChapter } from '../../data/quiziz/ftk/bankSoal';
 import { PATHS, babPath } from '../../data/quiziz/routes';

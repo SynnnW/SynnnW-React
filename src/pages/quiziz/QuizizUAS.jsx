@@ -1,7 +1,7 @@
 // src/pages/quiziz/QuizizUAS.jsx — route: /quizizuas
 // Pusat UAS Quiziz: jadwal resmi Desember 2026 & live countdown Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D),
 // akses langsung ke FTK Kisi-Kisi (BAB 6–14 + Latsol Per-TM 1–14), Bahasa Inggris UAS, Simulasi OSCE Komdas, dan Arsip UTS.
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { doc, onSnapshot, setDoc } from '@/lib/firestoreCompat';
 import SubjectComments from '../../components/SubjectComments';
@@ -62,25 +62,25 @@ export default function QuizizUAS() {
   const [scoreVault, setScoreVault] = useState(() => readUasVault());
   const [shareModalSlug, setShareModalSlug] = useState(null);
 
-  const handleSaveUasScore = (slug, rawScore, rawNote) => {
+  const handleSaveUasScore = useCallback((slug, rawScore, rawNote) => {
     const res = saveUasScoreEntry(slug, { score: rawScore, note: rawNote });
     if (res.ok) {
       setScoreVault({ ...res.vault });
     }
     return res;
-  };
+  }, []);
 
-  const handleDeleteUasScore = (slug) => {
+  const handleDeleteUasScore = useCallback((slug) => {
     const next = removeUasScoreEntry(slug);
     setScoreVault({ ...next });
-  };
-
-  // Live clock setiap 1 detik untuk semua countdown UAS
-  const [nowMs, setNowMs] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(id);
   }, []);
+
+  const handleOpenShare = useCallback((slug) => {
+    setShareModalSlug(slug);
+  }, []);
+
+  // Live clock setiap 1 detik untuk semua countdown UAS (berhenti otomatis bila semua jadwal sudah lewat atau modal share terbuka)
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   // Override jadwal dari localStorage + Supabase (sinkron realtime bila admin mengubah tanggal UAS)
   const [overrides, setOverrides] = useState(() => {
@@ -115,6 +115,20 @@ export default function QuizizUAS() {
       return { ...s, dateIso, activeTime, countdown };
     })
   ), [overrides, session, nowMs]);
+
+  const hasActiveCountdown = useMemo(
+    () => subjectsWithSchedule.some((s) => s.countdown.state === 'upcoming' || s.countdown.state === 'ongoing'),
+    [subjectsWithSchedule]
+  );
+
+  useEffect(() => {
+    if (!hasActiveCountdown || shareModalSlug) return undefined;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [hasActiveCountdown, shareModalSlug]);
 
   // Urutkan agar ujian terdekat yang belum selesai muncul sebagai highlight di Hero
   const nextExam = useMemo(() => {
@@ -399,7 +413,7 @@ export default function QuizizUAS() {
                     savedEntry={scoreVault[s.slug]}
                     onSaveScore={handleSaveUasScore}
                     onDeleteScore={handleDeleteUasScore}
-                    onOpenShare={(slug) => setShareModalSlug(slug)}
+                    onOpenShare={handleOpenShare}
                   />
                 </article>
               );
@@ -413,7 +427,7 @@ export default function QuizizUAS() {
           vault={scoreVault}
           onSaveScore={handleSaveUasScore}
           onDeleteScore={handleDeleteUasScore}
-          onOpenShareModal={(slug) => setShareModalSlug(slug)}
+          onOpenShareModal={handleOpenShare}
         />
 
         {/* ── Kartu Fitur Pendukung: OSCE Komunikasi & Arsip Bank Soal UTS ── */}

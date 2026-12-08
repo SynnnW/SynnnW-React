@@ -148,8 +148,7 @@ function Carousel({ items, isID, onOpen, label }) {
   const dragged = useRef(false);
   const x = useMotionValue(0);
   const [limit, setLimit] = useState(0);
-  const [xv, setXv] = useState(0);
-  const pos = { start: xv >= -2, end: limit === 0 || xv <= -limit + 2 };
+  const [pos, setPos] = useState({ start: true, end: true });
   const progress = useTransform(x, v => (limit ? Math.min(1, Math.max(0, -v / limit)) : 0));
 
   useEffect(() => {
@@ -160,6 +159,10 @@ function Carousel({ items, isID, onOpen, label }) {
       const l = Math.max(0, t.scrollWidth - v.clientWidth);
       setLimit(l);
       if (x.get() < -l) x.set(-l);
+      const cur = x.get();
+      const start = cur >= -2;
+      const end = l === 0 || cur <= -l + 2;
+      setPos(prev => (prev.start === start && prev.end === end ? prev : { start, end }));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -168,7 +171,11 @@ function Carousel({ items, isID, onOpen, label }) {
     return () => ro.disconnect();
   }, [items, x]);
 
-  useMotionValueEvent(x, 'change', v => setXv(v));
+  useMotionValueEvent(x, 'change', v => {
+    const start = v >= -2;
+    const end = limit === 0 || v <= -limit + 2;
+    setPos(prev => (prev.start === start && prev.end === end ? prev : { start, end }));
+  });
 
   const cardW = () => {
     const c = trackRef.current?.firstElementChild;
