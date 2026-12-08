@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { explainQuestion } from './leoClient';
 import { shuffleQuestionOptions } from '../../lib/shuffleQuizOptions';
+import { VisualSchemaBlock } from './MateriVisualSvg';
 
 export const MATERI_CSS = `
 /* ─── Layout ─── */
@@ -62,7 +63,11 @@ export const MATERI_CSS = `
   font-family: inherit; font-weight: 600; color: var(--text-dim, var(--text-faint));
   transition: color .2s, background .2s;
 }
-.bim-sb-dash.active, .bim-sb-dash:hover { color: var(--accent, var(--accent)); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bim-sb-dash.active, .bim-sb-dash:hover {
+  color: var(--accent-text, var(--text));
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 18%, var(--nm-bg));
+}
 
 .bim-sb-cat {
   padding: .75rem 1.1rem .25rem;
@@ -79,7 +84,12 @@ export const MATERI_CSS = `
   transition: all .2s;
 }
 .bim-sb-btn:hover { background: var(--nm-bg); color: var(--text, var(--text)); }
-.bim-sb-btn.active { color: var(--accent, var(--accent)); font-weight: 700; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bim-sb-btn.active {
+  color: var(--accent-text, var(--text));
+  font-weight: 700;
+  border-left-color: var(--accent-text, var(--accent));
+  background: color-mix(in srgb, var(--accent) 18%, var(--nm-bg));
+}
 .bim-sb-tm { font-size: 10px; color: var(--text-dim, var(--text-faint)); flex-shrink: 0; }
 .bim-sb-check { color: var(--ok); margin-right: 4px; }
 .bim-sb-quiz {
@@ -153,8 +163,7 @@ export const MATERI_CSS = `
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 700;
   margin: 0 0 .4rem;
-  background: var(--accent);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  color: var(--text, var(--text));
 }
 .bim-h2 {
   font-family: var(--font-display), Georgia, serif;
@@ -401,6 +410,12 @@ export function blocksToText(blocks = []) {
     else if (b.t === 'table') { out.push(b.head.map(strip).join(' | ')); b.rows.forEach((r) => out.push(r.map(strip).join(' | '))); }
     else if (b.t === 'acc') { out.push(strip(b.title)); out.push(blocksToText(b.blocks)); }
     else if (b.t === 'quiz') out.push(`Soal: ${strip(b.q)}`);
+    else if (b.t === 'svg-visual' && Array.isArray(b.visuals)) {
+      b.visuals.forEach((v) => {
+        if (v?.title) out.push(strip(v.title));
+        (v?.steps || v?.items || []).forEach((s) => out.push(strip(s)));
+      });
+    }
   }
   return out.join('\n');
 }
@@ -502,10 +517,12 @@ export function Blocks({ blocks = [], hl = '', ctx, ids }) {
         );
       case 'box': {
         const inner = <Inline text={b.x} hl={hl} />;
-        if (b.v === 'warn') return <WarningBox key={i}>{inner}</WarningBox>;
-        if (b.v === 'ex') return <ExampleBox key={i} label="Catatan">{inner}</ExampleBox>;
+        if (b.v === 'warn') return <WarningBox key={i} label={b.label || 'Perhatian'}>{inner}</WarningBox>;
+        if (b.v === 'ex') return <ExampleBox key={i} label={b.label || 'Catatan'}>{inner}</ExampleBox>;
         return <TipBox key={i}>{inner}</TipBox>;
       }
+      case 'svg-visual':
+        return <VisualSchemaBlock key={i} visuals={b.visuals} title={b.title} />;
       case 'img':
         return (
           <figure key={i} className="bim-fig">

@@ -25,6 +25,15 @@ import {
   saveUasSession,
 } from '../../data/quiziz/uasSchedule';
 import { PATHS } from '../../data/quiziz/routes';
+import {
+  readUasVault,
+  removeUasScoreEntry,
+  saveUasScoreEntry,
+} from '../../lib/uasPrivateVault';
+import UasScoreVaultSection, {
+  UasShareCardModal,
+  UasSubjectScoreBox,
+} from '../../components/quiz/UasScoreVaultSection';
 import '../../styles/quizOsce.css';
 import '../../styles/quizUas.css';
 
@@ -48,6 +57,23 @@ export default function QuizizUAS() {
     setSession(saveUasSession(id));
   };
   const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
+
+  // Brankas Nilai UAS Pribadi (100% lokal di perangkat pengguna) + modal Pamer Kartu SVG
+  const [scoreVault, setScoreVault] = useState(() => readUasVault());
+  const [shareModalSlug, setShareModalSlug] = useState(null);
+
+  const handleSaveUasScore = (slug, rawScore, rawNote) => {
+    const res = saveUasScoreEntry(slug, { score: rawScore, note: rawNote });
+    if (res.ok) {
+      setScoreVault({ ...res.vault });
+    }
+    return res;
+  };
+
+  const handleDeleteUasScore = (slug) => {
+    const next = removeUasScoreEntry(slug);
+    setScoreVault({ ...next });
+  };
 
   // Live clock setiap 1 detik untuk semua countdown UAS
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -147,22 +173,27 @@ export default function QuizizUAS() {
               <h1 className="uas-hero-title">Persiapan UAS Keperawatan</h1>
               <p className="uas-hero-lead">
                 Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>Komdas (850 soal · +60 Soal Kisi-Kisi Resmi)</strong> dan <strong>FTK (620 soal)</strong> sudah sesuai kisi-kisi UAS plus latsol per TM dengan pengulangan 2× untuk soal salah.
+                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (620 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, dan <strong>FTK (620 soal)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
               </p>
             </div>
             <div className="uas-hero-actions">
-              <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
+              <Link to="/quiziz/kesglob" className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-earth-asia" aria-hidden="true" /> UAS KesGlob (620 Soal)
+              </Link>
+              <Link to={PATHS.uasKomdas} className="qz-row-link">
                 <i className="fa-solid fa-comments" aria-hidden="true" /> UAS Komdas (850 Soal)
               </Link>
               <Link to={PATHS.uasFtk} className="qz-row-link">
                 <i className="fa-solid fa-stethoscope" aria-hidden="true" /> UAS FTK (Kisi-Kisi)
               </Link>
-              <Link to={PATHS.uasUts} className="qz-row-link">
-                <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS (750 Soal)
-              </Link>
-              <Link to={PATHS.beranda} className="qz-row-link">
-                <i className="fa-solid fa-house" aria-hidden="true" /> Beranda
-              </Link>
+              <button
+                type="button"
+                className="qz-row-link"
+                onClick={() => setShareModalSlug('all')}
+                data-testid="hero-open-uas-share-btn"
+              >
+                <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Pamer Nilai UAS (IG Story)
+              </button>
             </div>
           </div>
 
@@ -202,7 +233,7 @@ export default function QuizizUAS() {
               </div>
             ) : (
               <div className="uas-next-subject">
-                {nextExam.countdown.state === 'ongoing' ? 'Ujian Sedang Berlangsung!' : 'Semua jadwal telah lewat'}
+                {nextExam.countdown.state === 'ongoing' ? 'Ujian Sedang Berlangsung!' : 'Semua jadwal telah lewat — Catat Nilaimu di Bawah!'}
               </div>
             )}
 
@@ -266,7 +297,7 @@ export default function QuizizUAS() {
             <div>
               <h2 id="uas-list-heading" className="uas-sec-title">Jadwal &amp; Mata Kuliah UAS</h2>
               <p className="uas-sec-sub">
-                Pilih sesi kelasmu agar seluruh countdown otomatis menyesuaikan jam ujianmu (WIB).
+                Pilih sesi kelasmu agar seluruh countdown otomatis menyesuaikan jam ujianmu (WIB). Setelah countdown selesai, kotak input nilai pribadi otomatis terbuka di bawah kartu matkul.
               </p>
             </div>
 
@@ -290,7 +321,7 @@ export default function QuizizUAS() {
             {subjectsWithSchedule.map((s) => {
               const urgent = s.countdown.state === 'upcoming' && s.countdown.days <= 3;
               const done = s.countdown.state === 'done' || s.countdown.state === 'unset';
-              const isFeatured = s.slug === 'ftk' || s.slug === 'komdas';
+              const isFeatured = s.slug === 'ftk' || s.slug === 'komdas' || s.slug === 'kesglob';
 
               return (
                 <article
@@ -360,11 +391,30 @@ export default function QuizizUAS() {
                       )}
                     </div>
                   </div>
+
+                  {/* Input Nilai UAS Pribadi pasca-countdown + Tombol Pamer Kartu SVG */}
+                  <UasSubjectScoreBox
+                    subject={s}
+                    countdownState={s.countdown.state}
+                    savedEntry={scoreVault[s.slug]}
+                    onSaveScore={handleSaveUasScore}
+                    onDeleteScore={handleDeleteUasScore}
+                    onOpenShare={(slug) => setShareModalSlug(slug)}
+                  />
                 </article>
               );
             })}
           </div>
         </section>
+
+        {/* ── Brankas Nilai UAS Pribadi & Studio Pamer Kartu SVG (IG Story / Sosmed) ── */}
+        <UasScoreVaultSection
+          subjects={subjectsWithSchedule}
+          vault={scoreVault}
+          onSaveScore={handleSaveUasScore}
+          onDeleteScore={handleDeleteUasScore}
+          onOpenShareModal={(slug) => setShareModalSlug(slug)}
+        />
 
         {/* ── Kartu Fitur Pendukung: OSCE Komunikasi & Arsip Bank Soal UTS ── */}
         <section className="uas-feature-grid" aria-label="Fitur latihan tambahan">
@@ -407,6 +457,16 @@ export default function QuizizUAS() {
 
         <div className="qz-section"><SubjectComments subjectKey="quizizUas" user={user} /></div>
         <div className="qz-section"><SaranWebsite user={user} /></div>
+
+        {/* ── Modal Studio Pamer Kartu SVG (IG Story 9:16 & Feed 1:1) ── */}
+        <UasShareCardModal
+          open={Boolean(shareModalSlug)}
+          onClose={() => setShareModalSlug(null)}
+          subjects={UAS_SUBJECTS}
+          vault={scoreVault}
+          initialSlug={shareModalSlug === 'all' ? null : shareModalSlug}
+          defaultName={user?.displayName || ''}
+        />
       </div>
     </QuizShell>
   );

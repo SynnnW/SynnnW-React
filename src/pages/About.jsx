@@ -281,7 +281,7 @@ export default function About({ lang: propLang }) {
           </Reveal>
 
           <Reveal className="bn-card bn-photo bn-span-2 bn-row-2" delay={0.08}>
-            <img src="/assets/img/bg1.jpg" alt="Aldo Leo Saputra" draggable={false} onContextMenu={e => e.preventDefault()} />
+            <img src="/assets/aistudio/WhatsApp_Image_2026-11-17_at_00.12.21_62f43a4e.jpeg" alt="Aldo Leo Saputra" draggable={false} onContextMenu={e => e.preventDefault()} />
             <div className="bn-photo-barrier" onContextMenu={e => e.preventDefault()} />
           </Reveal>
 

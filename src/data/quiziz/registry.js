@@ -52,7 +52,7 @@ export const SUBJECTS = SUBJECT_SLUGS.map((slug) => {
     latsol: meta.tm.length
       ? {
           path: latsolPath(slug),
-          label: slug === 'ftk' ? `${meta.tm.length} bab` : slug === 'komdas' ? `${meta.tm.length} TM` : `TM ${meta.tm.join(', ')}`,
+          label: slug === 'ftk' ? `${meta.tm.length} bab` : (slug === 'komdas' || slug === 'kesglob') ? `${meta.tm.length} TM` : `TM ${meta.tm.join(', ')}`,
         }
       : null,
     paths: { latsol: latsolPath(slug) },

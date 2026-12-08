@@ -13,6 +13,11 @@ import { saveMateriProgressToCloud, syncMateriProgressFromCloud } from '../../li
 import '../../styles/reader.css';
 import { topics as NAV_ITEMS, readingExamples } from '../../data/quiziz/bahasaInggris/tm01/materi';
 import { shuffleQuestionOptions } from '../../lib/shuffleQuizOptions';
+import {
+  MateriLandingHero,
+  MateriChapterGrid,
+  VisualSchemaBlock,
+} from '../../components/quiz/MateriVisualSvg';
 import Ico from '../../components/Ico';
 
 /* ──────────────────────────────────────────────────────────
@@ -74,7 +79,11 @@ const BIM_CSS = `
   font-family: inherit; font-weight: 600; color: var(--text-dim, var(--text-faint));
   transition: color .2s, background .2s;
 }
-.bim-sb-dash.active, .bim-sb-dash:hover { color: var(--accent, var(--accent)); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bim-sb-dash.active, .bim-sb-dash:hover {
+  color: var(--accent-text, var(--text));
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 18%, var(--nm-bg));
+}
 
 .bim-sb-cat {
   padding: .75rem 1.1rem .25rem;
@@ -91,7 +100,12 @@ const BIM_CSS = `
   transition: all .2s;
 }
 .bim-sb-btn:hover { background: var(--nm-bg); color: var(--text, var(--text)); }
-.bim-sb-btn.active { color: var(--accent, var(--accent)); font-weight: 700; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bim-sb-btn.active {
+  color: var(--accent-text, var(--text));
+  font-weight: 700;
+  border-left-color: var(--accent-text, var(--accent));
+  background: color-mix(in srgb, var(--accent) 18%, var(--nm-bg));
+}
 .bim-sb-tm { font-size: 10px; color: var(--text-dim, var(--text-faint)); flex-shrink: 0; }
 .bim-sb-check { color: var(--ok); margin-right: 4px; }
 .bim-sb-quiz {
@@ -165,8 +179,7 @@ const BIM_CSS = `
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 700;
   margin: 0 0 .4rem;
-  background: var(--accent);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  color: var(--text, var(--text));
 }
 .bim-h2 {
   font-family: var(--font-display), Georgia, serif;
@@ -1213,34 +1226,74 @@ const TOPIC_COMPONENTS = {
   'reading-practice': { label: 'Latihan Membaca (50 Contoh Soal)', Component: TopicReadingPractice },
 };
 
+const BI_TOPIC_VISUALS = {
+  tenses: [{ title: 'Alur 16 Tenses (Time × Aspect)', steps: ['Present (Simple, Continuous, Perfect)', 'Past (Simple, Continuous, Perfect)', 'Future (Will / Going to / Perfect)', 'Time Signal & Clinical Context'] }],
+  verbforms: [{ title: 'Pola Verb Forms V1–V5', steps: ['V1 Base Form (Infinitive)', 'V2 Past Form (lampau)', 'V3 Past Participle (Perfect & Passive)', 'V4 -ing (Continuous & Gerund)', 'V5 -s/-es (Singular Subject)'] }],
+  modal: [{ title: 'Skema Modal Verbs', steps: ['Ability (Can / Could)', 'Obligation (Must / Have to)', 'Advice (Should / Ought to)', 'Possibility (May / Might)', 'Modal + V1 Base Form'] }],
+  sva: [{ title: 'Alur Subject-Verb Agreement', steps: ['Identifikasi Subjek Utama (abaikan preposisi)', 'Singular vs Plural Subject', 'Indefinite Pronouns (Everyone = Singular)', 'Pasangkan Verb (V1 vs V5 -s/-es)'] }],
+  conditional: [{ title: '4 Tipe Conditional Sentences', steps: ['Type 0: Fakta Ilmiah (Present → Present)', 'Type 1: Mungkin Terjadi (Present → Will + V1)', 'Type 2: Tidak Nyata Saat Ini (Past → Would + V1)', 'Type 3: Penyesalan Masa Lalu (Had + V3 → Would have + V3)'] }],
+  passive: [{ title: 'Transformasi Active → Passive Voice', steps: ['Objek Kalimat Aktif menjadi Subjek', 'Gunakan Be sesuai Tense (is/am/are/was/were/been)', 'Ubah Verb Utama ke V3 (Past Participle)', 'Tambahkan by + Agent bila perlu'] }],
+  gerund: [{ title: 'Pembeda Gerund vs To-Infinitive', steps: ['Gerund (V-ing) setelah Preposisi & Verb tertentu (avoid, enjoy)', 'To-Infinitive (to + V1) untuk Tujuan & setelah Adjective', 'Stop/Remember/Forget + V-ing vs + to V1'] }],
+  relative: [{ title: 'Pemilihan Relative Pronouns', steps: ['Who (Subjek Orang)', 'Whom (Objek Orang)', 'Whose (Kepemilikan)', 'Which / That (Benda / Klinis)', 'Where & When (Tempat & Waktu)'] }],
+  subjunctive: [{ title: 'Pola Subjunctive Mood', steps: ['Wish + Past / Past Perfect', 'If only / As if / As though', 'Mandative Subjunctive (suggest/recommend + that + S + V1)'] }],
+  comparative: [{ title: 'Tingkat Perbandingan (Comparison)', steps: ['Positive Degree (as ... as)', 'Comparative (-er / more ... than)', 'Superlative (the -est / the most ...)', 'Double Comparative (The more ..., the more ...)'] }],
+  preposition: [{ title: 'Prepositions & Fixed Expressions', steps: ['Time & Place (AT → ON → IN)', 'Dependent Prepositions (depend on, suffer from)', 'Medical & Academic Collocations'] }],
+};
+
+function getBiTopicVisuals(topicId, label, catName) {
+  if (BI_TOPIC_VISUALS[topicId]) return BI_TOPIC_VISUALS[topicId];
+  if (String(topicId).startsWith('vocab-')) {
+    return [{ title: `Alur Penguasaan Kosakata: ${label}`, steps: ['Kenali Akar Kata & Kelas Kata (Noun/Verb/Adj)', 'Pahami Makna dalam Konteks Kalimat', 'Identifikasi Sinonim & Collocation', 'Uji dengan Latihan Kontekstual'] }];
+  }
+  return [{ title: `Strategi Reading: ${label} (${catName || 'Reading'})`, steps: ['Skimming: Temukan Main Idea di Kalimat Awal/Akhir', 'Scanning: Cari Kata Kunci Spesifik & Angka', 'Inference: Simpulkan Makna Tersirat', 'Eliminasi Pengecoh yang Terlalu Sempit/Luas'] }];
+}
+
 /* ──────────────────────────────────────────────────────────
-   LANDING DASHBOARD
+   LANDING DASHBOARD SERAGAM (SAMA DENGAN MATERIMATKUL)
 ────────────────────────────────────────────────────────── */
-function LandingDashboard({ onSelectTopic, progress, navigate }) {
+function LandingDashboard({ onSelectTopic, progress, navigate, onOpenPrint }) {
   const [search, setSearch] = useState('');
   const allTopics = NAV_ITEMS.flatMap(n => n.topics);
+  const doneCount = allTopics.filter(t => progress[t.id]).length;
   const results = search.length >= 2 ? allTopics.filter(t => t.label.toLowerCase().includes(search.toLowerCase())) : [];
+
+  const unifiedGroups = useMemo(() => (
+    NAV_ITEMS.map((n) => ({
+      category: `${n.category} (${n.topics.length} Topik)`,
+      icon: n.icon,
+      color: n.color,
+      babs: n.topics.map((t) => ({
+        id: t.id,
+        label: t.label,
+        badge: `${n.category} · ${t.tm}`,
+      })),
+    }))
+  ), []);
 
   return (
     <div>
+      <MateriLandingHero
+        slug="bahasainggris"
+        title="Materi Bahasa Inggris"
+        subtitle="Grammar (11 topik), Vocabulary Kontekstual & Agronursing (4 topik), serta Reading Comprehension Strategy (4 topik) lengkap dengan skema SVG interaktif."
+        totalBabs={allTopics.length}
+        doneBabs={doneCount}
+        onStartFirst={allTopics[0] ? () => onSelectTopic(allTopics[0].id) : undefined}
+        firstLabel="Mulai: Tenses (TM 1)"
+        onOpenLatsol={() => navigate('/quiziz/bahasainggris')}
+        latsolLabel="Latsol Bahasa Inggris"
+        onOpenPrint={onOpenPrint}
+      />
+
       <div className="bim-disclaimer">
         <span style={{ fontSize: 16 }}><i className="fa-solid fa-robot" aria-hidden="true" /></span>
         <span>
-          <strong>Disclaimer AI:</strong> Materi ini disusun dengan bantuan Claude.ai dan ChatGPT
-          berdasarkan materi TM 1–7 Semester 1 Angkatan 2026 (Kelas A · B · C · D).
-          Gunakan sebagai panduan belajar — tetap verifikasi dengan catatan dan materi resmi dari dosenmu.
+          <strong>Disclaimer AI:</strong> Materi ini disusun berbasis TM 1–7 Semester 1 Angkatan 2026 (Kelas A · B · C · D) dengan ilustrasi SVG interaktif.
+          Gunakan sebagai panduan belajar mandiri dan tetap verifikasi dengan catatan resmi dosen pengampu.
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: '.4rem' }}>
-        <span style={{ fontSize: 28 }}>🇬🇧</span>
-        <h1 className="bim-h1">Materi Bahasa Inggris</h1>
-      </div>
-      <p className="bim-muted" style={{ marginBottom: '1.5rem' }}>
-        Pahami konsepnya, kenali polanya, dan pelajari alasan di balik setiap jawaban.
-      </p>
-
-      <input className="bim-search" placeholder="Cari materi, istilah, atau contoh kalimat..." value={search} onChange={e => setSearch(e.target.value)} />
+      <input className="bim-search" placeholder="Cari topik grammar, vocabulary, atau reading..." value={search} onChange={e => setSearch(e.target.value)} />
 
       {results.length > 0 && (
         <div className="bim-search-results">
@@ -1252,51 +1305,7 @@ function LandingDashboard({ onSelectTopic, progress, navigate }) {
         </div>
       )}
 
-      {/* Quick actions */}
-      <div style={{ display: 'flex', gap: '.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-        <button onClick={() => navigate('/quiziz/bahasainggris')}
-          style={{ flex: 1, minWidth: 180, background: 'linear-gradient(135deg,var(--accent),var(--accent))',
-            color: '#fff', border: 'none', borderRadius: 2, padding: '.85rem 1.2rem',
-            cursor: 'pointer', fontWeight: 800, fontSize: 15, display: 'flex',
-            alignItems: 'center', justifyContent: 'center', gap: 8,
-            fontFamily: 'inherit', boxShadow: 'none' }}>
-          <i className="fa-solid fa-pencil" aria-hidden="true" /> Langsung ke Kuis
-        </button>
-        <button onClick={() => onSelectTopic('tenses')}
-          style={{ flex: 1, minWidth: 180, background: 'color-mix(in srgb, var(--text) 5%, transparent)',
-            color: 'var(--text, var(--text))', border: '1px solid var(--text-faint)',
-            borderRadius: 2, padding: '.85rem 1.2rem',
-            cursor: 'pointer', fontWeight: 700, fontSize: 15, display: 'flex',
-            alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: 'inherit' }}>
-          <i className="fa-solid fa-book" aria-hidden="true" /> Mulai dari Grammar
-        </button>
-      </div>
-
-      {/* Category cards */}
-      <div className="bim-land-grid">
-        {NAV_ITEMS.map(n => {
-          const done = n.topics.filter(t => progress[t.id]).length;
-          return (
-            <div key={n.category} className="bim-land-cat" style={{ borderTop: `3px solid ${n.color}` }}>
-              <div className="bim-land-cat-icon"><Ico e={n.icon} /></div>
-              <div className="bim-land-cat-title" style={{ color: n.color }}>{n.category}</div>
-              <p className="bim-land-cat-desc">
-                {n.category === 'GRAMMAR' && 'Pelajari aturan dan pola kalimat bahasa Inggris.'}
-                {n.category === 'VOCABULARY' && 'Perluas kosakata melalui arti dan contoh penggunaan.'}
-                {n.category === 'READING' && 'Belajar menemukan ide pokok, informasi detail, dan kesimpulan dari teks.'}
-              </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '.65rem' }}>
-                <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>{done}/{n.topics.length} topik selesai</span>
-                <Badge color={n.color}>{done}/{n.topics.length}</Badge>
-              </div>
-              <button className="bim-land-cat-btn" onClick={() => onSelectTopic(n.topics[0].id)}
-                style={{ background: n.color, color: '#fff' }}>
-                Mulai Belajar
-              </button>
-            </div>
-          );
-        })}
-      </div>
+      <MateriChapterGrid groups={unifiedGroups} progress={progress} onSelectBab={onSelectTopic} />
     </div>
   );
 }
@@ -1464,7 +1473,7 @@ export default function BahasaInggrisMateri() {
 
         {/* LANDING */}
         {!activeTopic && (
-          <LandingDashboard onSelectTopic={selectTopic} progress={progress} navigate={navigate} />
+          <LandingDashboard onSelectTopic={selectTopic} progress={progress} navigate={navigate} onOpenPrint={() => setPrintOpen(true)} />
         )}
 
         {/* TOPIC CONTENT */}
@@ -1478,6 +1487,10 @@ export default function BahasaInggrisMateri() {
             <div ref={cardRef} className="bim-card bim-read" style={{ borderTop: `3px solid ${catColor}`, '--bim-scale': prefs.font }}>
               <h2 id="bim-title" tabIndex={-1} className="bim-h2" style={{ marginBottom: '1.25rem' }}>{topicInfo.label}</h2>
               <ReaderMeta minutes={minutes} />
+              <VisualSchemaBlock
+                visuals={getBiTopicVisuals(activeTopic, topicInfo.label, currentCat?.category)}
+                title={topicInfo.label}
+              />
               <TopicComponent />
             </div>
 

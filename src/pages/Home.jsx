@@ -334,7 +334,7 @@ export default function Home({ t = {}, user = null }) {
   )}`;
 
   const [activeDot, setActiveDot] = useState('sec-home');
-  const [heroPhoto, setHeroPhoto] = useState('/assets/img/bg1.jpg');
+  const [heroPhoto, setHeroPhoto] = useState('/assets/aistudio/WhatsApp_Image_2026-11-17_at_00.12.21_62f43a4e.jpeg');
   const [lastPage, setLastPage] = useState(() => readLastVisitedPage());
   const [resumeDismissed, setResumeDismissed] = useState(() => isResumeBannerDismissed());
   const isSignedIn = Boolean(user && !user.isAnonymous);

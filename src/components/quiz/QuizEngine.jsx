@@ -47,7 +47,10 @@ const ADMIN_EMAIL       = 'aldokraksaan@gmail.com';
 const MAX_SCORE         = 2000;
 // Durasi Timed Mode tergantung jumlah soal: 30->35m, 50->60m, 100->100m, 150->150m, 200->180m.
 const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 50: 60, 100: 100, 150: 150, 200: 180 };
-const hardModeMinutesFor = (total) => HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1));
+const hardModeMinutesFor = (total, customMinutes) =>
+  (typeof customMinutes === 'number' && customMinutes > 0)
+    ? customMinutes
+    : (HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1)));
 const PINNED_TOP        = { name: 'Mr Leo', score: 10000 };
 
 // ── Konfigurasi Mata Pelajaran ──
@@ -1161,7 +1164,7 @@ export default function QuizEngine({
       setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
       setRefleksiNextTarget(null); setShowRefleksiBanner(false);
       setStartTime(now);
-      if (mode === 'hard') setDeadline(now + hardModeMinutesFor(nextTotal) * 60 * 1000);
+      if (mode === 'hard') setDeadline(now + hardModeMinutesFor(nextTotal, typeInfo?.hardModeMinutes) * 60 * 1000);
       else setDeadline(null);
     }
     setQuizStarted(true);
@@ -1866,7 +1869,7 @@ export default function QuizEngine({
             <div className="qz-mode-options">
               {[
                 { key: 'unlimited', label: 'Unlimited', desc: 'Tanpa batas waktu. Cocok untuk belajar santai dan memahami materi.' },
-                { key: 'hard',      label: 'Timed Mode', desc: `Timer ${hardModeMinutesFor(TOTAL)} menit untuk ${TOTAL} soal. Uji kecepatan & ketepatan!` },
+                { key: 'hard',      label: 'Timed Mode', desc: `Timer ${hardModeMinutesFor(TOTAL, typeInfo?.hardModeMinutes)} menit untuk ${TOTAL} soal. Uji kecepatan & ketepatan!` },
               ].map(m => (
                 <div
                   key={m.key}

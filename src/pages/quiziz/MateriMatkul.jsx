@@ -19,6 +19,11 @@ import { hasSubjectLatsol } from '../../components/quiz/printHelpers';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 import { saveMateriProgressToCloud, syncMateriProgressFromCloud } from '../../lib/learningProgressSync';
+import {
+  MateriLandingHero,
+  MateriChapterGrid,
+  AutoChapterVisualBanner,
+} from '../../components/quiz/MateriVisualSvg';
 import '../../styles/reader.css';
 
 export default function MateriMatkul({ slug, mode = 'materi' }) {
@@ -192,12 +197,24 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
 
         {!activeId && (
           <>
-            <h1 className="bim-h1">{title}</h1>
-            <p className="bim-muted" style={{ marginBottom: '1rem' }}>{cfg.sub}</p>
-            {cfg.note && !isPrak && <div className="bim-banner"><strong>Catatan:</strong> {cfg.note}</div>}
-            <div className="bim-disclaimer" style={{ marginBottom: '1rem' }}>
-              Materi ini disusun dengan bantuan AI dari bahan dosen. Gunakan untuk belajar mandiri dan tetap cocokkan dengan materi resmi dari dosen pengampu.
+            <MateriLandingHero
+              slug={slug}
+              title={title}
+              subtitle={cfg.sub}
+              note={!isPrak ? cfg.note : ''}
+              totalBabs={flat.length}
+              doneBabs={flat.filter((b) => progress[b.id]).length}
+              onStartFirst={flat[0] ? () => go(flat[0].id) : undefined}
+              firstLabel={flat[0] ? `Mulai: ${flat[0].badge || flat[0].label}` : 'Mulai Bab Pertama'}
+              onOpenLatsol={!isPrak && subject?.latsol ? () => navigate(subject.latsol.path) : undefined}
+              latsolLabel={subject?.latsol ? `Latsol ${subject.short}` : 'Latihan Soal'}
+              onOpenPrint={canPrint ? () => setPrintOpen(true) : undefined}
+            />
+
+            <div className="bim-disclaimer" style={{ marginBottom: '1.1rem' }}>
+              Materi ini disusun berbasis buku &amp; PPT dosen dengan ilustrasi SVG interaktif dan bantuan AI. Gunakan untuk belajar mandiri dan tetap cocokkan dengan materi resmi dosen pengampu.
             </div>
+
             {slug === 'ibd' && (
               <div
                 className="bim-card"
@@ -217,7 +234,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
                       letterSpacing: '.06em',
                       textTransform: 'uppercase',
                       padding: '3px 9px',
-                      borderRadius: 999,
+                      borderRadius: 4,
                       background: 'color-mix(in srgb, var(--accent) 18%, transparent)',
                       color: 'var(--accent-text, var(--accent))',
                     }}
@@ -249,38 +266,16 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
                 </div>
               </div>
             )}
-            {canPrint && (
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <button
-                  type="button"
-                  className="bim-sb-quizbtn"
-                  style={{ width: 'auto', padding: '.6rem 1.05rem', display: 'inline-flex', alignItems: 'center', gap: 8 }}
-                  onClick={() => setPrintOpen(true)}
-                >
-                  <i className="fa-solid fa-print" aria-hidden="true" /> Print / Simpan PDF Materi ({flat.length} Bab)
-                </button>
-                <span className="bim-muted">Bisa pilih 1 bab atau gabungkan beberapa bab sekaligus untuk belajar offline.</span>
+
+            {flat.length === 0 ? (
+              <div className="bim-card">
+                <p className="bim-body" style={{ margin: 0 }}>
+                  {isPrak ? 'Modul praktikum untuk matkul ini belum tersedia.' : 'Belum ada bab yang tersedia.'}
+                </p>
               </div>
+            ) : (
+              <MateriChapterGrid groups={manifest} progress={progress} onSelectBab={go} />
             )}
-            {flat.length === 0 && (
-              <div className="bim-card"><p className="bim-body" style={{ margin: 0 }}>
-                {isPrak ? 'Modul praktikum untuk matkul ini belum tersedia.' : 'Belum ada bab yang tersedia.'}
-              </p></div>
-            )}
-            {manifest.map((g) => (
-              <div key={g.category} style={{ marginBottom: '1.5rem' }}>
-                <h2 className="bim-h2" style={{ fontSize: '1.05rem', marginBottom: '.6rem' }}>{g.category}</h2>
-                <div className="bim-land-grid">
-                  {g.babs.map((b) => (
-                    <button key={b.id} className="bim-land-cat-btn" disabled={!!b.segera} onClick={() => go(b.id)}
-                      style={b.segera ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}>
-                      <div className="bim-land-cat-title">{progress[b.id] ? '✓ ' : ''}{b.label}</div>
-                      <div className="bim-land-cat-desc">{b.segera ? 'Segera' : b.badge}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
           </>
         )}
 
@@ -300,7 +295,13 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
                   Bab gagal dimuat. Periksa koneksi lalu <button type="button" className="bim-crumb-btn" onClick={retry}>coba lagi</button>.
                 </p>
               )}
-              {bab && <><Toc items={toc} /><Blocks blocks={bab.blocks} hl={hl} ctx={ctx} ids={ids} /></>}
+              {bab && (
+                <>
+                  <Toc items={toc} />
+                  <AutoChapterVisualBanner title={entry.label} blocks={bab.blocks} />
+                  <Blocks blocks={bab.blocks} hl={hl} ctx={ctx} ids={ids} />
+                </>
+              )}
             </div>
             {bab && (
               <ChapterFooter done={!!progress[activeId]} onDone={() => setDone(activeId, true)} onUndo={() => setDone(activeId, false)}
