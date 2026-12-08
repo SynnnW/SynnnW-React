@@ -38,10 +38,7 @@ import {
   saveUasScoreToSupabase,
   syncUasRapotFromSupabase,
 } from '../../lib/uasRapotCloudSync';
-import UasScoreVaultSection, {
-  UasShareCardModal,
-  UasSubjectScoreBox,
-} from '../../components/quiz/UasScoreVaultSection';
+import UasScoreVaultSection from '../../components/quiz/UasScoreVaultSection';
 import '../../styles/quizOsce.css';
 import '../../styles/quizUas.css';
 
@@ -180,9 +177,41 @@ export default function QuizizUAS() {
     }
   }, [activeTermCode, user]);
 
-  const handleOpenShare = useCallback((slug) => {
-    setShareModalSlug(slug);
+  const [focusedVaultSlug, setFocusedVaultSlug] = useState(null);
+
+  const handleScrollToBottomVault = useCallback((slug = null, targetStudio = false) => {
+    const cleanSlug = slug && slug !== 'all' ? slug : null;
+    if (cleanSlug) {
+      setFocusedVaultSlug(cleanSlug);
+    }
+    setShareModalSlug(slug || 'all');
+
+    if (typeof document !== 'undefined') {
+      requestAnimationFrame(() => {
+        const targetId = targetStudio
+          ? 'uas-ig-story-studio'
+          : cleanSlug
+          ? `uas-vault-subj-${cleanSlug}`
+          : 'uas-score-vault-section';
+        const el =
+          document.getElementById(targetId) ||
+          document.getElementById('uas-score-vault-section');
+        if (el && typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (cleanSlug && !targetStudio) {
+          const inputEl = document.getElementById(`uas-score-input-${cleanSlug}`);
+          if (inputEl && typeof inputEl.focus === 'function') {
+            setTimeout(() => inputEl.focus({ preventScroll: true }), 350);
+          }
+        }
+      });
+    }
   }, []);
+
+  const handleOpenShare = useCallback((slug) => {
+    handleScrollToBottomVault(slug, true);
+  }, [handleScrollToBottomVault]);
 
   // Live clock setiap 1 detik untuk semua countdown UAS (berhenti otomatis bila semua jadwal sudah lewat atau modal share terbuka)
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -308,10 +337,10 @@ export default function QuizizUAS() {
               <button
                 type="button"
                 className="qz-row-link"
-                onClick={() => setShareModalSlug('all')}
+                onClick={() => handleScrollToBottomVault('all', true)}
                 data-testid="hero-open-uas-share-btn"
               >
-                <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Pamer Nilai UAS (IG Story)
+                <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Pamer Nilai UAS (IG Story) ↓
               </button>
             </div>
           </div>
@@ -416,7 +445,7 @@ export default function QuizizUAS() {
             <div>
               <h2 id="uas-list-heading" className="uas-sec-title">Jadwal &amp; Mata Kuliah UAS</h2>
               <p className="uas-sec-sub">
-                Pilih sesi kelasmu agar seluruh countdown otomatis menyesuaikan jam ujianmu (WIB). Setelah countdown selesai, kotak input nilai pribadi otomatis terbuka di bawah kartu matkul.
+                Pilih sesi kelasmu agar seluruh countdown otomatis menyesuaikan jam ujianmu (WIB). Klik tombol <strong>Pamer IG Story / Catat Nilai ↓</strong> di kartu matkul untuk langsung turun ke brankas rapot &amp; studio IG Story di bawah.
               </p>
             </div>
 
@@ -441,6 +470,7 @@ export default function QuizizUAS() {
               const urgent = s.countdown.state === 'upcoming' && s.countdown.days <= 3;
               const done = s.countdown.state === 'done' || s.countdown.state === 'unset';
               const isFeatured = s.slug === 'ftk' || s.slug === 'komdas' || s.slug === 'kesglob';
+              const savedSubjScore = scoreVault[s.slug];
 
               return (
                 <article
@@ -487,7 +517,7 @@ export default function QuizizUAS() {
                     </div>
                   )}
 
-                  {/* Aksi cepat per matkul */}
+                  {/* Aksi cepat per matkul + Tombol Turun ke Brankas Nilai & Pamer IG Story di Bawah */}
                   <div className="uas-subj-foot">
                     <div className="uas-subj-links">
                       <Link to={s.to} className="qz-btn qz-btn-primary">
@@ -508,39 +538,26 @@ export default function QuizizUAS() {
                           {s.extraLabel || 'Anatomy Structured (Beta)'}
                         </Link>
                       )}
+                      <button
+                        type="button"
+                        className="uv-btn-share"
+                        onClick={() => handleScrollToBottomVault(s.slug, false)}
+                        data-testid={`card-jump-pamer-btn-${s.slug}`}
+                      >
+                        <i className="fa-brands fa-instagram" aria-hidden="true" />
+                        <span>
+                          {savedSubjScore
+                            ? `Nilai: ${savedSubjScore.score} (${savedSubjScore.letter}) · Pamer IG ↓`
+                            : 'Catat Nilai & Pamer IG ↓'}
+                        </span>
+                      </button>
                     </div>
                   </div>
-
-                  {/* Input Nilai UAS Pribadi pasca-countdown + Tombol Pamer Kartu SVG */}
-                  <UasSubjectScoreBox
-                    subject={s}
-                    countdownState={s.countdown.state}
-                    termCode={activeTermCode}
-                    savedEntry={scoreVault[s.slug]}
-                    onSaveScore={handleSaveUasScore}
-                    onDeleteScore={handleDeleteUasScore}
-                    onOpenShare={handleOpenShare}
-                  />
                 </article>
               );
             })}
           </div>
         </section>
-
-        {/* ── Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) & Studio Pamer Kartu SVG ── */}
-        <UasScoreVaultSection
-          subjects={subjectsWithSchedule}
-          vault={scoreVault}
-          activeTermCode={activeTermCode}
-          onSelectTermCode={setActiveTermCode}
-          allTermsRapot={allTermsRapot}
-          cloudSyncStatus={cloudSyncStatus}
-          user={user}
-          onManualCloudSync={handleManualCloudSync}
-          onSaveScore={handleSaveUasScore}
-          onDeleteScore={handleDeleteUasScore}
-          onOpenShareModal={handleOpenShare}
-        />
 
         {/* ── Kartu Fitur Pendukung: OSCE Komunikasi & Arsip Bank Soal UTS ── */}
         <section className="uas-feature-grid" aria-label="Fitur latihan tambahan">
@@ -572,6 +589,24 @@ export default function QuizizUAS() {
           </button>
         </section>
 
+        {/* ── Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) + Studio Pamer IG Story di Bawah ── */}
+        <UasScoreVaultSection
+          subjects={subjectsWithSchedule}
+          vault={scoreVault}
+          activeTermCode={activeTermCode}
+          onSelectTermCode={setActiveTermCode}
+          allTermsRapot={allTermsRapot}
+          cloudSyncStatus={cloudSyncStatus}
+          user={user}
+          onManualCloudSync={handleManualCloudSync}
+          onSaveScore={handleSaveUasScore}
+          onDeleteScore={handleDeleteUasScore}
+          onOpenShareModal={handleOpenShare}
+          focusedSlug={focusedVaultSlug}
+          selectedStudioSlug={shareModalSlug === 'all' ? null : shareModalSlug}
+          defaultName={user?.displayName || ''}
+        />
+
         {/* ── Disclaimer AI ── */}
         <p className="qz-aibar">
           <i className="fa-solid fa-robot" aria-hidden="true" />
@@ -583,16 +618,6 @@ export default function QuizizUAS() {
 
         <div className="qz-section"><SubjectComments subjectKey="quizizUas" user={user} /></div>
         <div className="qz-section"><SaranWebsite user={user} /></div>
-
-        {/* ── Modal Studio Pamer Kartu SVG (IG Story 9:16 & Feed 1:1) ── */}
-        <UasShareCardModal
-          open={Boolean(shareModalSlug)}
-          onClose={() => setShareModalSlug(null)}
-          subjects={UAS_SUBJECTS}
-          vault={scoreVault}
-          initialSlug={shareModalSlug === 'all' ? null : shareModalSlug}
-          defaultName={user?.displayName || ''}
-        />
       </div>
     </QuizShell>
   );

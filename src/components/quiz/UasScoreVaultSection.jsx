@@ -429,6 +429,7 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
 
       <form className="uv-inline-form" onSubmit={handleSave}>
         <input
+          id={`uas-score-input-${subject.slug}`}
           type="number"
           min="0"
           max="100"
@@ -451,15 +452,13 @@ export const UasSubjectScoreBox = memo(function UasSubjectScoreBox({
           <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
           {flashOk ? 'Tersimpan di Cloud!' : 'Simpan'}
         </button>
-        {savedEntry && (
-          <button
-            type="button"
-            className="uv-btn-share"
-            onClick={() => onOpenShare(subject.slug)}
-          >
-            <i className="fa-brands fa-instagram" aria-hidden="true" /> Pamer IG Story
-          </button>
-        )}
+        <button
+          type="button"
+          className="uv-btn-share"
+          onClick={() => onOpenShare(subject.slug)}
+        >
+          <i className="fa-brands fa-instagram" aria-hidden="true" /> Pamer IG ↓
+        </button>
         {savedEntry && (
           <button
             type="button"
@@ -495,9 +494,10 @@ const RECAP_SLIDES = [
   { id: 'persona', label: 'Slide 3 · YouTube Recap Nursing Persona' },
 ];
 
-/** Modal Preview & Download SVG Share Card (9:16 IG Story & 1:1 Feed ala YouTube Recap) */
+/** Studio Pamer & Download SVG Share Card (9:16 IG Story & 1:1 Feed ala YouTube Recap) — bisa di-dock di bawah atau modal */
 export const UasShareCardModal = memo(function UasShareCardModal({
-  open,
+  open = true,
+  docked = false,
   onClose,
   subjects = [],
   vault = {},
@@ -512,6 +512,12 @@ export const UasShareCardModal = memo(function UasShareCardModal({
   const [format, setFormat] = useState('story'); // 'story' (9:16) | 'square' (1:1)
   const [themeId, setThemeId] = useState('cloud-blue');
   const [autoPlayRecap, setAutoPlayRecap] = useState(false);
+
+  useEffect(() => {
+    if (initialSlug && subjects.some((s) => s.slug === initialSlug)) {
+      setSelectedSlug(initialSlug);
+    }
+  }, [initialSlug, subjects]);
 
   const [studentName, setStudentName] = useState(() => {
     try {
@@ -657,6 +663,227 @@ export const UasShareCardModal = memo(function UasShareCardModal({
     handleDownloadPng();
   };
 
+  const studioContent = (
+    <div
+      id={docked ? 'uas-ig-story-studio' : undefined}
+      className={docked ? undefined : 'uv-modal-box'}
+      style={
+        docked
+          ? {
+              marginTop: '1.35rem',
+              padding: '1.25rem',
+              borderRadius: 8,
+              border: '1px solid color-mix(in srgb, #38bdf8 42%, var(--border))',
+              background: 'color-mix(in srgb, var(--nm-bg) 92%, #0284c7 8%)',
+            }
+          : undefined
+      }
+      onClick={docked ? undefined : (e) => e.stopPropagation()}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: '0.9rem', flexWrap: 'wrap' }}>
+        <div>
+          <span className="uv-inline-tag">
+            <i className="fa-brands fa-instagram" aria-hidden="true" /> Studio YouTube Recap UAS · IG Story 9:16 &amp; Pico 2D Animasi
+          </span>
+          <h3 style={{ margin: '4px 0 0', fontSize: '1.25rem' }}>
+            Kartu Pamer Nilai UAS (Cloud-Blue Aurora &amp; 3 Pico 2D Beda Emot)
+          </h3>
+        </div>
+        {!docked && onClose && (
+          <button type="button" className="uv-btn-ghost" onClick={onClose} aria-label="Tutup modal share">
+            ✕ Tutup
+          </button>
+        )}
+      </div>
+
+      <div className="uv-modal-grid">
+        <div>
+          {/* Pilih Slide ala YouTube Recap */}
+          <label style={{ display: 'block', fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-dim)', marginBottom: 6 }}>
+            1. Pilih Slide YouTube Recap (3 Desain Story)
+          </label>
+          <div className="uv-slide-tabs">
+            {RECAP_SLIDES.map((sl) => (
+              <button
+                key={sl.id}
+                type="button"
+                className={shareMode === sl.id ? 'uv-btn-save' : 'uv-btn-ghost'}
+                onClick={() => setShareMode(sl.id)}
+                data-testid={`recap-slide-btn-${sl.id}`}
+              >
+                {sl.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={autoPlayRecap ? 'uv-btn-share' : 'uv-btn-ghost'}
+              onClick={() => setAutoPlayRecap((v) => !v)}
+              data-testid="recap-autoplay-btn"
+            >
+              <i className={`fa-solid ${autoPlayRecap ? 'fa-pause' : 'fa-play'}`} aria-hidden="true" />{' '}
+              {autoPlayRecap ? 'Pause Story' : 'Putar Otomatis'}
+            </button>
+          </div>
+
+          {/* Pilih Tema Mesh Gradient */}
+          <label style={{ display: 'block', fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-dim)', marginBottom: 6 }}>
+            2. Tema Aurora Mesh &amp; Ukuran Story
+          </label>
+          <div className="uv-theme-swatches">
+            {STORY_MESH_THEMES.map((th) => (
+              <button
+                key={th.id}
+                type="button"
+                className={`uv-theme-btn${themeId === th.id ? ' is-active' : ''}`}
+                onClick={() => setThemeId(th.id)}
+                data-testid={`mesh-theme-btn-${th.id}`}
+              >
+                <span
+                  className="uv-theme-dot"
+                  style={{
+                    background: `linear-gradient(135deg, ${th.blob1}, ${th.baseMid}, ${th.blob4})`,
+                  }}
+                />
+                <span>{th.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: '0.85rem' }}>
+            <button
+              type="button"
+              className={format === 'story' ? 'uv-btn-share' : 'uv-btn-ghost'}
+              onClick={() => setFormat('story')}
+            >
+              <i className="fa-solid fa-mobile-screen" aria-hidden="true" /> 9:16 IG Story (1080×1920)
+            </button>
+            <button
+              type="button"
+              className={format === 'square' ? 'uv-btn-share' : 'uv-btn-ghost'}
+              onClick={() => setFormat('square')}
+            >
+              <i className="fa-solid fa-square" aria-hidden="true" /> 1:1 Feed / WA (1080×1080)
+            </button>
+          </div>
+
+          {/* Pilih Mata Kuliah */}
+          <div style={{ marginBottom: '0.75rem' }}>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+              Mata Kuliah Utama di Kartu
+            </label>
+            <select
+              value={selectedSlug}
+              onChange={(e) => setSelectedSlug(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '0.55rem 0.7rem',
+                borderRadius: 4,
+                border: '1px solid var(--border2, var(--border))',
+                background: 'var(--nm-bg)',
+                color: 'var(--text)',
+                fontFamily: 'inherit',
+                fontSize: 13.5,
+              }}
+            >
+              {subjects.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.name} {vault[s.slug] ? `— Nilai: ${vault[s.slug].score} (${vault[s.slug].letter})` : '(Contoh 92)'}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: '0.75rem' }}>
+            <div>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+                Nama di Kartu
+              </label>
+              <input
+                type="text"
+                className="uv-note-input"
+                style={{ width: '100%', boxSizing: 'border-box' }}
+                value={studentName}
+                onChange={(e) => {
+                  setStudentName(e.target.value);
+                  saveMeta(e.target.value, studentClass);
+                }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+                Kelas / Angkatan
+              </label>
+              <input
+                type="text"
+                className="uv-note-input"
+                style={{ width: '100%', boxSizing: 'border-box' }}
+                value={studentClass}
+                onChange={(e) => {
+                  setStudentClass(e.target.value);
+                  saveMeta(studentName, e.target.value);
+                }}
+              />
+            </div>
+          </div>
+
+          <div style={{ marginBottom: '0.9rem' }}>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+              Caption / Quote Aesthetic di Kartu
+            </label>
+            <input
+              type="text"
+              className="uv-note-input"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              placeholder="Contoh: Alhamdulillah lulus UAS KesGlob!"
+              value={customQuote}
+              onChange={(e) => setCustomQuote(e.target.value)}
+            />
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <button type="button" className="uv-btn-save" onClick={handleDownloadPng}>
+              <i className="fa-solid fa-download" aria-hidden="true" /> Download PNG HD (IG Story)
+            </button>
+            <button type="button" className="uv-btn-share" onClick={handleNativeShare}>
+              <i className="fa-solid fa-share-nodes" aria-hidden="true" /> Share ke IG / WA
+            </button>
+            <button type="button" className="uv-btn-ghost" onClick={handleDownloadSvg}>
+              <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Download Animated SVG
+            </button>
+          </div>
+
+          {statusMsg && (
+            <p style={{ marginTop: 10, fontSize: 12.5, fontWeight: 700, color: 'var(--accent-text, var(--accent))' }}>
+              {statusMsg}
+            </p>
+          )}
+
+          <div className="uv-disclaimer" style={{ marginTop: '1rem', marginBottom: 0 }}>
+            <i className="fa-solid fa-user-shield" aria-hidden="true" />
+            <span>
+              <strong>100% Privasi &amp; Animasi Hidup:</strong> Ketiga karakter Pico 2D punya ekspresi berbeda (Mata Bintang + Mahkota, Kacamata Cool Smug, dan Ketawa Bahagia di Pojok Bawah) dengan animasi gerak &amp; gradien awan biru yang berdenyut. Nilai kamu tersimpan privat di akun Supabase &amp; perangkatmu sendiri.
+            </span>
+          </div>
+        </div>
+
+        <div className="uv-story-phone-stage">
+          <div
+            className="uv-svg-preview"
+            title="Klik kartu untuk pindah ke slide YouTube Recap berikutnya"
+            onClick={handleNextSlide}
+            // svgString di-escape XML sepenuhnya di buildShareCardSvgString
+            dangerouslySetInnerHTML={{ __html: svgString }}
+          />
+          <span style={{ fontSize: 11.5, color: 'var(--text-dim)', fontWeight: 600 }}>
+            💡 Klik pratinjau kartu di atas untuk ganti slide YouTube Recap (1/3 → 2/3 → 3/3)
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (docked) return studioContent;
+
   return (
     <div
       className="uv-modal-backdrop"
@@ -666,210 +893,12 @@ export const UasShareCardModal = memo(function UasShareCardModal({
       aria-modal="true"
       aria-label="Pamer & Share Hasil UAS ke IG Story"
     >
-      <div className="uv-modal-box" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: '0.9rem' }}>
-          <div>
-            <span className="uv-inline-tag">
-              <i className="fa-brands fa-instagram" aria-hidden="true" /> Studio YouTube Recap UAS · IG Story 9:16 &amp; Pico 2D Animasi
-            </span>
-            <h3 style={{ margin: '4px 0 0', fontSize: '1.25rem' }}>
-              Kartu Pamer Nilai UAS (Cloud-Blue Aurora &amp; 3 Pico 2D Beda Emot)
-            </h3>
-          </div>
-          <button type="button" className="uv-btn-ghost" onClick={onClose} aria-label="Tutup modal share">
-            ✕ Tutup
-          </button>
-        </div>
-
-        <div className="uv-modal-grid">
-          <div>
-            {/* Pilih Slide ala YouTube Recap */}
-            <label style={{ display: 'block', fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-dim)', marginBottom: 6 }}>
-              1. Pilih Slide YouTube Recap (3 Desain Story)
-            </label>
-            <div className="uv-slide-tabs">
-              {RECAP_SLIDES.map((sl) => (
-                <button
-                  key={sl.id}
-                  type="button"
-                  className={shareMode === sl.id ? 'uv-btn-save' : 'uv-btn-ghost'}
-                  onClick={() => setShareMode(sl.id)}
-                  data-testid={`recap-slide-btn-${sl.id}`}
-                >
-                  {sl.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={autoPlayRecap ? 'uv-btn-share' : 'uv-btn-ghost'}
-                onClick={() => setAutoPlayRecap((v) => !v)}
-                data-testid="recap-autoplay-btn"
-              >
-                <i className={`fa-solid ${autoPlayRecap ? 'fa-pause' : 'fa-play'}`} aria-hidden="true" />{' '}
-                {autoPlayRecap ? 'Pause Story' : 'Putar Otomatis'}
-              </button>
-            </div>
-
-            {/* Pilih Tema Mesh Gradient */}
-            <label style={{ display: 'block', fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-dim)', marginBottom: 6 }}>
-              2. Tema Aurora Mesh &amp; Ukuran Story
-            </label>
-            <div className="uv-theme-swatches">
-              {STORY_MESH_THEMES.map((th) => (
-                <button
-                  key={th.id}
-                  type="button"
-                  className={`uv-theme-btn${themeId === th.id ? ' is-active' : ''}`}
-                  onClick={() => setThemeId(th.id)}
-                  data-testid={`mesh-theme-btn-${th.id}`}
-                >
-                  <span
-                    className="uv-theme-dot"
-                    style={{
-                      background: `linear-gradient(135deg, ${th.blob1}, ${th.baseMid}, ${th.blob4})`,
-                    }}
-                  />
-                  <span>{th.label}</span>
-                </button>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: '0.85rem' }}>
-              <button
-                type="button"
-                className={format === 'story' ? 'uv-btn-share' : 'uv-btn-ghost'}
-                onClick={() => setFormat('story')}
-              >
-                <i className="fa-solid fa-mobile-screen" aria-hidden="true" /> 9:16 IG Story (1080×1920)
-              </button>
-              <button
-                type="button"
-                className={format === 'square' ? 'uv-btn-share' : 'uv-btn-ghost'}
-                onClick={() => setFormat('square')}
-              >
-                <i className="fa-solid fa-square" aria-hidden="true" /> 1:1 Feed / WA (1080×1080)
-              </button>
-            </div>
-
-            {/* Pilih Mata Kuliah */}
-            <div style={{ marginBottom: '0.75rem' }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                Mata Kuliah Utama di Kartu
-              </label>
-              <select
-                value={selectedSlug}
-                onChange={(e) => setSelectedSlug(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.55rem 0.7rem',
-                  borderRadius: 4,
-                  border: '1px solid var(--border2, var(--border))',
-                  background: 'var(--nm-bg)',
-                  color: 'var(--text)',
-                  fontFamily: 'inherit',
-                  fontSize: 13.5,
-                }}
-              >
-                {subjects.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.name} {vault[s.slug] ? `— Nilai: ${vault[s.slug].score} (${vault[s.slug].letter})` : '(Contoh 92)'}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: '0.75rem' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                  Nama di Kartu
-                </label>
-                <input
-                  type="text"
-                  className="uv-note-input"
-                  style={{ width: '100%', boxSizing: 'border-box' }}
-                  value={studentName}
-                  onChange={(e) => {
-                    setStudentName(e.target.value);
-                    saveMeta(e.target.value, studentClass);
-                  }}
-                />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                  Kelas / Angkatan
-                </label>
-                <input
-                  type="text"
-                  className="uv-note-input"
-                  style={{ width: '100%', boxSizing: 'border-box' }}
-                  value={studentClass}
-                  onChange={(e) => {
-                    setStudentClass(e.target.value);
-                    saveMeta(studentName, e.target.value);
-                  }}
-                />
-              </div>
-            </div>
-
-            <div style={{ marginBottom: '0.9rem' }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                Caption / Quote Aesthetic di Kartu
-              </label>
-              <input
-                type="text"
-                className="uv-note-input"
-                style={{ width: '100%', boxSizing: 'border-box' }}
-                placeholder="Contoh: Alhamdulillah lulus UAS KesGlob!"
-                value={customQuote}
-                onChange={(e) => setCustomQuote(e.target.value)}
-              />
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <button type="button" className="uv-btn-save" onClick={handleDownloadPng}>
-                <i className="fa-solid fa-download" aria-hidden="true" /> Download PNG HD (IG Story)
-              </button>
-              <button type="button" className="uv-btn-share" onClick={handleNativeShare}>
-                <i className="fa-solid fa-share-nodes" aria-hidden="true" /> Share ke IG / WA
-              </button>
-              <button type="button" className="uv-btn-ghost" onClick={handleDownloadSvg}>
-                <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Download Animated SVG
-              </button>
-            </div>
-
-            {statusMsg && (
-              <p style={{ marginTop: 10, fontSize: 12.5, fontWeight: 700, color: 'var(--accent-text, var(--accent))' }}>
-                {statusMsg}
-              </p>
-            )}
-
-            <div className="uv-disclaimer" style={{ marginTop: '1rem', marginBottom: 0 }}>
-              <i className="fa-solid fa-user-shield" aria-hidden="true" />
-              <span>
-                <strong>100% Privasi &amp; Animasi Hidup:</strong> Ketiga karakter Pico 2D punya ekspresi berbeda (Mata Bintang + Mahkota, Kacamata Cool Smug, dan Ketawa Bahagia di Pojok Bawah) dengan animasi gerak &amp; gradien awan biru yang berdenyut. Nilai kamu tersimpan privat di akun Supabase &amp; perangkatmu sendiri.
-              </span>
-            </div>
-          </div>
-
-          <div className="uv-story-phone-stage">
-            <div
-              className="uv-svg-preview"
-              title="Klik kartu untuk pindah ke slide YouTube Recap berikutnya"
-              onClick={handleNextSlide}
-              // svgString di-escape XML sepenuhnya di buildShareCardSvgString
-              dangerouslySetInnerHTML={{ __html: svgString }}
-            />
-            <span style={{ fontSize: 11.5, color: 'var(--text-dim)', fontWeight: 600 }}>
-              💡 Klik pratinjau kartu di atas untuk ganti slide YouTube Recap (1/3 → 2/3 → 3/3)
-            </span>
-          </div>
-        </div>
-      </div>
+      {studioContent}
     </div>
   );
 });
 
-/** Bagian Utama Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) di halaman /quizizuas */
+/** Bagian Utama Brankas Nilai UAS & Rapot 2026–2030 (Cloud Supabase + Lokal) + Studio Pamer IG Story di bawah halaman /quizizuas */
 const UasScoreVaultSection = memo(function UasScoreVaultSection({
   subjects = [],
   vault = {},
@@ -883,9 +912,32 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
   onDeleteScore,
   onOpenShare,
   onOpenShareModal,
+  focusedSlug = null,
+  selectedStudioSlug = null,
+  defaultName = '',
 }) {
   useVaultStyles();
-  const handleOpenShare = onOpenShare || onOpenShareModal || (() => {});
+  const [activeStudioSlug, setActiveStudioSlug] = useState(
+    () => selectedStudioSlug || focusedSlug || subjects[0]?.slug || 'kesglob'
+  );
+
+  useEffect(() => {
+    if (selectedStudioSlug) setActiveStudioSlug(selectedStudioSlug);
+    else if (focusedSlug) setActiveStudioSlug(focusedSlug);
+  }, [selectedStudioSlug, focusedSlug]);
+
+  const handleOpenShare = (slug) => {
+    if (slug) setActiveStudioSlug(slug);
+    if (onOpenShare) onOpenShare(slug);
+    else if (onOpenShareModal) onOpenShareModal(slug);
+    if (typeof document !== 'undefined') {
+      const studioEl = document.getElementById('uas-ig-story-studio');
+      if (studioEl && typeof studioEl.scrollIntoView === 'function') {
+        studioEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  };
+
   const activeTermMeta = useMemo(() => getRapotTermMeta(activeTermCode), [activeTermCode]);
   const summary = useMemo(() => computeUasVaultSummary(vault, subjects), [vault, subjects]);
   const multiYearSummary = useMemo(
@@ -896,7 +948,12 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
   const isLoggedInUser = Boolean(user && !user.isAnonymous && user.uid);
 
   return (
-    <section className="uv-vault-sec" data-testid="uas-score-vault-section" aria-labelledby="uv-vault-heading">
+    <section
+      id="uas-score-vault-section"
+      className="uv-vault-sec"
+      data-testid="uas-score-vault-section"
+      aria-labelledby="uv-vault-heading"
+    >
       <div className="uas-sec-head" style={{ marginBottom: 10 }}>
         <div>
           <span className="uv-inline-tag">
@@ -915,7 +972,7 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
           className="qz-btn qz-btn-primary"
           onClick={() => handleOpenShare(summary.bestSubject?.slug || subjects[0]?.slug || 'kesglob')}
         >
-          <i className="fa-brands fa-instagram" aria-hidden="true" /> Buka Studio Recap IG Story →
+          <i className="fa-brands fa-instagram" aria-hidden="true" /> Turun ke Studio IG Story ↓
         </button>
       </div>
 
@@ -1051,40 +1108,59 @@ const UasScoreVaultSection = memo(function UasScoreVaultSection({
         </div>
       </div>
 
-      {/* Daftar Input Cepat Semua Matkul */}
+      {/* Daftar Input Cepat Semua Matkul di Bagian Bawah */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '0.75rem' }}>
-        {subjects.map((s) => (
-          <div
-            key={`${activeTermCode}_${s.slug}`}
-            style={{
-              padding: '0.85rem 0.95rem',
-              borderRadius: 5,
-              border: '1px solid var(--border)',
-              background: 'color-mix(in srgb, var(--nm-bg) 94%, #000 6%)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <strong style={{ fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Ico e={s.icon} /> {s.name}
-              </strong>
-              {vault[s.slug] && (
-                <span className="uas-pill uas-pill--accent">
-                  {vault[s.slug].score} · {vault[s.slug].letter}
-                </span>
-              )}
+        {subjects.map((s) => {
+          const isFocused = focusedSlug === s.slug;
+          return (
+            <div
+              id={`uas-vault-subj-${s.slug}`}
+              key={`${activeTermCode}_${s.slug}`}
+              style={{
+                padding: '0.85rem 0.95rem',
+                borderRadius: 5,
+                border: isFocused
+                  ? '2px solid var(--accent)'
+                  : '1px solid var(--border)',
+                background: isFocused
+                  ? 'color-mix(in srgb, var(--accent) 12%, var(--nm-bg))'
+                  : 'color-mix(in srgb, var(--nm-bg) 94%, #000 6%)',
+                transition: 'border-color 0.2s ease, background 0.2s ease',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <strong style={{ fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Ico e={s.icon} /> {s.name}
+                </strong>
+                {vault[s.slug] && (
+                  <span className="uas-pill uas-pill--accent">
+                    {vault[s.slug].score} · {vault[s.slug].letter}
+                  </span>
+                )}
+              </div>
+              <UasSubjectScoreBox
+                subject={s}
+                countdownState="done"
+                termCode={activeTermCode}
+                savedEntry={vault[s.slug]}
+                onSaveScore={onSaveScore}
+                onDeleteScore={onDeleteScore}
+                onOpenShare={handleOpenShare}
+              />
             </div>
-            <UasSubjectScoreBox
-              subject={s}
-              countdownState="done"
-              termCode={activeTermCode}
-              savedEntry={vault[s.slug]}
-              onSaveScore={onSaveScore}
-              onDeleteScore={onDeleteScore}
-              onOpenShare={handleOpenShare}
-            />
-          </div>
-        ))}
+          );
+        })}
       </div>
+
+      {/* Studio Pamer IG Story 9:16 & 3 Pico 2D Beranimasi di Bagian Bawah */}
+      <UasShareCardModal
+        open={true}
+        docked={true}
+        subjects={subjects}
+        vault={vault}
+        initialSlug={activeStudioSlug}
+        defaultName={defaultName}
+      />
     </section>
   );
 });
