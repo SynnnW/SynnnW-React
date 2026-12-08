@@ -1,16 +1,17 @@
 import { createClient } from '@supabase/supabase-js';
 import { hybridStorage } from './lib/menfess/storage';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const env = import.meta?.env || {};
+const supabaseUrl = env.VITE_SUPABASE_URL;
 const supabaseAnonKey =
-  import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  env.VITE_SUPABASE_ANON_KEY ||
+  env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 if (!isSupabaseConfigured) {
-  console.error(
-    'VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (atau VITE_SUPABASE_PUBLISHABLE_KEY) belum di-set. Cek .env atau Environment Variables.'
+  console.warn(
+    'VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (atau VITE_SUPABASE_PUBLISHABLE_KEY) belum di-set. Berjalan dalam mode offline/preview.'
   );
 }
 

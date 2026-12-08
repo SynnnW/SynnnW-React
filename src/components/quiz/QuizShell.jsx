@@ -20,6 +20,12 @@ import { useQuizSession } from './quizOnboarding';
 import BeginnerTutorialModal from './BeginnerTutorialModal';
 import { openBeginnerTutorial } from './tutorialBus';
 import { isGoogleQuizUser } from '@/lib/quizAuth';
+import {
+  clearAdminKickNotice,
+  readAdminKickNotice,
+  subscribeUserAdminEnforcement,
+  syncUserPresenceToFirestore,
+} from '@/lib/userActivityTracker';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -163,9 +169,20 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
   const { inAppShell } = useAppMode();
   const { ready: sessionReady, user: sessionUser } = useQuizSession();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [kickNotice, setKickNotice] = useState(() => readAdminKickNotice());
   const full = variant === 'full';
   const active = full ? activeNav(pathname, search) : null;
   const isGuest = sessionReady && !isGoogleQuizUser(sessionUser);
+
+  // Sinkronkan kehadiran user ke `users/{uid}` dan pantau perintah Kick/Ban dari Admin
+  useEffect(() => {
+    if (!isGoogleQuizUser(sessionUser)) return undefined;
+    syncUserPresenceToFirestore(sessionUser, pathname);
+    const unsub = subscribeUserAdminEnforcement(sessionUser, (notice) => {
+      setKickNotice(notice);
+    });
+    return () => unsub();
+  }, [sessionUser, pathname]);
 
   useEffect(() => {
     if (!full) return undefined;
@@ -201,6 +218,51 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
       )}
       <div className="qz-shell-main">
         <div className="qz-shell-inner" style={{ maxWidth }}>
+          {kickNotice && (
+            <div
+              role="alert"
+              style={{
+                marginBottom: 14,
+                padding: '12px 16px',
+                borderRadius: 12,
+                background: 'rgba(239, 68, 68, 0.14)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#fecaca',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                flexWrap: 'wrap',
+              }}
+            >
+              <div style={{ fontSize: '.84rem', lineHeight: 1.45 }}>
+                <strong style={{ color: '#f87171', display: 'block' }}>
+                  <i className="fa-solid fa-ban" aria-hidden="true" style={{ marginRight: 6 }} />
+                  {kickNotice.mode === 'banned' ? 'Akses Akun Diblokir oleh Admin' : 'Sesi Dikeluarkan oleh Admin'}
+                </strong>
+                <span>{kickNotice.reason}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  clearAdminKickNotice();
+                  setKickNotice(null);
+                }}
+                style={{
+                  background: 'rgba(239, 68, 68, 0.22)',
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  color: '#fff',
+                  borderRadius: 8,
+                  padding: '6px 12px',
+                  fontSize: '.78rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Mengerti
+              </button>
+            </div>
+          )}
           <PageBoundary>{children}</PageBoundary>
         </div>
       </div>

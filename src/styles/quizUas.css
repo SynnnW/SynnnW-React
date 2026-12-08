@@ -1595,6 +1595,9 @@
 
 .anfis-vis-2d-frame {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1606,7 +1609,7 @@
 
 .anfis-svg {
   width: 100%;
-  max-width: 480px;
+  max-width: min(480px, 100%);
   height: auto;
   max-height: 270px;
   display: block;
@@ -1614,6 +1617,8 @@
 
 .anfis-vis-3d-frame {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: var(--r-s, 10px);
   overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.24);
@@ -1697,12 +1702,20 @@
 }
 
 @media (max-width: 600px) {
+  .anfis-vis-card {
+    padding: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .anfis-vis-2d-frame {
+    padding: 4px;
+  }
   .anfis-svg {
-    max-height: 220px;
+    max-height: 215px;
   }
   .anfis-vis-3d-frame .al-3d-canvas {
-    min-height: 240px;
-    height: 250px;
+    min-height: 230px;
+    height: 240px;
   }
 }
 

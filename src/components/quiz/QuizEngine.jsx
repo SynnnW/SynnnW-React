@@ -35,6 +35,10 @@ import PrintStudioModal from './PrintStudioModal';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 import { saveQuizBestToCloud } from '../../lib/learningProgressSync';
 import { shuffleQuestionsOptions, extractOptionOrders } from '../../lib/shuffleQuizOptions';
+import {
+  computeQuizParticipationSummary,
+  recordQuizCompletionActivity,
+} from '../../lib/userActivityTracker';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -965,14 +969,14 @@ export default function QuizEngine({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, quizStarted, deadline]);
 
-  // Leaderboard realtime
+  // Leaderboard realtime (aktif saat buka tab ranking ATAU saat modal hasil ulangan selesai dibuka)
   useEffect(() => {
-    if (tab !== 'ranking' || !lbCollection) {
+    if ((tab !== 'ranking' && !showResult) || !lbCollection) {
       if (lbUnsubRef.current) { lbUnsubRef.current(); lbUnsubRef.current = null; }
       return;
     }
     setLbLoading(true); setLbError('');
-    const q = query(collection(quizDb, lbCollection), orderBy('score', 'desc'), limit(50));
+    const q = query(collection(quizDb, lbCollection), orderBy('score', 'desc'), limit(100));
     lbUnsubRef.current = onSnapshot(q, (snap) => {
       const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       rows.sort((a, b) => b.score - a.score || a.durationSec - b.durationSec);
@@ -980,7 +984,7 @@ export default function QuizEngine({
       setLbLoading(false);
     }, (err) => { setLbError('Gagal memuat ranking: ' + err.message); setLbLoading(false); });
     return () => { if (lbUnsubRef.current) { lbUnsubRef.current(); lbUnsubRef.current = null; } };
-  }, [tab, lbCollection]);
+  }, [tab, showResult, lbCollection]);
 
   /* ─────── COMPUTED ─────── */
   const correctCount = useMemo(() =>
@@ -1272,12 +1276,30 @@ export default function QuizEngine({
       .map(([idx]) => activeQuestions[Number(idx)]?.id)
       .filter(id => id != null);
     setCommunityStats(null); // reset dulu
-    saveCommunityStats(answers, wrongQIds);
-    setTimeout(fetchCommunityStats, 2000); // baca setelah tulis selesai
+    Promise.all([
+      saveCommunityStats(answers, wrongQIds),
+      recordQuizCompletionActivity({
+        user: quizUser,
+        lbCollection,
+        subjectKey: selectedSubject,
+        subjectName: subjectInfo?.name || selectedSubject,
+        typeKey: selectedType,
+        typeLabel: typeInfo?.label || selectedType,
+        score,
+        correct: finalCorrect,
+        total: TOTAL,
+        durationSec,
+        mode,
+        displayName,
+        kelas: userKelas,
+      }),
+    ]).finally(() => {
+      fetchCommunityStats();
+    });
     saveToLeaderboard(stat);
     recordDailyActivity(quizUser, 'latsol');
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [answers, mode, startTime, TOTAL, activeQuestions, clearProgress, selectedSubject, selectedType, refleksiDone, quizUser]);
+  }, [answers, mode, startTime, TOTAL, activeQuestions, clearProgress, selectedSubject, selectedType, refleksiDone, quizUser, subjectInfo, typeInfo, displayName, userKelas, lbCollection]);
 
   const finishQuizRef = useRef(finishQuiz);
   useEffect(() => { finishQuizRef.current = finishQuiz; }, [finishQuiz]);
@@ -2434,6 +2456,108 @@ export default function QuizEngine({
                 <i className="fa-solid fa-medal" aria-hidden="true" /> Rekor baru! Skor tertinggimu untuk {subjectInfo?.abbr} · {typeInfo?.label}
               </div>
             )}
+
+            {/* ── Statistik Jumlah Peserta yang Mengerjakan Quiz Ini (Di Akhir Ulangan) ── */}
+            {finalStat && (() => {
+              const partSummary = computeQuizParticipationSummary({
+                leaderboardRows: lb,
+                communityStats,
+                currentUid: quizUser?.uid || null,
+                currentScore: finalStat.score,
+              });
+              return (
+                <div
+                  data-testid="quiz-participation-summary"
+                  style={{
+                    background: 'color-mix(in srgb, var(--ok) 9%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--ok) 32%, transparent)',
+                    borderRadius: 10,
+                    padding: '12px 14px',
+                    margin: '14px 0',
+                    textAlign: 'left',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                      marginBottom: 8,
+                    }}
+                  >
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ok)' }}>
+                      <i className="fa-solid fa-users" aria-hidden="true" style={{ marginRight: 6 }} />
+                      Total Peserta yang Sudah Mengerjakan Quiz Ini
+                    </span>
+                    {partSummary.myRank && (
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                          background: 'rgba(250, 204, 21, 0.18)',
+                          border: '1px solid rgba(250, 204, 21, 0.45)',
+                          color: '#fde047',
+                        }}
+                      >
+                        Peringkatmu #{partSummary.myRank} dari {partSummary.uniqueParticipants} orang
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                      gap: 8,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: '8px 6px',
+                        borderRadius: 8,
+                        background: 'rgba(15, 23, 42, 0.55)',
+                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                      }}
+                    >
+                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--qz-text)' }}>
+                        {partSummary.uniqueParticipants} Orang
+                      </div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--qz-muted)' }}>Peserta Mengerjakan</div>
+                    </div>
+                    <div
+                      style={{
+                        padding: '8px 6px',
+                        borderRadius: 8,
+                        background: 'rgba(15, 23, 42, 0.55)',
+                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                      }}
+                    >
+                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--qz-text)' }}>
+                        {partSummary.totalSessions}×
+                      </div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--qz-muted)' }}>Total Sesi Selesai</div>
+                    </div>
+                    <div
+                      style={{
+                        padding: '8px 6px',
+                        borderRadius: 8,
+                        background: 'rgba(15, 23, 42, 0.55)',
+                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                      }}
+                    >
+                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--qz-text)' }}>
+                        {partSummary.avgScore}
+                      </div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--qz-muted)' }}>Rata-rata Skor</div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Saran belajar */}
             {finalStat && (() => {

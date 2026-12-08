@@ -2,6 +2,7 @@ import '@/styles/dashboard.css';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PengeluaranTab from './Pengeluaran';
+import AdminQuizUsersTab from '@/components/admin/AdminQuizUsersTab';
 import { auth, db } from '@/supabaseClient';
 import { signOut, onAuthStateChanged } from '@/lib/authCompat';
 import {
@@ -635,7 +636,7 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(() => {
     const t = new URLSearchParams(window.location.search).get('tab');
-    return ['overview','orders','customers','prices','clientPrices','dashboardEditor','qris','pengeluaran'].includes(t) ? t : 'overview';
+    return ['overview','orders','quizUsers','customers','prices','clientPrices','dashboardEditor','qris','pengeluaran'].includes(t) ? t : 'overview';
   });
   const [orders, setOrders] = useState([]);
   const [prices, setPrices] = useState([]);
@@ -733,6 +734,7 @@ export default function AdminDashboard() {
   const NAV_ITEMS = [
     { id: 'overview', icon: 'fa-chart-pie', label: 'Overview' },
     { id: 'orders', icon: 'fa-clipboard-list', label: 'Orders', badge: orders.length, badgeNew: newOrderCount > 0 },
+    { id: 'quizUsers', icon: 'fa-user-gear', label: 'User & Quiziz', badge: users.length },
     { id: 'customers', icon: 'fa-users', label: 'Customers', badge: users.length },
     { id: 'prices', icon: 'fa-tag', label: 'Prices', badge: prices.length },
     { id: 'clientPrices', icon: 'fa-coins', label: 'Harga Klien' },
@@ -823,6 +825,7 @@ export default function AdminDashboard() {
         <div className="da-main">
           {activeTab === 'overview' && <OverviewTab orders={orders} />}
           {activeTab === 'orders' && <OrdersTab orders={orders} users={users} />}
+          {activeTab === 'quizUsers' && <AdminQuizUsersTab users={users} orders={orders} />}
           {activeTab === 'customers' && <CustomersTab users={users} orders={orders} setActiveTab={setActiveTab} />}
           {activeTab === 'prices' && <PricesTab prices={prices} />}
           {activeTab === 'clientPrices' && (
@@ -1399,6 +1402,15 @@ function CustomersTab({ users, orders, setActiveTab }) {
         <div>
           <h1 className="da-page-title">Customers</h1>
           <p className="da-page-sub">Semua klien yang terdaftar</p>
+        </div>
+        <div className="da-btn-actions">
+          <button
+            type="button"
+            className="da-btn da-btn-green"
+            onClick={() => setActiveTab('quizUsers')}
+          >
+            <i className="fa-solid fa-user-gear" /> Buka Kontrol Penuh User &amp; Quiziz (Edit Nama, Reset Sandi, Kick/Ban &amp; Rekap Peserta)
+          </button>
         </div>
       </div>
 

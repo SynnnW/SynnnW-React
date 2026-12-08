@@ -105,6 +105,45 @@ const MALE_REPRO_CONTEXT_MESHES = [
   'urethra',
 ];
 
+const HEAD_NECK_SKELETAL_CONTEXT = [
+  'skull',
+  'mandible',
+  'spine_cervical',
+];
+
+const SPINE_SKELETAL_CONTEXT = [
+  'spine_cervical',
+  'spine_thoracic',
+  'spine_lumbar',
+  'intervertebral_discs',
+  'pelvis',
+];
+
+const THORAX_SKELETAL_CONTEXT = [
+  'sternum',
+  'ribs_l',
+  'ribs_r',
+  'spine_thoracic',
+  'clavicle_l',
+  'clavicle_r',
+];
+
+const UPPER_LIMB_SKELETAL_CONTEXT = [
+  'clavicle_l',
+  'scapula_l',
+  'humerus_l',
+  'forearm_l',
+  'hand_l',
+];
+
+const LOWER_LIMB_SKELETAL_CONTEXT = [
+  'pelvis',
+  'femur_l',
+  'patella_l',
+  'lower_leg_l',
+  'foot_l',
+];
+
 const CONTEXT_GROUP_BY_KEY = {};
 for (const k of [...HEART_CONTEXT_MESHES, 'heart']) {
   CONTEXT_GROUP_BY_KEY[k] = HEART_CONTEXT_MESHES;
@@ -131,6 +170,21 @@ for (const k of MALE_REPRO_CONTEXT_MESHES) {
   if (!CONTEXT_GROUP_BY_KEY[k]) {
     CONTEXT_GROUP_BY_KEY[k] = MALE_REPRO_CONTEXT_MESHES;
   }
+}
+for (const k of ['skull', 'mandible']) {
+  CONTEXT_GROUP_BY_KEY[k] = HEAD_NECK_SKELETAL_CONTEXT;
+}
+for (const k of ['spine_cervical', 'spine_thoracic', 'spine_lumbar', 'intervertebral_discs']) {
+  CONTEXT_GROUP_BY_KEY[k] = SPINE_SKELETAL_CONTEXT;
+}
+for (const k of ['sternum', 'ribs_l', 'ribs_r']) {
+  CONTEXT_GROUP_BY_KEY[k] = THORAX_SKELETAL_CONTEXT;
+}
+for (const k of UPPER_LIMB_SKELETAL_CONTEXT) {
+  CONTEXT_GROUP_BY_KEY[k] = UPPER_LIMB_SKELETAL_CONTEXT;
+}
+for (const k of LOWER_LIMB_SKELETAL_CONTEXT) {
+  CONTEXT_GROUP_BY_KEY[k] = LOWER_LIMB_SKELETAL_CONTEXT;
 }
 
 /**
@@ -856,20 +910,40 @@ export const STRUCTURE_TO_2D_MAP = {
   'physio-renal-filtration': { diagram: 'nephron', part: 'pathway', label: 'Filtrasi Glomerulus & Ekskresi Traktus Urinarius' },
   'physio-histology-tooth': { diagram: 'histology_tooth', part: 'enamel', label: 'Histologi 9 Lapisan Jaringan Gigi & Periodonsium' },
 
-  // 4) SKELETAL / RANGKA
+  // 4) SKELETAL / RANGKA (23 Struktur Lengkap)
   'skeletal-fungsi-rangka': { diagram: 'skeleton_axial_appendicular', part: 'axial', label: 'Fungsi & Pembagian Sistem Rangka (206 Tulang)' },
-  'skeletal-struktur-tulang': { diagram: 'bone_histology', part: 'osteocytes', label: 'Sel Pembentuk Tulang (Osteoblas, Osteosit, Osteoklas)' },
-  'skeletal-klasifikasi-jaringan': { diagram: 'bone_histology', part: 'osteon', label: 'Klasifikasi Jaringan Tulang (Kartilago vs Osteon)' },
+  'skeletal-struktur-tulang': { diagram: 'bone_histology', part: 'osteocytes', label: 'Matriks Kolagen-Hidroksiapatit & Sel Pembentuk Tulang' },
+  'skeletal-sel-tulang': { diagram: 'bone_histology', part: 'osteocytes', label: 'Tiga Sel Tulang: Osteoblas, Osteosit & Osteoklas' },
+  'skeletal-klasifikasi-jaringan': { diagram: 'bone_histology', part: 'osteon', label: 'Klasifikasi Jaringan: Kartilago (Hialin, Fibrosa, Elastik) vs Osteon' },
   'skeletal-tulang-kompak': { diagram: 'bone_histology', part: 'compact_bone', label: 'Tulang Kompak & Sistem Havers (Os compactum)' },
-  'skeletal-tulang-spongiosa': { diagram: 'bone_histology', part: 'spongy_bone', label: 'Tulang Spongiosa & Trabekula (Os spongiosum)' },
-  'skeletal-klasifikasi-bentuk': { diagram: 'skeleton_axial_appendicular', part: 'bone_shapes', label: 'Klasifikasi Bentuk Tulang (Ossa longa, brevia, plana, irregular)' },
-  'skeletal-rangka-aksial': { diagram: 'skeleton_axial_appendicular', part: 'axial', label: 'Rangka Aksial (Cranium, Vertebrae, Sternum, Costae)' },
-  'skeletal-rangka-apendikular': { diagram: 'skeleton_axial_appendicular', part: 'appendicular', label: 'Rangka Apendikular (Ekstremitas Atas, Bawah & Gelang Panggul/Bahu)' },
-  'skeletal-tengkorak': { diagram: 'skeleton_axial_appendicular', part: 'skull', label: 'Tulang Tengkorak (Cranium & Tulang Wajah)' },
+  'skeletal-tulang-spongiosa': { diagram: 'bone_histology', part: 'spongy_bone', label: 'Tulang Spongiosa, Trabekula & Sumsum Merah (Os spongiosum)' },
+  'skeletal-klasifikasi-bentuk': { diagram: 'skeleton_axial_appendicular', part: 'femur', label: 'Klasifikasi 5 Bentuk Tulang (Ossa longa, brevia, plana, irregular, pneumatica)' },
+  'skeletal-rangka-aksial': { diagram: 'skeleton_axial_appendicular', part: 'axial', label: 'Rangka Aksial (80 Tulang: Cranium, Vertebrae, Sternum, Costae)' },
+  'skeletal-tengkorak': { diagram: 'skeleton_axial_appendicular', part: 'skull', label: 'Tulang Tengkorak: Neurokranium (8) & Viserokranium (14)' },
+  'skeletal-mandibula': { diagram: 'skeleton_axial_appendicular', part: 'mandible', label: 'Tulang Rahang Bawah (Mandibula & Sendi TMJ)' },
   'skeletal-ruas-tulang-belakang': { diagram: 'skeleton_axial_appendicular', part: 'vertebrae', label: 'Kolumna Vertebralis (33 Ruas Tulang Belakang)' },
+  'skeletal-vertebra-servikal': { diagram: 'skeleton_axial_appendicular', part: 'cervical', label: 'Vertebra Servikalis (7 Ruas Leher: C1 Atlas, C2 Axis – C7)' },
+  'skeletal-vertebra-torakal': { diagram: 'skeleton_axial_appendicular', part: 'thoracic', label: 'Vertebra Torakalis (12 Ruas Punggung: T1–T12)' },
+  'skeletal-vertebra-lumbal-sakral': { diagram: 'skeleton_axial_appendicular', part: 'lumbar', label: 'Vertebra Lumbalis (L1–L5), Os Sacrum & Os Coccygis' },
+  'skeletal-intervertebral-disc': { diagram: 'joints_synovial', part: 'amphiarthrosis', label: 'Diskus Intervertebralis (Nucleus Pulposus & Annulus Fibrosus)' },
+  'skeletal-sternum': { diagram: 'skeleton_axial_appendicular', part: 'sternum', label: 'Tulang Dada (Sternum: Manubrium, Corpus, Processus Xiphoideus)' },
+  'skeletal-costae': { diagram: 'skeleton_axial_appendicular', part: 'ribcage', label: '12 Pasang Tulang Rusuk (Costae Verae, Spuriae, Fluctuantes)' },
   'skeletal-dada-rusuk': { diagram: 'skeleton_axial_appendicular', part: 'ribcage', label: 'Sternum & 12 Pasang Tulang Rusuk (Costae)' },
+  'skeletal-rangka-apendikular': { diagram: 'skeleton_axial_appendicular', part: 'appendicular', label: 'Rangka Apendikular (126 Tulang Anggota Gerak Atas & Bawah)' },
+  'skeletal-bahu': { diagram: 'skeleton_axial_appendicular', part: 'shoulder_girdle', label: 'Gelang Bahu: Scapula (Belikat) & Sendi Glenohumeral' },
+  'skeletal-clavicula': { diagram: 'skeleton_axial_appendicular', part: 'clavicle', label: 'Tulang Selangka (Clavicula)' },
+  'skeletal-humerus': { diagram: 'skeleton_axial_appendicular', part: 'humerus', label: 'Tulang Lengan Atas (Os Humerus)' },
+  'skeletal-radius-ulna': { diagram: 'skeleton_axial_appendicular', part: 'forearm', label: 'Tulang Lengan Bawah: Radius (Pengumpil) & Ulna (Hasta)' },
+  'skeletal-manus': { diagram: 'skeleton_axial_appendicular', part: 'hand', label: 'Tulang Tangan: 8 Karpal, 5 Metakarpal & 14 Falang (Ossa Manus)' },
+  'skeletal-pelvis': { diagram: 'skeleton_axial_appendicular', part: 'pelvis', label: 'Gelang Panggul / Pelvis (Os Coxae: Ilium, Ischium, Pubis)' },
+  'skeletal-femur': { diagram: 'skeleton_axial_appendicular', part: 'femur', label: 'Tulang Paha (Os Femur)' },
+  'skeletal-patella': { diagram: 'skeleton_axial_appendicular', part: 'patella', label: 'Tulang Tempurung Lutut (Patella)' },
+  'skeletal-tibia-fibula': { diagram: 'skeleton_axial_appendicular', part: 'lower_leg', label: 'Tulang Tungkai Bawah: Tibia (Kering) & Fibula (Betis)' },
+  'skeletal-pedis': { diagram: 'skeleton_axial_appendicular', part: 'foot', label: 'Tulang Kaki: 7 Tarsal, 5 Metatarsal & 14 Falang (Ossa Pedis)' },
+  'skeletal-sendi-jenis': { diagram: 'joints_synovial', part: 'synarthrosis', label: '3 Jenis Hubungan Antartulang: Sinartrosis, Amfiartrosis, Diartrosis' },
   'skeletal-sendi-sinartrosis': { diagram: 'joints_synovial', part: 'synarthrosis', label: 'Sendi Mati / Sinartrosis (Sutura Cranii)' },
   'skeletal-sendi-amfiartrosis': { diagram: 'joints_synovial', part: 'amphiarthrosis', label: 'Sendi Kaku / Amfiartrosis (Simfisis & Diskus Intervertebralis)' },
+  'skeletal-sendi-diartosis': { diagram: 'joints_synovial', part: 'diarthrosis', label: '6 Sub-jenis Sendi Diartrosis / Sinovial (Articulatio synovialis)' },
   'skeletal-sendi-diartrosis': { diagram: 'joints_synovial', part: 'diarthrosis', label: 'Sendi Gerak / Diartrosis (Sendi Sinovial)' },
 
   // 5) SARAF PUSAT
@@ -1096,6 +1170,37 @@ export const MESH_KEY_TO_2D_MAP = {
   prostate: { diagram: 'repro_male', part: 'prostate', label: 'Kelenjar Prostat (Prostata)' },
   testis: { diagram: 'repro_male', part: 'testis', label: 'Testis (Testis)' },
   skin: { diagram: 'skin', part: 'epidermis', label: 'Kulit: Epidermis, Dermis, Hipodermis (Cutis)' },
+
+  // Skeletal 3D MeshKeys -> 2D Diagram Parts
+  skull: { diagram: 'skeleton_axial_appendicular', part: 'skull', label: 'Tengkorak (Cranium)' },
+  mandible: { diagram: 'skeleton_axial_appendicular', part: 'mandible', label: 'Tulang Rahang Bawah (Mandibula)' },
+  vertebral_column: { diagram: 'skeleton_axial_appendicular', part: 'vertebrae', label: 'Kolumna Vertebralis (33 Ruas)' },
+  spine_cervical: { diagram: 'skeleton_axial_appendicular', part: 'cervical', label: 'Vertebra Servikalis (C1–C7)' },
+  spine_thoracic: { diagram: 'skeleton_axial_appendicular', part: 'thoracic', label: 'Vertebra Torakalis (T1–T12)' },
+  spine_lumbar: { diagram: 'skeleton_axial_appendicular', part: 'lumbar', label: 'Vertebra Lumbalis (L1–L5) & Sakrum' },
+  intervertebral_discs: { diagram: 'joints_synovial', part: 'amphiarthrosis', label: 'Diskus Intervertebralis (Nucleus Pulposus & Annulus Fibrosus)' },
+  sternum: { diagram: 'skeleton_axial_appendicular', part: 'sternum', label: 'Tulang Dada (Sternum)' },
+  ribs_l: { diagram: 'skeleton_axial_appendicular', part: 'ribcage', label: '12 Pasang Tulang Rusuk (Costae)' },
+  ribs_r: { diagram: 'skeleton_axial_appendicular', part: 'ribcage', label: '12 Pasang Tulang Rusuk (Costae)' },
+  clavicle_l: { diagram: 'skeleton_axial_appendicular', part: 'clavicle', label: 'Tulang Selangka (Clavicula)' },
+  clavicle_r: { diagram: 'skeleton_axial_appendicular', part: 'clavicle', label: 'Tulang Selangka (Clavicula)' },
+  scapula_l: { diagram: 'skeleton_axial_appendicular', part: 'shoulder_girdle', label: 'Tulang Belikat (Scapula)' },
+  scapula_r: { diagram: 'skeleton_axial_appendicular', part: 'shoulder_girdle', label: 'Tulang Belikat (Scapula)' },
+  humerus_l: { diagram: 'skeleton_axial_appendicular', part: 'humerus', label: 'Tulang Lengan Atas (Humerus)' },
+  humerus_r: { diagram: 'skeleton_axial_appendicular', part: 'humerus', label: 'Tulang Lengan Atas (Humerus)' },
+  forearm_l: { diagram: 'skeleton_axial_appendicular', part: 'forearm', label: 'Tulang Lengan Bawah (Radius & Ulna)' },
+  forearm_r: { diagram: 'skeleton_axial_appendicular', part: 'forearm', label: 'Tulang Lengan Bawah (Radius & Ulna)' },
+  hand_l: { diagram: 'skeleton_axial_appendicular', part: 'hand', label: 'Tulang Tangan: Karpal, Metakarpal, Falang (Ossa Manus)' },
+  hand_r: { diagram: 'skeleton_axial_appendicular', part: 'hand', label: 'Tulang Tangan: Karpal, Metakarpal, Falang (Ossa Manus)' },
+  pelvis: { diagram: 'skeleton_axial_appendicular', part: 'pelvis', label: 'Gelang Panggul / Pelvis (Os Coxae)' },
+  femur_l: { diagram: 'skeleton_axial_appendicular', part: 'femur', label: 'Tulang Paha (Femur)' },
+  femur_r: { diagram: 'skeleton_axial_appendicular', part: 'femur', label: 'Tulang Paha (Femur)' },
+  patella_l: { diagram: 'skeleton_axial_appendicular', part: 'patella', label: 'Tulang Tempurung Lutut (Patella)' },
+  patella_r: { diagram: 'skeleton_axial_appendicular', part: 'patella', label: 'Tulang Tempurung Lutut (Patella)' },
+  lower_leg_l: { diagram: 'skeleton_axial_appendicular', part: 'lower_leg', label: 'Tulang Tungkai Bawah (Tibia & Fibula)' },
+  lower_leg_r: { diagram: 'skeleton_axial_appendicular', part: 'lower_leg', label: 'Tulang Tungkai Bawah (Tibia & Fibula)' },
+  foot_l: { diagram: 'skeleton_axial_appendicular', part: 'foot', label: 'Tulang Kaki: Tarsal, Metatarsal, Falang (Ossa Pedis)' },
+  foot_r: { diagram: 'skeleton_axial_appendicular', part: 'foot', label: 'Tulang Kaki: Tarsal, Metatarsal, Falang (Ossa Pedis)' },
 };
 
 /**

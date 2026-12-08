@@ -1971,96 +1971,270 @@ function BoneHistologyDiagram({ part }) {
   );
 }
 
-// ── 36. Rangka Aksial vs Rangka Apendikular (206 Tulang) ──
+// ── 36. Rangka Aksial vs Rangka Apendikular (206 Tulang — Rincian Per Tulang) ──
 function SkeletonAxialAppendicularDiagram({ part }) {
-  const isAxial = part === 'axial' || part === 'skull' || part === 'vertebrae' || part === 'ribcage';
-  const isApp = part === 'appendicular' || part === 'bone_shapes';
+  const isAxialAll = part === 'axial';
+  const isAppAll = part === 'appendicular' || part === 'bone_shapes';
+  const hlSkull = part === 'skull' || isAxialAll;
+  const hlMandible = part === 'mandible' || part === 'skull' || isAxialAll;
+  const hlCervical = part === 'cervical' || part === 'vertebrae' || isAxialAll;
+  const hlThoracic = part === 'thoracic' || part === 'vertebrae' || isAxialAll;
+  const hlLumbar = part === 'lumbar' || part === 'vertebrae' || isAxialAll;
+  const hlSternum = part === 'sternum' || part === 'ribcage' || isAxialAll;
+  const hlRibs = part === 'ribcage' || isAxialAll;
+  const hlClavicle = part === 'clavicle' || part === 'shoulder_girdle' || isAppAll;
+  const hlScapula = part === 'shoulder_girdle' || isAppAll;
+  const hlHumerus = part === 'humerus' || isAppAll;
+  const hlForearm = part === 'forearm' || isAppAll;
+  const hlHand = part === 'hand' || isAppAll;
+  const hlPelvis = part === 'pelvis' || isAppAll;
+  const hlFemur = part === 'femur' || isAppAll;
+  const hlPatella = part === 'patella' || isAppAll;
+  const hlLowerLeg = part === 'lower_leg' || isAppAll;
+  const hlFoot = part === 'foot' || isAppAll;
+
   return (
-    <svg viewBox="0 0 420 230" className="anfis-svg" role="img" aria-label="Diagram pembagian rangka aksial (80 tulang) dan rangka apendikular (126 tulang)">
+    <svg viewBox="0 0 420 245" className="anfis-svg" role="img" aria-label="Diagram detail sistem rangka manusia: 80 tulang rangka aksial dan 126 tulang rangka apendikular">
       <defs>
         <filter id="anfis-glow" x="-30%" y="-30%" width="160%" height="160%">
           <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#facc15" floodOpacity="0.7" />
         </filter>
       </defs>
 
-      {/* RANGKA AKSIAL (Tengkorak, Kolumna Vertebralis, Sternum & 12 Pasang Costae) */}
-      <g filter={isAxial ? 'url(#anfis-glow)' : undefined}>
-        {/* Cranium */}
-        <circle
-          cx="210"
-          cy="34"
-          r="18"
-          fill={part === 'skull' || part === 'axial' ? Y : '#38bdf8'}
-          stroke="#e0f2fe"
-          strokeWidth="1.8"
-        />
-        {/* Kolumna Vertebralis (33 Ruas) */}
-        <line
-          x1="210"
-          y1="52"
-          x2="210"
-          y2="136"
-          stroke={part === 'vertebrae' || part === 'axial' ? Y : '#38bdf8'}
-          strokeWidth="6"
-          strokeDasharray="5 2"
-        />
-        {/* Ribcage (Sternum & Costae) */}
-        <ellipse
-          cx="210"
-          cy="86"
-          rx="26"
-          ry="24"
-          fill="rgba(56, 189, 248, 0.22)"
-          stroke={part === 'ribcage' || part === 'axial' ? Y : '#38bdf8'}
-          strokeWidth="2.5"
-        />
-      </g>
+      {/* 1. RANGKA AKSIAL (Biru Sian / Kuning saat disorot) */}
+      {/* Cranium (Tengkorak) */}
+      <ellipse
+        cx="210"
+        cy="26"
+        rx="16"
+        ry="15"
+        fill={hlSkull ? Y : '#38bdf8'}
+        stroke="#e0f2fe"
+        strokeWidth="1.6"
+        filter={hlSkull ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Mandibula (Rahang Bawah) */}
+      <path
+        d="M 197 34 Q 210 47 223 34"
+        fill="none"
+        stroke={hlMandible ? Y : '#0ea5e9'}
+        strokeWidth={hlMandible ? 5 : 3.5}
+        strokeLinecap="round"
+        filter={part === 'mandible' ? 'url(#anfis-glow)' : undefined}
+      />
 
-      {/* RANGKA APENDIKULAR (Gelang Bahu, Ekstremitas Atas, Pelvis, Ekstremitas Bawah) */}
-      <g filter={isApp ? 'url(#anfis-glow)' : undefined}>
-        {/* Klavikula & Humerus/Radius/Ulna */}
-        <path
-          d="M 164 62 L 256 62 M 164 62 L 146 126 M 256 62 L 274 126"
-          fill="none"
-          stroke={isApp ? Y : '#a855f7'}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        {/* Gelang Panggul (Pelvis) */}
-        <ellipse
-          cx="210"
-          cy="140"
-          rx="24"
-          ry="11"
-          fill="rgba(168, 85, 247, 0.35)"
-          stroke={isApp ? Y : '#a855f7'}
-          strokeWidth="2.5"
-        />
-        {/* Femur, Tibia, Fibula */}
-        <path
-          d="M 194 148 L 188 214 M 226 148 L 232 214"
-          fill="none"
-          stroke={isApp ? Y : '#a855f7'}
-          strokeWidth="5.5"
-          strokeLinecap="round"
-        />
-      </g>
+      {/* Vertebra Servikalis (C1-C7) */}
+      <line
+        x1="210"
+        y1="43"
+        x2="210"
+        y2="58"
+        stroke={hlCervical ? Y : '#38bdf8'}
+        strokeWidth={hlCervical ? 6.5 : 5}
+        strokeDasharray="3 1.5"
+        filter={part === 'cervical' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Vertebra Torakalis (T1-T12) */}
+      <line
+        x1="210"
+        y1="59"
+        x2="210"
+        y2="104"
+        stroke={hlThoracic ? Y : '#0284c7'}
+        strokeWidth={hlThoracic ? 6.5 : 5}
+        strokeDasharray="4 1.5"
+        filter={part === 'thoracic' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Vertebra Lumbalis (L1-L5) & Sakrum */}
+      <line
+        x1="210"
+        y1="105"
+        x2="210"
+        y2="140"
+        stroke={hlLumbar ? Y : '#0369a1'}
+        strokeWidth={hlLumbar ? 7.5 : 6}
+        strokeDasharray="5 2"
+        filter={part === 'lumbar' ? 'url(#anfis-glow)' : undefined}
+      />
 
-      <text x="20" y="44" fontSize="9.5" fontWeight="700" fill="#7dd3fc">Rangka Aksial (80 Tulang)</text>
-      <text x="20" y="60" fontSize="8.5" fill={TEXT_LIGHT}>• Cranium (Tengkorak)</text>
-      <text x="20" y="74" fontSize="8.5" fill={TEXT_LIGHT}>• Columna Vertebralis (33 ruas)</text>
-      <text x="20" y="88" fontSize="8.5" fill={TEXT_LIGHT}>• Sternum & 12 pasang Costae</text>
+      {/* Sangkar Rusuk (12 Pasang Costae) */}
+      <ellipse
+        cx="210"
+        cy="82"
+        rx="28"
+        ry="22"
+        fill={hlRibs ? 'rgba(250, 204, 21, 0.2)' : 'rgba(56, 189, 248, 0.18)'}
+        stroke={hlRibs ? Y : '#38bdf8'}
+        strokeWidth={hlRibs ? 2.8 : 2}
+        filter={part === 'ribcage' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Sternum (Tulang Dada: Manubrium, Corpus, Xiphoideus) */}
+      <rect
+        x="206"
+        y="61"
+        width="8"
+        height="34"
+        rx="3"
+        fill={hlSternum ? Y : '#7dd3fc'}
+        stroke="#0f172a"
+        strokeWidth="1"
+        filter={part === 'sternum' ? 'url(#anfis-glow)' : undefined}
+      />
 
-      <text x="276" y="44" fontSize="9.5" fontWeight="700" fill="#d8b4fe">Apendikular (126 Tulang)</text>
-      <text x="276" y="60" fontSize="8.5" fill={TEXT_LIGHT}>• Clavicula & Scapula</text>
-      <text x="276" y="74" fontSize="8.5" fill={TEXT_LIGHT}>• Humerus, Radius, Ulna</text>
-      <text x="276" y="88" fontSize="8.5" fill={TEXT_LIGHT}>• Pelvis, Femur, Tibia, Fibula</text>
+      {/* 2. RANGKA APENDIKULAR ATAS (Ungu / Kuning saat disorot) */}
+      {/* Scapula (Belikat Kiri & Kanan) */}
+      <polygon
+        points="174,60 190,62 182,82"
+        fill={hlScapula ? Y : 'rgba(168, 85, 247, 0.45)'}
+        stroke={hlScapula ? Y : '#c084fc'}
+        strokeWidth="1.6"
+        filter={part === 'shoulder_girdle' ? 'url(#anfis-glow)' : undefined}
+      />
+      <polygon
+        points="246,60 230,62 238,82"
+        fill={hlScapula ? Y : 'rgba(168, 85, 247, 0.45)'}
+        stroke={hlScapula ? Y : '#c084fc'}
+        strokeWidth="1.6"
+        filter={part === 'shoulder_girdle' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Clavicula (Selangka) */}
+      <path
+        d="M 168 58 Q 188 53 206 59 M 214 59 Q 232 53 252 58"
+        fill="none"
+        stroke={hlClavicle ? Y : '#d8b4fe'}
+        strokeWidth={hlClavicle ? 5 : 3.6}
+        strokeLinecap="round"
+        filter={part === 'clavicle' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Humerus (Lengan Atas) */}
+      <path
+        d="M 168 60 L 154 96 M 252 60 L 266 96"
+        fill="none"
+        stroke={hlHumerus ? Y : '#a855f7'}
+        strokeWidth={hlHumerus ? 6 : 4.8}
+        strokeLinecap="round"
+        filter={part === 'humerus' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Radius & Ulna (Lengan Bawah) */}
+      <path
+        d="M 154 98 L 142 128 M 266 98 L 278 128"
+        fill="none"
+        stroke={hlForearm ? Y : '#9333ea'}
+        strokeWidth={hlForearm ? 5.5 : 4.2}
+        strokeLinecap="round"
+        filter={part === 'forearm' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Ossa Manus (Karpal, Metakarpal, Falang) */}
+      <circle
+        cx="138"
+        cy="136"
+        r="6"
+        fill={hlHand ? Y : '#c084fc'}
+        filter={part === 'hand' ? 'url(#anfis-glow)' : undefined}
+      />
+      <circle
+        cx="282"
+        cy="136"
+        r="6"
+        fill={hlHand ? Y : '#c084fc'}
+        filter={part === 'hand' ? 'url(#anfis-glow)' : undefined}
+      />
 
-      {part === 'skull' && <Marker x={210} y={34} />}
-      {part === 'ribcage' && <Marker x={210} y={86} />}
-      {part === 'vertebrae' && <Marker x={210} y={116} />}
-      {part === 'axial' && <Marker x={210} y={86} />}
-      {isApp && <Marker x={188} y={178} />}
+      {/* 3. RANGKA APENDIKULAR BAWAH */}
+      {/* Pelvis / Os Coxae (Ilium, Ischium, Pubis) */}
+      <ellipse
+        cx="210"
+        cy="136"
+        rx="26"
+        ry="12"
+        fill={hlPelvis ? 'rgba(250, 204, 21, 0.35)' : 'rgba(168, 85, 247, 0.35)'}
+        stroke={hlPelvis ? Y : '#a855f7'}
+        strokeWidth={hlPelvis ? 3 : 2.4}
+        filter={part === 'pelvis' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Femur (Tulang Paha) */}
+      <path
+        d="M 192 146 L 188 184 M 228 146 L 232 184"
+        fill="none"
+        stroke={hlFemur ? Y : '#a855f7'}
+        strokeWidth={hlFemur ? 6.5 : 5.5}
+        strokeLinecap="round"
+        filter={part === 'femur' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Patella (Tempurung Lutut) */}
+      <circle
+        cx="188"
+        cy="187"
+        r="4.2"
+        fill={hlPatella ? Y : '#e9d5ff'}
+        filter={part === 'patella' ? 'url(#anfis-glow)' : undefined}
+      />
+      <circle
+        cx="232"
+        cy="187"
+        r="4.2"
+        fill={hlPatella ? Y : '#e9d5ff'}
+        filter={part === 'patella' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Tibia & Fibula (Tungkai Bawah) */}
+      <path
+        d="M 188 191 L 186 224 M 232 191 L 234 224"
+        fill="none"
+        stroke={hlLowerLeg ? Y : '#9333ea'}
+        strokeWidth={hlLowerLeg ? 6 : 4.8}
+        strokeLinecap="round"
+        filter={part === 'lower_leg' ? 'url(#anfis-glow)' : undefined}
+      />
+      {/* Ossa Pedis (Tarsal, Metatarsal, Falang Kaki) */}
+      <ellipse
+        cx="181"
+        cy="230"
+        rx="9"
+        ry="4.5"
+        fill={hlFoot ? Y : '#c084fc'}
+        filter={part === 'foot' ? 'url(#anfis-glow)' : undefined}
+      />
+      <ellipse
+        cx="239"
+        cy="230"
+        rx="9"
+        ry="4.5"
+        fill={hlFoot ? Y : '#c084fc'}
+        filter={part === 'foot' ? 'url(#anfis-glow)' : undefined}
+      />
+
+      {/* Label Ringkas Kiri & Kanan */}
+      <text x="14" y="28" fontSize="9.5" fontWeight="700" fill="#7dd3fc">Rangka Aksial (80 Tulang)</text>
+      <text x="14" y="43" fontSize="8" fill={TEXT_LIGHT}>• Cranium (8) &amp; Wajah/Mandibula (14)</text>
+      <text x="14" y="56" fontSize="8" fill={TEXT_LIGHT}>• Columna Vertebralis (C7·T12·L5·S5·Co4)</text>
+      <text x="14" y="69" fontSize="8" fill={TEXT_LIGHT}>• Sternum (1) &amp; 12 Pasang Costae (24)</text>
+
+      <text x="272" y="28" fontSize="9.5" fontWeight="700" fill="#d8b4fe">Apendikular (126 Tulang)</text>
+      <text x="272" y="43" fontSize="8" fill={TEXT_LIGHT}>• Clavicula, Scapula, Humerus</text>
+      <text x="272" y="56" fontSize="8" fill={TEXT_LIGHT}>• Radius, Ulna, Karpal, Metakarpal</text>
+      <text x="272" y="69" fontSize="8" fill={TEXT_LIGHT}>• Pelvis, Femur, Patella, Tibia, Fibula</text>
+      <text x="272" y="82" fontSize="8" fill={TEXT_LIGHT}>• Tarsal (7), Metatarsal (5), Falang (14)</text>
+
+      {part === 'skull' && <Marker x={210} y={24} />}
+      {part === 'mandible' && <Marker x={210} y={40} />}
+      {part === 'cervical' && <Marker x={210} y={50} />}
+      {part === 'thoracic' && <Marker x={210} y={82} />}
+      {part === 'lumbar' && <Marker x={210} y={118} />}
+      {part === 'vertebrae' && <Marker x={210} y={108} />}
+      {part === 'sternum' && <Marker x={210} y={76} />}
+      {part === 'ribcage' && <Marker x={186} y={82} />}
+      {part === 'clavicle' && <Marker x={186} y={56} />}
+      {part === 'shoulder_girdle' && <Marker x={180} y={68} />}
+      {part === 'humerus' && <Marker x={160} y={78} />}
+      {part === 'forearm' && <Marker x={148} y={112} />}
+      {part === 'hand' && <Marker x={138} y={136} />}
+      {part === 'pelvis' && <Marker x={210} y={136} />}
+      {part === 'femur' && <Marker x={190} y={166} />}
+      {part === 'patella' && <Marker x={188} y={187} />}
+      {part === 'lower_leg' && <Marker x={187} y={208} />}
+      {part === 'foot' && <Marker x={181} y={230} />}
+      {part === 'axial' && <Marker x={210} y={82} />}
+      {isAppAll && <Marker x={190} y={166} />}
     </svg>
   );
 }
@@ -2665,11 +2839,23 @@ const DIAGRAM_SCIENTIFIC_LEGENDS = {
     { part: 'spongy_bone', nameId: 'Tulang Spongiosa (Trabekula)', nameLatin: 'Os spongiosum (Trabeculae)', color: '#f87171' },
   ],
   skeleton_axial_appendicular: [
-    { part: 'axial', nameId: 'Rangka Aksial (80 Tulang)', nameLatin: 'Skeleton axiale', color: '#38bdf8' },
-    { part: 'skull', nameId: 'Tengkorak (Cranium)', nameLatin: 'Cranium', color: '#0ea5e9' },
-    { part: 'ribcage', nameId: 'Sternum & 12 Pasang Rusuk', nameLatin: 'Sternum et Costae', color: '#22d3ee' },
-    { part: 'vertebrae', nameId: 'Kolumna Vertebralis (33 Ruas)', nameLatin: 'Columna vertebralis', color: '#60a5fa' },
-    { part: 'appendicular', nameId: 'Rangka Apendikular (126 Tulang)', nameLatin: 'Skeleton appendiculare', color: '#a855f7' },
+    { part: 'skull', nameId: 'Tengkorak (Cranium)', nameLatin: 'Neurocranium et Viscerocranium', color: '#38bdf8' },
+    { part: 'mandible', nameId: 'Rahang Bawah (Mandibula)', nameLatin: 'Mandibula', color: '#0ea5e9' },
+    { part: 'cervical', nameId: 'Vertebra Servikalis (C1–C7)', nameLatin: 'Vertebrae cervicales', color: '#38bdf8' },
+    { part: 'thoracic', nameId: 'Vertebra Torakalis (T1–T12)', nameLatin: 'Vertebrae thoracicae', color: '#0284c7' },
+    { part: 'lumbar', nameId: 'Vertebra Lumbalis (L1–L5) & Sakrum', nameLatin: 'Vertebrae lumbales et Os sacrum', color: '#0369a1' },
+    { part: 'sternum', nameId: 'Tulang Dada (Sternum)', nameLatin: 'Sternum', color: '#7dd3fc' },
+    { part: 'ribcage', nameId: '12 Pasang Tulang Rusuk', nameLatin: 'Costae verae, spuriae, fluctuantes', color: '#22d3ee' },
+    { part: 'clavicle', nameId: 'Tulang Selangka', nameLatin: 'Clavicula', color: '#d8b4fe' },
+    { part: 'shoulder_girdle', nameId: 'Tulang Belikat (Scapula)', nameLatin: 'Scapula', color: '#c084fc' },
+    { part: 'humerus', nameId: 'Tulang Lengan Atas', nameLatin: 'Os humerus', color: '#a855f7' },
+    { part: 'forearm', nameId: 'Lengan Bawah (Radius & Ulna)', nameLatin: 'Radius et Ulna', color: '#9333ea' },
+    { part: 'hand', nameId: 'Tulang Tangan (27 Tulang)', nameLatin: 'Carpalia, Metacarpalia, Phalanges', color: '#c084fc' },
+    { part: 'pelvis', nameId: 'Gelang Panggul (Pelvis)', nameLatin: 'Os coxae (Ilium, Ischium, Pubis)', color: '#a855f7' },
+    { part: 'femur', nameId: 'Tulang Paha (Femur)', nameLatin: 'Os femur', color: '#a855f7' },
+    { part: 'patella', nameId: 'Tempurung Lutut', nameLatin: 'Patella', color: '#e9d5ff' },
+    { part: 'lower_leg', nameId: 'Tungkai Bawah (Tibia & Fibula)', nameLatin: 'Tibia et Fibula', color: '#9333ea' },
+    { part: 'foot', nameId: 'Tulang Kaki (26 Tulang)', nameLatin: 'Tarsalia, Metatarsalia, Phalanges', color: '#c084fc' },
   ],
   joints_synovial: [
     { part: 'synarthrosis', nameId: 'Sinartrosis (Sendi Mati / Sutura)', nameLatin: 'Synarthrosis', color: '#fb7185' },

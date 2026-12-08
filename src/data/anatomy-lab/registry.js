@@ -1,16 +1,8 @@
 // src/data/anatomy-lab/registry.js
-// Daftar TETAP 9 sistem tubuh sesuai kisi-kisi ujian praktikum IBD (lihat MASTER PROMPT bagian 4).
-// `status: 'available'` = datanya sudah diekstrak & diverifikasi dari modul asli (lihat file systems/<slug>.js).
-// `status: 'pending'`   = halaman sudah ada tapi datanya BELUM diisi (untuk fitur kamus/flashcard/latihan/ujian) —
-// jangan mengarang isinya di sini.
-// Urutan `learningOrder` mengikuti bagian 9 MASTER PROMPT (mulai dari yang paling familiar: Skeletal & Saraf Pusat).
-//
-// CATATAN PENTING: project ini SUDAH punya reader materi praktikum lengkap untuk 11 sistem (termasuk 9 sistem
-// kisi-kisi di atas + Otot + Reproduksi) di /quiziz/ibd/praktikum/:babId (lihat src/data/quiziz/ibd/materi/
-// manifest-praktikum.js). Itu teks modul versi utuh/naratif. Anatomy Lab di sini TIDAK menggantikannya —
-// `readerBabId` di bawah dipakai untuk menautkan ke bacaan lengkapnya. Data terstruktur per-struktur
-// (untuk dictionary/flashcard/identification/exam) tetap perlu diekstrak terpisah karena bentuknya beda
-// (fakta atomik per struktur, bukan paragraf naratif) — itulah `data: SKELETAL` dkk di bawah.
+// Daftar terstruktur 11 modul/sistem tubuh (9 sistem kisi-kisi ujian praktikum IBD + Biologi Sel & Fisiologi Dinamis).
+// Urutan kurikulum (`LEARNING_TRACKS` & `LEARNING_ORDER`) disusun secara pedagogis dari level mikroskopis (Sel & Jaringan)
+// menuju sistem penopang & kendali (Rangka, Saraf, Indera), kardiorespirasi (Jantung & Paru), hingga metabolisme-ekskresi-hormon.
+
 import { SKELETAL } from './systems/skeletal';
 import { SARAF_PUSAT } from './systems/saraf-pusat';
 import { SARAF_TEPI } from './systems/saraf-tepi';
@@ -42,38 +34,198 @@ function attachAssetMeta(systemData) {
   };
 }
 
+export const LEARNING_TRACKS = [
+  {
+    id: 'fondasi-sel',
+    stepBadge: 'Tahap 1',
+    title: 'Fondasi Biologi Sel, Molekuler & Histologi',
+    subtitle: 'Mulai dari unit terkecil kehidupan: struktur organel sel eukariotik, heliks DNA, histologi jaringan, dan alur fisiologi.',
+    slugs: ['biologi-sel', 'fisiologi-dinamis'],
+  },
+  {
+    id: 'gerak-saraf-indera',
+    stepBadge: 'Tahap 2',
+    title: 'Sistem Penopang Gerak, Kendali Saraf & Indera',
+    subtitle: 'Pelajari 206 tulang pertulangan & persendian, pusat kendali otak-medula spinalis, saraf kranial/otonom, dan panca indera.',
+    slugs: ['skeletal', 'saraf-pusat', 'saraf-tepi', 'indera'],
+  },
+  {
+    id: 'kardiorespirasi',
+    stepBadge: 'Tahap 3',
+    title: 'Sirkulasi Darah & Oksigenasi Kardiorespirasi',
+    subtitle: 'Kuasai ruang serta katup jantung, sistem konduksi listrik jantung, peredaran darah, dan pertukaran gas alveolus paru.',
+    slugs: ['kardiovaskular', 'respirasi'],
+  },
+  {
+    id: 'metabolisme-ekskresi-endokrin',
+    stepBadge: 'Tahap 4',
+    title: 'Pencernaan, Filtrasi Ginjal & Regulasi Hormon',
+    subtitle: 'Tuntaskan saluran cerna & hepatobilier, filtrasi nefron traktus urinarius, serta aksis kelenjar endokrin penghasil hormon.',
+    slugs: ['pencernaan', 'perkemihan', 'endokrin'],
+  },
+];
+
 export const SYSTEMS = [
-  { slug: 'skeletal', name: 'Skeletal / Rangka', icon: '🦴', hasPhysiology: false, status: 'available', data: attachAssetMeta(SKELETAL),
-    sourceFiles: ['MODUL DAN LKP PRAKTIKUM SISTEM RANGKA.pdf'], readerBabId: 'p-rangka' },
-  { slug: 'saraf-pusat', name: 'Sistem Saraf Pusat', icon: '🧠', hasPhysiology: true, status: 'available', data: attachAssetMeta(SARAF_PUSAT),
-    sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
-  { slug: 'respirasi', name: 'Respirasi / Pernapasan', icon: '🫁', hasPhysiology: true, status: 'available', data: attachAssetMeta(RESPIRASI),
-    sourceFiles: ['MODUL LKP_Respirasi.docx'], readerBabId: 'p-respirasi' },
-  { slug: 'pencernaan', name: 'Pencernaan', icon: '🍽️', hasPhysiology: false, status: 'available', data: attachAssetMeta(PENCERNAAN),
-    sourceFiles: ['MODUL DAN LEMBAR KERJA PRAKTIKUM PENCERNAAN.pdf'], readerBabId: 'p-pencernaan' },
-  { slug: 'kardiovaskular', name: 'Kardiovaskular / Jantung', icon: '❤️', hasPhysiology: true, status: 'available', data: attachAssetMeta(KARDIOVASKULAR),
-    sourceFiles: ['MODUL DAN LKP KARDIOVASKULAR.pdf'], readerBabId: 'p-kardiovaskular' },
-  { slug: 'perkemihan', name: 'Perkemihan / Urinaria', icon: '🫘', hasPhysiology: true, status: 'available', data: attachAssetMeta(PERKEMIHAN),
-    sourceFiles: ['MODUL PERKEMIHAN.pdf'], readerBabId: 'p-perkemihan' },
-  { slug: 'indera', name: 'Sistem Indera', icon: '👁️', hasPhysiology: false, status: 'available', data: attachAssetMeta(INDERA),
-    sourceFiles: ['Salinan MODUL_DAN_LKP_SISTEM_PEGINDERAAN_revisi.docx'], readerBabId: 'p-penginderaan' },
-  { slug: 'endokrin', name: 'Endokrin', icon: '🧪', hasPhysiology: true, status: 'available', data: attachAssetMeta(ENDOKRIN),
-    sourceFiles: ['MODUL DAN LAPORAN KERJA PRAKTIKUM SISTEM ENDOKRINE.pdf'], readerBabId: 'p-endokrin' },
-  { slug: 'saraf-tepi', name: 'Sistem Saraf Tepi', icon: '🪢', hasPhysiology: true, status: 'available', data: attachAssetMeta(SARAF_TEPI),
-    sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'], readerBabId: 'p-saraf' },
-  { slug: 'fisiologi-dinamis', name: 'Fisiologi Dinamis & Histologi', icon: '⚡', hasPhysiology: true, status: 'available', data: attachAssetMeta(FISIOLOGI_DINAMIS),
-    sourceFiles: ['Oralis Physiology & Histology 3D (MIT)', 'BodyParts3D (CC BY 4.0)'], readerBabId: null },
-  { slug: 'biologi-sel', name: 'Biologi Sel & Molekuler', icon: '🧬', hasPhysiology: true, status: 'available', data: attachAssetMeta(BIOLOGI_SEL),
-    sourceFiles: ['3dcell Eukaryotic Cell Models (MIT)', 'LearningCell DNA Model'], readerBabId: null },
+  {
+    slug: 'biologi-sel',
+    stepOrder: 1,
+    trackId: 'fondasi-sel',
+    trackBadge: 'Tahap 1 · Fondasi Sel',
+    name: 'Biologi Sel & Molekuler',
+    icon: '🧬',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Sel hewan, sel tumbuhan, neuron, miosit sarkomer, leukosit, dan heliks ganda DNA.',
+    data: attachAssetMeta(BIOLOGI_SEL),
+    sourceFiles: ['3dcell Eukaryotic Cell Models (MIT)', 'LearningCell DNA Model'],
+    readerBabId: null,
+  },
+  {
+    slug: 'fisiologi-dinamis',
+    stepOrder: 2,
+    trackId: 'fondasi-sel',
+    trackBadge: 'Tahap 1 · Fondasi Sel',
+    name: 'Fisiologi Dinamis & Histologi',
+    icon: '⚡',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Histologi 9 lapisan gigi & periodonsium serta simulasi alur fisiologi 5 sistem organ.',
+    data: attachAssetMeta(FISIOLOGI_DINAMIS),
+    sourceFiles: ['Oralis Physiology & Histology 3D (MIT)', 'BodyParts3D (CC BY 4.0)'],
+    readerBabId: null,
+  },
+  {
+    slug: 'skeletal',
+    stepOrder: 3,
+    trackId: 'gerak-saraf-indera',
+    trackBadge: 'Tahap 2 · Gerak & Saraf',
+    name: 'Skeletal / Pertulangan & Sendi',
+    icon: '🦴',
+    hasPhysiology: false,
+    status: 'available',
+    summary: 'Histologi osteon, rangka aksial (tengkorak, 33 vertebra, dada), apendikular atas-bawah, & sendi.',
+    data: attachAssetMeta(SKELETAL),
+    sourceFiles: ['MODUL DAN LKP PRAKTIKUM SISTEM RANGKA.pdf'],
+    readerBabId: 'p-rangka',
+  },
+  {
+    slug: 'saraf-pusat',
+    stepOrder: 4,
+    trackId: 'gerak-saraf-indera',
+    trackBadge: 'Tahap 2 · Gerak & Saraf',
+    name: 'Sistem Saraf Pusat (SSP)',
+    icon: '🧠',
+    hasPhysiology: true,
+    status: 'available',
+    summary: '4 lobus serebrum, talamus, hipotalamus, batang otak, serebelum, meninges, LCS, & medula spinalis.',
+    data: attachAssetMeta(SARAF_PUSAT),
+    sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'],
+    readerBabId: 'p-saraf',
+  },
+  {
+    slug: 'saraf-tepi',
+    stepOrder: 5,
+    trackId: 'gerak-saraf-indera',
+    trackBadge: 'Tahap 2 · Gerak & Saraf',
+    name: 'Sistem Saraf Tepi & Otonom',
+    icon: '🪢',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Struktur neuron, 12 pasang saraf kranial (CN I–XII), 31 saraf spinal, simpatis & parasimpatis.',
+    data: attachAssetMeta(SARAF_TEPI),
+    sourceFiles: ['MODUL & LKP SISTEM SARAF.pdf'],
+    readerBabId: 'p-saraf',
+  },
+  {
+    slug: 'indera',
+    stepOrder: 6,
+    trackId: 'gerak-saraf-indera',
+    trackBadge: 'Tahap 2 · Gerak & Saraf',
+    name: 'Sistem Penginderaan (Panca Indera)',
+    icon: '👁️',
+    hasPhysiology: false,
+    status: 'available',
+    summary: 'Anatomi lapisan bola mata & retina, telinga-osikula-koklea, rongga hidung olfaktori, & papila lidah.',
+    data: attachAssetMeta(INDERA),
+    sourceFiles: ['Salinan MODUL_DAN_LKP_SISTEM_PEGINDERAAN_revisi.docx'],
+    readerBabId: 'p-penginderaan',
+  },
+  {
+    slug: 'kardiovaskular',
+    stepOrder: 7,
+    trackId: 'kardiorespirasi',
+    trackBadge: 'Tahap 3 · Kardiorespirasi',
+    name: 'Kardiovaskular / Jantung & Pembuluh',
+    icon: '❤️',
+    hasPhysiology: true,
+    status: 'available',
+    summary: '4 ruang & 4 katup jantung, sistem konduksi SA-AV-Purkinje, sirkulasi pulmonal-sistemik, arteri-vena.',
+    data: attachAssetMeta(KARDIOVASKULAR),
+    sourceFiles: ['MODUL DAN LKP KARDIOVASKULAR.pdf'],
+    readerBabId: 'p-kardiovaskular',
+  },
+  {
+    slug: 'respirasi',
+    stepOrder: 8,
+    trackId: 'kardiorespirasi',
+    trackBadge: 'Tahap 3 · Kardiorespirasi',
+    name: 'Respirasi / Pernapasan',
+    icon: '🫁',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Cavum nasalis, faring, laring, trakea, bronkus, paru-alveolus, serta mekanisme inspirasi & ekspirasi.',
+    data: attachAssetMeta(RESPIRASI),
+    sourceFiles: ['MODUL LKP_Respirasi.docx'],
+    readerBabId: 'p-respirasi',
+  },
+  {
+    slug: 'pencernaan',
+    stepOrder: 9,
+    trackId: 'metabolisme-ekskresi-endokrin',
+    trackBadge: 'Tahap 4 · Metabolisme & Hormon',
+    name: 'Sistem Pencernaan & Hepatobilier',
+    icon: '🍽️',
+    hasPhysiology: false,
+    status: 'available',
+    summary: 'Rongga mulut, kelenjar saliva, esofagus, lambung, usus halus, kolon, hati, kandung empedu & pankreas.',
+    data: attachAssetMeta(PENCERNAAN),
+    sourceFiles: ['MODUL DAN LEMBAR KERJA PRAKTIKUM PENCERNAAN.pdf'],
+    readerBabId: 'p-pencernaan',
+  },
+  {
+    slug: 'perkemihan',
+    stepOrder: 10,
+    trackId: 'metabolisme-ekskresi-endokrin',
+    trackBadge: 'Tahap 4 · Metabolisme & Hormon',
+    name: 'Perkemihan / Traktus Urinarius',
+    icon: '🫘',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Korteks-medula ginjal, nefron & glomerulus, tahapan filtrasi-reabsorpsi-sekresi, ureter, kandung kemih.',
+    data: attachAssetMeta(PERKEMIHAN),
+    sourceFiles: ['MODUL PERKEMIHAN.pdf'],
+    readerBabId: 'p-perkemihan',
+  },
+  {
+    slug: 'endokrin',
+    stepOrder: 11,
+    trackId: 'metabolisme-ekskresi-endokrin',
+    trackBadge: 'Tahap 4 · Metabolisme & Hormon',
+    name: 'Sistem Endokrin & Kelenjar Hormon',
+    icon: '🧪',
+    hasPhysiology: true,
+    status: 'available',
+    summary: 'Aksis hipotalamus-hipofisis, tiroid & paratiroid, timus, korteks-medula adrenal, pulau Langerhans, gonad.',
+    data: attachAssetMeta(ENDOKRIN),
+    sourceFiles: ['MODUL DAN LAPORAN KERJA PRAKTIKUM SISTEM ENDOKRINE.pdf'],
+    readerBabId: 'p-endokrin',
+  },
 ];
 
 export const getSystem = (slug) => SYSTEMS.find((s) => s.slug === slug) || null;
 
-/** Urutan belajar bertahap (bagian 9 MASTER PROMPT + 2 sistem ekspansi 3D); semua sistem tetap bisa diakses manual. */
-export const LEARNING_ORDER = [
-  'skeletal', 'saraf-pusat', 'respirasi', 'pencernaan', 'kardiovaskular',
-  'perkemihan', 'indera', 'endokrin', 'saraf-tepi', 'fisiologi-dinamis', 'biologi-sel',
-];
+/** Urutan belajar bertahap 4 Tahap Kurikulum (11 sistem terurut dari Sel -> Gerak/Saraf -> Kardiorespirasi -> Metabolisme/Endokrin). */
+export const LEARNING_ORDER = SYSTEMS.map((s) => s.slug);
 
 /** Semua struktur dari sistem yang sudah `available`, digabung jadi satu array untuk Dictionary/Flashcard/Exam. */
 export const getAllStructures = () =>
@@ -81,4 +233,3 @@ export const getAllStructures = () =>
     .flatMap((s) => s.data.structures.map((st) => ({ ...st, systemSlug: s.slug, systemName: s.name })));
 
 export const availableSystemCount = () => SYSTEMS.filter((s) => s.status === 'available').length;
-

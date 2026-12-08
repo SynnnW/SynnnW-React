@@ -6,7 +6,7 @@
 // otomatis disimpan di kolom `data` (jsonb) supaya field apapun yang dipakai
 // kode lama (nama field Firestore apapun) tetap tersimpan tanpa perlu
 // menyamakan skema kolom satu-satu.
-import { supabase } from '../supabaseClient';
+import { supabase, isSupabaseConfigured } from '../supabaseClient';
 
 const TABLE_MAP = {
   websiteSaran: 'website_saran',
@@ -211,6 +211,13 @@ function applyConstraints(builder, ref) {
 }
 
 export async function getDoc(ref) {
+  if (!isSupabaseConfigured) {
+    return {
+      exists: () => false,
+      data: () => undefined,
+      id: ref.externalId || ref.id,
+    };
+  }
   const { data, error } = await supabase.from(ref.table).select('*').eq(ref.pk, ref.id).maybeSingle();
   if (error) throw error;
   const flat = flattenRow(ref.table, data);
@@ -222,6 +229,14 @@ export async function getDoc(ref) {
 }
 
 export async function getDocs(ref) {
+  if (!isSupabaseConfigured) {
+    return {
+      docs: [],
+      empty: true,
+      size: 0,
+      forEach: () => {},
+    };
+  }
   let builder = supabase.from(ref.table).select('*');
   builder = applyConstraints(builder, ref);
   const { data, error } = await builder;
@@ -238,6 +253,7 @@ export async function getDocs(ref) {
 }
 
 export async function setDoc(ref, rawPayload, opts = {}) {
+  if (!isSupabaseConfigured) return;
   const payload = await resolveSentinels(ref.table, ref.pk, ref.id, rawPayload);
   const { explicit, data } = splitPayload(ref.table, payload);
   let finalData = mergeJsonData({}, data);
@@ -253,6 +269,7 @@ export async function setDoc(ref, rawPayload, opts = {}) {
 }
 
 export async function updateDoc(ref, rawPayload) {
+  if (!isSupabaseConfigured) return;
   const payload = await resolveSentinels(ref.table, ref.pk, ref.id, rawPayload);
   const { explicit, data } = splitPayload(ref.table, payload);
   const row = { ...explicit };
@@ -265,6 +282,9 @@ export async function updateDoc(ref, rawPayload) {
 }
 
 export async function addDoc(collRef, payload) {
+  if (!isSupabaseConfigured) {
+    return { id: `preview_${Date.now()}` };
+  }
   const { explicit, data } = splitPayload(collRef.table, payload);
   const row = { ...explicit, data };
   if (collRef.subjectKey) row.subject_key = collRef.subjectKey;
@@ -275,6 +295,7 @@ export async function addDoc(collRef, payload) {
 }
 
 export async function deleteDoc(ref) {
+  if (!isSupabaseConfigured) return;
   const { error } = await supabase.from(ref.table).delete().eq(ref.pk, ref.id);
   if (error) throw error;
 }
@@ -315,6 +336,12 @@ export function onSnapshot(ref, onNext, onError) {
   };
 
   push();
+
+  if (!isSupabaseConfigured) {
+    return () => {
+      cancelled = true;
+    };
+  }
 
   const channel = supabase
     .channel(`compat_${ref.table}_${ref.id || ref.subjectKey || 'all'}_${Math.random().toString(36).slice(2)}`)
