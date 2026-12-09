@@ -96,35 +96,35 @@ export default function QuizFTK() {
           <div className="uas-home-banner">
             <div className="uas-home-banner-copy">
               <span className="uas-home-kicker">
-                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket Ujian FTK Tersedia
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket Ujian FTK Tersedia (TM 8 = UTS · BAB 8–14 = TM 9–15)
               </span>
-              <h2>Mau langsung latihan paket UAS sesuai kisi-kisi?</h2>
+              <h2>Mau langsung latihan paket UAS sesuai kisi-kisi BAB 8–14 (TM 9–15)?</h2>
               <p>
-                Paket UAS FTK (TM 6–14 / BAB 6–14: 150 soal belajar + 50 simulasi) dan Arsip UTS BAB 1–6 (100 + 50 soal) sudah siap dengan pengulangan 2× soal salah.
+                Paket UAS FTK (<strong>TM 9–15 / BAB 8–14</strong>: 150 soal belajar + 50 simulasi + 105 soal tambahan buku &amp; tokoh) dan Arsip UTS BAB 1–7 sudah siap dengan pengulangan 2× soal salah.
               </p>
             </div>
             <div className="uas-home-actions">
               <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
-                Buka UAS FTK (Kisi-Kisi) →
+                Buka UAS FTK (BAB 8–14 / TM 9–15) →
               </Link>
               <Link to={`${PATHS.uasFtk}?tab=uts`} className="qz-row-link">
-                Arsip UTS BAB 1–6
+                Arsip UTS BAB 1–7
               </Link>
             </div>
           </div>
 
           <div className="uas-sec-head">
             <div>
-              <h1 className="uas-sec-title">Latsol Per TM / Per BAB — FTK (14 BAB)</h1>
+              <h1 className="uas-sec-title">Latsol Per TM / Per BAB — FTK (14 BAB · 525 Soal)</h1>
               <p className="uas-sec-sub">
-                30 soal per BAB berbasis Buku Teori Keperawatan. Soal salah otomatis diulang di tengah (soal ke-15) &amp; akhir sebelum selesai.
+                <strong>BAB 1–7 = TM 1–7 (UTS · 30 soal/bab)</strong> · <strong>TM 8 = UTS</strong> · <strong>BAB 8–14 = TM 9–15 (UAS · 45 soal/bab lengkap dengan tokoh &amp; seluruh materi buku)</strong>.
               </p>
             </div>
             <div className="qz-filters" role="group" aria-label="Filter bab FTK">
               {[
-                { id: 'all', label: 'Semua (14)' },
-                { id: 'uas', label: 'UAS · BAB 6–14' },
-                { id: 'uts', label: 'UTS · BAB 1–5' },
+                { id: 'all', label: 'Semua (14 BAB · 525 Soal)' },
+                { id: 'uas', label: 'UAS · BAB 8–14 (TM 9–15)' },
+                { id: 'uts', label: 'UTS · BAB 1–7 (TM 1–7)' },
               ].map((f) => (
                 <button
                   key={f.id}

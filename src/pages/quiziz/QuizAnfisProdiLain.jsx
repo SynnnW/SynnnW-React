@@ -127,10 +127,10 @@ export default function QuizAnfisProdiLain() {
           <div className="anfis-gate-wrap">
             <section className="anfis-gate-card" aria-labelledby="anfis-gate-heading">
               <span className="uas-hero-kicker">
-                <i className="fa-solid fa-lock" aria-hidden="true" /> Prodi Lain
+                <i className="fa-solid fa-lock" aria-hidden="true" /> Prodi Gizi Klinik · Anatomi &amp; Fisiologi
               </span>
               <h1 id="anfis-gate-heading" className="anfis-gate-title">
-                Masukkan Kode Akses
+                Masukkan Kode Akses Prodi Gizi Klinik
               </h1>
               <form className="anfis-gate-form" onSubmit={handleUnlockSubmit} noValidate>
                 <label htmlFor="anfis-access-input" className="sr-only">
@@ -159,8 +159,8 @@ export default function QuizAnfisProdiLain() {
                   <button type="submit" className="qz-btn qz-btn-primary">
                     Masuk <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   </button>
-                  <Link to={PATHS.beranda} className="qz-row-link">
-                    ← Kembali
+                  <Link to={PATHS.giziKlinik} className="qz-row-link">
+                    ← Kembali ke Prodi Gizi Klinik
                   </Link>
                 </div>
               </form>
@@ -186,7 +186,7 @@ export default function QuizAnfisProdiLain() {
           key: 'anfis',
           icon: '🩻',
           name: `Anatomi & Fisiologi · ${scopeTitle}`,
-          abbr: 'ANFIS · Prodi Lain',
+          abbr: 'ANFIS · Prodi Gizi Klinik',
           available: true,
           color: 'var(--accent-text)',
           gradient: 'var(--accent)',
@@ -238,7 +238,7 @@ export default function QuizAnfisProdiLain() {
         <div className="uas-hero-card">
           <div>
             <span className="uas-hero-kicker">
-              <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Prodi Lain · Anatomi &amp; Fisiologi
+              <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Prodi Gizi Klinik · Anatomi &amp; Fisiologi
             </span>
             <h1 className="uas-hero-title">Bank Soal HOTS ANFIS ({scopedQuestions.length} Soal)</h1>
             <p className="uas-hero-lead">
@@ -246,8 +246,8 @@ export default function QuizAnfisProdiLain() {
             </p>
           </div>
           <div className="uas-hero-actions">
-            <Link to={PATHS.beranda} className="qz-row-link">
-              ← Kembali ke Beranda
+            <Link to={PATHS.giziKlinik} className="qz-row-link">
+              ← Kembali ke Prodi Gizi Klinik
             </Link>
             <button
               type="button"

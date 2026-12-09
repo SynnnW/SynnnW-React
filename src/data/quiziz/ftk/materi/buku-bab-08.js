@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-08",
  "title": "Teori Dorothea E. Orem",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 8",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 8 · TM 9",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 8. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 8 (dipetakan ke TM 9 karena TM 8 adalah UTS). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -40,7 +40,7 @@ export default {
   },
   {
    "t": "h",
-   "x": "Tatar Belakang Kehidupan dan Prestasi"
+   "x": "Latar Belakang Kehidupan dan Prestasi"
   },
   {
    "t": "p",
@@ -214,6 +214,20 @@ export default {
   },
   {
    "t": "quiz",
+   "id": "ftk-b08-q04",
+   "q": "Pasien pemulihan pascaoperasi berbagi tindakan perawatan diri dengan perawat sesuai kemampuan dan risiko. Sistem keperawatan yang digunakan adalah...",
+   "opts": [
+    "kompensasi total",
+    "kompensasi parsial",
+    "suportif-edukatif saja",
+    "tanpa bantuan keperawatan",
+    "sistem tertutup"
+   ],
+   "ans": 1,
+   "exp": "Sistem kompensasi parsial digunakan ketika pasien dan perawat berbagi tindakan perawatan diri sesuai kemampuan, risiko, dan tujuan."
+  },
+  {
+   "t": "quiz",
    "id": "ftk-b08-q05",
    "q": "Perawatan kaki diabetes termasuk...",
    "opts": [
@@ -239,6 +253,20 @@ export default {
    ],
    "ans": 1,
    "exp": "Agen dependen melakukan perawatan bagi orang lain."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b08-q07",
+   "q": "Usia, kondisi kesehatan, orientasi sosiokultural, lingkungan kerja petani, dan ketersediaan sumber daya dalam teori Orem disebut...",
+   "opts": [
+    "basic conditioning factors",
+    "wholly compensatory system",
+    "stimulus residual",
+    "garis pertahanan fleksibel",
+    "transcendence"
+   ],
+   "ans": 0,
+   "exp": "Basic conditioning factors memengaruhi kemampuan (self-care agency) dan tuntutan perawatan diri (therapeutic self-care demand)."
   },
   {
    "t": "quiz",
@@ -281,11 +309,6 @@ export default {
    ],
    "ans": 1,
    "exp": "Teori Orem berfokus pada kemampuan individu dalam melakukan perawatan diri. Pengkajian dilakukan untuk mengetahui kemampuan, keterbatasan, dan kebutuhan bantuan keperawatan."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 4, 7 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
   },
   {
    "t": "h",

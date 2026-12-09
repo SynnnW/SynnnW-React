@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-14",
  "title": "Konsep Sistem dan Pendekatan Sistem dalam Keperawatan",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 14",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 14 · TM 15",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 14. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 14 (dipetakan ke TM 15). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -39,16 +39,36 @@ export default {
    "x": "Banyak teori keperawatan menggunakan gagasan sistem. Roy melihat manusia sebagai sistem adaptif. Neuman melihat sistem klien menghadapi stressor. Nightingale mengubah lingkungan. Pemikiran sistem membantu mengintegrasikan teori dengan mutu dan keselamatan."
   },
   {
-   "t": "p",
-   "x": "to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982"
+   "t": "h",
+   "x": "Pengertian Sistem dalam Keperawatan"
   },
   {
    "t": "p",
-   "x": "Nkhoma, K. B., Cook, A., Giusti, A., Farrant, T., Petrus, R., Petersen, I., et al. (2022). A systematic review of impact of person-centred interventions for serious physical illness in terms of outcomes and costs. BMJ Open, 12."
+   "x": "Sistem adalah sekumpulan komponen yang berinteraksi untuk mencapai fungsi atau tujuan. Batas sistem menentukan apa yang termasuk. Lingkungan berada di luar batas, tetapi memengaruhi sistem. Subsistem merupakan bagian dengan fungsi khusus."
   },
   {
    "t": "p",
-   "x": "berlebihan jika keputusan dibuat tanpa memahami jeda. Pemantauan harus memilih indikator proses dan hasil."
+   "x": "Input mencakup sumber daya, informasi, kebutuhan, dan pasien. Proses adalah kegiatan yang mengubah input. Output adalah hasil. Outcome adalah dampak yang lebih bermakna. Umpan balik memberi informasi untuk penyesuaian."
+  },
+  {
+   "t": "p",
+   "x": "Dalam pelayanan, input dapat berupa tenaga, obat, data, dan kebutuhan pasien. Proses mencakup pengkajian, komunikasi, tindakan, dan koordinasi. Output dapat berupa edukasi atau tindakan selesai. Outcome mencakup keselamatan, fungsi, pengalaman, dan kualitas hidup."
+  },
+  {
+   "t": "h",
+   "x": "Komponen dan Pendekatan Sistem"
+  },
+  {
+   "t": "p",
+   "x": "Batas sistem dapat terbuka atau relatif tertutup. Sistem kesehatan selalu terbuka karena dipengaruhi kebijakan, ekonomi, teknologi, budaya, dan lingkungan. Mengabaikan faktor luar menghasilkan solusi yang rapuh."
+  },
+  {
+   "t": "p",
+   "x": "Umpan balik negatif menstabilkan sistem dengan mengoreksi penyimpangan. Umpan balik positif memperkuat perubahan. Istilah positif tidak selalu berarti baik. Beban kerja dapat meningkatkan kesalahan, kesalahan menambah pekerjaan, dan pekerjaan makin meningkat. Ini merupakan lingkaran penguat yang berbahaya."
+  },
+  {
+   "t": "p",
+   "x": "Keterlambatan penting. Hasil intervensi mungkin baru terlihat setelah minggu atau bulan. Sistem dapat bereaksi berlebihan jika keputusan dibuat tanpa memahami jeda. Pemantauan harus memilih indikator proses dan hasil."
   },
   {
    "t": "p",
@@ -139,6 +159,15 @@ export default {
    "x": "Ringkasan"
   },
   {
+   "t": "ol",
+   "items": [
+    "Sistem terdiri atas komponen input, proses, output, outcome, umpan balik, batas sistem, dan lingkungan.",
+    "Pelayanan kesehatan merupakan sistem terbuka dan kompleks adaptif yang dipengaruhi jeda waktu serta lingkaran umpan balik.",
+    "Empat tujuan pendekatan sistem dalam keperawatan meliputi keselamatan, kontinuitas, keadilan, dan efisiensi yang tetap berpusat pada manusia.",
+    "Teori keperawatan (Nightingale hingga Peplau) dapat diintegrasikan dari tingkat microsystem hingga mesosistem, organisasi, dan komunitas/agronursing."
+   ]
+  },
+  {
    "t": "h",
    "x": "Latihan Soal"
   },
@@ -146,6 +175,48 @@ export default {
    "t": "box",
    "v": "tip",
    "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b14-q01",
+   "q": "Dalam sistem pelayanan keperawatan, pengkajian, komunikasi terapeutik, tindakan klinis, dan koordinasi lintas tim termasuk komponen...",
+   "opts": [
+    "proses",
+    "input saja",
+    "batas tertutup",
+    "lingkungan eksternal",
+    "kondisi laten"
+   ],
+   "ans": 0,
+   "exp": "Proses adalah kegiatan yang mengubah input (tenaga, obat, data, kebutuhan pasien) menjadi output dan outcome pelayanan."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b14-q02",
+   "q": "Umpan balik yang berfungsi menstabilkan sistem dengan mengoreksi penyimpangan agar kembali ke standar keselamatan disebut...",
+   "opts": [
+    "umpan balik negatif (penyeimbang)",
+    "umpan balik positif (penguat)",
+    "jeda waktu sistem",
+    "sistem tertutup",
+    "fragmentasi layanan"
+   ],
+   "ans": 0,
+   "exp": "Umpan balik negatif (balancing loop) menstabilkan sistem dengan mengoreksi penyimpangan, berbeda dari umpan balik positif yang memperkuat perubahan."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b14-q03",
+   "q": "Dampak bermakna jangka panjang dari pelayanan keperawatan seperti peningkatan keselamatan, fungsi kemandirian, pengalaman pasien, dan kualitas hidup disebut...",
+   "opts": [
+    "outcome",
+    "input",
+    "batas sistem",
+    "subsistem tertutup",
+    "jeda waktu"
+   ],
+   "ans": 0,
+   "exp": "Output adalah hasil langsung (misalnya edukasi selesai dilakukan), sedangkan outcome adalah dampak yang lebih bermakna bagi keselamatan, fungsi, dan kualitas hidup."
   },
   {
    "t": "quiz",
@@ -191,6 +262,20 @@ export default {
   },
   {
    "t": "quiz",
+   "id": "ftk-b14-q07",
+   "q": "Upaya mencari kondisi laten seperti desain formulir, alur obat, staffing, dan komunikasi serah terima agar insiden tidak berulang berkaitan dengan tujuan pendekatan sistem yaitu...",
+   "opts": [
+    "keselamatan dan kontinuitas pelayanan",
+    "mencari satu individu sebagai kambing hitam",
+    "mengurangi waktu interaksi perawat-pasien",
+    "menutup batas sistem dari komunitas",
+    "menghapus pelaporan insiden"
+   ],
+   "ans": 0,
+   "exp": "Pendekatan sistem berfokus pada pencarian kondisi laten untuk meningkatkan keselamatan dan memastikan kontinuitas informasi saat transisi pasien."
+  },
+  {
+   "t": "quiz",
    "id": "ftk-b14-q08",
    "q": "Digitalisasi yang aman memerlukan...",
    "opts": [
@@ -230,11 +315,6 @@ export default {
    ],
    "ans": 1,
    "exp": "Teori keperawatan dapat digunakan pada berbagai tingkat sistem, mulai dari hubungan perawat-pasien, unit pelayanan, hingga organisasi dan komunitas. Pendekatan sistem membantu menghubungkan tindakan klinis dengan perbaikan pelayanan secara menyeluruh."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1, 2, 3, 7 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
   },
   {
    "t": "h",

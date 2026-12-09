@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-10",
  "title": "Teori Betty Neuman",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 10",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 10 · TM 11",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 10. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 10 (dipetakan ke TM 11). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -131,6 +131,15 @@ export default {
    "x": "Ringkasan"
   },
   {
+   "t": "ol",
+   "items": [
+    "Klien dipandang sebagai sistem terbuka dengan lima variabel (fisiologis, psikologis, sosiokultural, perkembangan, dan spiritual).",
+    "Struktur dasar dilindungi garis pertahanan fleksibel, garis pertahanan normal, dan garis resistensi.",
+    "Stressor dibagi menjadi intrapersonal, interpersonal, dan ekstrapersonal.",
+    "Intervensi keperawatan dilakukan melalui pencegahan primer, sekunder, dan tersier untuk mendukung reconstitution."
+   ]
+  },
+  {
    "t": "h",
    "x": "Latihan Soal"
   },
@@ -138,6 +147,20 @@ export default {
    "t": "box",
    "v": "tip",
    "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b10-q01",
+   "q": "Konflik komunikasi antara pasien dengan pasangan atau rekan kerja dalam Neuman Systems Model termasuk stressor...",
+   "opts": [
+    "interpersonal",
+    "intrapersonal",
+    "ekstrapersonal",
+    "garis resistensi",
+    "reconstitution"
+   ],
+   "ans": 0,
+   "exp": "Stressor interpersonal muncul dari hubungan dan interaksi antarindividu seperti keluarga, pasangan, atau rekan kerja."
   },
   {
    "t": "quiz",
@@ -264,11 +287,6 @@ export default {
    ],
    "ans": 2,
    "exp": "Pencegahan tersier dilakukan setelah terjadi reaksi terhadap stressor dengan tujuan membantu pemulihan, mempertahankan stabilitas, dan mencegah komplikasi lebih lanjut."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
   },
   {
    "t": "h",

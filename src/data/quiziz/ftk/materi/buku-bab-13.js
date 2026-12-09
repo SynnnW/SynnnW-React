@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-13",
  "title": "Teori Hildegard E. Peplau",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 13",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 13 · TM 14",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 13. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 13 (dipetakan ke TM 14). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -135,6 +135,15 @@ export default {
    "x": "Ringkasan"
   },
   {
+   "t": "ol",
+   "items": [
+    "Peplau menempatkan hubungan interpersonal perawat-pasien sebagai inti proses terapeutik.",
+    "Hubungan berkembang melalui fase orientasi, identifikasi, eksploitasi (kerja), dan resolusi.",
+    "Enam peran perawat mencakup stranger, resource person, teacher, leader, surrogate, dan counselor.",
+    "Penggunaan diri secara terapeutik menuntut kesadaran diri, komunikasi terapeutik, dan pengelolaan batas profesional."
+   ]
+  },
+  {
    "t": "h",
    "x": "Latihan Soal"
   },
@@ -142,6 +151,48 @@ export default {
    "t": "box",
    "v": "tip",
    "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b13-q01",
+   "q": "Tahap ketika perawat memperkenalkan diri, menjelaskan peran, menilai masalah, dan menetapkan kontrak serta batas hubungan disebut fase...",
+   "opts": [
+    "orientasi",
+    "identifikasi",
+    "eksploitasi",
+    "resolusi",
+    "reconstitution"
+   ],
+   "ans": 0,
+   "exp": "Fase orientasi dimulai saat pasien mencari bantuan; perawat membangun rasa aman, menjelaskan peran, dan menyepakati kontrak serta tujuan."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b13-q02",
+   "q": "Ketika perawat memberikan informasi faktual yang spesifik untuk menjawab pertanyaan pasien tentang prosedur perawatan, perawat menjalankan peran...",
+   "opts": [
+    "resource person",
+    "surrogate",
+    "stranger",
+    "administrator",
+    "auditor"
+   ],
+   "ans": 0,
+   "exp": "Peran resource person dilakukan dengan memberikan informasi kesehatan yang jelas dan sesuai kebutuhan pasien."
+  },
+  {
+   "t": "quiz",
+   "id": "ftk-b13-q03",
+   "q": "Pasien memanfaatkan layanan kesehatan secara konstruktif, melatih keterampilan baru, dan semakin mandiri dalam mengambil keputusan pada fase...",
+   "opts": [
+    "orientasi awal",
+    "kerja / eksploitasi",
+    "terminasi mendadak",
+    "pra-interaksi",
+    "kompensasi total"
+   ],
+   "ans": 1,
+   "exp": "Pada fase kerja/eksploitasi, pasien menggunakan sumber daya hubungan terapeutik secara konstruktif untuk mencapai perubahan dan kemandirian."
   },
   {
    "t": "quiz",
@@ -225,12 +276,21 @@ export default {
     "terminasi"
    ],
    "ans": 1,
-   "exp": "Pada fase identifikasi. pasien mulai mengenali masalah dan kebutuhan yang ingin dibantu melalui hubungan interpersonal dengan perawat."
+   "exp": "Pada fase identifikasi, pasien mulai mengenali masalah dan kebutuhan yang ingin dibantu melalui hubungan interpersonal dengan perawat."
   },
   {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1, 2, 3, 10 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
+   "t": "quiz",
+   "id": "ftk-b13-q10",
+   "q": "Saat pasien mengungkapkan kecemasan menjelang tindakan medis, respons komunikasi terapeutik yang paling tepat sesuai teori Peplau adalah...",
+   "opts": [
+    "menggunakan pertanyaan terbuka dan klarifikasi untuk membantu pasien mengenali serta mengelola kecemasannya",
+    "menggurui pasien agar tidak boleh merasa takut",
+    "memberikan harapan palsu bahwa tindakan pasti tidak terasa apa pun",
+    "mengubah topik pembicaraan agar pasien lupa",
+    "membagikan seluruh masalah pribadi perawat kepada pasien"
+   ],
+   "ans": 0,
+   "exp": "Komunikasi terapeutik menggunakan pertanyaan terbuka, refleksi, dan klarifikasi untuk membantu pasien memahami pengalaman dan mengelola kecemasannya."
   },
   {
    "t": "h",
@@ -240,36 +300,27 @@ export default {
    "t": "ol",
    "items": [
     "Buat peta hubungan antara hubungan interpersonal, orientasi, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Hildegard E. Peplau menggunakan bahasa Anda sendiri."
+    "Jelaskan inti Teori Keperawatan Hildegard E. Peplau menggunakan bahasa Anda sendiri.",
+    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Hildegard E. Peplau. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
+    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
    ]
   },
   {
-   "t": "p",
-   "x": "Pengertian Sistem dalam Keperawatan"
+   "t": "h",
+   "x": "Referensi"
   },
   {
-   "t": "p",
-   "x": "Sistem adalah sekumpulan komponen yang berinteraksi untuk mencapai fungsi atau tujuan. Batas sistem menentukan apa yang termasuk. Lingkungan berada di luar batas, tetapi memengaruhi sistem. Subsistem merupakan bagian dengan fungsi khusus."
-  },
-  {
-   "t": "p",
-   "x": "Input mencakup sumber daya, informasi, kebutuhan, dan pasien. Proses adalah kegiatan yang mengubah input. Output adalah hasil. Outcome adalah dampak yang lebih bermakna. Umpan balik memberi informasi untuk penyesuaian."
-  },
-  {
-   "t": "p",
-   "x": "Dalam pelayanan, input dapat berupa tenaga, obat, data, dan kebutuhan pasien. Proses mencakup pengkajian, komunikasi, tindakan, dan koordinasi. Output dapat berupa edukasi atau tindakan selesai. Outcome mencakup keselamatan, fungsi, pengalaman, dan kualitas hidup. Komponen dan Pendekatan Sistem"
-  },
-  {
-   "t": "p",
-   "x": "Batas sistem dapat terbuka atau relatif tertutup. Sistem kesehatan selalu terbuka karena dipengaruhi kebijakan, ekonomi, teknologi, budaya, dan lingkungan. Mengabaikan faktor luar menghasilkan solusi yang rapuh."
-  },
-  {
-   "t": "p",
-   "x": "Umpan balik negatif menstabilkan sistem dengan mengoreksi penyimpangan. Umpan balik positif memperkuat perubahan. Istilah positif tidak selalu berarti baik. Beban kerja dapat meningkatkan kesalahan, kesalahan menambah pekerjaan. dan pekerjaan makin meningkat. Ini merupakan lingkaran penguat yang berbahaya."
-  },
-  {
-   "t": "p",
-   "x": "Keterlambatan penting. Hasil intervensi mungkin baru terlihat setelah minggu atau bulan. Sistem dapat bereaksi"
+   "t": "ul",
+   "items": [
+    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
+    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
+    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
+    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
+    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
+    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
+    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
+    "Nkhoma, K. B., Cook, A., Giusti, A., Farrant, T., Petrus, R., Petersen, I., et al. (2022). A systematic review of impact of person-centred interventions for serious physical illness in terms of outcomes and costs. BMJ Open, 12."
+   ]
   }
  ]
 };

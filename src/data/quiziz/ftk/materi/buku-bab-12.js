@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-12",
  "title": "Teori Nola J. Pender",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 12",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 12 · TM 13",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 12. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 12 (dipetakan ke TM 13). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -284,7 +284,7 @@ export default {
     "Faktor biologis saja",
     "hambatan lingkungan saja",
     "respons stres akut",
-    "sistem pertahanan tubuh 10."
+    "sistem pertahanan tubuh"
    ],
    "ans": 0,
    "exp": "Menurut teori Pender, perilaku promosi kesehatan dipengaruhi oleh komitmen terhadap rencana tindakan, persepsi manfaat, persepsi hambatan, serta dukungan interpersonal dan situasional."

@@ -23,54 +23,34 @@
  * All keys are shuffled with balanced answer positions. `correct` remains 0-based.
  */
 
+import {
+  tambahanQuestionsByChapter,
+  uasTambahanBab8To14Questions,
+} from './soalTambahanBab8To14';
+
+export { tambahanQuestionsByChapter, uasTambahanBab8To14Questions };
+
 export const questionBankMeta = {
   "title": "Bank Soal Falsafah dan Teori Keperawatan (FTK)",
-  "totalQuestions": 620,
-  "chapterQuestions": 420,
-  "questionsPerChapter": 30,
+  "totalQuestions": 725,
+  "chapterQuestions": 525,
+  "questionsPerChapterUts": 30,
+  "questionsPerChapterUas": 45,
+  "uasAdditionalQuestions": 105,
   "uasStudyQuestions": 150,
   "uasPracticeQuestions": 50,
-  "uasCoverage": "TM 6–14; dipetakan ke BAB 6–14 pada buku FTK yang tersedia",
-  "sourceBook": "Buku Teori Keperawatan (Terkoreksi) – FTK BAB 1–14 lengkap dengan kunci jawaban.docx (di dalam ZIP yang diunggah)",
-  "questionStyleSource": "Naskah FTK UTS BAB 1–6.md dan contoh bank soal JavaScript yang tersedia di ZIP",
+  "uasCoverage": "TM 9–15; dipetakan ke BAB 8–14 pada buku FTK (karena TM 1–7 = BAB 1–7 UTS, dan TM 8 = Minggu Ujian UTS)",
+  "sourceBook": "Buku Teori Keperawatan (Terkoreksi) – FTK BAB 1–14 lengkap dengan kunci jawaban.docx",
+  "questionStyleSource": "Naskah FTK UTS BAB 1–6.md dan Buku Teori Keperawatan BAB 8–14 (TM 9–15)",
   "answerIndex": "0-based (0=A, 1=B, 2=C, 3=D, 4=E)",
-  "answerPositionDistribution": {
-    "perChapter": {
-      "A": 6,
-      "B": 6,
-      "C": 6,
-      "D": 6,
-      "E": 6
-    },
-    "uasStudy": {
-      "A": 30,
-      "B": 30,
-      "C": 30,
-      "D": 30,
-      "E": 30
-    },
-    "uasPractice": {
-      "A": 10,
-      "B": 10,
-      "C": 10,
-      "D": 10,
-      "E": 10
-    }
-  },
   "notes": [
     "Setiap soal memiliki lima opsi, satu kunci jawaban, dan pembahasan konseptual.",
-    "Sebagian besar soal berbentuk studi kasus; soal konseptual-aplikatif digunakan untuk menguji pemahaman istilah dan kerangka teori.",
-    "UAS TM 6–14 dipetakan ke BAB 6–14 karena buku mengurutkan materi sebagai BAB 1–14 tetapi tidak mencantumkan pemetaan TM secara eksplisit.",
-    "Soal merupakan bahan latihan berbasis buku, bukan bocoran atau jaminan soal ujian aktual."
-  ],
-  "supplementaryReferences": [
-    "https://openstax.org/books/fundamentals-nursing/pages/1-5-selected-nursing-theorist (OpenStax: selected nursing theorists and Henderson basics; supplementary only)",
-    "https://www.aacnnursing.org/essentials/tool-kit/domains-concepts/knowledge-for-nursing-practice (AACN Essentials: nursing knowledge, theory, and application; supplementary only)",
-    "https://www.ncbi.nlm.nih.gov/books/NBK610819/ (NCBI Bookshelf: evidence-based practice definition and nursing scope context; supplementary only)"
+    "TM 1–7 dipetakan ke BAB 1–7 (30 soal/bab), TM 8 adalah UTS (tanpa pembagian materi baru), dan TM 9–15 dipetakan ke BAB 8–14 (45 soal/bab: 30 soal awal + 15 soal tambahan tokoh, sumber teoritis, aplikasi buku, agronursing, dan latihan soal buku).",
+    "Paket UAS 150 soal belajar dan 50 soal simulasi berfokus penuh pada cakupan UAS BAB 8–14 (TM 9–15), ditambah paket khusus 105 soal tambahan buku & tokoh BAB 8–14."
   ]
 };
 
-export const chapterQuestionsByChapter = {
+const baseChapterQuestionsByChapter = {
   "BAB 1": [
     {
       "id": 1,
@@ -7241,7 +7221,7 @@ export const chapterQuestionsByChapter = {
   ]
 };
 
-export const chapterQuestions = [
+const baseChapterQuestions = [
   {
     "id": 1,
     "text": "[Kasus] Seorang mahasiswa mencari bukti apakah edukasi perawatan kaki dapat menurunkan luka pada pasien diabetes. Ia langsung mengetik satu kalimat panjang ke mesin pencari tanpa menentukan kelompok pasien, tindakan, pembanding, atau hasil yang ingin dinilai. Langkah awal yang paling tepat adalah...",
@@ -14384,7 +14364,7 @@ export const chapterQuestions = [
   }
 ];
 
-export const uasStudyQuestions = [
+export const uasStudyBab6To14Questions = [
   {
     "id": 421,
     "text": "[Kasus] Pasien pascaoperasi sulit tidur karena lampu lorong menyala terang sepanjang malam. Perawat menutup tirai dan mengatur pencahayaan tanpa mengurangi keselamatan observasi. Prinsip Nightingale yang paling tampak adalah...",
@@ -16937,7 +16917,7 @@ export const uasStudyQuestions = [
   }
 ];
 
-export const uasPracticeQuestions = [
+export const uasPracticeBab6To14Questions = [
   {
     "id": 571,
     "text": "[Kasus] Pasien dengan penyakit paru dirawat di ruangan yang pengap. Keluarga meminta jendela selalu ditutup karena takut udara luar masuk, sedangkan perawat juga mengetahui kualitas udara luar sedang buruk. Keputusan paling sesuai dengan prinsip Nightingale adalah...",
@@ -17790,10 +17770,57 @@ export const uasPracticeQuestions = [
   }
 ];
 
+// Gabungkan 30 soal awal + 15 soal tambahan buku/tokoh pada setiap BAB 8–14 (TM 9–15 -> 45 soal/bab)
+export const chapterQuestionsByChapter = Object.fromEntries(
+  Object.entries(baseChapterQuestionsByChapter).map(([chapterKey, list]) => {
+    const extra = tambahanQuestionsByChapter[chapterKey] || [];
+    return [chapterKey, [...list, ...extra]];
+  })
+);
+
+export const chapterQuestions = Object.values(chapterQuestionsByChapter).flat();
+void baseChapterQuestions;
+
+const UAS_BAB8_TO_14_SET = new Set(['BAB 8', 'BAB 9', 'BAB 10', 'BAB 11', 'BAB 12', 'BAB 13', 'BAB 14']);
+
+// 150 Soal Bahan Belajar UAS murni cakupan BAB 8–14 (TM 9–15):
+// 116 soal UAS belajar BAB 8–14 + 34 soal tambahan tokoh, sumber teoritis, aplikasi buku & konsep sistem dari BAB 8–14
+const baseUasStudyBab8To14 = uasStudyBab6To14Questions.filter((q) => UAS_BAB8_TO_14_SET.has(q.chapter));
+const extraForUasStudy34 = [
+  ...tambahanQuestionsByChapter['BAB 8'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 9'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 10'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 11'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 12'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 13'].slice(0, 5),
+  ...tambahanQuestionsByChapter['BAB 14'].slice(0, 4),
+];
+export const uasStudyQuestions = [
+  ...baseUasStudyBab8To14,
+  ...extraForUasStudy34.map((q) => ({ ...q, pack: 'uas-belajar' })),
+];
+
+// 50 Soal Simulasi UAS murni cakupan BAB 8–14 (TM 9–15):
+// 38 soal simulasi BAB 8–14 + 12 soal simulasi tambahan dari BAB 8–14
+const baseUasPracticeBab8To14 = uasPracticeBab6To14Questions.filter((q) => UAS_BAB8_TO_14_SET.has(q.chapter));
+const extraForUasPractice12 = [
+  ...tambahanQuestionsByChapter['BAB 8'].slice(10, 12),
+  ...tambahanQuestionsByChapter['BAB 9'].slice(6, 8),
+  ...tambahanQuestionsByChapter['BAB 10'].slice(4, 6),
+  ...tambahanQuestionsByChapter['BAB 11'].slice(5, 7),
+  ...tambahanQuestionsByChapter['BAB 12'].slice(2, 4),
+  ...tambahanQuestionsByChapter['BAB 13'].slice(4, 5),
+  ...tambahanQuestionsByChapter['BAB 14'].slice(5, 6),
+];
+export const uasPracticeQuestions = [
+  ...baseUasPracticeBab8To14,
+  ...extraForUasPractice12.map((q) => ({ ...q, pack: 'uas-latihan' })),
+];
+
 export const questions = [
   ...chapterQuestions,
-  ...uasStudyQuestions,
-  ...uasPracticeQuestions
+  ...uasStudyBab6To14Questions,
+  ...uasPracticeBab6To14Questions,
 ];
 
 export default questions;

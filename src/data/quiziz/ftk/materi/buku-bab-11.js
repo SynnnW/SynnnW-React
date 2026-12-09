@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-11",
  "title": "Teori Katharine Kolcaba",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 11",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 11 · TM 12",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 11. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 11 (dipetakan ke TM 12). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",

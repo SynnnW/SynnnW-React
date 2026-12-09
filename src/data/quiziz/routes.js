@@ -25,6 +25,8 @@ export const PATHS = {
   osceRoom: '/quizizuas/osce/room/:code',
   anatomyLab: '/anatomy-lab',
   anfis: '/quiziz/anfis',
+  giziKlinik: '/quiziz/gizi-klinik',
+  ilmuGizi: '/quiziz/gizi-klinik/ilmu-gizi',
 };
 
 export const osceHub = () => PATHS.osce;
@@ -73,6 +75,7 @@ export function activeNav(pathname, search = '') {
   if (root !== 'quiziz') return null;
   if (slug === 'materi' && !section) return 'materi';
   if (slug === 'anfis' && !section) return 'latsol';
+  if (slug === 'gizi-klinik') return 'latsol';
   if (!SUBJECT_SLUGS.includes(slug)) return null;
   if (!section) return 'latsol';
   return section === 'materi' || section === 'praktikum' ? 'materi' : null;

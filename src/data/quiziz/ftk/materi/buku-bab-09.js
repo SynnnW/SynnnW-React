@@ -2,12 +2,12 @@
 export default {
  "id": "buku-bab-09",
  "title": "Teori Sister Callista Roy",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 9",
+ "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 9 · TM 10",
  "blocks": [
   {
    "t": "box",
    "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 9. Ini acuan utama ujian FTK."
+   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 9 (dipetakan ke TM 10). Ini acuan utama ujian FTK."
   },
   {
    "t": "h",
@@ -148,6 +148,20 @@ export default {
   },
   {
    "t": "quiz",
+   "id": "ftk-b09-q01",
+   "q": "Stimulus yang paling langsung dihadapi oleh individu atau komunitas dan menuntut respons adaptasi segera disebut...",
+   "opts": [
+    "stimulus fokal",
+    "stimulus kontekstual",
+    "stimulus residual",
+    "garis pertahanan normal",
+    "self-care demand"
+   ],
+   "ans": 0,
+   "exp": "Stimulus fokal adalah stimulus internal atau eksternal yang paling langsung dihadapi sistem adaptif pada saat itu."
+  },
+  {
+   "t": "quiz",
    "id": "ftk-b09-q02",
    "q": "Dukungan keluarga termasuk mode...",
    "opts": [
@@ -271,11 +285,6 @@ export default {
    ],
    "ans": 1,
    "exp": "Mode fungsi peran dalam teori Roy berhubungan dengan kemampuan individu menjalankan peran sosial. Perawat membantu pasien mencapai adaptasi terhadap perubahan tersebut."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
   },
   {
    "t": "h",

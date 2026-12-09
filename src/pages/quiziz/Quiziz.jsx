@@ -4,8 +4,7 @@
 //   2. Grid/card navigasi besar ke 5 pintu utama: Materi, Latsol, UTS, UAS, dan Anatomy Lab.
 // Daftar katalog mata kuliah (Materi & Latsol) ditampilkan saat pengguna membuka halaman Materi (/quiziz?view=materi)
 // atau halaman Latsol (/quiziz?view=quiz) — tidak ada data mata kuliah/soal yang dihapus.
-import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
@@ -16,7 +15,6 @@ import { CourseRow, FilterChips, SearchButton, UasRow } from '../../components/q
 import { FILTERS, SUBJECTS } from '../../data/quiziz/registry';
 import { FILTER_VIEW, PATHS, filterFromView } from '../../data/quiziz/routes';
 import { openBeginnerTutorial } from '../../components/quiz/tutorialBus';
-import { isValidAnfisCode, writeAnfisUnlocked } from '../../lib/anfisAccess';
 import '../../styles/quizUas.css';
 
 const BERANDA_CARDS = [
@@ -53,7 +51,7 @@ const BERANDA_CARDS = [
     badge: 'Countdown & Kisi-Kisi',
     icon: 'fa-graduation-cap',
     to: PATHS.uas,
-    desc: 'Pantau jadwal countdown UAS 8 mata kuliah, kerjakan paket sesuai kisi-kisi (Komdas 60 Soal Kisi-Kisi Resmi + TM 9–14, FTK TM 6–14, IBD, KDK), dan simulasi OSCE.',
+    desc: 'Pantau jadwal countdown UAS 8 mata kuliah, kerjakan paket sesuai kisi-kisi (Komdas 60 Soal Kisi-Kisi Resmi + TM 9–14, FTK BAB 8–14 / TM 9–15, IBD, KDK), dan simulasi OSCE.',
     cta: 'Masuk Pusat UAS',
     featured: true,
   },
@@ -67,27 +65,22 @@ const BERANDA_CARDS = [
     cta: 'Buka Anatomy Lab',
     featured: true,
   },
+  {
+    id: 'gizi-klinik',
+    title: 'Prodi Gizi Klinik',
+    badge: 'Khusus Kode · 2 Matkul',
+    icon: 'fa-apple-whole',
+    to: PATHS.giziKlinik,
+    desc: 'Ruang khusus bank soal berkode untuk Prodi Gizi Klinik: Ilmu Gizi (200 Soal + Ilustrasi SVG) serta Anatomi & Fisiologi (200 Soal HOTS 3D/2D).',
+    cta: 'Buka Halaman Gizi Klinik',
+  },
 ];
 
 export default function Quiziz() {
   const user = useQuizAuth();
-  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const [prodiCode, setProdiCode] = useState('');
-  const [prodiErr, setProdiErr] = useState('');
   const viewParam = params.get('view');
   const isBerandaRoot = !viewParam;
-
-  const handleProdiCodeSubmit = (e) => {
-    e.preventDefault();
-    if (isValidAnfisCode(prodiCode)) {
-      writeAnfisUnlocked(true);
-      setProdiErr('');
-      navigate(PATHS.anfis);
-      return;
-    }
-    setProdiErr('Kode akses salah.');
-  };
 
   const filter = filterFromView(viewParam);
   const activeFilterObj = FILTERS.find((f) => f.id === filter) || FILTERS[0];
@@ -98,7 +91,7 @@ export default function Quiziz() {
     setParams({ view: mapped || 'all' }, { replace: true });
   };
 
-  // 1) Tampilan Beranda (/quiziz): Pengumuman UAS Komdas + Hero singkat + Streak Harian Pico + Grid Navigasi Besar ke 5 menu utama
+  // 1) Tampilan Beranda (/quiziz): Pengumuman UAS Komdas + Hero singkat + Streak Harian Pico + Grid Navigasi Besar ke menu utama
   if (isBerandaRoot) {
     return (
       <QuizShell maxWidth={1180}>
@@ -167,48 +160,6 @@ export default function Quiziz() {
                   </span>
                 </Link>
               ))}
-
-              {/* Card minimalis kode akses prodi lain (tanpa penjelasan) */}
-              <article className="qz-nav-card qz-nav-card--code" aria-label="Akses kode prodi lain">
-                <div>
-                  <div className="qz-nav-card-top">
-                    <span className="qz-nav-card-ico" aria-hidden="true">
-                      <i className="fa-solid fa-lock" />
-                    </span>
-                    <span className="qz-nav-card-badge">Prodi Lain</span>
-                  </div>
-                  <h2 className="qz-nav-card-title">Akses Kode</h2>
-                </div>
-                <form className="qz-code-form" onSubmit={handleProdiCodeSubmit} noValidate>
-                  <label htmlFor="qz-prodi-code" className="sr-only">
-                    Masukkan kode akses
-                  </label>
-                  <div className="qz-code-row">
-                    <input
-                      id="qz-prodi-code"
-                      type="password"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      maxLength={12}
-                      placeholder="Kode akses"
-                      className="qz-code-input"
-                      value={prodiCode}
-                      onChange={(e) => {
-                        setProdiCode(e.target.value);
-                        if (prodiErr) setProdiErr('');
-                      }}
-                    />
-                    <button type="submit" className="qz-btn qz-btn-primary qz-code-btn">
-                      Masuk
-                    </button>
-                  </div>
-                  {prodiErr && (
-                    <p className="qz-code-err" role="alert">
-                      {prodiErr}
-                    </p>
-                  )}
-                </form>
-              </article>
             </div>
           </section>
         </div>

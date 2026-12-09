@@ -16,6 +16,7 @@ import {
   chapterQuestionsByChapter,
   uasPracticeQuestions,
   uasStudyQuestions,
+  uasTambahanBab8To14Questions,
 } from '../../data/quiziz/ftk/bankSoal';
 import { questions as allUts100 } from '../../data/100soal';
 import { questions as allUts50 } from '../../data/50soal';
@@ -106,9 +107,9 @@ export default function QuizUasFTK() {
   const startFtkUas = (initialType = 'uas150', initialTab = 'mulai') => {
     setActiveQuiz({
       key: 'ftk_uas_kisi',
-      title: 'FTK UAS · Kisi-Kisi TM 6–14 (BAB 6–14)',
+      title: 'FTK UAS · Kisi-Kisi TM 9–15 (BAB 8–14 · TM 8 = UTS)',
       abbr: 'FTK · UAS',
-      desc: 'Bank soal UAS sesuai kisi-kisi BAB 6–14 dengan pengulangan 2× untuk soal salah.',
+      desc: 'Bank soal UAS sesuai kisi-kisi BAB 8–14 (TM 9–15) lengkap dengan tokoh, sumber teoritis, aplikasi buku, dan pengulangan 2× untuk soal salah.',
       storagePrefix: 'qz_ftk_uas_kisi',
       initialType,
       initialTab,
@@ -116,9 +117,9 @@ export default function QuizUasFTK() {
         {
           key: 'uas150',
           icon: '📖',
-          label: 'Bahan Belajar UAS',
+          label: 'Bahan Belajar UAS (BAB 8–14)',
           soalCount: uasStudyQuestions.length,
-          desc: '150 soal studi kasus & konseptual-aplikatif mencakup BAB 6–14 (TM 6–14). Pengulangan 2× aktif!',
+          desc: '150 soal studi kasus & konseptual-aplikatif mencakup BAB 8–14 (TM 9–15: Orem, Roy, Neuman, Kolcaba, Pender, Peplau, Konsep Sistem). Pengulangan 2× aktif!',
           typeClass: 'qz-type-learn',
           badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
           badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
@@ -128,21 +129,33 @@ export default function QuizUasFTK() {
         {
           key: 'uas50',
           icon: '⏱️',
-          label: 'Simulasi UAS Serius',
+          label: 'Simulasi UAS Serius (BAB 8–14)',
           soalCount: uasPracticeQuestions.length,
-          desc: '50 soal simulasi ujian cakupan BAB 6–14 (TM 6–14). Cocok untuk uji kesiapan sebelum hari-H.',
+          desc: '50 soal simulasi ujian cakupan BAB 8–14 (TM 9–15). Cocok untuk uji kesiapan sebelum hari-H.',
           typeClass: 'qz-type-practice',
           badgeBg: 'color-mix(in srgb, var(--warn) 12%, transparent)',
           badgeBorder: 'color-mix(in srgb, var(--warn) 40%, transparent)',
           badgeColor: 'var(--warn)',
           badgeLabel: 'SIMULASI · 50 SOAL',
         },
+        {
+          key: 'uas105',
+          icon: '✨',
+          label: 'Soal Tambahan Buku & Tokoh (BAB 8–14)',
+          soalCount: uasTambahanBab8To14Questions.length,
+          desc: '105 soal tambahan khusus materi buku BAB 8–14 (TM 9–15 · 15 soal/bab): biografi tokoh, sumber teoritis, aplikasi agronursing, kritik teori, dan latihan soal buku.',
+          typeClass: 'qz-type-learn',
+          badgeBg: 'color-mix(in srgb, var(--ok, #16a34a) 14%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--ok, #16a34a) 42%, transparent)',
+          badgeColor: 'var(--ok, #16a34a)',
+          badgeLabel: 'TAMBAHAN · 105 SOAL',
+        },
       ],
-      getQuestions: (_, type) => (
-        type === 'uas150'
-          ? uasStudyQuestions.map(normalizeQ)
-          : uasPracticeQuestions.map(normalizeQ)
-      ),
+      getQuestions: (_, type) => {
+        if (type === 'uas105') return uasTambahanBab8To14Questions.map(normalizeQ);
+        if (type === 'uas50') return uasPracticeQuestions.map(normalizeQ);
+        return uasStudyQuestions.map(normalizeQ);
+      },
     });
   };
 
@@ -217,13 +230,20 @@ export default function QuizUasFTK() {
 
   /* ── Prompt Online vs Offline Print ── */
   const promptFtkUas = (type, directPrint = false) => {
+    const is105 = type === 'uas105';
     const is150 = type === 'uas150';
-    const qs = (is150 ? uasStudyQuestions : uasPracticeQuestions).map(normalizeQ);
+    const rawList = is105
+      ? uasTambahanBab8To14Questions
+      : (is150 ? uasStudyQuestions : uasPracticeQuestions);
+    const qs = rawList.map(normalizeQ);
+    const titleLabel = is105
+      ? 'Soal Tambahan Buku & Tokoh BAB 8–14 / TM 9–15 (105 Soal)'
+      : (is150 ? 'Bahan Belajar UAS FTK (150 Soal · BAB 8–14 / TM 9–15)' : 'Latihan Simulasi UAS FTK (50 Soal · BAB 8–14 / TM 9–15)');
     setChoiceModal({
       key: `ftk_${type}_${directPrint ? 'p' : 'c'}`,
       showChoiceFirst: !directPrint,
-      title: is150 ? 'Bahan Belajar UAS FTK (150 Soal)' : 'Latihan Simulasi UAS FTK (50 Soal)',
-      subtitle: 'Falsafah & Teori Keperawatan · Kisi-Kisi UAS TM 6–14 (BAB 6–14)',
+      title: titleLabel,
+      subtitle: 'Falsafah & Teori Keperawatan · Kisi-Kisi UAS TM 9–15 (BAB 8–14 · TM 8 = UTS)',
       questions: qs,
       onStartOnline: () => startFtkUas(type, 'mulai'),
     });
@@ -294,11 +314,11 @@ export default function QuizUasFTK() {
               <span className="uas-hero-kicker">
                 <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Falsafah &amp; Teori Keperawatan · UAS
               </span>
-              <h1 className="uas-hero-title">FTK Sesuai Kisi-Kisi</h1>
+              <h1 className="uas-hero-title">FTK Sesuai Kisi-Kisi (BAB 8–14 · TM 9–15)</h1>
               <p className="uas-hero-lead">
-                Bank soal resmi <strong>620 soal</strong> berbasis Buku Teori Keperawatan:
-                <strong> 200 soal UAS</strong> (cakupan <strong>TM 6–14 / BAB 6–14</strong>) ditambah
-                <strong> 14 paket latsol Per-TM/BAB</strong> (30 soal/bab). Setiap jawaban salah diulang <strong>2×</strong> (di tengah &amp; menjelang akhir) biar makin nempel.
+                Bank soal lengkap <strong>725 soal</strong> berbasis Buku Teori Keperawatan:
+                <strong> 200 soal paket UAS</strong> + <strong>105 soal tambahan buku &amp; tokoh</strong> (cakupan <strong>TM 9–15 / BAB 8–14</strong>, karena <strong>TM 8 adalah UTS</strong>) serta
+                <strong> 14 paket latsol Per-TM/BAB</strong> (45 soal/bab untuk BAB 8–14 dan 30 soal/bab untuk BAB 1–7). Setiap jawaban salah diulang <strong>2×</strong> (di tengah &amp; menjelang akhir) biar makin nempel.
               </p>
             </div>
             <div className="uas-hero-actions">
@@ -377,7 +397,7 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'uas'}
             onClick={() => setTab('uas')}
           >
-            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Kisi-Kisi (TM 6–14 · 200 Soal)
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Kisi-Kisi (TM 9–15 / BAB 8–14 · 305 Soal)
           </button>
           <button
             type="button"
@@ -386,7 +406,7 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'pertm'}
             onClick={() => setTab('pertm')}
           >
-            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM / BAB (14 BAB · 420 Soal)
+            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM / BAB (14 BAB · 525 Soal)
           </button>
           <button
             type="button"
@@ -395,24 +415,23 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'uts'}
             onClick={() => setTab('uts')}
           >
-            <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS BAB 1–6 (150 Soal)
+            <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS BAB 1–7 (150 Soal)
           </button>
         </div>
 
-        {/* ── TAB 1: UAS KISI-KISI (BAB 6–14 / TM 6–14) ── */}
+        {/* ── TAB 1: UAS KISI-KISI (BAB 8–14 / TM 9–15) ── */}
         {tab === 'uas' && (
-          <section className="uas-pack-grid" aria-label="Paket UAS FTK sesuai kisi-kisi">
+          <section className="uas-pack-grid" aria-label="Paket UAS FTK sesuai kisi-kisi BAB 8 sampai 14">
             <article className="uas-pack-card">
               <div>
-                <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 6–14</span>
+                <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 9–15 (BAB 8–14)</span>
                 <h3>Bahan Belajar UAS FTK (150 Soal)</h3>
                 <p>
-                  Cakupan lengkap <strong>BAB 6–14</strong> (Nightingale, Henderson, Orem, Roy, Neuman, Kolcaba, Pender, Peplau, Pendekatan Sistem).
-                  Dilengkapi pembahasan konseptual &amp; pengulangan otomatis 2× untuk soal yang salah.
+                  Cakupan murni <strong>BAB 8–14 (TM 9–15)</strong> karena TM 8 adalah UTS: mulai dari Tokoh <strong>Dorothea E. Orem (BAB 8/TM 9)</strong>, Roy (TM 10), Neuman (TM 11), Kolcaba (TM 12), Pender (TM 13), Peplau (TM 14), hingga Konsep Sistem (BAB 14/TM 15).
                 </p>
               </div>
               <div className="uas-pack-meta">
-                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal</span>
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal (BAB 8–14)</span>
                 <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
@@ -431,15 +450,14 @@ export default function QuizUasFTK() {
 
             <article className="uas-pack-card">
               <div>
-                <span className="uas-pill uas-pill--ok">Simulasi Ujian · TM 6–14</span>
+                <span className="uas-pill uas-pill--ok">Simulasi Ujian · TM 9–15 (BAB 8–14)</span>
                 <h3>Latihan Simulasi UAS FTK (50 Soal)</h3>
                 <p>
-                  50 soal pilihan berstandar ujian dari cakupan <strong>BAB 6–14</strong> dengan distribusi kunci seimbang A–E.
-                  Cocok untuk mengukur kesiapan dengan Timed Mode (60 menit) maupun santai.
+                  50 soal pilihan berstandar ujian dari cakupan <strong>BAB 8–14 (TM 9–15)</strong> termasuk soal tokoh, sumber teoritis, aplikasi klinis/agronursing, dan pendekatan sistem. Cocok untuk Timed Mode (60 menit).
                 </p>
               </div>
               <div className="uas-pack-meta">
-                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal (BAB 8–14)</span>
                 <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
                 <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
               </div>
@@ -455,6 +473,32 @@ export default function QuizUasFTK() {
                 </button>
               </div>
             </article>
+
+            <article className="uas-pack-card">
+              <div>
+                <span className="uas-pill uas-pill--accent">Tambahan Baru · Buku &amp; Tokoh BAB 8–14</span>
+                <h3>Soal Tambahan Buku &amp; Tokoh BAB 8–14 (105 Soal)</h3>
+                <p>
+                  105 soal tambahan khusus yang mengupas tuntas seluruh isi buku <strong>BAB 8–14 (TM 9–15 · 15 soal/bab)</strong> yang sebelumnya belum masuk: biografi &amp; prestasi tokoh, sumber teoritis, soal latihan buku, agronursing, telehealth, dan kritik teori.
+                </p>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 105 Soal (15 Soal × 7 BAB)</span>
+                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas105', false)}>
+                  Mulai Soal Tambahan (105 Soal) →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas105', true)} title="Print / simpan PDF 105 soal tambahan buku & tokoh BAB 8-14">
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas105', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
           </section>
         )}
 
@@ -463,16 +507,16 @@ export default function QuizUasFTK() {
           <section aria-label="Latsol FTK per TM dan BAB">
             <div className="uas-sec-head" style={{ marginBottom: 14 }}>
               <div>
-                <h2 className="uas-sec-title">Latsol Per TM / Per BAB (30 Soal per BAB)</h2>
+                <h2 className="uas-sec-title">Latsol Per TM / Per BAB (BAB 8–14: 45 Soal/BAB · BAB 1–7: 30 Soal/BAB)</h2>
                 <p className="uas-sec-sub">
-                  Pilih BAB yang ingin dicoba. Soal salah otomatis diulang di tengah (soal ke-15) dan menjelang selesai!
+                  <strong>TM 1–7 = BAB 1–7 (UTS)</strong> · <strong>TM 8 = Minggu UTS (Tidak ada pembagian materi)</strong> · <strong>TM 9–15 = BAB 8–14 (UAS, sudah ditambah 15 soal tokoh &amp; materi buku per bab menjadi 45 soal/bab)</strong>.
                 </p>
               </div>
               <div className="qz-filters" role="group" aria-label="Filter cakupan BAB">
                 {[
-                  { id: 'all', label: 'Semua (14 BAB)' },
-                  { id: 'uas', label: 'Kisi-Kisi UAS (BAB 6–14)' },
-                  { id: 'uts', label: 'Materi UTS (BAB 1–5)' },
+                  { id: 'all', label: 'Semua (14 BAB · 525 Soal)' },
+                  { id: 'uas', label: 'Kisi-Kisi UAS · BAB 8–14 (TM 9–15 · 315 Soal)' },
+                  { id: 'uts', label: 'Materi UTS · BAB 1–7 (TM 1–7 · 210 Soal)' },
                 ].map((f) => (
                   <button
                     key={f.id}
@@ -597,7 +641,7 @@ export default function QuizUasFTK() {
         <p className="qz-aibar">
           <i className="fa-solid fa-circle-info" aria-hidden="true" />
           <span>
-            <b>Catatan Pemetaan TM:</b> Buku FTK disusun per BAB 1–14. Paket UAS TM 6–14 dipetakan ke <strong>BAB 6–14</strong> (Teori Florence Nightingale hingga Konsep &amp; Pendekatan Sistem). Tetap cocokan dengan silabus terbaru dosen pengampu.
+            <b>Catatan Pemetaan TM &amp; Buku FTK:</b> <strong>BAB 1–7 = TM 1–7</strong> (Materi UTS), <strong>TM 8 = Minggu Ujian UTS</strong> (tidak ada pembagian materi baru), sehingga <strong>BAB 8–14 dipetakan ke TM 9–15</strong> (mulai BAB 8 / TM 9 Teori Dorothea E. Orem hingga BAB 14 / TM 15 Konsep &amp; Pendekatan Sistem).
           </span>
         </p>
       </div>
