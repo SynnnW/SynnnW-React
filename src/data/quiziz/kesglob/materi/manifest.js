@@ -26,7 +26,7 @@ const manifest = [
     ],
   },
   {
-    category: "Rangkuman Cepat & Dokumen Kuliah Tambahan",
+    category: "Ringkasan Konsep & Referensi Pendukung",
     babs: [
       { id: "konsep", label: "Ringkasan Cepat: Konsep, Sejarah & Prinsip", badge: "Minggu 1", load: () => import("./bab-konsep.js") },
       { id: "indikator", label: "Ringkasan Cepat: Indikator GHO, DALY & UHC Index", badge: "Minggu 2", load: () => import("./bab-indikator.js") },

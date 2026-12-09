@@ -1,345 +1,290 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 8 (TM 9) — Buku Teori Keperawatan + Materi PPT Dosen + Potret Tokoh
 export default {
- "id": "buku-bab-08",
- "title": "Teori Dorothea E. Orem",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 8 · TM 9",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 8 (dipetakan ke TM 9 karena TM 8 adalah UTS). Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan latar belakang dan pengembangan teori Orem.",
-    "Menguraikan teori perawatan diri, defisit perawatan diri, dan sistem keperawatan.",
-    "Menganalisis self-care agency dan therapeutic self-care demand.",
-    "Menerapkan sistem kompensasi total, parsial, dan suportif-edukatif."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Dorothea Orem mengembangkan teori yang berpusat pada kemampuan manusia melakukan perawatan diri. Teori ini sangat berguna pada penyakit kronis, rehabilitasi, kesehatan keluarga, dan komunitas karena banyak hasil bergantung pada tindakan harian pasien."
-  },
-  {
-   "t": "p",
-   "x": "Perawatan diri bukan sekadar kepatuhan. Perawatan diri merupakan tindakan yang dipelajari dan dilakukan untuk mempertahankan kehidupan. kesehatan, perkembangan, dan kesejahteraan. Kemampuan tersebut dipengaruhi usia, kondisi kesehatan, budaya, pengetahuan, sumber daya, dan lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Keperawatan diperlukan ketika kebutuhan perawatan diri lebih besar daripada kemampuan seseorang atau agen dependen. Perawat menilai kesenjangan dan memilih sistem bantuan yang paling tepat."
-  },
-  {
-   "t": "h",
-   "x": "Latar Belakang Kehidupan dan Prestasi"
-  },
-  {
-   "t": "p",
-   "x": "Orem lahir pada tahun 1914 dan memiliki pengalaman dalam praktik, pendidikan, serta administrasi. Ia mengembangkan gagasan ketika keperawatan memerlukan penjelasan mengenai kapan bantuan profesional dibutuhkan."
-  },
-  {
-   "t": "p",
-   "x": "Karya Orem berkembang melalui beberapa tahap dan diterbitkan dalam Nursing: Concepts of Practice. Teorinya dikenal sebagai Self-Care Deficit Nursing Theory. Teori ini terdiri dari beberapa teori yang saling berkaitan."
-  },
-  {
-   "t": "p",
-   "x": "Pengaruh Orem luas karena konsepnya dapat diterapkan pada individu, keluarga, dan kelompok. Teori ini juga mudah dihubungkan dengan edukasi, rehabilitasi, teknologi pemantauan, dan manajemen penyakit kronis."
-  },
-  {
-   "t": "h",
-   "x": "Sumber Teoritis dalam Pengembangan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Orem menggunakan pemikiran tentang tindakan manusia, kebutuhan, perkembangan, dan tanggung jawab. Manusia dipandang sebagai agen yang mampu belajar, memilih, dan bertindak. Kemampuan tersebut tidak selalu penuh dan dapat berubah."
-  },
-  {
-   "t": "p",
-   "x": "Teori perawatan diri menjelaskan mengapa dan bagaimana orang merawat diri. Teori defisit perawatan diri menjelaskan kapan keperawatan diperlukan. Teori sistem keperawatan menjelaskan bagaimana perawat membantu."
-  },
-  {
-   "t": "p",
-   "x": "Konsep self-care agency merujuk pada kemampuan melakukan perawatan diri. Therapeutic self-care demand adalah keseluruhan tindakan yang diperlukan. Defisit terjadi ketika kemampuan tidak cukup memenuhi tuntutan."
-  },
-  {
-   "t": "h",
-   "x": "Asumsi Utama Teori Orem"
-  },
-  {
-   "t": "p",
-   "x": "Kebutuhan perawatan diri universal mencakup kebutuhan"
-  },
-  {
-   "t": "p",
-   "x": "udara, air, makanan, eliminasi, keseimbangan aktivitas dan"
-  },
-  {
-   "t": "p",
-   "x": "istirahat, keseimbangan antara kesendirian dan interaksi sosial, pencegahan bahaya, serta promosi fungsi normal."
-  },
-  {
-   "t": "p",
-   "x": "Kebutuhan perawatan diri perkembangan berkaitan dengan proses tumbuh, perubahan peran, atau peristiwa hidup. Kebutuhan perawatan diri akibat penyimpangan kesehatan muncul karena penyakit, cedera, pemeriksaan, pengobatan, serta konsekuensi yang harus dikelola."
-  },
-  {
-   "t": "p",
-   "x": "Basic conditioning factors memengaruhi kemampuan dan tuntutan. Faktor tersebut meliputi usia, jenis kelamin, tahap perkembangan, kondisi kesehatan, orientasi sosiokultural, sistem pelayanan, keluarga, pola hidup, lingkungan, dan sumber daya."
-  },
-  {
-   "t": "p",
-   "x": "Agen dependen adalah orang yang merawat individu lain, seperti orang tua yang merawat anak atau keluarga yang merawat lansia. Keperawatan dapat memperkuat kemampuan agen dependen sekaligus melindungi kesejahteraannya."
-  },
-  {
-   "t": "p",
-   "x": "Sistem Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Sistem kompensasi total digunakan ketika pasien tidak mampu melakukan tindakan penting. Perawat mengambil alih, tetapi tetap menjaga komunikasi, martabat, dan stimulasi kemampuan yang tersisa."
-  },
-  {
-   "t": "p",
-   "x": "Sistem kompensasi parsial digunakan ketika pasien dan perawat berbagi tindakan. Pembagian disesuaikan dengan kemampuan, risiko, dan tujuan. Sistem ini umum pada pemulihan pascaoperasi atau rehabilitasi."
-  },
-  {
-   "t": "p",
-   "x": "Sistem suportif-edukatif digunakan ketika pasien mampu atau berpotensi melakukan perawatan diri, tetapi memerlukan pengetahuan, keterampilan, dukungan, atau pengambilan keputusan. Perawat mengajar, membimbing, mendukung, dan menata lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Sistem dapat berubah. Pasien kritis mungkin membutuhkan kompensasi total, lalu parsial, dan akhirnya suportif-edukatif. Evaluasi berfokus pada penurunan defisit dan peningkatan kemampuan."
-  },
-  {
-   "t": "h",
-   "x": "Aplikasi dan Pengaruh dalam Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Pada diabetes, perawat menilai kemampuan memantau glukosa, minum obat, makan, merawat kaki, mengenali hipoglikemia, dan mencari bantuan. Hambatan dapat berupa biaya, literasi, kebiasaan kerja, dukungan keluarga, atau depresi."
-  },
-  {
-   "t": "p",
-   "x": "Intervensi tidak berhenti pada pemberian informasi. Perawat melatih keterampilan, menggunakan teach-back, menyusun tujuan kecil, memecahkan hambatan, dan menghubungkan pasien dengan sumber daya. Teknologi dapat membantu, tetapi harus sesuai dengan literasi dan akses."
-  },
-  {
-   "t": "p",
-   "x": "Dalam agronursing, tuntutan perawatan diri dipengaruhi musim, panas, paparan kimia, dan waktu kerja. Rencana obat atau diet harus realistis dalam pola hidup petani. Perawat dapat menyesuaikan pengingat, wadah obat, dan waktu kontrol."
-  },
-  {
-   "t": "p",
-   "x": "Kritik terhadap teori Orem muncul jika perawatan diri dipahami sebagai tanggung jawab individu semata. Ketidakmampuan dapat berasal dari kemiskinan, layanan yang jauh, kebijakan kerja, atau diskriminasi. Perawat perlu menggabungkan dukungan individu dengan advokasi sistem."
-  },
-  {
-   "t": "p",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Orem berfokus pada kemampuan dan kebutuhan perawatan"
-   ]
-  },
-  {
-   "t": "p",
-   "x": "diri."
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Defisit terjadi saat tuntutan melebihi kemampuan.",
-    "Kebutuhan perawatan diri mencakup kebutuhan universal, perkembangan, dan akibat penyimpangan kesehatan.",
-    "Sistem keperawatan terdiri dari kompensasi total, parsial. dan suportif-edukatif.",
-    "Penerapan harus mempertimbangkan faktor sosial dan lingkungan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q01",
-   "q": "Kesenjangan antara kemampuan dan kebutuhan perawatan diri disebut...",
-   "opts": [
-    "adaptasi",
-    "defisit perawatan diri",
-    "kenyamanan",
-    "orientasi",
-    "umpan balik"
-   ],
-   "ans": 1,
-   "exp": "Defisit muncul saat agency kurang dari demand."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q02",
-   "q": "Pasien tidak sadar membutuhkan sistem...",
-   "opts": [
-    "suportif-edukatif",
-    "kompensasi total",
-    "promosi saja",
-    "terminasi",
-    "interdependensi"
-   ],
-   "ans": 1,
-   "exp": "Perawat mengambil alih tindakan penting."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q03",
-   "q": "Pasien mampu belajar insulin, tetapi belum terampil. Sistem yang sesuai...",
-   "opts": [
-    "kompensasi total",
-    "suportif-edukatif",
-    "tanpa bantuan",
-    "pencegahan tersier saja",
-    "surrogate"
-   ],
-   "ans": 1,
-   "exp": "Pasien memerlukan pendidikan dan dukungan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q04",
-   "q": "Pasien pemulihan pascaoperasi berbagi tindakan perawatan diri dengan perawat sesuai kemampuan dan risiko. Sistem keperawatan yang digunakan adalah...",
-   "opts": [
-    "kompensasi total",
-    "kompensasi parsial",
-    "suportif-edukatif saja",
-    "tanpa bantuan keperawatan",
-    "sistem tertutup"
-   ],
-   "ans": 1,
-   "exp": "Sistem kompensasi parsial digunakan ketika pasien dan perawat berbagi tindakan perawatan diri sesuai kemampuan, risiko, dan tujuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q05",
-   "q": "Perawatan kaki diabetes termasuk...",
-   "opts": [
-    "requisit penyimpangan kesehatan",
-    "hanya perkembangan",
-    "bukan perawatan diri",
-    "stressor interpersonal",
-    "output organisasi"
-   ],
-   "ans": 0,
-   "exp": "Tindakan muncul karena kondisi kesehatan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q06",
-   "q": "Agen dependen adalah...",
-   "opts": [
-    "perawat saja",
-    "orang yang merawat individu lain",
-    "algoritma",
-    "pembuat kebijakan",
-    "peneliti"
-   ],
-   "ans": 1,
-   "exp": "Agen dependen melakukan perawatan bagi orang lain."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q07",
-   "q": "Usia, kondisi kesehatan, orientasi sosiokultural, lingkungan kerja petani, dan ketersediaan sumber daya dalam teori Orem disebut...",
-   "opts": [
-    "basic conditioning factors",
-    "wholly compensatory system",
-    "stimulus residual",
-    "garis pertahanan fleksibel",
-    "transcendence"
-   ],
-   "ans": 0,
-   "exp": "Basic conditioning factors memengaruhi kemampuan (self-care agency) dan tuntutan perawatan diri (therapeutic self-care demand)."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q08",
-   "q": "Kritik terhadap penerapan sempit Orem adalah...",
-   "opts": [
-    "terlalu memperhatikan sistem sosial",
-    "dapat menyalahkan individu",
-    "tidak mendukung edukasi",
-    "tidak membahas kemampuan",
-    "hanya untuk akut"
-   ],
-   "ans": 1,
-   "exp": "Struktur sosial dapat diabaikan jika fokus hanya individu."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q09",
-   "q": "Seorang pasien hipertensi mampu memahami diet rendah garam, tetapi membutuhkan dukungan untuk mempertahankan perilaku sehat. Menurut teori Orem, sistem keperawatan yang tepat adalah...",
-   "opts": [
-    "Sistem kompensasi total",
-    "Sistem suportif-edukatif",
-    "Sistem tanpa bantuan",
-    "Sistem isolasi pasien",
-    "Sistem pengganti keluarga"
-   ],
-   "ans": 1,
-   "exp": "Sistem suportif-edukatif digunakan ketika pasien mampu melakukan perawatan diri, tetapi membutuhkan bantuan berupa pendidikan, dukungan, dan penguatan kemampuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b08-q10",
-   "q": "Seorang perawat mengkaji kemampuan pasien dalam mandi, makan, berpakaian, serta mengambil keputusan terkait kesehatannya. Pengkajian tersebut bertujuan untuk menentukan...",
-   "opts": [
-    "Tingkat kebutuhan obat pasien",
-    "Kemampuan self-care pasien",
-    "diagnosis medis utama",
-    "Tingkat kepuasan rumah sakit",
-    "efektivitas teknologi kesehatan"
-   ],
-   "ans": 1,
-   "exp": "Teori Orem berfokus pada kemampuan individu dalam melakukan perawatan diri. Pengkajian dilakukan untuk mengetahui kemampuan, keterbatasan, dan kebutuhan bantuan keperawatan."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Buat peta hubungan antara perawatan diri, self-care agency, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Dorothea E. Orem menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Dorothea E. Orem. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "Melnyk, B. M., & Fineout-Overholt, E. (2022). Evidence-based practice in nursing and healthcare: A guide to best practice (5th ed.). Wolters Kluwer.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "Pender, N. J., Murdaugh, C. L., & Parsons, M. A. (2023). Health promotion in nursing practice (8th ed.). Pearson."
-   ]
-  }
- ]
+  id: 'buku-bab-08',
+  title: 'Teori Dorothea E. Orem',
+  sumber: 'Buku Teori Keperawatan (BAB 8) & PPT Dosen TM 9 (Orem’s Theory)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 8 · dipetakan ke TM 9 karena TM 8 adalah UTS) dan PPT dosen TM 9 (*Self-Care Deficit Nursing Theory*).',
+    },
+    {
+      t: 'img',
+      src: '/assets/ftk-tokoh/orem.png',
+      alt: 'Potret Dorothea E. Orem',
+      cap: 'Dorothea Elizabeth Orem (1914–2007) — Pencetus Self-Care Deficit Nursing Theory (SCDNT) (diambil dari PPT dosen FTK)',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan biografi Dorothea E. Orem (1914–2007), pendidikan di CUA, dan evolusi buku *Nursing: Concepts of Practice*.',
+        'Menguraikan 4 teori penyusun SCDNT: *Self-Care*, *Dependent-Care*, *Self-Care Deficit*, dan *Nursing Systems*.',
+        'Menganalisis *Self-Care Agency*, *Therapeutic Self-Care Demand*, 3 jenis kebutuhan (8 universal, perkembangan, penyimpangan kesehatan), dan 10 *Basic Conditioning Factors*.',
+        'Menerapkan 3 sistem keperawatan (*wholly compensatory*, *partly compensatory*, *supportive-educative*), 5 *helping methods*, dan 4 operasi klinis pada kasus nyata maupun agronursing.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latar Belakang Kehidupan, Karier & Prestasi',
+    },
+    {
+      t: 'p',
+      x: '**Dorothea Elizabeth Orem** lahir di **Baltimore, Maryland (1914)** dan wafat tahun 2007. Ia meraih diploma keperawatan dari *Providence Hospital School of Nursing* Washington, D.C. (1934), lalu menyelesaikan **B.S.N.Ed (1939)** dan **M.S.N.Ed (1946)** di *Catholic University of America (CUA)*. Pengalaman klinisnya mencakup perawat kamar operasi, perawat privat rumah/RS, unit anak dan medikal-bedah, supervisor IGD, hingga guru biologi dan direktur sekolah keperawatan di Providence Hospital Detroit (1940–1949).',
+    },
+    {
+      t: 'p',
+      x: 'Saat bekerja di *Indiana State Board of Health* (1949–1957), Orem merenungkan pertanyaan mendasar: **"Apakah pokok bahasan utama keperawatan?"** Ia kemudian menjadi konsultan kurikulum di *U.S. Department of Health, Education, and Welfare* (1957–1960), profesor di CUA, serta memimpin firma konsultannya sejak 1970. Gagasan besarnya diterbitkan lewat buku klasik *Nursing: Concepts of Practice* (edisi 1971, 1980, 1985, 1991, 1995, hingga edisi ke-6 pada **2001**) dan disempurnakan bersama *Nursing Development Conference Group (NDCG)* melalui *Concept Formalization in Nursing*. Atas kontribusinya, ia menerima gelar doktor kehormatan (Georgetown University 1976, Incarnate Word 1980, Illinois Wesleyan 1988, University of Missouri 1998) serta **Linda Richards Award (1991)** dari NLN.',
+    },
+    {
+      t: 'h',
+      x: 'Sumber Teoretis & Landasan Filosofis SCDNT',
+    },
+    {
+      t: 'p',
+      x: 'Secara filosofis, Orem berpijak pada **realisme moderat** (*moderate realism*) dengan 5 pandangan manusia sebagai agen (*person-as-agent*): *person*, *agent*, *user of symbols*, *organism*, dan *object*. Ia juga mengadopsi kerangka pengetahuan Arnold, Maritain, dan Wallace bahwa keperawatan adalah ilmu praktis yang mencakup *speculatively practical knowledge* (memahami prinsip umum) sekaligus *practically practical knowledge* (tindakan nyata dalam situasi klinis).',
+    },
+    {
+      t: 'p',
+      x: 'Orem memandang perawatan diri (*self-care*) bukan sekadar kepatuhan pasif, melainkan tindakan disengaja yang dipelajari (*deliberate action*) untuk mempertahankan hidup, kesehatan, dan kesejahteraan. Teori besarnya (**Self-Care Deficit Nursing Theory / SCDNT**) tersusun atas **empat teori yang saling terkait**:',
+    },
+    {
+      t: 'table',
+      head: ['4 Sub-Teori SCDNT', 'Fokus Utama', 'Konsep Kunci Terkait'],
+      rows: [
+        ['1. Theory of Self-Care', 'Mengapa & bagaimana manusia merawat dirinya sendiri secara mandiri', 'Self-Care, Self-Care Agency, Therapeutic Self-Care Demand, 3 Requisites'],
+        ['2. Theory of Dependent-Care', 'Bagaimana keluarga/orang lain merawat individu yang tidak mampu mandiri', 'Dependent-Care Agency, Dependent-Care Demand, Dependent-Care Deficit'],
+        ['3. Theory of Self-Care Deficit', 'Titik pemicu mengapa & kapan asuhan keperawatan profesional dibutuhkan', 'Kesenjangan saat Therapeutic Self-Care Demand > Self-Care Agency'],
+        ['4. Theory of Nursing Systems', 'Bagaimana perawat merancang & melaksanakan sistem bantuan sesuai tingkat defisit', 'Wholly Compensatory, Partly Compensatory, Supportive-Educative + Nursing Agency'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Requisites, 10 Basic Conditioning Factors & Sistem Keperawatan',
+    },
+    {
+      t: 'p',
+      x: 'Tuntutan perawatan diri terapeutik (*Therapeutic Self-Care Demand*) berasal dari tiga kelompok kebutuhan (**Self-Care Requisites**): (1) **8 Universal Self-Care Requisites** (udara, air, makanan, proses eliminasi, keseimbangan aktivitas & istirahat, keseimbangan kesendirian & interaksi sosial, pencegahan bahaya kehidupan/fungsi manusia, serta promosi fungsi & perkembangan normal); (2) **Developmental Self-Care Requisites** (penyesuaian fase tumbuh kembang dan krisis transisi hidup seperti kehamilan, kehilangan pekerjaan, atau masa tua); serta (3) **Health Deviation Self-Care Requisites** (kebutuhan akibat sakit, cedera, diagnosis medis, dan terapi seperti perawatan luka, kontrol gula darah, atau minum obat teratur).',
+    },
+    {
+      t: 'p',
+      x: 'Kemampuan dan tuntutan ini dipengaruhi oleh **10 Basic Conditioning Factors (BCF)**: (1) usia, (2) jenis kelamin, (3) status perkembangan, (4) status kesehatan, (5) orientasi sosiokultural, (6) faktor sistem pelayanan kesehatan, (7) sistem keluarga, (8) pola hidup, (9) faktor lingkungan, dan (10) kecukupan & ketersediaan sumber daya. Jika tuntutan melampaui *Self-Care Agency*, perawat merancang asuhan melalui **Nursing Agency** menggunakan **3 Sistem Keperawatan** dan **5 Metode Bantuan (*Helping Methods*)**:',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Sistem Kompensasi Total (*Wholly Compensatory*)**: pasien tidak mampu bertindak (misal tidak sadar, syok berat, fraktur panggul akut); perawat mengambil alih tindakan sambil tetap menjaga martabat pasien.',
+        '**Sistem Kompensasi Parsial (*Partly Compensatory*)**: perawat dan pasien berbagi tugas sesuai kapasitas dan risiko (misal pemulihan pascaoperasi apendektomi atau rehabilitasi stroke awal).',
+        '**Sistem Suportif-Edukasi (*Supportive-Educative*)**: pasien mampu melaksanakan *self-care*, tetapi butuh bimbingan, keputusan, atau keterampilan baru (misal pasien diabetes belajar menyuntik insulin mandiri).',
+        '**5 Metode Bantuan (*Helping Methods*)**: (1) *Acting for / doing for another*, (2) *Guiding and directing*, (3) *Providing physical and psychological support*, (4) *Providing and maintaining a supportive environment*, dan (5) *Teaching*.',
+        '**4 Operasi Praktik Klinis (*Clinical Operations*)**: Operasi Diagnostik → Operasi Preskriptif → Operasi Regulatori/Penanganan → Manajemen Kasus (*Case Management*).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Bukti Riset, Aplikasi Klinis & Agronursing',
+    },
+    {
+      t: 'p',
+      x: 'Teori Orem menjadi salah satu teori dengan tingkat adopsi riset tertinggi (Biggs 2008 mencatat >800 sitasi ilmiah, pengembangan *Orem\'s Implementation Scale [OIS]*). Berbagai kajian terkini membuktikan manfaat SCDNT: studi Malekzadeh menunjukkan peningkatan performa klinis mahasiswa sebesar **+23%**; kajian Yip (2021) pada perawatan kaki diabetes; meta-analisis Tmkaya pada perawatan perinatal; uji acak Behnammoghadam pada osteoartritis lutut; scoping review Maximiano (2026) pada klien HIV; serta studi metode campuran Kalkan & Karadag (2025) pada penyakit arteri perifer.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam **agronursing**, tuntutan perawatan diri petani dipengaruhi musim panen, panas terik, paparan pestisida, jam kerja panjang, serta jarak faskes. Perawat menata intervensi realistis seperti penyesuaian jadwal obat di lapangan, kotak pengingat obat tahan air, dan pelatihan *teach-back* bagi agen dependen keluarga. Kritik terhadap Orem muncul bila teori ini disalahartikan sebagai menyalahkan individu tanpa melihat hambatan struktural seperti kemiskinan atau kebijakan kerja; karena itu dukungan individu harus berjalan bersama advokasi sistem.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'SCDNT memadukan 4 sub-teori (*Self-Care*, *Dependent-Care*, *Self-Care Deficit*, dan *Nursing Systems*) dalam 5 asumsi dasar keagenan manusia.',
+        'Defisit perawatan diri terjadi saat *Therapeutic Self-Care Demand* melampaui *Self-Care Agency* maupun *Dependent-Care Agency*.',
+        'Kebutuhan dibagi menjadi 8 universal, perkembangan, dan penyimpangan kesehatan, dipengaruhi 10 *Basic Conditioning Factors*.',
+        'Perawat memilih sistem kompensasi total, parsial, atau suportif-edukatif melalui 5 *helping methods* dan 4 operasi klinis tanpa mengabaikan konteks sosial.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal terpadu BAB 8 (Buku + PPT TM 9). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q01',
+      q: 'Kesenjangan antara kemampuan dan kebutuhan perawatan diri disebut...',
+      opts: [
+        'adaptasi',
+        'defisit perawatan diri',
+        'kenyamanan',
+        'orientasi',
+        'umpan balik',
+      ],
+      ans: 1,
+      exp: 'Defisit muncul saat agency kurang dari demand.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q02',
+      q: 'Pasien tidak sadar membutuhkan sistem...',
+      opts: [
+        'suportif-edukatif',
+        'kompensasi total',
+        'promosi saja',
+        'terminasi',
+        'interdependensi',
+      ],
+      ans: 1,
+      exp: 'Perawat mengambil alih tindakan penting.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q03',
+      q: 'Pasien mampu belajar insulin, tetapi belum terampil. Sistem yang sesuai...',
+      opts: [
+        'kompensasi total',
+        'suportif-edukatif',
+        'tanpa bantuan',
+        'pencegahan tersier saja',
+        'surrogate',
+      ],
+      ans: 1,
+      exp: 'Pasien memerlukan pendidikan dan dukungan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q04',
+      q: 'Pasien pemulihan pascaoperasi berbagi tindakan perawatan diri dengan perawat sesuai kemampuan dan risiko. Sistem keperawatan yang digunakan adalah...',
+      opts: [
+        'kompensasi total',
+        'kompensasi parsial',
+        'suportif-edukatif saja',
+        'tanpa bantuan keperawatan',
+        'sistem tertutup',
+      ],
+      ans: 1,
+      exp: 'Sistem kompensasi parsial digunakan ketika pasien dan perawat berbagi tindakan perawatan diri sesuai kemampuan, risiko, dan tujuan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q05',
+      q: 'Perawatan kaki diabetes termasuk...',
+      opts: [
+        'requisit penyimpangan kesehatan',
+        'hanya perkembangan',
+        'bukan perawatan diri',
+        'stressor interpersonal',
+        'output organisasi',
+      ],
+      ans: 0,
+      exp: 'Tindakan muncul karena kondisi kesehatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q06',
+      q: 'Agen dependen adalah...',
+      opts: [
+        'perawat saja',
+        'orang yang merawat individu lain',
+        'algoritma',
+        'pembuat kebijakan',
+        'peneliti',
+      ],
+      ans: 1,
+      exp: 'Agen dependen melakukan perawatan bagi orang lain.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q07',
+      q: 'Usia, kondisi kesehatan, orientasi sosiokultural, lingkungan kerja petani, dan ketersediaan sumber daya dalam teori Orem disebut...',
+      opts: [
+        'basic conditioning factors',
+        'wholly compensatory system',
+        'stimulus residual',
+        'garis pertahanan fleksibel',
+        'transcendence',
+      ],
+      ans: 0,
+      exp: 'Basic conditioning factors memengaruhi kemampuan (self-care agency) dan tuntutan perawatan diri (therapeutic self-care demand).',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q08',
+      q: 'Kritik terhadap penerapan sempit Orem adalah...',
+      opts: [
+        'terlalu memperhatikan sistem sosial',
+        'dapat menyalahkan individu',
+        'tidak mendukung edukasi',
+        'tidak membahas kemampuan',
+        'hanya untuk akut',
+      ],
+      ans: 1,
+      exp: 'Struktur sosial dapat diabaikan jika fokus hanya individu.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q09',
+      q: 'Seorang pasien hipertensi mampu memahami diet rendah garam, tetapi membutuhkan dukungan untuk mempertahankan perilaku sehat. Menurut teori Orem, sistem keperawatan yang tepat adalah...',
+      opts: [
+        'Sistem kompensasi total',
+        'Sistem suportif-edukatif',
+        'Sistem tanpa bantuan',
+        'Sistem isolasi pasien',
+        'Sistem pengganti keluarga',
+      ],
+      ans: 1,
+      exp: 'Sistem suportif-edukatif digunakan ketika pasien mampu melakukan perawatan diri, tetapi membutuhkan bantuan berupa pendidikan, dukungan, dan penguatan kemampuan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b08-q10',
+      q: 'Seorang perawat mengkaji kemampuan pasien dalam mandi, makan, berpakaian, serta mengambil keputusan terkait kesehatannya. Pengkajian tersebut bertujuan untuk menentukan...',
+      opts: [
+        'Tingkat kebutuhan obat pasien',
+        'Kemampuan self-care pasien',
+        'diagnosis medis utama',
+        'Tingkat kepuasan rumah sakit',
+        'efektivitas teknologi kesehatan',
+      ],
+      ans: 1,
+      exp: 'Teori Orem berfokus pada kemampuan individu dalam melakukan perawatan diri. Pengkajian dilakukan untuk mengetahui kemampuan, keterbatasan, dan kebutuhan bantuan keperawatan.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Buat peta hubungan antara *self-care agency*, *therapeutic self-care demand*, 10 *basic conditioning factors*, dan 3 sistem keperawatan.',
+        'Bedakan 3 contoh kasus klinis (misal stroke akut, pascaoperasi apendektomi, dan DM rawat jalan) berdasarkan sistem keperawatan dan 5 *helping methods* Orem.',
+        'Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Dorothea Orem (misal pada lansia, DM, atau penyakit arteri perifer), lalu analisis kelebihan dan keterbatasannya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'Biggs, A. (2008). Orem’s Self-Care Deficit Nursing Theory: Update on the state of the art and science. Nursing Science Quarterly.',
+        'Kalkan, N., & Karadag, M. (2025). Self-care agency in peripheral arterial disease: A mixed-method evaluation based on Orem’s theory.',
+        'Orem, D. E. (2001). Nursing: Concepts of practice (6th ed.). Mosby.',
+        'Pender, N. J., Murdaugh, C. L., & Parsons, M. A. (2023). Health promotion in nursing practice (8th ed.). Pearson.',
+        'Yip, W. K., et al. (2021). Self-care foot behaviors among patients with diabetes grounded in Orem’s SCDNT. Journal of Clinical Nursing.',
+      ],
+    },
+  ],
 };

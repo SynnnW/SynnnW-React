@@ -1,254 +1,268 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 3 (TM 3) — Buku Teori Keperawatan + Materi PPT Dosen
 export default {
- "id": "buku-bab-03",
- "title": "Konsep Paradigma Keperawatan",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 3",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 3. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "I. Menjelaskan makna paradigma dan metaparadigma keperawatan.",
-    "Menguraikan fungsi paradigma dalam pendidikan, penelitian, dan praktik.",
-    "Menganalisis empat komponen metaparadigma.",
-    "Membandingkan cara berbagai paradigma memandang kasus klinis."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Paradigma adalah cara pandang yang mengatur pertanyaan, konsep, dan metode dalam suatu disiplin. Paradigma tidak selalu disadari. Ia bekerja seperti lensa. Lensa menentukan apa yang terlihat jelas, apa yang dianggap penting, dan apa yang mungkin terabaikan."
-  },
-  {
-   "t": "p",
-   "x": "Dalam keperawatan, paradigma membantu menyatukan fenomena yang beragam. Perawat menangani tubuh, emosi, keluarga, budaya, lingkungan, organisasi, dan teknologi. Tanpa kerangka, data dapat terkumpul sebagai daftar panjang tanpa hubungan yang bermakna."
-  },
-  {
-   "t": "p",
-   "x": "Metaparadigma keperawatan biasanya mencakup manusia, kesehatan, lingkungan, dan keperawatan. Empat konsep ini cukup luas untuk menaungi banyak teori. Perbedaan teori muncul dari definisi, hubungan, serta"
-  },
-  {
-   "t": "p",
-   "x": "penekanan yang diberikan kepada setiap konsep."
-  },
-  {
-   "t": "h",
-   "x": "Pengertian dan Fungsi Paradigma"
-  },
-  {
-   "t": "p",
-   "x": "Paradigma merupakan himpunan asumsi dan contoh yang diterima suatu komunitas ilmiah. Paradigma membentuk bahasa disiplin, standar penjelasan, dan pilihan metode. Dalam praktik, paradigma membimbing pengkajian. Dalam riset, paradigma memengaruhi pertanyaan serta cara menafsirkan data."
-  },
-  {
-   "t": "p",
-   "x": "Paradigma positivistik menekankan pengukuran, hubungan sebab-akibat, dan generalisasi. Paradigma"
-  },
-  {
-   "t": "p",
-   "x": "interpretif menekankan makna pengalaman. Paradigma kritis"
-  },
-  {
-   "t": "p",
-   "x": "menilai kekuasaan dan ketidakadilan. Paradigma pragmatis memilih metode berdasarkan masalah. Keperawatan dapat menggunakan seluruh pendekatan sesuai tujuan."
-  },
-  {
-   "t": "p",
-   "x": "Fungsi paradigma bukan membatasi kreativitas, melainkan memberi konsistensi. Perawat dapat menjelaskan mengapa suatu data dikumpulkan, mengapa tindakan dipilih, dan hasil apa yang dinilai. Paradigma juga memudahkan komunikasi antaranggota tim dan evaluasi mutu."
-  },
-  {
-   "t": "p",
-   "x": "Perkembangan Sejarah Paradigma Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Pada fase awal profesionalisasi, keperawatan banyak dipengaruhi model biomedis. Fokus utama adalah penyakit, prosedur, dan pemulihan fungsi. Kontribusi model ini tetap penting, terutama pada kondisi akut. Keterbatasannya muncul ketika pengalaman, lingkungan, dan tujuan pasien tidak cukup diperhatikan."
-  },
-  {
-   "t": "p",
-   "x": "Perkembangan teori memperluas fokus menuju kebutuhan dasar, hubungan, kemandirian, adaptasi, sistem, kenyamanan, dan promosi kesehatan. Keperawatan mulai menjelaskan kontribusinya sendiri. Perawat bukan sekadar"
-  },
-  {
-   "t": "p",
-   "x": "pelaksana instruksi, tetapi pengkaji, pengambil keputusan, pendidik, advokat, dan mitra pasien."
-  },
-  {
-   "t": "p",
-   "x": "Paradigma kontemporer menekankan keterhubungan. Manusia dipandang sebagai sistem terbuka yang hidup dalam keluarga, komunitas, ekologi, dan sistem digital. Kesehatan dipengaruhi determinan sosial serta kebijakan. Intervensi keperawatan karena itu dapat terjadi pada individu, kelompok, organisasi, dan masyarakat."
-  },
-  {
-   "t": "h",
-   "x": "Komponen Metaparadigma Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Manusia dapat berarti individu, keluarga, kelompok, atau komunitas. Manusia memiliki kebutuhan biologis, psikologis, sosial, budaya, spiritual, dan perkembangan. Pemahaman ini mendorong pengkajian yang tidak mengurangi pasien menjadi diagnosis."
-  },
-  {
-   "t": "p",
-   "x": "Kesehatan dapat dipahami sebagai keadaan, proses, kemampuan berfungsi, adaptasi, integrasi, kenyamanan, atau kesejahteraan. Seseorang dengan penyakit kronis tetap dapat mengalami kesehatan melalui kendali gejala, makna hidup, relasi, dan kemampuan menjalankan peran."
-  },
-  {
-   "t": "p",
-   "x": "Lingkungan mencakup kondisi fisik, sosial, budaya, ekonomi, politik, dan teknologi. Lingkungan dapat menjadi sumber risiko atau sumber daya. Dalam agronursing, paparan pestisida, panas, akses air, pola kerja musiman, serta jaringan sosial desa menjadi bagian pengkajian."
-  },
-  {
-   "t": "p",
-   "x": "Keperawatan adalah tindakan profesional untuk membantu manusia mempertahankan atau meningkatkan kesehatan, menghadapi penyakit, memulihkan fungsi, beradaptasi, atau meninggal dengan bermartabat. Tindakan tersebut melibatkan ilmu, seni, hubungan, etika, dan evaluasi hasil."
-  },
-  {
-   "t": "h",
-   "x": "Penerapan Paradigma dalam Proses Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Pada tahap pengkajian, paradigma menentukan luas data. Pendekatan biomedis menilai gejala dan fungsi organ. Pendekatan holistik menambah pengalaman, kebiasaan, relasi, nilai, pekerjaan, dan lingkungan. Data yang luas tetap harus dipilih berdasarkan relevansi agar tidak membebani pasien."
-  },
-  {
-   "t": "p",
-   "x": "Pada diagnosis dan perencanaan, paradigma membantu menghubungkan respons manusia dengan penyebab atau faktor yang berpengaruh. Tujuan tidak hanya berupa normalisasi angka. Tujuan dapat mencakup rasa aman, kemandirian, kemampuan beradaptasi, kenyamanan, serta partisipasi pasien."
-  },
-  {
-   "t": "p",
-   "x": "Pada evaluasi, perawat menilai perubahan yang bermakna bagi pasien. Hasil klinis, pengalaman pasien, keselamatan, biaya, dan keadilan dapat dinilai bersama. Evaluasi yang terlalu sempit dapat menyatakan intervensi berhasil, walau pasien merasa tidak didengar atau tidak mampu melanjutkan perawatan di rumah."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Paradigma adalah lensa untuk memilih masalah dan cara mengetahui.",
-    "Metaparadigma meliputi manusia, kesehatan, lingkungan, dan keperawatan.",
-    "Berbagai paradigma dapat saling melengkapi.",
-    "Pengkajian dan evaluasi dipengaruhi definisi konsep yang digunakan.",
-    "Paradigma kontemporer mencakup determinan sosial, sistem, dan teknologi."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b03-q06",
-   "q": "Paradigma kritis membantu perawat menilai...",
-   "opts": [
-    "warna ruangan",
-    "kekuasaan dan ketidakadilan",
-    "jenis font",
-    "urutan obat",
-    "jumlah halaman"
-   ],
-   "ans": 1,
-   "exp": "Paradigma kritis menilai struktur dan ketimpangan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b03-q07",
-   "q": "Pengkajian yang hanya mengumpulkan tanda vital berisiko...",
-   "opts": [
-    "terlalu holistik",
-    "mengabaikan pengalaman dan konteks",
-    "terlalu murah",
-    "melanggar semua hukum",
-    "menurunkan suhu"
-   ],
-   "ans": 1,
-   "exp": "Data penting lain dapat terlewat."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b03-q08",
-   "q": "Evaluasi person-centred menilai...",
-   "opts": [
-    "angka klinis saja",
-    "pengalaman dan tujuan pasien juga",
-    "kepuasan staf saja",
-    "biaya saja",
-    "lama rawat saja"
-   ],
-   "ans": 1,
-   "exp": "Hasil bermakna mencakup pengalaman dan tujuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b03-q09",
-   "q": "Perawat menilai rumah pasien berada dekat area industri. Tindakan selanjutnya adalah...",
-   "opts": [
-    "mengabaikan kondisi lingkungan",
-    "menilai paparan lingkungan terhadap kesehatan pasien",
-    "hanya memeriksa tekanan darah",
-    "langsung memberikan obat",
-    "meminta pasien pindah rumah"
-   ],
-   "ans": 1,
-   "exp": "Lingkungan memengaruhi kesehatan dan respons pasien terhadap penyakit."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b03-q10",
-   "q": "Perawat melibatkan pasien menentukan target pemulihan. Tindakan ini mencerminkan...",
-   "opts": [
-    "pelayanan berpusat pada tenaga kesehatan",
-    "pendekatan person-centred",
-    "paradigma biomedis murni",
-    "pengambilan keputusan sepihak",
-    "pengkajian fisik terbatas"
-   ],
-   "ans": 1,
-   "exp": "Pendekatan person-centred menghargai tujuan, pilihan, dan pengalaman pasien."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1, 2, 3, 4, 5 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Jelaskan inti Konsep Paradigma Keperawatan menggunakan bahasa Anda sendiri.",
-    "Buat peta hubungan antara paradigma, metaparadigma, dan praktik keperawatan.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Konsep Paradigma Keperawatan. Catat tujuan, metode, sampel, hasil, dan keterbatasannya."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.",
-    "Luque Alcaraz, O. M., Aparicio-Martinez, P., Gomera, A., & Vaquero-Abellan, M. (2024). Nurses as agents for achieving environmentally sustainable health systems: A bibliometric analysis. Journal of Nursing Management.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-03',
+  title: 'Konsep Paradigma Keperawatan',
+  sumber: 'Buku Teori Keperawatan (BAB 3) & PPT Dosen TM 3 (Paradigma Keperawatan)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 3) dan slide PPT dosen TM 3 (Metaparadigma, 5 ciri Complex Adaptive System, Synergy Model, AI & RPM Shaik 2023, serta Planetary Health).',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan makna paradigma (positivistik, interpretif, kritis, pragmatis) serta empat komponen metaparadigma keperawatan.',
+        'Menguraikan 5 ciri sistem adaptif kompleks (*Complex Adaptive System / CAS*) dalam organisasi keperawatan modern.',
+        'Menganalisis *Synergy Model* (keterpaduan kebutuhan pasien dengan kompetensi perawat) pada kasus klinis.',
+        'Mengintegrasikan teknologi *AI* & *Remote Patient Monitoring (RPM)* serta isu *Planetary Health* ke dalam paradigma keperawatan kontemporer.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Pengertian, Jenis Paradigma & Perkembangan Sejarah',
+    },
+    {
+      t: 'p',
+      x: 'Paradigma adalah cara pandang yang mengatur pertanyaan, konsep, standar penjelasan, dan metode dalam suatu disiplin. Ia bekerja seperti lensa: menentukan apa yang terlihat jelas dan apa yang terabaikan. Empat paradigma ilmiah yang saling melengkapi dalam keperawatan meliputi: **Positivistik** (pengukuran objektif, sebab-akibat, generalisasi), **Interpretif** (memahami makna pengalaman subjektif), **Kritis** (menilai relasi kuasa dan ketidakadilan akses), dan **Pragmatis** (memilih metode terbaik sesuai masalah nyata).',
+    },
+    {
+      t: 'p',
+      x: 'Secara historis, keperawatan bergerak dari dominasi model biomedis (berfokus pada organ dan penyakit akut) menuju paradigma kontemporer yang menempatkan manusia sebagai sistem terbuka di tengah keluarga, komunitas, ekologi global, dan ekosistem digital. Perawat berperan sebagai pengkaji, pengambil keputusan klinis, pendidik, advokat, dan mitra pasien.',
+    },
+    {
+      t: 'h',
+      x: 'Empat Komponen Metaparadigma Keperawatan',
+    },
+    {
+      t: 'p',
+      x: 'Metaparadigma keperawatan memayungi seluruh teori melalui empat konsep sentral: **Manusia/Klien** (individu, keluarga, kelompok, atau komunitas bio-psiko-sosio-spiritual), **Kesehatan** (kondisi dinamis, adaptasi, kenyamanan, atau kemampuan menjalankan peran meski hidup dengan penyakit kronis), **Lingkungan** (kondisi fisik, budaya, ekonomi, politik, teknologi, serta paparan agronursing seperti pestisida dan suhu kerja), dan **Keperawatan** (tindakan profesional berbasis ilmu, seni, etika, serta evaluasi hasil).',
+    },
+    {
+      t: 'h',
+      x: 'Complex Adaptive System (CAS) & Synergy Model',
+    },
+    {
+      t: 'p',
+      x: 'Paradigma kontemporer memandang layanan kesehatan sebagai **Complex Adaptive System (CAS)** — bukan mesin mekanistik yang selalu linear. Menurut materi kuliah TM 3, CAS ditandai **5 ciri khas**: (1) **Banyak agen otonom yang saling berinteraksi** (pasien, perawat, dokter, farmasi, keluarga), (2) **Non-linearitas** (perubahan kecil seperti komunikasi serah terima dapat berdampak besar pada keselamatan), (3) **Adaptasi & pembelajaran** (tim mengubah strategi saat kondisi pasien berubah), (4) **Kemunculan pola baru (*emergence*)** dari interaksi unit, dan (5) **Umpan balik berkelanjutan (*feedback loops*)** lintas subsistem.',
+    },
+    {
+      t: 'p',
+      x: 'Untuk menjamin kecocokan asuhan dengan kompleksitas pasien, **AACN Synergy Model** memasangkan **8 karakteristik kebutuhan pasien** (*stability, complexity, predictability, resiliency, vulnerability, participation in decision-making, participation in care, resource availability*) dengan **8 kompetensi perawat** (*clinical judgment, advocacy, caring practices, collaboration, systems thinking, response to diversity, facilitation of learning, clinical inquiry*). Hasil terbaik terjadi saat kebutuhan pasien bersinergi tepat dengan kompetensi perawat yang menanganinya.',
+    },
+    {
+      t: 'h',
+      x: 'Integrasi AI, Remote Patient Monitoring (RPM) & Planetary Health',
+    },
+    {
+      t: 'table',
+      head: ['Pilar Paradigma Mutakhir', 'Inti Konsep Kuliah TM 3', 'Dampak ke Proses Keperawatan'],
+      rows: [
+        ['AI & Remote Patient Monitoring (Shaik dkk., 2023)', 'Sensor wearable, telemonitoring tanda vital jarak jauh, dan algoritma deteksi dini perburukan', 'Perawat mendapat peringatan dini berkelanjutan di rumah, namun wajib menjaga sentuhan manusiawi & literasi digital pasien.'],
+        ['Planetary Health (Luque Alcaraz dkk., 2024)', 'Keterkaitan kesehatan manusia dengan kerusakan ekosistem, gelombang panas, polusi, & limbah medis', 'Perawat mengkaji risiko iklim/lingkungan kerja (agronursing) dan mendorong praktik layanan kesehatan ramah lingkungan.'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Penerapan Paradigma dalam Proses Keperawatan',
+    },
+    {
+      t: 'p',
+      x: 'Pada pengkajian, paradigma menentukan luas data (tanda vital sekaligus kebiasaan, pekerjaan, paparan industri/pertanian, dan tujuan hidup). Pada perencanaan dan evaluasi **person-centred**, keberhasilan tidak diukur dari angka klinis semata, melainkan juga rasa aman, kemandirian, kenyamanan, keadilan akses, dan keterlibatan pasien.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Paradigma adalah lensa ilmiah (positivistik, interpretif, kritis, pragmatis) yang memandu pengkajian dan intervensi.',
+        'Metaparadigma keperawatan mencakup manusia, kesehatan, lingkungan, dan keperawatan.',
+        'CAS menyoroti 5 ciri interaksi dinamis non-linear, sedangkan Synergy Model mencocokkan karakteristik pasien dengan kompetensi perawat.',
+        'Paradigma kontemporer memadukan inovasi RPM/AI (Shaik dkk., 2023) dan tanggung jawab ekologis (*Planetary Health*).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal lengkap terpadu BAB 3 (Buku + PPT TM 3). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q01',
+      q: 'Empat konsep besar yang menaungi seluruh teori keperawatan dan menjadi pusat kajian disiplin ini disebut...',
+      opts: [
+        'diagnosis medis',
+        'metaparadigma keperawatan',
+        'prosedur standar operasional',
+        'indikator farmakologi',
+        'struktur administrasi rumah sakit',
+      ],
+      ans: 1,
+      exp: 'Metaparadigma keperawatan terdiri atas manusia, kesehatan, lingkungan, dan keperawatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q02',
+      q: 'Seorang pasien diabetes tetap merasa sehat karena gula darahnya terkendali, relasi keluarganya hangat, dan ia mampu bekerja. Pandangan ini mencerminkan konsep metaparadigma...',
+      opts: [
+        'kesehatan sebagai kemampuan berfungsi dan kesejahteraan dinamis',
+        'biomedis yang memandang sehat hanya bila bebas riwayat penyakit',
+        'reduksi manusia menjadi angka HbA1c saja',
+        'pemisahan aspek sosial dari fungsi biologis',
+        'lingkungan tertutup tanpa interaksi keluarga',
+      ],
+      ans: 0,
+      exp: 'Kesehatan dalam paradigma keperawatan bukan sekadar bebas penyakit, melainkan proses adaptif dan kesejahteraan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q03',
+      q: 'Perubahan kecil pada kelengkapan catatan serah terima shift ternyata memicu penurunan insiden jatuh pasien di seluruh bangsal secara signifikan. Dalam Complex Adaptive System (CAS), fenomena ini menggambarkan ciri...',
+      opts: [
+        'hubungan mekanistik linear satu arah',
+        'non-linearitas dan pola kemunculan (*emergence*)',
+        'sistem tertutup bebas pengaruh lingkungan',
+        'penghapusan peran perawat klinis',
+        'keseragaman respons tanpa umpan balik',
+      ],
+      ans: 1,
+      exp: 'Dalam CAS, interaksi antar-agen bersifat non-linear sehingga perubahan kecil terstruktur dapat memunculkan perbaikan besar.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q04',
+      q: 'Dalam AACN Synergy Model, menugaskan perawat dengan kompetensi klinis tinggi dan advokasi kuat untuk merawat pasien kondisi tidak stabil serta rentan bertujuan mencapai...',
+      opts: [
+        'keseragaman beban administratif semata',
+        'sinergi antara karakteristik pasien dan kompetensi perawat',
+        'pembatasan partisipasi keluarga dalam perawatan',
+        'pengurangan waktu observasi klinis',
+        'penyeragaman seluruh jadwal tindakan tanpa prioritas',
+      ],
+      ans: 1,
+      exp: 'Inti Synergy Model adalah menyelaraskan karakteristik kebutuhan pasien dengan kompetensi perawat agar outcome optimal.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q05',
+      q: 'Penggunaan wearable sensor dan pemantauan jarak jauh (*Remote Patient Monitoring / RPM*) berbasis AI pada pasien gagal jantung menurut kajian Shaik dkk. (2023) perlu tetap dipadukan dengan...',
+      opts: [
+        'penghapusan kunjungan atau komunikasi tatap muka sepenuhnya',
+        'hubungan terapeutik manusiawi dan penilaian konteks pasien',
+        'ketergantungan mutlak pada skor otomatis tanpa validasi klinis',
+        'pengabaian literasi digital dan akses internet pasien desa',
+        'penghentian peran kolaborasi lintas profesi',
+      ],
+      ans: 1,
+      exp: 'AI dan RPM mempercepat deteksi dini, namun perawat tetap wajib memvalidasi konteks klinis dan mempertahankan dimensi manusiawi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q06',
+      q: 'Paradigma kritis membantu perawat menilai...',
+      opts: [
+        'warna ruangan perawatan',
+        'relasi kekuasaan dan ketidakadilan akses kesehatan',
+        'jenis font pada berkas rekam medis',
+        'urutan alfabet nama obat',
+        'jumlah halaman pedoman klinik',
+      ],
+      ans: 1,
+      exp: 'Paradigma kritis menyoroti struktur sosial, ketimpangan sumber daya, dan ketidakadilan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q07',
+      q: 'Pengkajian yang hanya mengumpulkan tanda vital berisiko...',
+      opts: [
+        'terlalu holistik bagi pasien akut',
+        'mengabaikan pengalaman sakit dan konteks kehidupan pasien',
+        'terlalu murah bagi rumah sakit',
+        'melanggar aturan pencatatan medis',
+        'menurunkan suhu ruangan pasien',
+      ],
+      ans: 1,
+      exp: 'Data psikologis, peran sosial, dan faktor lingkungan yang krusial dapat terlewat.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q08',
+      q: 'Evaluasi layanan berbasis *person-centred* menilai...',
+      opts: [
+        'angka laboratorium dan vital saja',
+        'pengalaman bermakna, rasa kendali, dan tujuan pasien juga',
+        'kepuasan staf administrasi saja',
+        'total biaya operasional ruangan saja',
+        'lama hari rawat inap saja',
+      ],
+      ans: 1,
+      exp: 'Outcome person-centred memadukan perbaikan klinis dengan pengalaman dan tujuan pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q09',
+      q: 'Perawat menilai rumah pasien dekat kawasan industri dan melihat isu limbah serta polusi udara (*Planetary Health*). Tindakan lanjutan paling tepat adalah...',
+      opts: [
+        'mengabaikan kondisi lingkungan sekitar',
+        'menilai paparan lingkungan serta risikonya terhadap pernapasan dan kesehatan pasien',
+        'hanya memeriksa tekanan darah secara berulang',
+        'langsung memberikan antibiotik profilaksis',
+        'meminta pasien menjual rumah tanpa opsi adaptasi',
+      ],
+      ans: 1,
+      exp: 'Komponen lingkungan dan Planetary Health menuntut perawat mengkaji paparan ekologis/industri yang memengaruhi status kesehatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b03-q10',
+      q: 'Perawat melibatkan pasien menentukan target pemulihan yang realistis. Tindakan ini mencerminkan...',
+      opts: [
+        'pelayanan berpusat pada instruksi tenaga kesehatan semata',
+        'pendekatan person-centred dalam paradigma keperawatan',
+        'paradigma biomedis reduksionis',
+        'pengambilan keputusan paternalistik sepihak',
+        'pengkajian fisik terbatas organ',
+      ],
+      ans: 1,
+      exp: 'Pendekatan person-centred menempatkan nilai, pilihan, dan tujuan pasien sebagai bagian inti rencana asuhan.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Petakan contoh konkret keempat komponen metaparadigma pada satu pasien di komunitas agraris/pedesaan.',
+        'Jelaskan bagaimana 5 ciri Complex Adaptive System tampak dalam alur IGD atau puskesmas.',
+        'Temukan satu artikel 5 tahun terakhir tentang Synergy Model, RPM/AI, atau Planetary Health dalam keperawatan, lalu rangkum implikasi klinisnya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.',
+        'Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.',
+        'Luque Alcaraz, O. M., Aparicio-Martinez, P., Gomera, A., & Vaquero-Abellan, M. (2024). Nurses as agents for achieving environmentally sustainable health systems: A bibliometric analysis. Journal of Nursing Management.',
+        'McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.',
+        'Shaik, T., Tao, X., Higgins, N., Li, L., Gururajan, R., Zhou, X., & Acharya, U. R. (2023). Remote patient monitoring using artificial intelligence: Current state, applications, and challenges. WIREs Data Mining and Knowledge Discovery, 13(2).',
+      ],
+    },
+  ],
 };

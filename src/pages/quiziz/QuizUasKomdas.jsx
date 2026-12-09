@@ -22,6 +22,7 @@ import { questionsUTS50 } from '../../data/quiziz/komdas/uts50';
 import {
   UAS_SCHEDULE_DOC,
   UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_CHANGE_EVENT,
   UAS_SESSION_OPTIONS,
   UAS_SUBJECTS,
   formatExamDate,
@@ -54,6 +55,12 @@ export default function QuizUasKomdas() {
 
   const [session, setSession] = useState(getSavedUasSession);
   const handleSelectSession = (id) => setSession(saveUasSession(id));
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = (ev) => setSession(ev?.detail?.session === '2' ? '2' : getSavedUasSession());
+    window.addEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+    return () => window.removeEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+  }, []);
   const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
 
   const [nowMs, setNowMs] = useState(() => Date.now());

@@ -1,276 +1,258 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 5 (TM 5) — Buku Teori Keperawatan + Kerangka Analisis LKM
 export default {
- "id": "buku-bab-05",
- "title": "Konsep Teori Keperawatan",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 5",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 5. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan definisi dan fungsi teori keperawatan.",
-    "Membedakan konsep, proposisi, asumsi, model, dan teori.",
-    "Membedakan grand theory, middle-range theory, dan practice theory.",
-    "Menerapkan teori secara fleksibel dalam proses keperawatan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Teori keperawatan mengorganisasi gagasan tentang fenomena yang menjadi perhatian profesi. Teori memberi bahasa untuk menjelaskan apa yang terjadi, mengapa terjadi, dan bagaimana perawat dapat bertindak. Tanpa teori, praktik dapat berubah menjadi rangkaian tugas tanpa arah yang konsisten."
-  },
-  {
-   "t": "p",
-   "x": "Teori bukan resep yang harus diikuti secara kaku. Teori adalah alat berpikir. Nilainya tampak ketika membantu perawat memperhatikan data penting, menetapkan tujuan, memilih intervensi, dan mengevaluasi hasil."
-  },
-  {
-   "t": "p",
-   "x": "Satu teori tidak menjawab semua masalah. Perawat dapat menggunakan teori besar untuk orientasi umum, teori rentang menengah untuk fenomena tertentu, serta teori praktik untuk situasi spesifik. Pemilihan teori harus sesuai masalah, populasi, dan konteks."
-  },
-  {
-   "t": "h",
-   "x": "Pengertian Teori Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Teori adalah susunan konsep dan proposisi yang memberikan pandangan sistematis terhadap fenomena. Konsep mewakili gagasan, seperti adaptasi atau kenyamanan. Definisi menjelaskan makna konsep. Proposisi menyatakan hubungan antarkonsep. Asumsi merupakan pernyataan dasar yang diterima sebagai titik awal."
-  },
-  {
-   "t": "p",
-   "x": "Model konseptual lebih luas dan abstrak. Model menggambarkan domain dan hubungan umum. Teori dapat dikembangkan dari model untuk menjelaskan fenomena lebih spesifik. Kerangka kerja mengorganisasi konsep untuk tujuan praktik atau penelitian."
-  },
-  {
-   "t": "p",
-   "x": "Fungsi teori meliputi deskripsi, penjelasan, prediksi, dan preskripsi. Teori deskriptif mengidentifikasi karakteristik fenomena. Teori penjelasan menguraikan hubungan. Teori prediktif memperkirakan hasil. Teori preskriptif mengarahkan tindakan untuk mencapai hasil."
-  },
-  {
-   "t": "h",
-   "x": "Komponen dan Tingkatan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Grand theory memiliki cakupan luas dan tingkat abstraksi tinggi. Teori ini memberi orientasi mengenai manusia, kesehatan, lingkungan, dan keperawatan. Contohnya mencakup teori Orem, Roy, dan Neuman. Kelebihannya adalah pandangan menyeluruh. Tantangannya adalah penerjemahan ke indikator yang terukur."
-  },
-  {
-   "t": "p",
-   "x": "Middle-range theory memiliki fokus lebih terbatas. Konsepnya lebih dekat dengan praktik dan dapat diuji. Teori kenyamanan Kolcaba merupakan contoh. Teori rentang menengah sering menjembatani grand theory dengan intervensi serta hasil klinis."
-  },
-  {
-   "t": "p",
-   "x": "Practice theory sangat spesifik pada populasi, masalah, atau situasi. Teori dapat menjelaskan langkah perawatan luka"
-  },
-  {
-   "t": "p",
-   "x": "pada kelompok tertentu atau proses edukasi untuk meningkatkan kepatuhan. Keterbatasannya adalah generalisasi yang sempit. Tingkat teori bukan peringkat mutu. Grand theory tidak selalu lebih baik; pertanyaan menentukan tingkat yang sesuai. Masalah identitas profesi membutuhkan teori luas, sedangkan evaluasi intervensi singkat membutuhkan teori yang lebih konkret."
-  },
-  {
-   "t": "p",
-   "x": "Hubungan Tingkatan Teori dengan Praktik"
-  },
-  {
-   "t": "p",
-   "x": "Penerapan dimulai dengan kesesuaian. Perawat mengidentifikasi fenomena inti, karakteristik pasien, tujuan, dan konteks. Teori dipilih jika konsepnya membantu memahami masalah serta dapat diterjemahkan menjadi pengkajian dan tindakan. Operasionalisasi mengubah konsep abstrak menjadi indikator. Adaptasi dapat dinilai melalui fungsi fisiologis, citra diri, peran, dan dukungan. Kenyamanan dapat dinilai pada dimensi fisik, psikospiritual, sosiokultural, dan lingkungan. Indikator harus memiliki makna klinis. Teori dapat dipadukan, tetapi integrasi harus jelas. Perawat dapat menggunakan Henderson untuk kebutuhan dasar dan Peplau untuk hubungan terapeutik. Penggabungan tidak boleh menghasilkan daftar konsep tanpa logika. Hubungan antarkonsep dan alasan pemilihan perlu dijelaskan. Evaluasi teori mencakup kejelasan, kesederhanaan, keluasan, keterujian, kegunaan, dan kesesuaian budaya. Teori klasik dapat tetap berguna, tetapi perlu ditafsirkan ulang. Konsep kemandirian, misalnya, harus mempertimbangkan budaya kolektif dan ketergantungan yang saling menguatkan."
-  },
-  {
-   "t": "p",
-   "x": "Teori, Penelitian, dan Praktik Berbasis Bukti"
-  },
-  {
-   "t": "p",
-   "x": "Teori membantu merumuskan hipotesis dan variabel. Penelitian memberi dukungan, modifikasi, atau kritik terhadap teori. Siklus tersebut membuat ilmu berkembang. Teori yang tidak pernah diuji berisiko menjadi dogma. Data tanpa teori berisiko kehilangan makna."
-  },
-  {
-   "t": "p",
-   "x": "Praktik berbasis bukti dan praktik berbasis teori tidak bertentangan. Teori menjelaskan mekanisme dan arah, sedangkan bukti menilai hasil. Intervensi yang efektif tetapi tidak dipahami mekanismenya sulit ditransfer. Teori yang elegan tetapi tidak menghasilkan manfaat perlu dievaluasi."
-  },
-  {
-   "t": "p",
-   "x": "Penggunaan teori harus transparan. Dokumentasi dapat menyebut konsep yang dinilai, diagnosis, tujuan, intervensi, dan hasil. Transparansi memudahkan evaluasi, pendidikan, serta penelitian lanjutan."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q02",
-   "q": "Teori kenyamanan Kolcaba termasuk...",
-   "opts": [
-    "grand theory",
-    "middle-range theory",
-    "teori ekonomi",
-    "teori anatomi",
-    "prosedur"
-   ],
-   "ans": 1,
-   "exp": "Comfort Theory merupakan middle-range theory."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q03",
-   "q": "Konsep menjadi terukur melalui proses...",
-   "opts": [
-    "operasionalisasi",
-    "randomisasi",
-    "publikasi",
-    "terminasi",
-    "triase"
-   ],
-   "ans": 0,
-   "exp": "Operasionalisasi menghubungkan konsep dan indikator."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q04",
-   "q": "Pemilihan teori terutama didasarkan pada...",
-   "opts": [
-    "popularitas",
-    "kesesuaian masalah dan tujuan",
-    "usia teori",
-    "jumlah halaman",
-    "asal negara"
-   ],
-   "ans": 1,
-   "exp": "Kesesuaian menentukan kegunaan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q05",
-   "q": "Praktik berbasis teori dan bukti...",
-   "opts": [
-    "saling bertentangan",
-    "saling melengkapi",
-    "tidak berkaitan",
-    "hanya untuk akademik",
-    "tidak perlu pasien"
-   ],
-   "ans": 1,
-   "exp": "Teori memberi mekanisme, bukti menilai hasil."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q06",
-   "q": "Proposisi dalam teori menjelaskan...",
-   "opts": [
-    "hubungan antarkonsep",
-    "nama penulis",
-    "tahun publikasi",
-    "ukuran sampel",
-    "daftar obat"
-   ],
-   "ans": 0,
-   "exp": "Proposisi menyatakan hubungan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q07",
-   "q": "Menggabungkan dua teori membutuhkan...",
-   "opts": [
-    "daftar konsep saja",
-    "logika hubungan yang jelas",
-    "satu teori dihapus",
-    "tanpa alasan",
-    "hanya diagram"
-   ],
-   "ans": 1,
-   "exp": "Integrasi harus koheren."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q08",
-   "q": "Keterujian teori berarti...",
-   "opts": [
-    "dapat dinilai melalui observasi atau penelitian",
-    "selalu benar",
-    "tidak dapat dikritik",
-    "harus lama",
-    "hanya berupa nilai"
-   ],
-   "ans": 0,
-   "exp": "Keterujian memungkinkan dukungan empiris."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q09",
-   "q": "Seorang perawat memilih teori adaptasi untuk pasien stroke. Alasan paling tepat adalah...",
-   "opts": [
-    "teori tersebut paling terkenal",
-    "teori sesuai kebutuhan adaptasi pasien",
-    "teori memiliki halaman paling banyak",
-    "teori berasal dari luar negeri",
-    "teori mudah dihafalkan"
-   ],
-   "ans": 1,
-   "exp": "Pemilihan teori harus sesuai masalah, kondisi pasien, dan tujuan asuhan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b05-q10",
-   "q": "Sebuah teori menjelaskan hubungan dukungan keluarga dengan kepatuhan pasien. Bagian teori tersebut disebut...",
-   "opts": [
-    "definisi operasional",
-    "proposisi",
-    "instrumen",
-    "populasi",
-    "prosedur"
-   ],
-   "ans": 1,
-   "exp": "Proposisi menjelaskan hubungan logis antara dua konsep atau lebih."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Jelaskan inti Konsep Teori Keperawatan menggunakan bahasa Anda sendiri.",
-    "Analisis kekuatan dan keterbatasan konsep bab saat diterapkan pada pelayanan kesehatan Indonesia.",
-    "Jelaskan cara menjaga nilai manusiawi ketika teknologi digital digunakan dalam praktik keperawatan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed). American Nurses Association.",
-    "Melnyk, B. M., & Fineout-Overholt, E. (2022). Evidence-based practice in nursing and healthcare: A guide to best practice (5th ed.). Wolters Kluwer.",
-    "McCance, T., & McCormack, B. (2025). The person-centred nursing framework: A mid-range theory for nursing practice. Journal of Research in Nursing, 30(2).",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71",
-    "World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-05',
+  title: 'Konsep Teori Keperawatan',
+  sumber: 'Buku Teori Keperawatan (BAB 5) & Kerangka LKM 1–2 FTK',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 5) yang dilengkapi kerangka analisis teori dari LKM 1–2 (latar belakang tokoh, sumber teoretis, asumsi utama, dan aplikasi keperawatan).',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan definisi, unsur penyusun (konsep, definisi, proposisi, asumsi), dan empat fungsi teori keperawatan.',
+        'Membedakan tingkatan abstraksi ilmu keperawatan: Metaparadigma/Falsafah, Model Konseptual, Grand Theory, Middle-Range Theory, dan Practice Theory.',
+        'Menganalisis teori menggunakan kriteria evaluasi (kejelasan, kesederhanaan, keluasan, keterujian, kegunaan klinis) dan kerangka LKM.',
+        'Menerapkan teori secara fleksibel dan teroperasionalisasi bersama praktik berbasis bukti (EBP).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Pengertian, Komponen & Fungsi Teori Keperawatan',
+    },
+    {
+      t: 'p',
+      x: 'Teori keperawatan mengorganisasi gagasan tentang fenomena profesi untuk menjelaskan apa yang terjadi, mengapa terjadi, dan apa yang harus dilakukan perawat. Unsur penyusun teori terdiri atas: **Konsep** (gagasan abstrak seperti adaptasi, defisit perawatan diri, atau kenyamanan), **Definisi Konseptual/Operasional** (makna dan cara mengukur konsep), **Proposisi** (pernyataan hubungan logis antar-konsep), dan **Asumsi** (pernyataan dasar yang diterima sebagai titik tolak).',
+    },
+    {
+      t: 'p',
+      x: 'Fungsi teori berkembang bertahap: **Deskripsi** (mengidentifikasi ciri fenomena), **Eksplanasi/Penjelasan** (menguraikan hubungan sebab-akibat antar-faktor), **Prediksi** (memperkirakan hasil yang akan muncul), dan **Preskripsi/Kontrol** (mengarahkan intervensi spesifik untuk mencapai outcome pasien).',
+    },
+    {
+      t: 'h',
+      x: 'Hierarki Tingkatan Teori Keperawatan',
+    },
+    {
+      t: 'table',
+      head: ['Tingkatan Pengetahuan', 'Tingkat Abstraksi & Cakupan', 'Contoh di Mata Kuliah FTK'],
+      rows: [
+        ['Metaparadigma & Falsafah', 'Paling abstrak; orientasi nilai & 4 konsep besar profesi', 'Manusia, Kesehatan, Lingkungan, Keperawatan (BAB 2–3)'],
+        ['Model Konseptual', 'Abstrak luas; menggambarkan domain & relasi sistem umum', 'Neuman Systems Model, Roy Adaptation Model (awal)'],
+        ['Grand Theory', 'Luas, komprehensif, memayungi banyak aspek keperawatan', 'Orem (SCDNT), Roy (RAM), Neuman (Systems Model)'],
+        ['Middle-Range Theory', 'Fokus lebih terbatas, konkret, lebih mudah diuji & diukur', 'Kolcaba (Comfort Theory), Pender (HPM), Peplau (Interpersonal)'],
+        ['Practice / Micro-Range Theory', 'Sangat spesifik pada populasi, unit, atau situasi tertentu', 'Protokol perawatan luka kaki diabetes di puskesmas'],
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Tingkatan teori bukan peringkat mutu. Pertanyaan penelitian dan masalah klinis menentukan tingkat teori yang dipilih: isu identitas profesi membutuhkan grand theory, sedangkan evaluasi efektivitas intervensi nyeri pascaoperasi lebih tajam memakai middle-range atau practice theory.',
+    },
+    {
+      t: 'h',
+      x: 'Operasionalisasi, Kerangka LKM & Evaluasi Teori',
+    },
+    {
+      t: 'p',
+      x: 'Agar dapat dipakai di klinik maupun riset, konsep abstrak diubah menjadi indikator nyata melalui proses **operasionalisasi** (misal: konsep *kenyamanan Kolcaba* diukur lewat skala nyeri dan kualitas tidur; konsep *adaptasi Roy* diukur lewat fungsi fisiologis dan peran). Teori juga dapat dipadukan asalkan hubungannya koheren, bukan sekadar daftar istilah acak.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam tugas akademik keperawatan (**LKM 1 & LKM 2 FTK**), setiap pakar teori dianalisis secara sistematis melalui **5 kriteria evaluasi teori** (*clarity/kejelasan, simplicity/kesederhanaan, generality/keluasan, empirical precision/keterujian, derivable consequences/kegunaan*) pada 4 poros utama: **(1) Latar belakang tokoh**, **(2) Sumber teoretis pengembang**, **(3) Asumsi utama terhadap keperawatan**, dan **(4) Aplikasi pada praktik/agronursing**. Praktik berbasis teori dan EBP saling melengkapi: teori menjelaskan mekanisme kerja intervensi, sedangkan EBP menguji efektivitas hasilnya.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Teori tersusun atas konsep, definisi, proposisi, dan asumsi untuk menjalankan fungsi deskripsi, penjelasan, prediksi, dan preskripsi.',
+        'Tingkatan teori berurutan dari Grand Theory -> Middle-Range Theory -> Practice Theory sesuai keluasan abstraksi.',
+        'Operasionalisasi menerjemahkan konsep abstrak menjadi indikator klinis yang dapat diukur dan dievaluasi.',
+        'Praktik berbasis teori dan EBP saling melengkapi serta harus ditafsirkan selaras konteks budaya pasien.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal lengkap terpadu BAB 5 (Buku + Kerangka LKM 1–2). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q01',
+      q: 'Tingkatan teori yang cakupannya paling luas, berabstraksi tinggi, dan memberi kerangka menyeluruh tentang manusia serta praktik keperawatan (seperti teori Orem dan Roy) disebut...',
+      opts: [
+        'grand theory',
+        'practice theory',
+        'standar prosedur operasional',
+        'instrumen laboratorium',
+        'hipotesis statistik tunggal',
+      ],
+      ans: 0,
+      exp: 'Grand theory memiliki tingkat abstraksi tinggi dan cakupan menyeluruh terhadap fenomena keperawatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q02',
+      q: 'Teori kenyamanan Kolcaba dan promosi kesehatan Pender termasuk tingkatan...',
+      opts: [
+        'grand theory paling abstrak',
+        'middle-range theory',
+        'teori ekonomi makro',
+        'teori anatomi deskriptif',
+        'prosedur mekanis ruang operasi',
+      ],
+      ans: 1,
+      exp: 'Comfort Theory dan Health Promotion Model merupakan middle-range theory karena fokusnya spesifik dan siap diuji.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q03',
+      q: 'Konsep abstrak teori menjadi indikator yang dapat diukur di klinik melalui proses...',
+      opts: [
+        'operasionalisasi',
+        'randomisasi',
+        'publikasi jurnal',
+        'terminasi hubungan',
+        'triase gawat darurat',
+      ],
+      ans: 0,
+      exp: 'Operasionalisasi menghubungkan konsep teoretis abstrak ke variabel dan alat ukur klinis.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q04',
+      q: 'Pemilihan teori untuk suatu kasus klinis terutama didasarkan pada...',
+      opts: [
+        'popularitas nama pengarang di luar negeri',
+        'kesesuaian teori dengan fenomena masalah dan tujuan asuhan',
+        'usia teori yang paling tua',
+        'jumlah halaman buku teori',
+        'asal universitas pencetus teori',
+      ],
+      ans: 1,
+      exp: 'Kesesuaian dengan masalah pasien, konteks, dan tujuan intervensi menentukan kegunaan teori.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q05',
+      q: 'Hubungan antara praktik berbasis teori (*theory-based*) dan praktik berbasis bukti (*evidence-based*) adalah...',
+      opts: [
+        'saling bertentangan dan harus memilih salah satu',
+        'saling melengkapi: teori menjelaskan mekanisme, bukti menguji hasil',
+        'tidak berkaitan dalam pengambilan keputusan klinis',
+        'hanya dipakai untuk tugas mahasiswa semester awal',
+        'tidak perlu melibatkan kondisi pasien',
+      ],
+      ans: 1,
+      exp: 'Teori memberi arah dan mekanisme alasan tindakan, sedangkan bukti empiris menilai efektivitas nyatanya.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q06',
+      q: 'Proposisi dalam struktur suatu teori berfungsi menjelaskan...',
+      opts: [
+        'hubungan logis antar-dua konsep atau lebih',
+        'nama lengkap penulis teori',
+        'tahun pertama publikasi buku',
+        'jumlah sampel penelitian',
+        'daftar tarif tindakan keperawatan',
+      ],
+      ans: 0,
+      exp: 'Proposisi adalah pernyataan yang menghubungkan konsep-konsep di dalam teori.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q07',
+      q: 'Menggabungkan dua teori berbeda (misalnya Henderson dan Peplau) pada satu rencana asuhan membutuhkan...',
+      opts: [
+        'daftar istilah acak tanpa penjelasan',
+        'logika hubungan yang jelas dan koheren',
+        'penghapusan salah satu konsep utama',
+        'pengabaian evaluasi hasil pasien',
+        'gambar diagram tanpa narasi klinis',
+      ],
+      ans: 1,
+      exp: 'Integrasi teori harus konsisten secara konseptual dan relevan dengan masalah klinis.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q08',
+      q: 'Kriteria *empirical precision* / keterujian teori dalam evaluasi teori berarti teori tersebut...',
+      opts: [
+        'dapat diuji dan dinilai melalui observasi atau penelitian nyata',
+        'dianggap selalu benar tanpa perlu pembuktian',
+        'tidak boleh dikritik oleh praktisi baru',
+        'wajib berusia minimal lima puluh tahun',
+        'hanya berisi pernyataan moral abstrak',
+      ],
+      ans: 0,
+      exp: 'Keterujian memungkinkan konsep teori diverifikasi, didukung, atau dimodifikasi oleh riset empiris.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q09',
+      q: 'Seorang perawat memilih teori adaptasi untuk pasien pascastroke yang kesulitan menerima perubahan mobilitas. Alasan paling tepat adalah...',
+      opts: [
+        'teori tersebut paling sering disebut di media sosial',
+        'fokus teori sesuai kebutuhan penyesuaian dan koping pasien',
+        'teori memiliki jumlah bab paling tebal',
+        'teori berasal dari luar negeri',
+        'teori hanya berisi satu kalimat definisi',
+      ],
+      ans: 1,
+      exp: 'Keselarasan antara fenomena pasien (adaptasi perubahan fisik/peran) dan konsep inti teori adalah alasan ilmiah utama.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b05-q10',
+      q: 'Dalam kerangka analisis teori LKM 2 FTK, mengidentifikasi teori psikologi atau sistem umum yang memengaruhi cara berpikir seorang tokoh keperawatan merupakan bagian dari...',
+      opts: [
+        'kritik biaya rumah sakit',
+        'sumber-sumber teoretis dalam pengembangan teori',
+        'daftar pustaka PPKI',
+        'evaluasi alat laboratorium',
+        'format sampul makalah',
+      ],
+      ans: 1,
+      exp: 'Sumber teoretis memetakan disiplin/teori pendahulu (sistem, psikologi, kebutuhan) yang menjadi pijakan tokoh mengembangkan teorinya.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Bandingkan kapan seorang perawat sebaiknya memakai Grand Theory dibanding Middle-Range Theory atau Practice Theory.',
+        'Latih cara mengoperasionalisasikan 1 konsep abstrak (misal: kenyamanan atau efikasi diri) menjadi 3 indikator yang dapat diamati di klinik.',
+        'Analisis kekuatan dan keterbatasan penerapan teori klasik Barat pada budaya kekeluargaan masyarakat Indonesia.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'Chinn, P. L., & Kramer, M. K. (2022). Knowledge development in nursing: Theory and process (11th ed.). Elsevier.',
+        'Fawcett, J., & DeSanto-Madeya, S. (2013). Contemporary nursing knowledge: Analysis and evaluation of nursing models and theories (3rd ed.). F.A. Davis.',
+        'McCance, T., & McCormack, B. (2025). The person-centred nursing framework: A mid-range theory for nursing practice. Journal of Research in Nursing, 30(2).',
+        'Melnyk, B. M., & Fineout-Overholt, F. (2022). Evidence-based practice in nursing and healthcare: A guide to best practice (5th ed.). Wolters Kluwer.',
+      ],
+    },
+  ],
 };

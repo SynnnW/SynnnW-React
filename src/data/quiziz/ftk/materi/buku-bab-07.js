@@ -1,299 +1,282 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 7 (TM 7) — Buku Teori Keperawatan + Materi PPT Dosen + Potret Tokoh
 export default {
- "id": "buku-bab-07",
- "title": "Teori Virginia Henderson",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 7",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 7. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan riwayat dan kontribusi Virginia Henderson.",
-    "Menguraikan empat belas kebutuhan dasar manusia.",
-    "Menganalisis konsep kemandirian dan bantuan keperawatan.",
-    "Menerapkan teori Henderson pada pengkajian dan perencanaan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Virginia Henderson menjelaskan keperawatan melalui bantuan kepada individu dalam melakukan aktivitas yang mendukung kesehatan, pemulihan, atau kematian damai. Bantuan diberikan pada hal yang akan dilakukan individu sendiri bila memiliki kekuatan, kemauan, atau pengetahuan yang cukup."
-  },
-  {
-   "t": "p",
-   "x": "Pusat teori Henderson adalah kemandirian. Namun, kemandirian tidak berarti pasien harus melakukan semuanya sendiri. Kemandirian berarti kapasitas mengambil bagian sesuai kemampuan, memahami pilihan, dan memperoleh bantuan yang tepat."
-  },
-  {
-   "t": "p",
-   "x": "Empat belas kebutuhan dasar memberi struktur pengkajian. Kerangka ini mudah dipahami, tetapi tidak boleh digunakan sebagai daftar centang mekanis. Setiap kebutuhan saling memengaruhi dan harus dibaca dalam konteks tujuan pasien."
-  },
-  {
-   "t": "h",
-   "x": "Latar Belakang Kehidupan dan Prestasi"
-  },
-  {
-   "t": "p",
-   "x": "Henderson lahir pada tahun 1897 dan menjalani pendidikan serta karier panjang sebagai perawat, pendidik, penulis, dan peneliti. Ia bekerja pada masa ketika profesi berusaha menjelaskan fungsi unik keperawatan."
-  },
-  {
-   "t": "p",
-   "x": "Kontribusinya mencakup definisi keperawatan yang luas dan pengembangan indeks literatur keperawatan. Upaya dokumentasi tersebut memperkuat akses terhadap pengetahuan ilmiah. Henderson menekankan bahwa perawat perlu memahami pasien, bukan hanya tugas."
-  },
-  {
-   "t": "p",
-   "x": "Pemikirannya diterima luas karena praktis. Empat belas kebutuhan dasar dapat digunakan pada berbagai usia dan kondisi. Kerangka ini juga memengaruhi model aktivitas hidup dan pendidikan dasar keperawatan."
-  },
-  {
-   "t": "h",
-   "x": "Sumber Teoritis dalam Pengembangan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Henderson dipengaruhi fisiologi, psikologi, kebutuhan manusia, dan pengalaman klinis. Ia menggabungkan kebutuhan biologis dengan komunikasi, ibadah, pekerjaan, rekreasi, serta pembelajaran. Hal ini menunjukkan pandangan holistik."
-  },
-  {
-   "t": "p",
-   "x": "Konsep kekuatan, kemauan, dan pengetahuan menjadi dasar penentuan bantuan. Defisit kekuatan dapat muncul karena kelemahan fisik. Defisit kemauan dapat berkaitan dengan motivasi, depresi, atau ketakutan. Defisit pengetahuan dapat terjadi karena informasi tidak tersedia atau tidak dipahami."
-  },
-  {
-   "t": "p",
-   "x": "Perawat dapat berperan sebagai pengganti, penolong, atau mitra. Peran berubah sesuai kondisi. Pada pasien tidak sadar, perawat lebih banyak menggantikan. Pada rehabilitasi,"
-  },
-  {
-   "t": "p",
-   "x": "perawat membantu dan melatih. Pada promosi kesehatan, perawat menjadi mitra."
-  },
-  {
-   "t": "p",
-   "x": "Asumsi Utama dan 14 Kebutuhan Dasar"
-  },
-  {
-   "t": "p",
-   "x": "Kebutuhan dasar mencakup bernapas normal; makan dan minum; eliminasi; bergerak dan mempertahankan postur; tidur dan istirahat; memilih pakaian; mempertahankan suhu tubuh; menjaga kebersihan dan integritas kulit; menghindari bahaya; berkomunikasi; beribadah sesuai keyakinan; bekerja dengan rasa pencapaian; berekreasi; serta belajar."
-  },
-  {
-   "t": "p",
-   "x": "Kebutuhan tersebut tidak berdiri sendiri. Gangguan napas dapat mengurangi kemampuan makan, bergerak, tidur, berbicara, dan belajar. Pengkajian harus mencari hubungan dan prioritas. Masalah yang mengancam hidup didahulukan, tetapi tujuan pasien tetap dipertimbangkan."
-  },
-  {
-   "t": "p",
-   "x": "Kemandirian bersifat dinamis. Seseorang dapat mandiri dalam komunikasi tetapi membutuhkan bantuan mobilitas. Perawat menilai kemampuan pada setiap kebutuhan. Bantuan yang berlebihan dapat menurunkan kapasitas. Bantuan yang kurang dapat membahayakan."
-  },
-  {
-   "t": "p",
-   "x": "Kematian damai termasuk tujuan keperawatan. Ketika pemulihan tidak mungkin, bantuan diarahkan pada kenyamanan, pilihan, hubungan, spiritualitas, dan martabat. Kemandirian dapat berarti kendali terhadap keputusan akhir kehidupan."
-  },
-  {
-   "t": "p",
-   "x": "Aplikasi dan Pengaruh dalam Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "menilai apa yang dapat dilakukan pasien, hambatan, sumber daya, dan bantuan yang dibutuhkan."
-  },
-  {
-   "t": "p",
-   "x": "Perencanaan berfokus pada peningkatan kemampuan. Contohnya, pasien stroke dilatih makan dengan aman, berpakaian, dan berpindah. Target dipecah menjadi langkah kecil. Keluarga diajarkan membantu tanpa mengambil alih seluruh aktivitas."
-  },
-  {
-   "t": "p",
-   "x": "Di komunitas, kebutuhan belajar dan menghindari bahaya sangat penting. Petani dengan hipertensi memerlukan pengetahuan obat, hidrasi, jadwal istirahat, dan tanda bahaya. Rencana perlu menyesuaikan musim kerja serta akses layanan."
-  },
-  {
-   "t": "p",
-   "x": "Dokumentasi hendaknya menunjukkan perubahan tingkat bantuan. Catatan “dibantu mandi” kurang informatif. Catatan lebih baik menjelaskan bagian yang mampu dilakukan, alat bantu, toleransi aktivitas, dan rencana peningkatan."
-  },
-  {
-   "t": "h",
-   "x": "Adaptasi Budaya"
-  },
-  {
-   "t": "p",
-   "x": "Konsep kemandirian dapat dibaca secara individualistik. Dalam budaya kekeluargaan, saling bergantung dapat menjadi kekuatan. Tujuan bukan memisahkan pasien dari keluarga, tetapi mengoptimalkan kemampuan dan pilihan dalam relasi yang sehat."
-  },
-  {
-   "t": "p",
-   "x": "Empat belas kebutuhan cukup luas, tetapi isu modern seperti literasi digital, keamanan data, dan akses teknologi perlu dimasukkan dalam kebutuhan belajar, komunikasi, dan menghindari bahaya."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Henderson mendefinisikan keperawatan sebagai bantuan menuju kemandirian.",
-    "Bantuan didasarkan pada kekuatan, kemauan, dan pengetahuan.",
-    "Empat belas kebutuhan dasar bersifat saling berhubungan.",
-    "Peran perawat dapat menjadi pengganti. penolong, atau mitra.",
-    "Kemandirian perlu ditafsirkan sesuai budaya dan kondisi."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q01",
-   "q": "Menurut Henderson, keperawatan membantu pasien melakukan aktivitas yang akan dilakukan sendiri bila memiliki...",
-   "opts": [
-    "uang, rumah, dan kendaraan",
-    "kekuatan, kemauan, dan pengetahuan",
-    "obat, dokter, dan laboratorium",
-    "keluarga, tetangga, dan kader",
-    "waktu, cuaca, dan musim"
-   ],
-   "ans": 1,
-   "exp": "Tiga unsur menentukan kebutuhan bantuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q02",
-   "q": "Keluarga melakukan semua aktivitas pasien stroke. Risiko utama adalah...",
-   "opts": [
-    "peningkatan kemandirian",
-    "ketergantungan yang tidak perlu",
-    "penurunan bantuan",
-    "peningkatan motivasi",
-    "tidak ada risiko"
-   ],
-   "ans": 1,
-   "exp": "Bantuan berlebihan dapat menurunkan kemampuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q03",
-   "q": "Kebutuhan belajar termasuk dalam...",
-   "opts": [
-    "empat belas kebutuhan Henderson",
-    "garis pertahanan",
-    "stimulus residual",
-    "relief",
-    "fase resolusi"
-   ],
-   "ans": 0,
-   "exp": "Belajar merupakan satu kebutuhan dasar."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q04",
-   "q": "Peran pengganti paling sesuai ketika pasien...",
-   "opts": [
-    "mampu penuh",
-    "tidak sadar",
-    "ingin belajar",
-    "siap pulang EK. mampu berjalan"
-   ],
-   "ans": 1,
-   "exp": "Perawat mengambil alih saat pasien tidak mampu."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q05",
-   "q": "Tujuan pemulangan berdasarkan Henderson adalah...",
-   "opts": [
-    "semua dilakukan keluarga",
-    "kemampuan optimal dan bantuan aman",
-    "tanpa edukasi",
-    "pasien selalu sendiri",
-    "hanya resep"
-   ],
-   "ans": 1,
-   "exp": "Tujuan adalah kemandirian sesuai kemampuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q07",
-   "q": "Pengkajian empat belas kebutuhan harus...",
-   "opts": [
-    "checklist mekanis",
-    "menghubungkan kebutuhan dan prioritas",
-    "tanpa pasien",
-    "hanya fisik",
-    "mengabaikan budaya"
-   ],
-   "ans": 1,
-   "exp": "Kebutuhan saling terkait."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q08",
-   "q": "Kemandirian dalam budaya keluarga dapat berarti...",
-   "opts": [
-    "tanpa bantuan sama sekali",
-    "partisipasi dan pilihan dalam dukungan yang sehat",
-    "menolak keluarga",
-    "semua keputusan keluarga",
-    "tidak berkomunikasi"
-   ],
-   "ans": 1,
-   "exp": "Kemandirian dapat bersifat relasional."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b07-q10",
-   "q": "Perawat memberikan edukasi cara menggunakan alat bantu berjalan kepada pasien sebelum pulang. Tindakan tersebut sesuai dengan konsep Henderson karena...",
-   "opts": [
-    "meningkatkan ketergantungan pasien pada perawat",
-    "mendukung kemampuan pasien melakukan aktivitas secara mandiri",
-    "menggantikan fungsi keluarga sepenuhnya",
-    "berfokus hanya pada penyembuhan penyakit"
-   ],
-   "ans": 1,
-   "exp": "Teori Henderson menekankan peran perawat dalam membantu pasien memperoleh kembali kemandirian melalui bantuan fisik, psikologis, dan edukasi."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 6, 9 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Buat peta hubungan antara kebutuhan dasar, kemandirian, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Virginia Henderson menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Virginia Henderson. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-07',
+  title: 'Teori Virginia Henderson',
+  sumber: 'Buku Teori Keperawatan (BAB 7) & PPT Dosen TM 7 (Virginia Henderson)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 7) dan PPT dosen TM 7. Tokoh ke-2 dalam jajaran 8 pakar teori keperawatan FTK (TM 7 · Penutup Cakupan UTS).',
+    },
+    {
+      t: 'img',
+      src: '/assets/ftk-tokoh/henderson.png',
+      alt: 'Potret Virginia Henderson',
+      cap: 'Virginia Avenel Henderson (1897–1996) — "Nightingale Abad ke-20" & Teori 14 Kebutuhan Dasar Manusia (diambil dari PPT TM 7)',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan biografi Virginia Henderson (1897–1996), karyanya di Teachers College & Yale, serta penghargaan ANA Hall of Fame 1996.',
+        'Menguraikan definisi unik fungsi keperawatan melalui tiga sumber defisit: kekuatan (*strength*), kemauan (*will*), dan pengetahuan (*knowledge*).',
+        'Membedakan tiga peran relasi perawat-pasien (*Substitutive, Supplementary, Complementary*) serta membandingkan 14 kebutuhan dasar dengan hierarki Maslow.',
+        'Menerapkan pengkajian 14 kebutuhan secara terpadu (bukan sekadar checklist mekanis) termasuk adaptasi budaya kekeluargaan dan literasi digital.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latar Belakang Kehidupan & Prestasi',
+    },
+    {
+      t: 'p',
+      x: 'Virginia Avenel Henderson lahir pada **30 November 1897** di Kansas City, Missouri, dan wafat pada **19 Maret 1996** di usia 98 tahun. Ia dikenal sebagai perawat, pendidik, penulis, serta peneliti legendaris yang kerap dijuluki **Nightingale Modern / First Lady of Nursing**. Pendidikan sarjana dan magisternya diraih di **Teachers College, Columbia University**, lalu berkiprah panjang mengembangkan riset dan indeks literatur keperawatan di **Universitas Yale** (*Nursing Studies Index*).',
+    },
+    {
+      t: 'p',
+      x: 'Bukunya *The Nature of Nursing* dan revisi *Textbook of the Principles and Practice of Nursing* memberi profesi definisi fungsi unik keperawatan yang diakui luas oleh ICN. Atas jasanya, namanya diabadikan dalam **ANA Hall of Fame (1996)** serta Perpustakaan Keperawatan Internasional Sigma Theta Tau.',
+    },
+    {
+      t: 'h',
+      x: 'Definisi Keperawatan & 3 Peran Relasi Perawat–Pasien',
+    },
+    {
+      t: 'p',
+      x: 'Henderson mendefinisikan fungsi unik perawat sebagai: *membantu individu (sakit maupun sehat) dalam melakukan berbagai aktivitas yang mendukung kesehatan, pemulihan, atau kematian yang damai — yaitu aktivitas yang akan ia lakukan sendiri apabila memiliki cukup **kekuatan (strength)**, **kemauan (will)**, atau **pengetahuan (knowledge)** — serta melakukannya sedemikian rupa agar individu meraih **kemandirian** secepat mungkin*.',
+    },
+    {
+      t: 'p',
+      x: 'Berdasarkan tingkat ketergantungan pasien, Henderson merumuskan **3 tingkat peran keperawatan**:',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Substitutive (Pengganti):** Perawat mengambil alih sementara aktivitas dasar pasien saat pasien sama sekali tidak mampu (misal pasien koma, tidak sadar di ICU, atau fase kritis akut).',
+        '**Supplementary (Penolong):** Perawat membantu menambah kekuatan/keterampilan yang kurang dan melatih pasien bersama keluarga (misal pasien pascastroke pada fase rehabilitasi).',
+        '**Complementary (Mitra):** Perawat bermitra mendampingi pasien mengambil keputusan serta edukasi mandiri (misal promosi kesehatan dan manajemen penyakit kronis di komunitas).',
+      ],
+    },
+    {
+      t: 'h',
+      x: '14 Kebutuhan Dasar Manusia & Perbandingan dengan Maslow',
+    },
+    {
+      t: 'p',
+      x: 'Henderson menyusun **14 Kebutuhan Dasar Manusia** yang melingkupi dimensi biologis, psikologis, sosial, dan spiritual secara sejajar dan saling terhubung (gangguan napas otomatis mengganggu makan, gerak, tidur, komunikasi, dan belajar):',
+    },
+    {
+      t: 'table',
+      head: ['Kelompok Kebutuhan', 'Rincian 14 Komponen Virginia Henderson', 'Keterkaitan dengan Hierarki Maslow'],
+      rows: [
+        ['Fisiologis Dasar (No. 1–8)', '1. Bernapas normal · 2. Makan & minum adekuat · 3. Eliminasi · 4. Bergerak & postur nyaman · 5. Tidur & istirahat · 6. Memilih pakaian · 7. Mempertahankan suhu tubuh · 8. Kebersihan tubuh & integritas kulit', 'Setara dengan level 1 Maslow (Kebutuhan Fisiologis)'],
+        ['Keamanan (No. 9)', '9. Menghindari bahaya lingkungan & mencegah cedera bagi diri maupun orang lain', 'Setara dengan level 2 Maslow (Safety & Security)'],
+        ['Komunikasi & Spiritual (No. 10–11)', '10. Berkomunikasi mengekspresikan emosi/kebutuhan · 11. Beribadah sesuai keyakinan', 'Mengisi level 3 (Love/Belonging) & dimensi spiritual holistik'],
+        ['Pencapaian, Rekreasi & Belajar (No. 12–14)', '12. Bekerja meraih rasa pencapaian · 13. Bermain/berekreasi · 14. Belajar, menemukan, & memuaskan rasa ingin tahu menuju hidup sehat', 'Sejalan dengan level 4–5 Maslow (Esteem & Self-Actualization)'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Aplikasi Klinis, Kematian Damai & Adaptasi Budaya',
+    },
+    {
+      t: 'p',
+      x: 'Pengkajian 14 kebutuhan tidak boleh menjadi checklist mekanis tanpa prioritas. Masalah mengancam nyawa (misalnya jalan napas) tetap didahulukan, lalu target pemulihan dipecah menjadi langkah kecil agar pasien tidak menjadi bergantung akibat bantuan keluarga/perawat yang berlebihan (*over-helping*). Pada tahap akhir hayat, kemandirian tetap bermakna melalui dukungan menuju **kematian damai** (*peaceful death*) dengan menjaga martabat dan pilihan pasien.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam budaya kekeluargaan Indonesia, kemandirian bukan berarti memisahkan pasien dari keluarga, melainkan mengoptimalkan partisipasi pasien bersama dukungan keluarga yang sehat. Di era modern, kebutuhan komunikasi, menghindari bahaya, dan belajar juga mencakup literasi kesehatan digital serta perlindungan data pasien.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Henderson (1897–1996) menegaskan fungsi unik keperawatan sebagai bantuan menuju kemandirian optimal (atau kematian damai).',
+        'Defisit bantuan bersumber dari kekurangan kekuatan, kemauan, atau pengetahuan.',
+        'Peran perawat bergerak luwes sesuai kondisi: Substitutive (pengganti), Supplementary (penolong), dan Complementary (mitra).',
+        '14 kebutuhan dasar saling terkait (sejalan dengan Maslow ditambah aspek spiritual dan belajar) dan perlu ditafsirkan selaras budaya keluarga.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal lengkap terpadu BAB 7 (Buku + PPT TM 7). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q01',
+      q: 'Menurut Virginia Henderson, perawat membantu pasien melakukan aktivitas kesehatan yang akan dikerjakannya sendiri apabila ia memiliki cukup...',
+      opts: [
+        'uang, rumah, dan kendaraan pribadi',
+        'kekuatan, kemauan, dan pengetahuan',
+        'obat, resep dokter, dan hasil laboratorium',
+        'keluarga, tetangga, dan kader desa',
+        'waktu luang, cuaca cerah, dan musim tenang',
+      ],
+      ans: 1,
+      exp: 'Tiga sumber keterbatasan utama pasien menurut Henderson adalah defisit kekuatan (strength), kemauan (will), dan pengetahuan (knowledge).',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q02',
+      q: 'Keluarga selalu melakukan seluruh aktivitas makan dan mandi pasien stroke yang sebenarnya sudah bisa melatih tangan kirinya. Risiko utama menurut teori Henderson adalah...',
+      opts: [
+        'peningkatan kemandirian fungsional yang cepat',
+        'ketergantungan yang tidak perlu dan penurunan kapasitas pasien',
+        'berkurangnya beban kerja jangka panjang keluarga',
+        'peningkatan motivasi belajar pasien secara otomatis',
+        'tidak ada dampak apa pun terhadap pemulihan',
+      ],
+      ans: 1,
+      exp: 'Bantuan berlebihan (over-helping) justru menghambat pemulihan kapasitas dan kemandirian pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q03',
+      q: 'Aktivitas belajar, mencari informasi kesehatan, serta memuaskan rasa ingin tahu termasuk bagian dari...',
+      opts: [
+        '14 kebutuhan dasar manusia Virginia Henderson (komponen ke-14)',
+        'garis pertahanan fleksibel Betty Neuman',
+        'stimulus residual Callista Roy',
+        'relief kenyamanan fisik Katharine Kolcaba',
+        'fase resolusi Hildegard Peplau',
+      ],
+      ans: 0,
+      exp: 'Kebutuhan belajar merupakan komponen ke-14 dari 14 kebutuhan dasar Henderson.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q04',
+      q: 'Peran perawat sebagai *Substitutive* (pengganti penuh) paling sesuai diterapkan ketika pasien...',
+      opts: [
+        'mampu berjalan dan merawat diri secara mandiri',
+        'tidak sadar atau mengalami koma di ruang intensif',
+        'ingin berdiskusi tentang rencana diet di puskesmas',
+        'sudah siap pulang dengan kemampuan mobilitas penuh',
+        'sedang mengikuti program promosi kesehatan komunitas',
+      ],
+      ans: 1,
+      exp: 'Pada peran Substitutive, perawat mengambil alih aktivitas vital karena pasien tidak mampu melakukannya sama sekali.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q05',
+      q: 'Tujuan perencanaan pemulangan pasien berdasarkan kerangka teori Henderson adalah...',
+      opts: [
+        'seluruh aktivitas harian pasien diambil alih keluarga selamanya',
+        'mencapai kemampuan optimal pasien disertai bantuan keluarga yang aman dan terarah',
+        'memulangkan pasien segera tanpa edukasi lanjutan',
+        'membiarkan pasien selalu tinggal sendirian tanpa dukungan',
+        'hanya membekali pasien dengan lembar resep obat',
+      ],
+      ans: 1,
+      exp: 'Tujuan asuhan adalah mengembalikan kemandirian sesuai potensi terbaik pasien sambil tetap menjamin keselamatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q06',
+      q: 'Dalam perbandingan antara 14 Kebutuhan Dasar Henderson dan Hierarki Kebutuhan Maslow, komponen ke-10 (berkomunikasi), ke-12 (bekerja penuh pencapaian), dan ke-14 (belajar) paling sejajar dengan tingkat Maslow pada...',
+      opts: [
+        'kebutuhan fisiologis oksigen dan suhu saja',
+        'kebutuhan sosial/relasi, harga diri (*esteem*), dan aktualisasi diri',
+        'refleks saraf otonom primer',
+        'mekanisme hemostasis pembekuan darah',
+        'prosedur sterilisasi instrumen bedah',
+      ],
+      ans: 1,
+      exp: 'Henderson memperluas kebutuhan dasar melampaui fisik (no. 1–9) hingga relasi sosial, pencapaian diri, rekreasi, ibadah, dan belajar.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q07',
+      q: 'Pengkajian 14 kebutuhan dasar Henderson seharusnya dilakukan dengan cara...',
+      opts: [
+        'mengisi daftar centang mekanis tanpa memikirkan hubungan antar-item',
+        'menghubungkan keterkaitan antar-kebutuhan dan menentukan prioritas klinis',
+        'mengisi berkas tanpa berkomunikasi langsung dengan pasien',
+        'hanya menilai keluhan fisik organ tertentu saja',
+        'mengabaikan kebiasaan budaya dan keyakinan pasien',
+      ],
+      ans: 1,
+      exp: 'Gangguan satu kebutuhan (seperti sesak napas) berdampak ke tidur, makan, hingga kemampuan belajar sehingga prioritas harus disusun terpadu.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q08',
+      q: 'Penafsiran konsep kemandirian Henderson dalam budaya kekeluargaan Indonesia paling tepat dipahami sebagai...',
+      opts: [
+        'pasien menolak seluruh bantuan dan perhatian keluarga',
+        'partisipasi aktif serta kendali pilihan pasien dalam relasi dukungan keluarga yang sehat',
+        'seluruh keputusan kesehatan diambil keluarga tanpa meminta pendapat pasien',
+        'membatasi komunikasi antara pasien dengan tenaga kesehatan',
+        'menunda edukasi sampai pasien sembuh total tanpa dukungan siapa pun',
+      ],
+      ans: 1,
+      exp: 'Kemandirian bersifat relasional: mengoptimalkan kemampuan dan hak pilih pasien sembari melibatkan dukungan keluarga yang sehat.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q09',
+      q: 'Pada pasien penyakit terminal yang tidak lagi memungkinkan sembuh total, tujuan utama bantuan keperawatan menurut definisi Henderson adalah...',
+      opts: [
+        'menghentikan seluruh tindakan kenyamanan dasar',
+        'membantu pasien mencapai *kematian yang damai* dengan menjaga kenyamanan, pilihan, dan martabat',
+        'memaksa prosedur invasif tanpa mempertimbangkan kualitas hidup',
+        'membiarkan pasien mengurus kebutuhan spiritualnya tanpa dukungan',
+        'memutus hubungan komunikasi antara keluarga dan pasien',
+      ],
+      ans: 1,
+      exp: 'Definisi klasik Henderson secara eksplisit mencakup bantuan menuju kesehatan, pemulihan, atau kematian yang damai (*peaceful death*).',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b07-q10',
+      q: 'Perawat melatih cara memakai alat bantu jalan (*walker*) sebelum pasien ortopedi pulang. Peran perawat dalam fase rehabilitasi tersebut paling mencerminkan tingkat hubungan...',
+      opts: [
+        '*Substitutive* yang mengambil alih seluruh gerakan pasien',
+        '*Supplementary* yang melengkapi kekuatan dan melatih kemampuan mandiri pasien',
+        'isolasi ketat tanpa aktivitas fisik',
+        'ketergantungan permanen pada perawat jaga',
+        'fokus penyembuhan medis farmakologis saja',
+      ],
+      ans: 1,
+      exp: 'Saat pasien sedang berlatih kembali mandiri, perawat berperan sebagai penolong (supplementary) dan secara bertahap menjadi mitra (complementary).',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Jelaskan beda peran Substitutive, Supplementary, dan Complementary pada kasus pasien kecelakaan lalu lintas dari IGD hingga pulang.',
+        'Petakan hubungan ke-14 kebutuhan dasar Henderson dengan 5 tingkat kebutuhan Abraham Maslow.',
+        'Temukan satu artikel 5 tahun terakhir tentang penerapan teori Virginia Henderson pada rehabilitasi atau komunitas, lalu rangkum hasilnya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). ANA.',
+        'Henderson, V. (1966). The nature of nursing: A definition and its implications for practice, research, and education. Macmillan.',
+        'McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.',
+      ],
+    },
+  ],
 };

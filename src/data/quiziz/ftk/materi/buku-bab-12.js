@@ -1,324 +1,278 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 12 (TM 13) — Buku Teori Keperawatan + Materi PPT Dosen + Potret Tokoh
 export default {
- "id": "buku-bab-12",
- "title": "Teori Nola J. Pender",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 12 · TM 13",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 12 (dipetakan ke TM 13). Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan latar belakang Health Promotion Model.",
-    "Menguraikan karakteristik pengalaman, kognisi, afek, dan hasil perilaku.",
-    "Menganalisis manfaat, hambatan, efikasi diri, dan pengaruh interpersonal.",
-    "Merancang intervensi promosi kesehatan berbasis konteks."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Nola Pender mengembangkan Health Promotion Model untuk menjelaskan perilaku yang meningkatkan kesejahteraan. Model ini tidak menunggu penyakit. Fokusnya adalah proses yang mendorong seseorang memilih dan mempertahankan tindakan sehat."
-  },
-  {
-   "t": "p",
-   "x": "Perilaku kesehatan tidak ditentukan pengetahuan saja. Seseorang dapat memahami manfaat olahraga, tetapi menghadapi hambatan waktu, rasa sakit, norma sosial, atau lingkungan yang tidak aman. Model Pender membantu memetakan faktor tersebut."
-  },
-  {
-   "t": "p",
-   "x": "Health Promotion Model sangat relevan untuk keperawatan komunitas dan agronursing. Intervensi dapat diarahkan pada persepsi, keterampilan, dukungan sosial, lingkungan, serta komitmen rencana."
-  },
-  {
-   "t": "h",
-   "x": "Latar Belakang Kehidupan dan Prestasi"
-  },
-  {
-   "t": "p",
-   "x": "Nola Pender lahir pada tahun 1941 dan berkarier sebagai"
-  },
-  {
-   "t": "p",
-   "x": "perawat, pendidik, serta peneliti. Ketertarikannya pada"
-  },
-  {
-   "t": "p",
-   "x": "promosi kesehatan berkembang dari keinginan memahami bagaimana manusia membuat pilihan sehat."
-  },
-  {
-   "t": "p",
-   "x": "Model pertama kali diperkenalkan pada awal 1980-an dan direvisi. Pender juga mengembangkan buku Health Promotion in Nursing Practice yang menjadi rujukan pendidikan dan praktik."
-  },
-  {
-   "t": "p",
-   "x": "Model banyak digunakan untuk meneliti aktivitas fisik, nutrisi, pencegahan, kepatuhan, dan gaya hidup pada berbagai kelompok."
-  },
-  {
-   "t": "h",
-   "x": "Sumber Teoretis dalam Pengembangan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Pender dipengaruhi teori pembelajaran sosial dan teori nilai-harapan. Perilaku dipandang sebagai hasil interaksi karakteristik individu, pengalaman, persepsi, afek, dan lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Karakteristik serta pengalaman meliputi perilaku sebelumnya dan faktor personal biologis, psikologis, serta sosiokultural. Perilaku masa lalu dapat membentuk kebiasaan, efikasi diri, serta harapan."
-  },
-  {
-   "t": "p",
-   "x": "Kognisi dan afek spesifik perilaku mencakup manfaat, hambatan, efikasi diri, afek terkait aktivitas, pengaruh interpersonal, dan pengaruh situasional."
-  },
-  {
-   "t": "h",
-   "x": "Asumsi Utama Health Promotion Model"
-  },
-  {
-   "t": "p",
-   "x": "Perceived benefits adalah keyakinan mengenai hasil positif. Perceived barriers adalah perkiraan biaya, kesulitan, atau ketidaknyamanan. Intervensi meningkatkan manfaat yang bermakna dan menurunkan hambatan nyata."
-  },
-  {
-   "t": "p",
-   "x": "Perceived self-efficacy adalah keyakinan bahwa seseorang mampu melakukan tindakan. Efikasi diri meningkat melalui pengalaman berhasil, contoh dari orang sebaya, dukungan verbal, serta pengelolaan respons fisik dan emosi."
-  },
-  {
-   "t": "p",
-   "x": "Gambar Health Promotion Model Nola J. Pender. Model menggambarkan hubungan antara karakteristik dan pengalaman individu, kognisi dan afek spesifik perilaku, serta hasil perilaku berupa perilaku promosi kesehatan yang berkelanjutan."
-  },
-  {
-   "t": "p",
-   "x": "Activity-related affect adalah perasaan sebelum, selama, dan setelah tindakan. Aktivitas yang menyenangkan lebih mungkin dipertahankan. Pengaruh interpersonal berasal dari keluarga, teman, tenaga kesehatan, serta norma. Pengaruh situasional mencakup pilihan, tuntutan, dan karakter lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Komitmen terhadap rencana dapat terganggu oleh tuntutan bersaing atau preferensi lain. Rencana yang terlalu ideal mudah gagal. Perawat membantu membuat rencana spesifik, fleksibel, dan sesuai kehidupan."
-  },
-  {
-   "t": "h",
-   "x": "Aplikasi dalam Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Pengkajian promosi kesehatan dimulai dari perilaku sebelumnya dan tujuan pasien. Perawat menanyakan manfaat yang diharapkan, hambatan, rasa mampu, dukungan, dan kondisi lingkungan. Percakapan motivasional dapat membantu menggali ambivalensi."
-  },
-  {
-   "t": "p",
-   "x": "Pada aktivitas fisik, intervensi dapat menggunakan target bertahap, pemantauan, dukungan kelompok, dan modifikasi lingkungan. Pada nutrisi, perawat mempertimbangkan harga, ketersediaan, kebiasaan keluarga, serta waktu memasak."
-  },
-  {
-   "t": "p",
-   "x": "Pada petani, promosi penggunaan alat pelindung perlu menilai panas, kenyamanan, biaya, ketersediaan, dan norma rekan kerja. Edukasi risiko tanpa solusi hambatan kemungkinan tidak efektif."
-  },
-  {
-   "t": "p",
-   "x": "Teknologi dapat mendukung pengingat dan pemantauan. Namun, desain harus mempertimbangkan akses, literasi, privasi, dan beban. Teknologi adalah sarana, bukan tujuan."
-  },
-  {
-   "t": "p",
-   "x": "Pengembangan Teori. Model Pender berfokus pada pilihan dan motivasi, sehingga berisiko mengabaikan struktur sosial jika digunakan secara sempit. Perilaku tidak selalu bebas. Kemiskinan, kebijakan kerja, dan akses lingkungan dapat membatasi. Pendekatan yang adil menggabungkan intervensi individu dengan perubahan lingkungan. Perawat dapat mengedukasi, membentuk kelompok, bekerja sama dengan pemimpin lokal, dan mendorong kebijakan keselamatan."
-  },
-  {
-   "t": "p",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Promosi kesehatan berfokus pada kesejahteraan dan perilaku sehat.",
-    "Perilaku dipengaruhi pengalaman, manfaat, hambatan, efikasi diri, afek, dan lingkungan.",
-    "Komitmen rencana dapat terganggu tuntutan bersaing.",
-    "Intervensi perlu menurunkan hambatan nyata.",
-    "Promosi kesehatan yang adil mencakup perubahan lingkungan dan kebijakan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q01",
-   "q": "Keyakinan mampu melakukan tindakan disebut...",
-   "opts": [
-    "efikasi diri",
-    "hambatan",
-    "relief",
-    "stressor",
-    "output"
-   ],
-   "ans": 0,
-   "exp": "Self-efficacy adalah keyakinan kemampuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q02",
-   "q": "Rasa panas saat memakai APD merupakan...",
-   "opts": [
-    "perceived barrier",
-    "perceived benefit",
-    "self-efficacy",
-    "outcome",
-    "resolusi"
-   ],
-   "ans": 0,
-   "exp": "Hambatan dirasakan sebagai kesulitan atau biaya."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q03",
-   "q": "Dukungan teman kelompok tani merupakan...",
-   "opts": [
-    "pengaruh interpersonal",
-    "pengaruh situasional saja",
-    "faktor biologis",
-    "output",
-    "kompensasi"
-   ],
-   "ans": 0,
-   "exp": "Norma dan dukungan orang lain adalah pengaruh interpersonal."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q04",
-   "q": "Ketersediaan jalur berjalan aman merupakan...",
-   "opts": [
-    "pengaruh situasional",
-    "stressor residual",
-    "fase kerja",
-    "relief",
-    "sistem tertutup"
-   ],
-   "ans": 0,
-   "exp": "Lingkungan memengaruhi pilihan perilaku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q05",
-   "q": "Rencana olahraga gagal saat musim panen. Faktor yang bekerja adalah...",
-   "opts": [
-    "tuntutan bersaing",
-    "efikasi meningkat",
-    "relief",
-    "resolusi",
-    "garis resistensi"
-   ],
-   "ans": 0,
-   "exp": "Tuntutan lain mengganggu komitmen."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q06",
-   "q": "Intervensi promosi kesehatan yang baik...",
-   "opts": [
-    "hanya memberi informasi",
-    "menurunkan hambatan nyata",
-    "menyalahkan pasien",
-    "mengabaikan lingkungan",
-    "tanpa tujuan"
-   ],
-   "ans": 1,
-   "exp": "Pengetahuan saja sering tidak cukup."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q07",
-   "q": "Perilaku sebelumnya penting karena...",
-   "opts": [
-    "membentuk kebiasaan dan harapan",
-    "menentukan diagnosis pasti",
-    "menghapus pilihan",
-    "tidak dapat berubah",
-    "hanya data administrasi"
-   ],
-   "ans": 0,
-   "exp": "Pengalaman lalu memengaruhi perilaku berikutnya."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q08",
-   "q": "Pendekatan adil menurut Pender perlu...",
-   "opts": [
-    "intervensi individu dan lingkungan",
-    "individu saja",
-    "poster saja",
-    "hukuman",
-    "tanpa data"
-   ],
-   "ans": 0,
-   "exp": "Struktur dan pilihan perlu ditangani bersama."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q09",
-   "q": "Seorang perawat memberikan edukasi aktivitas fisik kepada pasien diabetes sambil membantu menetapkan tujuan yang realistis. Tindakan tersebut bertujuan meningkatkan...",
-   "opts": [
-    "Perceived barriers",
-    "Self-efficacy",
-    "Stressor interpersonal",
-    "defisit perawatan diri",
-    "respons fisiologis"
-   ],
-   "ans": 1,
-   "exp": "Dalam Health Promotion Model Nola J. Pender, self- efficacy menunjukkan keyakinan individu terhadap kemampuannya melakukan perilaku kesehatan. Peningkatan efikasi diri dapat mendorong keberlanjutan perilaku sehat."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b12-q10",
-   "q": "Pasien memilih berhenti merokok setelah memahami manfaat kesehatan dan mendapatkan dukungan keluarga. Faktor yang memengaruhi keputusan tersebut adalah...",
-   "opts": [
-    "Komitmen terhadap rencana tindakan",
-    "Faktor biologis saja",
-    "hambatan lingkungan saja",
-    "respons stres akut",
-    "sistem pertahanan tubuh"
-   ],
-   "ans": 0,
-   "exp": "Menurut teori Pender, perilaku promosi kesehatan dipengaruhi oleh komitmen terhadap rencana tindakan, persepsi manfaat, persepsi hambatan, serta dukungan interpersonal dan situasional."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Buat peta hubungan antara promosi kesehatan, perilaku sebelumnya, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Nola J. Pender menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Nola J. Pender. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Luque Alcaraz, O. M., Aparicio-Martinez, P., Gomera, A., & Vaquero-Abellan, M. (2024). Nurses as agents for achieving environmentally sustainable health systems: A bibliometric analysis. Journal of Nursing Management.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "Pender, N. J., Murdaugh, C. L., & Parsons, M. A. (2023). Health promotion in nursing practice (8th ed.). Pearson.",
-    "World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-12',
+  title: 'Teori Nola J. Pender',
+  sumber: 'Buku Teori Keperawatan (BAB 12) & PPT Dosen TM 13 (Nola J Pender’s Theory)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 12 · dipetakan ke TM 13) dan PPT dosen TM 13 (*Health Promotion Model / HPM*).',
+    },
+    {
+      t: 'img',
+      src: '/assets/ftk-tokoh/pender.png',
+      alt: 'Potret Nola J. Pender',
+      cap: 'Nola J. Pender (lahir 1941) — Pencetus Health Promotion Model (HPM) & instrumen HPLP (diambil dari PPT dosen FTK)',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan biografi Nola J. Pender (lahir 1941), instrumen *Health-Promoting Lifestyle Profile (HPLP 52 item)*, dan penghargaan ilmiahnya.',
+        'Membedakan landasan teoretis *Social Cognitive Theory* (Albert Bandura) dan *Expectancy-Value Theory* (Feather), serta kontras **HPM vs HBM**.',
+        'Menganalisis 3 blok revisi *Health Promotion Model* (Karakteristik-Pengalaman, Kognisi & Afek Spesifik Perilaku, Hasil Perilaku) beserta 7 asumsi HPM.',
+        'Merancang intervensi promosi kesehatan yang adil pada komunitas, penyakit kronis, agronursing, dan kesehatan digital.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latar Belakang Kehidupan, Instrumen HPLP & Prestasi',
+    },
+    {
+      t: 'p',
+      x: '**Nola J. Pender** lahir pada **16 Agustus 1941** di Lansing, Michigan. Ia meraih diploma keperawatan dari *West Suburban Hospital School of Nursing* (Oak Park, Illinois, 1962), MA *Human Growth and Development* di *Michigan State University* (1965), PhD Psikologi dan Pendidikan di *Northwestern University* (1969), serta studi lanjutan keperawatan komunitas di *Rush University*. Ia mengabdi lebih dari 40 tahun di MSU (*Professor Emeritus*), menjabat Presiden MNRS (1985–1987), Presiden AAN (1991–1993), anggota *U.S. Preventive Services Task Force* (1998–2002), Associate Dean Research *University of Michigan* (1990–2001), dan *Distinguished Professor* di *Loyola University Chicago*.',
+    },
+    {
+      t: 'p',
+      x: 'Di antara prestasinya: *Fellow of AAN (1981)*, *MNRS Distinguished Research Award (1988)*, *APA Distinguished Contributions Award (1997)*, dan *AJN Book of the Year* lewat buku babon *Health Promotion in Nursing Practice* (kini edisi ke-8 bersama Murdaugh & Parsons). Ia juga menyusun instrumen **Health-Promoting Lifestyle Profile (HPLP)** berisi **52 item** pada **6 dimensi**: *Health Responsibility, Physical Activity, Nutrition, Spiritual Growth, Interpersonal Relations,* dan *Stress Management* (plus *Adolescent Lifestyle Profile* oleh Hendricks, 2006).',
+    },
+    {
+      t: 'h',
+      x: 'Sumber Teoretis & Kontras HPM vs Health Belief Model (HBM)',
+    },
+    {
+      t: 'p',
+      x: 'HPM berakar pada dua pilar teori perilaku plus keperawatan holistik: **(1) Expectancy-Value Theory (Feather)**—seseorang bertindak jika nilai manfaat yang dirasakan (*value*) dan peluang keberhasilan (*expectancy*) melebihi hambatan; serta **(2) Social Cognitive Theory (Albert Bandura)**—menekankan regulasi diri dan **Perceived Self-Efficacy** sebagai prediktor terkuat perilaku sehat. Berbeda dari model pencegahan penyakit tradisional, HPM tidak memakai ketakutan sebagai motor utama:',
+    },
+    {
+      t: 'table',
+      head: ['Aspek Pembanding', 'Health Promotion Model (Pender)', 'Health Belief Model (HBM)'],
+      rows: [
+        ['Motivasi Utama', 'Keinginan positif meningkatkan kesejahteraan, aktualisasi diri, & fungsi optimal', 'Ketakutan atau ancaman penyakit tertentu (*perceived threat*)'],
+        ['Peran *Susceptibility & Severity*', 'Bukan penggerak utama (perilaku sehat muncul tanpa harus merasa terancam sakit)', 'Menjadi pemicu wajib agar individu bertindak'],
+        ['Sasaran Aplikasi', 'Semua kelompok sehat maupun kronis di lintas usia', 'Individu/kelompok berisiko terhadap penyakit spesifik (skrining, vaksinasi)'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Struktur 3 Blok Revisi Health Promotion Model & 7 Asumsi',
+    },
+    {
+      t: 'ol',
+      items: [
+        '**Blok 1 — Karakteristik & Pengalaman Individu**: mencakup *Prior Related Behavior* (kebiasaan masa lalu yang langsung maupun tidak langsung membentuk efikasi) dan *Personal Factors* (faktor biologis, psikologis, dan sosiokultural yang sebagian dapat dimodifikasi dan sebagian tidak).',
+        '**Blok 2 — Kognisi & Afek Spesifik Perilaku (6 Variabel Inti yang Paling Mudah Diintervensi Perawat)**: (a) *Perceived Benefits of Action*, (b) *Perceived Barriers to Action*, (c) *Perceived Self-Efficacy*, (d) *Activity-Related Affect* (emosi positif/negatif sebelum-selama-sesudah beraktivitas), (e) *Interpersonal Influences* (norma & dukungan keluarga, teman sebaya, nakes), dan (f) *Situational Influences* (opsi, tuntutan, dan keamanan lingkungan fisik).',
+        '**Blok 3 — Hasil Perilaku (*Behavioral Outcome*)**: *Commitment to a Plan of Action* mendorong terjadinya *Health-Promoting Behavior*, tetapi dapat terinterupsi oleh **Immediate Competing Demands** (kontrol rendah, misal shift kerja mendadak atau musim panen) dan **Competing Preferences** (kontrol tinggi, misal memilih rebahan/jajan tinggi gula daripada olahraga).',
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Pender juga merumuskan **7 asumsi dasar HPM**: manusia berusaha menciptakan kondisi hidup yang mengekspresikan potensi kesehatannya; manusia memiliki kapasitas refleksi diri dan penilaian kompetensi; individu mencari pertumbuhan positif sambil menyeimbangkan stabilitas dan perubahan; nakes merupakan bagian dari lingkungan interpersonal yang memengaruhi perilaku seumur hidup; dan perubahan diri maupun lingkungan merupakan prasyarat perubahan perilaku berkelanjutan.',
+    },
+    {
+      t: 'h',
+      x: 'Aplikasi Klinis, Agronursing & Etika Keadilan Sosial',
+    },
+    {
+      t: 'p',
+      x: 'Lebih dari 40 studi menguji HPM pada aktivitas fisik, nutrisi, berhenti merokok, serta manajemen penyakit kronis. Pada petani (agronursing), kampanye memakai APD (sepatu bot, sarung tangan, masker) sering gagal jika hanya menekankan bahaya pestisida (*HBM*). Melalui lensa HPM, perawat menurunkan *perceived barriers* (panas, harga mahal, gerak kaku), menaikkan *self-efficacy*, memanfaatkan norma kelompok tani (*interpersonal influences*), dan memperbaiki akses (*situational influences*).',
+    },
+    {
+      t: 'p',
+      x: 'Kritik terhadap HPM muncul bila perubahan perilaku dianggap urusan motivasi individu semata sehingga melupakan struktur kemiskinan, jam kerja, atau minimnya fasilitas aman. Oleh sebab itu, intervensi HPM yang adil memadukan penguatan motivasi individu dengan rekayasa lingkungan dan advokasi kebijakan komunitas.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'HPM berfokus pada motivasi positif kesejahteraan (*expectancy-value* Feather + *self-efficacy* Bandura), bukan ancaman/ketakutan seperti HBM.',
+        'Model revisi tersusun dalam 3 blok: Karakteristik-Pengalaman, Kognisi-Afek Spesifik Perilaku (6 faktor), dan Komitmen/Competing Demands → Perilaku Promosi Kesehatan.',
+        'HPLP (52 item, 6 dimensi) mengukur gaya hidup promosi kesehatan secara komprehensif.',
+        'Intervensi perawat paling efektif ketika menurunkan *perceived barriers*, menaikkan *self-efficacy*, serta menata dukungan sosial dan lingkungan.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal terpadu BAB 12 (Buku + PPT TM 13). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q01',
+      q: 'Keyakinan mampu melakukan tindakan disebut...',
+      opts: [
+        'efikasi diri',
+        'hambatan',
+        'relief',
+        'stressor',
+        'output',
+      ],
+      ans: 0,
+      exp: 'Self-efficacy adalah keyakinan kemampuan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q02',
+      q: 'Rasa panas saat memakai APD merupakan...',
+      opts: [
+        'perceived barrier',
+        'perceived benefit',
+        'self-efficacy',
+        'outcome',
+        'resolusi',
+      ],
+      ans: 0,
+      exp: 'Hambatan dirasakan sebagai kesulitan atau biaya.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q03',
+      q: 'Dukungan teman kelompok tani merupakan...',
+      opts: [
+        'pengaruh interpersonal',
+        'pengaruh situasional saja',
+        'faktor biologis',
+        'output',
+        'kompensasi',
+      ],
+      ans: 0,
+      exp: 'Norma dan dukungan orang lain adalah pengaruh interpersonal.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q04',
+      q: 'Ketersediaan jalur berjalan aman merupakan...',
+      opts: [
+        'pengaruh situasional',
+        'stressor residual',
+        'fase kerja',
+        'relief',
+        'sistem tertutup',
+      ],
+      ans: 0,
+      exp: 'Lingkungan memengaruhi pilihan perilaku.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q05',
+      q: 'Rencana olahraga gagal saat musim panen. Faktor yang bekerja adalah...',
+      opts: [
+        'tuntutan bersaing',
+        'efikasi meningkat',
+        'relief',
+        'resolusi',
+        'garis resistensi',
+      ],
+      ans: 0,
+      exp: 'Tuntutan lain mengganggu komitmen.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q06',
+      q: 'Intervensi promosi kesehatan yang baik...',
+      opts: [
+        'hanya memberi informasi',
+        'menurunkan hambatan nyata',
+        'menyalahkan pasien',
+        'mengabaikan lingkungan',
+        'tanpa tujuan',
+      ],
+      ans: 1,
+      exp: 'Pengetahuan saja sering tidak cukup.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q07',
+      q: 'Perilaku sebelumnya penting karena...',
+      opts: [
+        'membentuk kebiasaan dan harapan',
+        'menentukan diagnosis pasti',
+        'menghapus pilihan',
+        'tidak dapat berubah',
+        'hanya data administrasi',
+      ],
+      ans: 0,
+      exp: 'Pengalaman lalu memengaruhi perilaku berikutnya.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q08',
+      q: 'Pendekatan adil menurut Pender perlu...',
+      opts: [
+        'intervensi individu dan lingkungan',
+        'individu saja',
+        'poster saja',
+        'hukuman',
+        'tanpa data',
+      ],
+      ans: 0,
+      exp: 'Struktur dan pilihan perlu ditangani bersama.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q09',
+      q: 'Seorang perawat memberikan edukasi aktivitas fisik kepada pasien diabetes sambil membantu menetapkan tujuan yang realistis. Tindakan tersebut bertujuan meningkatkan...',
+      opts: [
+        'Perceived barriers',
+        'Self-efficacy',
+        'Stressor interpersonal',
+        'defisit perawatan diri',
+        'respons fisiologis',
+      ],
+      ans: 1,
+      exp: 'Dalam Health Promotion Model Nola J. Pender, self-efficacy menunjukkan keyakinan individu terhadap kemampuannya melakukan perilaku kesehatan. Peningkatan efikasi diri dapat mendorong keberlanjutan perilaku sehat.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b12-q10',
+      q: 'Pasien memilih berhenti merokok setelah memahami manfaat kesehatan dan mendapatkan dukungan keluarga. Faktor yang memengaruhi keputusan tersebut adalah...',
+      opts: [
+        'Komitmen terhadap rencana tindakan',
+        'Faktor biologis saja',
+        'hambatan lingkungan saja',
+        'respons stres akut',
+        'sistem pertahanan tubuh',
+      ],
+      ans: 0,
+      exp: 'Menurut teori Pender, perilaku promosi kesehatan dipengaruhi oleh komitmen terhadap rencana tindakan, persepsi manfaat, persepsi hambatan, serta dukungan interpersonal dan situasional.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Bandingkan HPM dan HBM ketika merancang program senam lansia atau penggunaan APD petani—mengapa pendekatan ancaman saja sering gagal?',
+        'Susun intervensi untuk meningkatkan *self-efficacy* serta mengatasi *immediate competing demands* & *competing preferences* pada mahasiswa keperawatan.',
+        'Temukan satu artikel jurnal 5 tahun terakhir yang memakai HPM atau HPLP Pender lalu evaluasi temuan determinan utamanya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.',
+        'International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.',
+        'Pender, N. J., Murdaugh, C. L., & Parsons, M. A. (2023). Health promotion in nursing practice (8th ed.). Pearson.',
+        'World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization.',
+      ],
+    },
+  ],
 };

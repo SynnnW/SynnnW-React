@@ -1,321 +1,283 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 9 (TM 10) — Buku Teori Keperawatan + Materi PPT Dosen + Potret Tokoh
 export default {
- "id": "buku-bab-09",
- "title": "Teori Sister Callista Roy",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 9 · TM 10",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 9 (dipetakan ke TM 10). Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan latar belakang dan perkembangan Roy Adaptation Model.",
-    "Menguraikan stimulus, mekanisme koping, dan mode adaptasi.",
-    "Menerapkan enam langkah proses keperawatan Roy.",
-    "Menganalisis respons adaptif dan tidak efektif."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Roy Adaptation Model memandang manusia sebagai sistem adaptif yang berinteraksi dengan lingkungan. Adaptasi bukan keadaan tetap. Adaptasi merupakan proses merespons perubahan dengan tujuan mempertahankan integritas, pertumbuhan, dan kualitas hidup."
-  },
-  {
-   "t": "p",
-   "x": "Perawat tidak hanya menilai masalah. Perawat menilai perilaku dan stimulus yang memengaruhinya. Fokus ini membantu menghindari intervensi dangkal. Dua pasien dengan gejala sama dapat memiliki stimulus dan kemampuan koping berbeda."
-  },
-  {
-   "t": "p",
-   "x": "Model Roy dapat digunakan pada individu, keluarga, kelompok, dan komunitas. Konsepnya sesuai untuk penyakit kronis, perubahan peran, bencana, rehabilitasi, dan komunitas yang mengalami perubahan lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Latar Belakang Kehidupan dan Prestasi"
-  },
-  {
-   "t": "p",
-   "x": "Callista Roy lahir pada tahun 1939 dan berkarier sebagai perawat, biarawati, pendidik, peneliti, serta teoritikus. Gagasan awal model muncul saat studi pascasarjana dan dipengaruhi pengamatan terhadap kemampuan anak beradaptasi."
-  },
-  {
-   "t": "p",
-   "x": "Model pertama kali dipublikasikan pada akhir 1960-an dan terus dikembangkan. Roy dan kolega memperjelas konsep manusia sebagai sistem adaptif serta memperluas penerapan pada kelompok."
-  },
-  {
-   "t": "p",
-   "x": "Roy Adaptation Model memiliki komunitas ilmiah yang aktif. Model digunakan dalam pendidikan, praktik, penelitian, dan analisis berbagai populasi. Daya tahan model menunjukkan fleksibilitas konsepnya."
-  },
-  {
-   "t": "h",
-   "x": "Sumber Teoretis dalam Pengembangan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Roy dipengaruhi teori sistem dan teori tingkat adaptasi Helson. Sistem menerima input, memproses, dan menghasilkan output. Tingkat adaptasi dipengaruhi stimulus serta kemampuan internal."
-  },
-  {
-   "t": "p",
-   "x": "Stimulus fokal adalah stimulus yang paling langsung dihadapi. Stimulus kontekstual adalah faktor lain yang memberi pengaruh. Stimulus residual adalah faktor yang pengaruhnya belum jelas, seperti pengalaman masa lalu atau keyakinan."
-  },
-  {
-   "t": "p",
-   "x": "Mekanisme koping regulator bekerja melalui proses fisiologis dan kimia. Mekanisme cognator bekerja melalui persepsi, pembelajaran, penilaian, dan emosi. Pada kelompok, proses stabilizer dan innovator membantu menjaga struktur serta perubahan."
-  },
-  {
-   "t": "p",
-   "x": "Mode interdependensi mencakup kemampuan memberi"
-  },
-  {
-   "t": "p",
-   "x": "dan menerima cinta, penghargaan, serta sumber daya."
-  },
-  {
-   "t": "p",
-   "x": "Dukungan tidak hanya ditentukan jumlah orang. Kualitas, akses, dan kesesuaian dukungan perlu dinilai."
-  },
-  {
-   "t": "p",
-   "x": "Proses Keperawatan Roy"
-  },
-  {
-   "t": "p",
-   "x": "Langkah pertama adalah menilai perilaku pada empat mode. Perilaku diklasifikasikan sebagai adaptif atau tidak efektif berdasarkan tujuan, norma, tahap perkembangan, serta konteks."
-  },
-  {
-   "t": "p",
-   "x": "Langkah kedua adalah menilai stimulus fokal, kontekstual, dan residual. Data dikumpulkan melalui wawancara, observasi, pemeriksaan, dan sumber lain. Perawat menghindari asumsi yang tidak diuji."
-  },
-  {
-   "t": "p",
-   "x": "Langkah berikutnya adalah menetapkan diagnosis keperawatan, tujuan, intervensi, dan evaluasi. Intervensi memanipulasi stimulus atau memperkuat proses koping. Evaluasi menilai perubahan perilaku dan tingkat adaptasi."
-  },
-  {
-   "t": "p",
-   "x": "Proses Roy bersifat siklik. Jika perilaku belum adaptif, stimulus dan intervensi dinilai ulang. Perubahan kecil dapat menunjukkan kemajuan, terutama pada kondisi kronis. Aplikasi Teori"
-  },
-  {
-   "t": "p",
-   "x": "Pada pasien amputasi, mode fisiologis mencakup luka dan mobilitas. Konsep diri mencakup citra tubuh. Fungsi peran mencakup pekerjaan. Interdependensi mencakup dukungan keluarga. Intervensi yang hanya merawat luka belum cukup."
-  },
-  {
-   "t": "p",
-   "x": "Pada komunitas pertanian terdampak banjir, stimulus fokal adalah banjir. Stimulus kontekstual mencakup kehilangan tanaman, akses air, penyakit, dan tempat tinggal. Respons adaptif dapat dinilai pada fungsi fisik, identitas komunitas, pembagian peran, dan dukungan."
-  },
-  {
-   "t": "p",
-   "x": "Kritik menyebut konsep Roy cukup kompleks. Pengguna perlu pelatihan agar pengkajian tidak menjadi panjang. Keunggulannya adalah kemampuan menghubungkan berbagai dimensi secara sistematis."
-  },
-  {
-   "t": "p",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Manusia dipandang sebagai sistem adaptif.",
-    "Stimulus dibagi menjadi fokal, kontekstual, dan residual.",
-    "Koping berlangsung melalui regulator dan cognator.",
-    "Empat mode adaptasi meliputi fisiologis, konsep diri,"
-   ]
-  },
-  {
-   "t": "p",
-   "x": "fungsi peran, dan interdependensi."
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Intervensi mengubah stimulus atau memperkuat koping."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q01",
-   "q": "Stimulus yang paling langsung dihadapi oleh individu atau komunitas dan menuntut respons adaptasi segera disebut...",
-   "opts": [
-    "stimulus fokal",
-    "stimulus kontekstual",
-    "stimulus residual",
-    "garis pertahanan normal",
-    "self-care demand"
-   ],
-   "ans": 0,
-   "exp": "Stimulus fokal adalah stimulus internal atau eksternal yang paling langsung dihadapi sistem adaptif pada saat itu."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q02",
-   "q": "Dukungan keluarga termasuk mode...",
-   "opts": [
-    "interdependensi",
-    "fisiologis saja",
-    "konsep sistem",
-    "relief",
-    "input"
-   ],
-   "ans": 0,
-   "exp": "Interdependensi mencakup hubungan dukungan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q03",
-   "q": "Citra tubuh setelah amputasi dinilai pada mode...",
-   "opts": [
-    "konsep diri",
-    "fisiologis saja",
-    "fungsi peran saja",
-    "lingkungan",
-    "output"
-   ],
-   "ans": 0,
-   "exp": "Citra tubuh berada pada konsep diri."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q04",
-   "q": "Mekanisme cognator berkaitan dengan...",
-   "opts": [
-    "proses persepsi dan emosi",
-    "hanya hormon",
-    "ventilasi",
-    "air bersih",
-    "garis resistensi"
-   ],
-   "ans": 0,
-   "exp": "Cognator mencakup kognitif dan emosi."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q05",
-   "q": "Langkah setelah menilai perilaku adalah...",
-   "opts": [
-    "menilai stimulus",
-    "langsung pulang",
-    "menghapus diagnosis",
-    "terminasi",
-    "menilai DOI"
-   ],
-   "ans": 0,
-   "exp": "Proses Roy menilai perilaku lalu stimulus."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q06",
-   "q": "Perilaku adaptif dinilai berdasarkan...",
-   "opts": [
-    "kesukaan perawat",
-    "tujuan, norma, tahap, dan konteks",
-    "warna grafik",
-    "jumlah obat",
-    "asal pasien"
-   ],
-   "ans": 1,
-   "exp": "Penilaian perlu kriteria kontekstual."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q07",
-   "q": "Kehilangan pekerjaan terutama memengaruhi mode...",
-   "opts": [
-    "fungsi peran",
-    "oksigenasi saja",
-    "eliminasi",
-    "kenyamanan fisik saja",
-    "orientasi"
-   ],
-   "ans": 0,
-   "exp": "Pekerjaan merupakan peran."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q08",
-   "q": "Intervensi Roy dapat bekerja dengan...",
-   "opts": [
-    "mengubah stimulus atau memperkuat koping",
-    "menghapus pasien",
-    "menambah stressor",
-    "menghindari evaluasi",
-    "mengabaikan lingkungan"
-   ],
-   "ans": 0,
-   "exp": "Dua jalur utama adalah stimulus dan koping."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q09",
-   "q": "Seorang pasicn gagal ginjal merasa tidak mampu menerima perubahan kondisi tubuhnya. Berdasarkan teori Roy, aspek yang perlu dikaji adalah...",
-   "opts": [
-    "Konsep diri pasien",
-    "Sistem lingkungan rumah sakit saja",
-    "Diagnosis medis utama",
-    "Jumlah terapi yang diberikan",
-    "biaya perawatan pasien"
-   ],
-   "ans": 0,
-   "exp": "Dalam model adaptasi Roy, perubahan persepsi terhadap diri, citra tubuh, dan penerimaan kondisi kesehatan termasuk dalam mode konsep diri."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b09-q10",
-   "q": "Seorang pasien pascastroke mengalami kesulitan menjalankan perannya sebagai kepala keluarga. Intervensi berdasarkan teori Roy yang tepat adalah...",
-   "opts": [
-    "Mengabaikan perubahan peran pasien",
-    "Membantu pasien beradaptasi dengan perubahan fungsi peran",
-    "Menggantikan seluruh keputusan pasien",
-    "Membatasi komunikasi dengan keluarga",
-    "fokus hanya pada pemeriksaan fisik"
-   ],
-   "ans": 1,
-   "exp": "Mode fungsi peran dalam teori Roy berhubungan dengan kemampuan individu menjalankan peran sosial. Perawat membantu pasien mencapai adaptasi terhadap perubahan tersebut."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Buat peta hubungan antara adaptasi, stimulus fokal, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Sister Callista Roy menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Sister Callista Roy. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-09',
+  title: 'Teori Sister Callista Roy',
+  sumber: 'Buku Teori Keperawatan (BAB 9) & PPT Dosen TM 10 (Sister Callista Roy)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 9 · dipetakan ke TM 10) dan PPT dosen TM 10 (*Roy Adaptation Model / RAM*).',
+    },
+    {
+      t: 'img',
+      src: '/assets/ftk-tokoh/roy.png',
+      alt: 'Potret Sister Callista Roy',
+      cap: 'Sister Callista Roy (lahir 1939) — Pengembang Roy Adaptation Model (diambil dari PPT dosen FTK)',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan biografi Sister Callista Roy, karya buku *Essentials of the RAM*, dan perannya sebagai *Living Legend* AAN.',
+        'Menguraikan sumber teoretis (Helson, Rapoport, Dorothy Johnson), 4 pilar asumsi (*veritivity*, *cosmic unity*, humanisme), serta 3 level adaptasi (*integrated*, *compensatory*, *compromised*).',
+        'Membedakan stimulus fokal, kontekstual, residual, subsistem koping (*regulator-cognator* & *stabilizer-innovator*), serta 4 mode adaptasi.',
+        'Menerapkan 6 langkah proses keperawatan Roy pada individu, keluarga, dan komunitas (termasuk konteks agronursing).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latar Belakang Kehidupan & Prestasi',
+    },
+    {
+      t: 'p',
+      x: '**Sister Callista Roy** lahir pada **14 Oktober 1939** di Los Angeles sebagai anak sulung dari 14 bersaudara (7 laki-laki, 7 perempuan). Ibunya adalah seorang perawat vokasional (*licensed vocational nurse*) yang menanamkan etos melayani tanpa pamrih. Ia masuk kongregasi *Sisters of Saint Joseph of Carondelet* dan menempuh BA/BS Keperawatan di *Mount Saint Mary’s College* (1963). Roy melanjutkan MSN keperawatan anak di UCLA (1966) serta MA (1973) dan **PhD Sosiologi (1977)** di UCLA, ditambah posdoktoral *Robert Wood Johnson* di bidang keperawatan neurosains di UCSF (1983–1985) serta *Senior Fulbright Scholar* di Australia.',
+    },
+    {
+      t: 'p',
+      x: 'Ide awal **Roy Adaptation Model (RAM)** muncul saat menjadi perawat anak dan mengamati ketahanan (*resiliency*) luar biasa anak menghadapi perubahan fisik maupun psikologis, serta terpicu tantangan dosen pembimbingnya **Dorothy E. Johnson (1964)** untuk merumuskan tujuan unik keperawatan. Roy memimpin Departemen Keperawatan di *Mount Saint Mary’s College* hingga 1982, mengajar di *University of Portland*, lalu menjadi Profesor & Ahli Teori Keperawatan di *William F. Connell School of Nursing, Boston College* sejak 1987. Ia mendirikan **BBARNS (1989)** yang berkembang menjadi **Roy Adaptation Association (RAA, 2001)**, menerima **Martha E. Rogers Award (1991)**, *AJN Book of the Year* lewat *Essentials of the Roy Adaptation Model*, dan dinobatkan sebagai **Living Legend** oleh *American Academy of Nursing (2007)*.',
+    },
+    {
+      t: 'h',
+      x: 'Sumber Teoretis, Level Adaptasi & Subsistem Koping',
+    },
+    {
+      t: 'p',
+      x: 'RAM memadukan **Psikofisika Harry Helson** (konsep *Adaptation Level* yang ditentukan gabungan stimulus **fokal, kontekstual, dan residual**), **Teori Sistem Umum Anatol Rapoport** (manusia sebagai sistem adaptif terbuka), teori stres-koping (Selye, Lazarus, Dohrenwend, Mechanic), serta kolaborasi kolega seperti Driever, Martinez & Sato, Poush-Tedrow & Van Landingham, dan Randell.',
+    },
+    {
+      t: 'table',
+      head: ['Komponen Inti RAM', 'Kategori / Unsur', 'Penjelasan & Contoh Klinis'],
+      rows: [
+        ['Input (Stimulus)', 'Fokal, Kontekstual, Residual', 'Fokal = pemicu langsung (nyeri akut/banjir); Kontekstual = faktor penyerta (usia, cuaca, finansial); Residual = faktor laten/keyakinan masa lalu yang pengaruhnya belum pasti'],
+        ['Tingkat Adaptasi', 'Integrated, Compensatory, Compromised', 'Integrated = proses hidup selaras; Compensatory = koping aktif melawan ancaman; Compromised = mekanisme koping gagal menjaga keutuhan'],
+        ['Subsistem Koping Individu', 'Regulator vs Cognator', 'Regulator = respons saraf, kimia, & endokrin otomatis; Cognator = jalur perseptual, belajar, penilaian, dan emosi'],
+        ['Subsistem Koping Kelompok', 'Stabilizer vs Innovator', 'Stabilizer = menjaga struktur, nilai, dan fungsi harian kelompok/komunitas; Innovator = mendorong strategi baru dan perubahan adaptif'],
+        ['4 Mode Adaptasi', 'Fisiologis-Fisik, Konsep Diri/Identitas Kelompok, Fungsi Peran, Interdependensi', 'Fisiologis (5 kebutuhan dasar + 4 proses regulasi); Konsep Diri (*physical self* & *personal self*); Fungsi Peran (peran primer/sekunder/tersier); Interdependensi (kasih, dukungan, sumber daya)'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Asumsi Ilmiah, Filosofis (*Veritivity*) & Metaparadigma',
+    },
+    {
+      t: 'p',
+      x: 'Roy merumuskan asumsi RAM ke dalam pilar: (1) **Asumsi Ilmiah** (*Self-Organization*, kesadaran dan makna, berpikir dan merasa sebagai pusat tindakan manusia, serta *Cosmic Unity* / kesatuan manusia-semesta); (2) **Asumsi Filosofis** berbasis **Humanisme** dan **Veritivity** (prinsip sifat manusia yang meyakini adanya tujuan keberadaan bersama, keterhubungan antarmanusia, nilai kreativitas, dan kebaikan bersama/*common good*); dan (3) **Asumsi Kultural** bahwa konteks budaya membentuk makna sehat-sakit dan pola koping.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam metaparadigma Roy, **Kesehatan** didefinisikan bukan sekadar bebas penyakit, melainkan **status dan proses menjadi manusia yang terintegrasi dan utuh (*being and becoming integrated and whole*)**—sehingga pasien penyakit kronis atau menjelang ajal tetap bisa sehat secara adaptif bila beradaptasi secara bermartabat.',
+    },
+    {
+      t: 'h',
+      x: '6 Langkah Proses Keperawatan Roy & Aplikasi Klinis',
+    },
+    {
+      t: 'ol',
+      items: [
+        '**Pengkajian Perilaku (*Assessment of Behavior*)**: mengobservasi respons pada keempat mode adaptasi lalu mengelompokkannya menjadi respons **adaptif** atau **tidak efektif** berdasarkan tujuan, norma, dan konteks.',
+        '**Pengkajian Stimulus (*Assessment of Stimuli*)**: menelusuri stimulus fokal, kontekstual, dan residual di balik perilaku tidak efektif.',
+        '**Diagnosis Keperawatan**: merumuskan status adaptasi atau defisit mode spesifik beserta stimulus penyebabnya.',
+        '**Penetapan Tujuan (*Goal Setting*)**: menetapkan target perubahan perilaku adaptif yang realistis bersama pasien.',
+        '**Intervensi**: memanipulasi stimulus (mengurangi, mengubah, atau menghilangkan stimulus fokal/kontekstual) atau memperkuat subsistem regulator/cognator.',
+        '**Evaluasi**: menilai kembali apakah perilaku bergeser menjadi adaptif; proses berjalan siklik bila adaptasi belum tercapai.',
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Secara empiris, RAA/BBARNS meninjau **163 studi** dan menguji **265 proposisi** dengan **82% dukungan bukti**. Sejak 1970, kurikulum RAM di *Mount Saint Mary’s College* juga telah mendidik lebih dari **100.000 mahasiswa**. Pada kasus amputasi, intervensi tidak cukup pada luka (fisiologis), melainkan menyentuh citra tubuh (*konsep diri*), pekerjaan (*fungsi peran*), dan dukungan keluarga (*interdependensi*). Pada komunitas petani terdampak banjir (agronursing), banjir menjadi stimulus fokal sementara gagal panen, sanitasi air, dan utang menjadi stimulus kontekstual.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Manusia adalah sistem adaptif holistik dengan 3 level adaptasi (*integrated, compensatory, compromised*).',
+        'Input stimulus dibagi menjadi fokal, kontekstual, dan residual; diproses lewat *regulator-cognator* (individu) atau *stabilizer-innovator* (kelompok).',
+        'Output perilaku terlihat pada 4 mode: fisiologis-fisik, konsep diri/identitas kelompok, fungsi peran, dan interdependensi.',
+        'Landasan *veritivity*, humanisme, dan *cosmic unity* menuntun 6 langkah proses keperawatan Roy untuk mengubah stimulus atau memperkuat koping.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal terpadu BAB 9 (Buku + PPT TM 10). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q01',
+      q: 'Stimulus yang paling langsung dihadapi oleh individu atau komunitas dan menuntut respons adaptasi segera disebut...',
+      opts: [
+        'stimulus fokal',
+        'stimulus kontekstual',
+        'stimulus residual',
+        'garis pertahanan normal',
+        'self-care demand',
+      ],
+      ans: 0,
+      exp: 'Stimulus fokal adalah stimulus internal atau eksternal yang paling langsung dihadapi sistem adaptif pada saat itu.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q02',
+      q: 'Dukungan keluarga termasuk mode...',
+      opts: [
+        'interdependensi',
+        'fisiologis saja',
+        'konsep sistem',
+        'relief',
+        'input',
+      ],
+      ans: 0,
+      exp: 'Interdependensi mencakup hubungan dukungan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q03',
+      q: 'Citra tubuh setelah amputasi dinilai pada mode...',
+      opts: [
+        'konsep diri',
+        'fisiologis saja',
+        'fungsi peran saja',
+        'lingkungan',
+        'output',
+      ],
+      ans: 0,
+      exp: 'Citra tubuh berada pada konsep diri.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q04',
+      q: 'Mekanisme cognator berkaitan dengan...',
+      opts: [
+        'proses persepsi dan emosi',
+        'hanya hormon',
+        'ventilasi',
+        'air bersih',
+        'garis resistensi',
+      ],
+      ans: 0,
+      exp: 'Cognator mencakup kognitif dan emosi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q05',
+      q: 'Langkah setelah menilai perilaku adalah...',
+      opts: [
+        'menilai stimulus',
+        'langsung pulang',
+        'menghapus diagnosis',
+        'terminasi',
+        'menilai DOI',
+      ],
+      ans: 0,
+      exp: 'Proses Roy menilai perilaku lalu stimulus.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q06',
+      q: 'Perilaku adaptif dinilai berdasarkan...',
+      opts: [
+        'kesukaan perawat',
+        'tujuan, norma, tahap, dan konteks',
+        'warna grafik',
+        'jumlah obat',
+        'asal pasien',
+      ],
+      ans: 1,
+      exp: 'Penilaian perlu kriteria kontekstual.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q07',
+      q: 'Kehilangan pekerjaan terutama memengaruhi mode...',
+      opts: [
+        'fungsi peran',
+        'oksigenasi saja',
+        'eliminasi',
+        'kenyamanan fisik saja',
+        'orientasi',
+      ],
+      ans: 0,
+      exp: 'Pekerjaan merupakan peran.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q08',
+      q: 'Intervensi Roy dapat bekerja dengan...',
+      opts: [
+        'mengubah stimulus atau memperkuat koping',
+        'menghapus pasien',
+        'menambah stressor',
+        'menghindari evaluasi',
+        'mengabaikan lingkungan',
+      ],
+      ans: 0,
+      exp: 'Dua jalur utama adalah stimulus dan koping.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q09',
+      q: 'Seorang pasien gagal ginjal merasa tidak mampu menerima perubahan kondisi tubuhnya. Berdasarkan teori Roy, aspek yang perlu dikaji adalah...',
+      opts: [
+        'Konsep diri pasien',
+        'Sistem lingkungan rumah sakit saja',
+        'Diagnosis medis utama',
+        'Jumlah terapi yang diberikan',
+        'biaya perawatan pasien',
+      ],
+      ans: 0,
+      exp: 'Dalam model adaptasi Roy, perubahan persepsi terhadap diri, citra tubuh, dan penerimaan kondisi kesehatan termasuk dalam mode konsep diri.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b09-q10',
+      q: 'Seorang pasien pascastroke mengalami kesulitan menjalankan perannya sebagai kepala keluarga. Intervensi berdasarkan teori Roy yang tepat adalah...',
+      opts: [
+        'Mengabaikan perubahan peran pasien',
+        'Membantu pasien beradaptasi dengan perubahan fungsi peran',
+        'Menggantikan seluruh keputusan pasien',
+        'Membatasi komunikasi dengan keluarga',
+        'fokus hanya pada pemeriksaan fisik',
+      ],
+      ans: 1,
+      exp: 'Mode fungsi peran dalam teori Roy berhubungan dengan kemampuan individu menjalankan peran sosial. Perawat membantu pasien mencapai adaptasi terhadap perubahan tersebut.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Buat diagram alur *Roy Adaptation Model* lengkap mulai dari input stimulus (fokal, kontekstual, residual), *regulator-cognator*, hingga 4 mode adaptasi.',
+        'Jelaskan makna *veritivity* dan perbedaan level adaptasi *integrated*, *compensatory*, serta *compromised* menggunakan kasus nyata.',
+        'Temukan satu artikel riset RAM 5 tahun terakhir dan petakan bagaimana artikel tersebut menggunakan 6 langkah proses keperawatan Roy.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.',
+        'American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.',
+        'Roy, C. (2009). The Roy Adaptation Model (3rd ed.). Pearson.',
+        'World Health Organization. (2021). Global patient safety action plan 2021–2030. World Health Organization.',
+      ],
+    },
+  ],
 };

@@ -58,7 +58,7 @@ export const UAS_SUBJECTS = [
     sesi1Time: '14.45 – 15.45 WIB',
     sesi2Time: '15.45 – 16.45 WIB',
     defaultDateIso: '2026-12-11T14:45:00+07:00',
-    scope: 'Kisi-kisi UAS: TM 9–15 (BAB 8–14 · TM 8 = UTS) · 200 soal UAS + 105 soal tambahan buku/tokoh + 14 BAB Per-TM (525 soal)',
+    scope: 'Kisi-kisi UAS: TM 9–15 (BAB 8–14 · TM 8 = UTS) · 150 soal belajar + 50 simulasi sulit + 14 BAB Per-TM (525 soal) + Potret Tokoh',
     statusLabel: 'UAS + BAB 8–14 (725 Soal)',
     statusReady: true,
     ctaLabel: 'Buka UAS & Per-TM (BAB 8–14)',
@@ -168,6 +168,7 @@ export const UAS_SUBJECTS = [
 export const UAS_SCHEDULE_DOC = { collection: 'quizToggles', docId: 'uasScheduleV2' };
 export const UAS_SCHEDULE_LS_KEY = 'qz_uas_schedule_overrides_v2';
 export const UAS_SESSION_LS_KEY = 'qz_uas_session_v1';
+export const UAS_SESSION_CHANGE_EVENT = 'qz:uas-session-change';
 
 /** Membaca sesi pilihan pengguna ('1' = Kelas A & B, '2' = Kelas C & D) dari localStorage */
 export function getSavedUasSession() {
@@ -179,10 +180,15 @@ export function getSavedUasSession() {
   }
 }
 
-/** Menyimpan sesi pilihan pengguna ('1' atau '2') */
+/** Menyimpan sesi pilihan pengguna ('1' atau '2') dan memberi tahu komponen banner/countdown */
 export function saveUasSession(session) {
   const clean = session === '2' ? '2' : '1';
   try { localStorage.setItem(UAS_SESSION_LS_KEY, clean); } catch { /* ignore */ }
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    try {
+      window.dispatchEvent(new CustomEvent(UAS_SESSION_CHANGE_EVENT, { detail: { session: clean } }));
+    } catch { /* ignore */ }
+  }
   return clean;
 }
 
@@ -256,4 +262,75 @@ export function getCountdownParts(iso, nowMs = Date.now()) {
   const minutes = Math.floor((totalSec % 3600) / 60);
   const seconds = totalSec % 60;
   return { state: 'upcoming', days, hours, minutes, seconds, diffMs };
+}
+
+/**
+ * Mengambil matkul ujian terdekat yang masih ongoing atau upcoming untuk sesi tertentu ('1' atau '2').
+ * Otomatis maju ke matkul berikutnya begitu countdown matkul sebelumnya selesai (state === 'done').
+ */
+export function getNextExamForSession(
+  subjects = UAS_SUBJECTS,
+  session = '1',
+  overrides = {},
+  nowMs = Date.now()
+) {
+  const cleanSession = session === '2' ? '2' : '1';
+  const enriched = subjects.map((s) => {
+    const dateIso = getSubjectExamIso(s, cleanSession, overrides);
+    const activeTime = getSubjectSessionTime(s, cleanSession);
+    const countdown = getCountdownParts(dateIso, nowMs);
+    return { ...s, session: cleanSession, dateIso, activeTime, countdown };
+  });
+
+  const active = enriched
+    .filter((s) => s.countdown.state === 'ongoing' || s.countdown.state === 'upcoming')
+    .sort((a, b) => a.countdown.diffMs - b.countdown.diffMs);
+
+  const pendingMku = enriched.filter((s) => s.countdown.state === 'unset');
+
+  return {
+    allDone: active.length === 0,
+    entry: active[0] || null,
+    activeList: active,
+    pendingMku,
+    allSubjects: enriched,
+  };
+}
+
+/**
+ * Menentukan target peringatan header UAS yang otomatis maju begitu countdown selesai,
+ * memperhitungkan Sesi 1 (Kelas A & B) dan Sesi 2 (Kelas C & D) sekaligus.
+ * Jika sesi pilihan user sudah selesai semua tetapi sesi lain masih aktif/mendekati, otomatis beralih ke sesi aktif tersebut.
+ */
+export function getApproachingUrgentTarget(
+  subjects = UAS_SUBJECTS,
+  preferredSession = '1',
+  overrides = {},
+  nowMs = Date.now()
+) {
+  const pref = preferredSession === '2' ? '2' : '1';
+  const other = pref === '2' ? '1' : '2';
+
+  const prefRes = getNextExamForSession(subjects, pref, overrides, nowMs);
+  const otherRes = getNextExamForSession(subjects, other, overrides, nowMs);
+
+  const allSlots = [
+    ...prefRes.activeList.map((e) => ({ ...e, preferred: true })),
+    ...otherRes.activeList.map((e) => ({ ...e, preferred: false })),
+  ].sort((a, b) => a.countdown.diffMs - b.countdown.diffMs);
+
+  // Jika ada sesi lain yang SEDANG BERLANGSUNG sementara sesi pilihan user baru selesai/belum mulai
+  const otherOngoing = otherRes.activeList.find((e) => e.countdown.state === 'ongoing') || null;
+  // Jika pada hari yang sama sesi lain masih lebih dekat dari matkul sesi pilihan berikutnya
+  const earliestOverall = allSlots[0] || null;
+  const primary = prefRes.entry || earliestOverall;
+
+  return {
+    allDone: !primary,
+    entry: primary,
+    preferredSession: pref,
+    otherSessionLive: otherOngoing && primary?.slug !== otherOngoing.slug ? otherOngoing : otherOngoing?.session !== primary?.session ? otherOngoing : null,
+    earliestOverall,
+    hasAnyActiveCountdown: allSlots.length > 0,
+  };
 }

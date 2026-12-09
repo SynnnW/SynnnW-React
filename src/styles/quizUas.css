@@ -1039,6 +1039,31 @@
 [data-area='quiziz'] .uas-urgent-sched {
   color: var(--qzg-text-dim);
 }
+[data-area='quiziz'] .uas-urgent-sess-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--nm-edge);
+  background: color-mix(in srgb, var(--nm-bg) 88%, var(--text));
+}
+[data-area='quiziz'] .uas-urgent-sess-btn {
+  border: none;
+  background: transparent;
+  color: var(--qzg-text-dim);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+[data-area='quiziz'] .uas-urgent-sess-btn.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 [data-area='quiziz'] .uas-urgent-close {
   flex: 0 0 auto;
   display: inline-flex;
@@ -1718,4 +1743,138 @@
     height: 240px;
   }
 }
+
+/* ── Galeri Tokoh Keperawatan FTK (Potret Asli PDF Dosen + Pasangan BAB) ── */
+[data-area='quiziz'] .uas-tokoh-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 22px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+[data-area='quiziz'] .uas-tokoh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+[data-area='quiziz'] .uas-tokoh-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-s);
+  box-shadow: var(--nm-inset-sm);
+  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+[data-area='quiziz'] .uas-tokoh-card--uas {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--nm-edge));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, var(--nm-bg)), var(--nm-bg));
+}
+[data-area='quiziz'] .uas-tokoh-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-text);
+}
+[data-area='quiziz'] .uas-tokoh-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+[data-area='quiziz'] .uas-tokoh-portrait {
+  width: 64px;
+  height: 74px;
+  flex: none;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--nm-edge));
+  background: color-mix(in srgb, var(--nm-bg) 85%, #000 15%);
+  box-shadow: var(--nm-raise-sm);
+}
+[data-area='quiziz'] .uas-tokoh-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+[data-area='quiziz'] .uas-tokoh-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+[data-area='quiziz'] .uas-tokoh-name {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+[data-area='quiziz'] .uas-tokoh-era {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--qzg-text-dim);
+}
+[data-area='quiziz'] .uas-tokoh-theory {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--qzg-text-dim);
+}
+[data-area='quiziz'] .uas-tokoh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+[data-area='quiziz'] .uas-tokoh-actions a,
+[data-area='quiziz'] .uas-tokoh-actions button {
+  text-decoration: none;
+  font-size: .76rem;
+  padding: 5px 10px;
+}
+
+/* Thumbnail potret di kartu Latsol Per-TM / BAB FTK */
+[data-area='quiziz'] .uas-bab-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+}
+[data-area='quiziz'] .uas-bab-portrait {
+  width: 56px;
+  height: 66px;
+  flex: none;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--nm-edge));
+  background: color-mix(in srgb, var(--nm-bg) 86%, #000 14%);
+}
+[data-area='quiziz'] .uas-bab-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+[data-area='quiziz'] .uas-bab-copy {
+  min-width: 0;
+  flex: 1;
+}
+[data-area='quiziz'] .uas-bab-sub {
+  margin: 4px 0 0;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--qzg-text-dim);
+}
+
+@media (max-width: 640px) {
+  [data-area='quiziz'] .uas-tokoh-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 

@@ -1,22 +1,92 @@
 // src/components/quiz/KomdasUasUrgentBanner.jsx
-// Pengumuman ringkas UAS Komdas yang rapi dan bisa ditutup permanen (disimpan di localStorage).
-// Menampilkan countdown live, 7 rincian Kisi-Kisi Resmi (collapsible), serta pintasan ke 60 Soal HOTS.
+// Peringatan Header UAS Otomatis: selalu menampilkan matkul UAS yang sedang berlangsung atau paling dekat
+// (memperhitungkan Sesi 1 Kelas A & B maupun Sesi 2 Kelas C & D). Begitu countdown sebuah matkul/sesi selesai,
+// header otomatis berganti ke matkul berikutnya tanpa perlu prompt ulang.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { KOMDAS_UAS_KISI_META } from '../../data/quiziz/komdas/uas60Meta';
 import {
   UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_CHANGE_EVENT,
+  UAS_SESSION_OPTIONS,
   UAS_SUBJECTS,
-  getCountdownParts,
+  formatExamDate,
+  getApproachingUrgentTarget,
   getSavedUasSession,
-  getSubjectExamIso,
-  getSubjectSessionTime,
+  saveUasSession,
 } from '../../data/quiziz/uasSchedule';
 import { PATHS } from '../../data/quiziz/routes';
 import { isBannerDismissed, persistBannerDismissed } from '@/lib/quizAuth';
 
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
-const KOMDAS_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'komdas');
+
+const SUBJECT_BANNER_COPY = {
+  komdas: {
+    title: `UAS Komdas · 7 Kisi-Kisi Resmi (50 Soal Kasus) + ${KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS`,
+    desc: `Pelajari 7 pokok bahasan resmi TM 9–14, ${KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS Kisi-Kisi, 200 soal UAS, serta Simulasi OSCE.`,
+    ctaLabel: 'Kerjakan 60 Soal Komdas →',
+    secondaryTo: '/quiziz/komdas/materi',
+    secondaryLabel: 'Baca Materi Komdas',
+  },
+  kesglob: {
+    title: 'UAS Kesehatan Global Mendekat · Paket TM 9–15 + 14 TM Siap',
+    desc: 'Fokus TM 9–15 (150 Soal Belajar studi kasus + 50 Soal Simulasi 50 menit) lengkap dengan pembahasan santai & materi SVG.',
+    ctaLabel: 'Buka Latihan UAS KesGlob →',
+    secondaryTo: '/quiziz/kesglob/materi',
+    secondaryLabel: 'Materi SVG KesGlob',
+  },
+  ftk: {
+    title: 'UAS Falsafah & Teori Keperawatan · Kisi-Kisi BAB 8–14 (TM 9–15)',
+    desc: 'Gabungan Buku + PPT dosen (Orem, Roy, Neuman, Kolcaba, Pender, Peplau, Konsep Sistem) lengkap dengan potret tokoh keperawatan.',
+    ctaLabel: 'Buka UAS FTK (BAB 8–14) →',
+    secondaryTo: '/quiziz/ftk/materi',
+    secondaryLabel: 'Materi + Tokoh FTK',
+  },
+  bahasainggris: {
+    title: 'Persiapan Bahasa Inggris · Grammar Combos, Reading & Netiquette',
+    desc: 'Upgrade materi interaktif + latihan Error Analysis, Reading T/F/NG, Matching Headings, dan kasus RTM 1–3 siap dikerjakan.',
+    ctaLabel: 'Buka Latihan Bahasa Inggris →',
+    secondaryTo: '/quiziz/bahasainggris/materi',
+    secondaryLabel: 'Materi & Rumus Combo',
+  },
+  kdk: {
+    title: 'Persiapan UAS KDK · Konsep Dasar Keperawatan',
+    desc: 'Review rangkuman lengkap Konsep Dasar Keperawatan per bab sebelum hari ujian.',
+    ctaLabel: 'Baca Materi KDK →',
+    secondaryTo: PATHS.uas,
+    secondaryLabel: 'Lihat Jadwal UAS',
+  },
+  ibd: {
+    title: 'Persiapan UAS IBD · 7 Sistem Biomedik + Anatomy Lab 3D',
+    desc: 'Pelajari 7 sistem akhir IBD (Indera–Cairan), eksplorasi model 3D organ, dan bank soal UTS 250 soal.',
+    ctaLabel: 'Buka Materi IBD →',
+    secondaryTo: '/anatomy-lab',
+    secondaryLabel: 'Buka Anatomy 3D',
+  },
+};
+
+function isSubjectBannerDismissed(slug) {
+  if (typeof window === 'undefined') return false;
+  if (slug === 'komdas') return isBannerDismissed(window.localStorage);
+  try {
+    return window.localStorage.getItem(`qz_uas_banner_dismissed_${slug}_v1`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function persistSubjectBannerDismissed(slug) {
+  if (typeof window === 'undefined') return;
+  if (slug === 'komdas') {
+    persistBannerDismissed(window.localStorage, true);
+    return;
+  }
+  try {
+    window.localStorage.setItem(`qz_uas_banner_dismissed_${slug}_v1`, '1');
+  } catch {
+    /* ignore */
+  }
+}
 
 export default function KomdasUasUrgentBanner({
   defaultExpanded = false,
@@ -24,68 +94,106 @@ export default function KomdasUasUrgentBanner({
   onPrintUas60 = null,
   compact = false,
 }) {
-  const [dismissed, setDismissed] = useState(() => (
-    typeof window !== 'undefined' ? isBannerDismissed(window.localStorage) : false
-  ));
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const session = getSavedUasSession();
+  const [session, setSession] = useState(getSavedUasSession);
+  const [dismissedSlug, setDismissedSlug] = useState(null);
 
   const overrides = useMemo(() => {
     try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
     catch { return {}; }
   }, []);
 
-  const examIso = useMemo(
-    () => getSubjectExamIso(KOMDAS_SUBJ, session, overrides),
-    [session, overrides]
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSessionSync = (ev) => {
+      const next = ev?.detail?.session || getSavedUasSession();
+      setSession(next === '2' ? '2' : '1');
+    };
+    window.addEventListener(UAS_SESSION_CHANGE_EVENT, onSessionSync);
+    return () => window.removeEventListener(UAS_SESSION_CHANGE_EVENT, onSessionSync);
+  }, []);
+
+  const target = useMemo(
+    () => getApproachingUrgentTarget(UAS_SUBJECTS, session, overrides, nowMs),
+    [session, overrides, nowMs]
   );
-  const sessionTime = getSubjectSessionTime(KOMDAS_SUBJ, session);
-  const cd = useMemo(() => getCountdownParts(examIso, nowMs), [examIso, nowMs]);
-  const isCounting = cd.state === 'upcoming' || cd.state === 'ongoing';
+
+  const activeEntry = target.entry;
+  const activeSlug = activeEntry?.slug || null;
+  const isDismissed = !activeEntry || dismissedSlug === activeSlug || isSubjectBannerDismissed(activeSlug);
 
   useEffect(() => {
-    if (dismissed || !isCounting) return undefined;
+    if (isDismissed || !target.hasAnyActiveCountdown) return undefined;
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(id);
-  }, [dismissed, isCounting]);
+  }, [isDismissed, target.hasAnyActiveCountdown]);
 
-  if (dismissed) return null;
+  if (target.allDone || !activeEntry || isDismissed) return null;
 
-  const totalHoursLeft = cd.state === 'upcoming' ? cd.days * 24 + cd.hours : 0;
-  const countdownText = cd.state === 'upcoming'
-    ? (totalHoursLeft > 0
-        ? `Sisa ${totalHoursLeft}j ${pad2(cd.minutes)}m ${pad2(cd.seconds)}d`
-        : `Sisa ${cd.minutes}m ${pad2(cd.seconds)}d`)
-    : cd.state === 'ongoing'
-      ? 'Sedang Berlangsung'
-      : 'Selasa, 8 Des 2026 · 08.00 WIB';
+  const cd = activeEntry.countdown;
+  const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === activeEntry.session) || UAS_SESSION_OPTIONS[0];
+  const copy = SUBJECT_BANNER_COPY[activeEntry.slug] || {
+    title: `UAS ${activeEntry.name} Mendekat`,
+    desc: activeEntry.scope,
+    ctaLabel: activeEntry.ctaLabel || `Buka ${activeEntry.short} →`,
+    secondaryTo: activeEntry.materiTo || PATHS.uas,
+    secondaryLabel: activeEntry.materiTo ? `Materi ${activeEntry.short}` : 'Lihat Semua Jadwal',
+  };
+
+  const countdownText = cd.state === 'ongoing'
+    ? 'Sedang Berlangsung'
+    : cd.days > 0
+      ? `Sisa ${cd.days}h ${pad2(cd.hours)}j ${pad2(cd.minutes)}m ${pad2(cd.seconds)}d`
+      : cd.hours > 0
+        ? `Sisa ${cd.hours}j ${pad2(cd.minutes)}m ${pad2(cd.seconds)}d`
+        : `Sisa ${cd.minutes}m ${pad2(cd.seconds)}d`;
 
   const handleClose = () => {
-    if (typeof window !== 'undefined') {
-      persistBannerDismissed(window.localStorage, true);
-    }
-    setDismissed(true);
+    persistSubjectBannerDismissed(activeEntry.slug);
+    setDismissedSlug(activeEntry.slug);
   };
+
+  const handleToggleSession = (nextSess) => {
+    setSession(saveUasSession(nextSess));
+  };
+
+  const showKomdasKisiControls = activeEntry.slug === 'komdas';
 
   return (
     <section
       className={`uas-urgent-banner${compact ? ' uas-urgent-banner--compact' : ''}`}
-      aria-label="Pengumuman Kisi-Kisi Resmi dan 60 Soal HOTS UAS Komdas"
+      aria-label={`Pengumuman UAS Mendekat: ${activeEntry.name}`}
     >
       <div className="uas-urgent-head">
         <div className="uas-urgent-meta">
           <span className="uas-urgent-tag">
-            <i className="fa-solid fa-bell" aria-hidden="true" /> UAS Komdas
+            <i className="fa-solid fa-bell" aria-hidden="true" />
+            {cd.state === 'ongoing' ? `UAS Berlangsung · ${activeEntry.short}` : `Next UAS · ${activeEntry.short}`}
           </span>
           <span className="uas-urgent-timer" aria-live="polite">
             <i className="fa-solid fa-stopwatch" aria-hidden="true" /> {countdownText}
           </span>
           <span className="uas-urgent-sched">
-            {KOMDAS_SUBJ?.dayLabel} · {sessionTime || '08.00 – 09.00 WIB'}
+            {activeEntry.dateIso ? formatExamDate(activeEntry.dateIso) : activeEntry.dayLabel}
+            {activeEntry.activeTime ? ` (${activeSessionMeta.label} · ${activeSessionMeta.classes})` : ''}
+          </span>
+          <span className="uas-urgent-sess-switch" role="group" aria-label="Pilih sesi kelas">
+            {UAS_SESSION_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`uas-urgent-sess-btn${session === opt.id ? ' is-active' : ''}`}
+                aria-pressed={session === opt.id}
+                onClick={() => handleToggleSession(opt.id)}
+                title={`${opt.label} (${opt.classes})`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </span>
         </div>
 
@@ -93,42 +201,57 @@ export default function KomdasUasUrgentBanner({
           type="button"
           className="uas-urgent-close"
           onClick={handleClose}
-          aria-label="Tutup pengumuman"
-          title="Tutup pengumuman"
+          aria-label={`Tutup pengumuman ${activeEntry.short}`}
+          title={`Tutup pengumuman ${activeEntry.short}`}
         >
           <i className="fa-solid fa-xmark" aria-hidden="true" />
         </button>
       </div>
 
       <div className="uas-urgent-body">
-        <h2 className="uas-urgent-title">
-          Kisi-Kisi Resmi UAS Komdas (50 Soal Kasus · CPMK 15%) + {KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS Tambahan
-        </h2>
+        <h2 className="uas-urgent-title">{copy.title}</h2>
         <p className="uas-urgent-desc">
-          Update resmi <strong>7 pokok bahasan (TM 9–14)</strong> plus paket baru{' '}
-          <strong>{KOMDAS_UAS_KISI_META.totalPracticeQuestions} Soal HOTS</strong>. Paket 150 Belajar &amp; 50 Tryout tetap tersedia.
+          {copy.desc}
+          {target.otherSessionLive && (
+            <>
+              {' '}
+              <strong>
+                (Info Sesi {target.otherSessionLive.session}: {target.otherSessionLive.short} sedang berlangsung {target.otherSessionLive.activeTime})
+              </strong>
+            </>
+          )}
         </p>
       </div>
 
       <div className="uas-urgent-actions">
-        {onStartUas60 ? (
+        {showKomdasKisiControls && onStartUas60 ? (
           <button
             type="button"
             className="qz-btn qz-btn-primary uas-urgent-cta"
             onClick={onStartUas60}
           >
-            <i className="fa-solid fa-bolt" aria-hidden="true" /> Kerjakan 60 Soal Resmi →
+            <i className="fa-solid fa-bolt" aria-hidden="true" /> {copy.ctaLabel}
           </button>
         ) : (
           <Link
-            to={`${PATHS.uasKomdas}?auto=uas60`}
+            to={showKomdasKisiControls ? `${PATHS.uasKomdas}?auto=uas60` : activeEntry.to}
             className="qz-btn qz-btn-primary uas-urgent-cta"
           >
-            <i className="fa-solid fa-bolt" aria-hidden="true" /> Kerjakan 60 Soal Resmi →
+            <i className="fa-solid fa-bolt" aria-hidden="true" /> {copy.ctaLabel}
           </Link>
         )}
 
-        {onPrintUas60 && (
+        {copy.secondaryTo && (
+          <Link to={copy.secondaryTo} className="qz-row-link">
+            <i className="fa-solid fa-book-open" aria-hidden="true" /> {copy.secondaryLabel}
+          </Link>
+        )}
+
+        <Link to={PATHS.uas} className="qz-row-link">
+          <i className="fa-solid fa-calendar-days" aria-hidden="true" /> Jadwal Lengkap UAS
+        </Link>
+
+        {showKomdasKisiControls && onPrintUas60 && (
           <button
             type="button"
             className="qz-row-link"
@@ -139,18 +262,20 @@ export default function KomdasUasUrgentBanner({
           </button>
         )}
 
-        <button
-          type="button"
-          className="qz-row-link"
-          aria-expanded={expanded}
-          onClick={() => setExpanded((v) => !v)}
-        >
-          <i className={`fa-solid ${expanded ? 'fa-chevron-up' : 'fa-clipboard-list'}`} aria-hidden="true" />
-          {expanded ? 'Sembunyikan Kisi-Kisi' : 'Lihat 7 Kisi-Kisi (50 Soal)'}
-        </button>
+        {showKomdasKisiControls && (
+          <button
+            type="button"
+            className="qz-row-link"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((v) => !v)}
+          >
+            <i className={`fa-solid ${expanded ? 'fa-chevron-up' : 'fa-clipboard-list'}`} aria-hidden="true" />
+            {expanded ? 'Sembunyikan Kisi-Kisi' : 'Lihat 7 Kisi-Kisi (50 Soal)'}
+          </button>
+        )}
       </div>
 
-      {expanded && (
+      {showKomdasKisiControls && expanded && (
         <div className="uas-kisi-box">
           <div className="uas-kisi-head">
             <div>

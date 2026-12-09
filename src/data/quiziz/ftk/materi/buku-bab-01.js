@@ -1,285 +1,320 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 1 (TM 1) — Buku Teori Keperawatan + Materi PPT Dosen
 export default {
- "id": "buku-bab-01",
- "title": "Pengenalan Jurnal Keperawatan sebagai Referensi Utama",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 1",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 1. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    ": 1. Menjelaskan fungsi jurnal dalam pengembangan ilmu keperawatan.",
-    "Membedakan artikel primer, tinjauan sistematis, pedoman klinis, dan opini ilmiah.",
-    "Melakukan pencarian artikel menggunakan kata kunci dan operator Boolean.",
-    "Menilai mutu artikel secara ringkas dan menerapkannya dalam keputusan keperawatan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Keperawatan berkembang melalui pertemuan antara pengalaman klinis, nilai profesional, teori, dan bukti ilmiah. Jurnal keperawatan menjadi media utama untuk mendokumentasikan temuan, menguji gagasan, dan memperbaiki praktik. Buku memberi landasan yang stabil, sedangkan jurnal memuat perkembangan yang lebih cepat. Karena itu, mahasiswa perlu mengenali jurnal bukan sekadar sumber kutipan, tetapi juga sebagai sarana memahami cara pengetahuan dibangun."
-  },
-  {
-   "t": "p",
-   "x": "Kemampuan membaca jurnal berkaitan langsung dengan keselamatan pasien. Keputusan yang hanya bergantung pada kebiasaan dapat mengabaikan bukti baru. Sebaliknya, keputusan berbasis satu artikel juga berisiko jika kualitas penelitian tidak dinilai. Praktik berbasis bukti"
-  },
-  {
-   "t": "p",
-   "x": "menuntut integrasi bukti terbaik, keahlian klinis, kebutuhan pasien, serta konteks pelayanan."
-  },
-  {
-   "t": "p",
-   "x": "Dalam pembelajaran falsafah dan teori keperawatan, jurnal membantu mahasiswa melihat apakah suatu konsep masih relevan. Teori dapat diuji, dikritik, atau dikembangkan melalui penelitian. Artikel juga menunjukkan bagaimana konsep abstrak diterjemahkan menjadi variabel, intervensi, instrumen, dan hasil klinis."
-  },
-  {
-   "t": "h",
-   "x": "Pengenalan Jurnal Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Jurnal ilmiah adalah terbitan berkala yang memuat karya akademik melalui proses editorial. Artikel penelitian primer menyajikan data yang dikumpulkan langsung oleh peneliti. Artikel tinjauan merangkum banyak penelitian. Pedoman praktik menyusun rekomendasi berdasarkan bukti dan konsensus. Editorial atau artikel konseptual mengembangkan argumen, namun tidak selalu menghasilkan data baru."
-  },
-  {
-   "t": "p",
-   "x": "Jurnal keperawatan mencakup ranah klinik, komunitas, manajemen, pendidikan, etik, kebijakan, dan teori. Cakupan tersebut menunjukkan bahwa keperawatan tidak hanya membahas tindakan teknis. Objek kajian juga mencakup pengalaman manusia, hubungan terapeutik, lingkungan, perilaku kesehatan, sistem pelayanan, serta ketimpangan sosial."
-  },
-  {
-   "t": "p",
-   "x": "Identitas jurnal dapat dinilai melalui penerbit, dewan editor, cakupan, proses telaah sejawat, frekuensi terbit, indeksasi, serta kebijakan etika. Indeksasi membantu penelusuran, tetapi bukan jaminan tunggal mutu. Pembaca tetap perlu menilai kesesuaian desain, transparansi metode, dan konsistensi pelaporan."
-  },
-  {
-   "t": "h",
-   "x": "Jurnal sebagai Rujukan Utama"
-  },
-  {
-   "t": "p",
-   "x": "Pencarian yang baik dimulai dari pertanyaan yang jelas. Untuk pertanyaan intervensi, kerangka PICO membantu menyusun populasi, intervensi, pembanding, dan hasil. Untuk pengalaman pasien, kerangka PICo atau SPIDER dapat dipakai. Kata kunci perlu mencakup istilah awam, istilah ilmiah, sinonim, serta istilah indeks seperti MeSH."
-  },
-  {
-   "t": "p",
-   "x": "Operator Boolean menyatukan strategi pencarian. AND mempersempit hasil, OR memperluas sinonim, dan NOT dipakai dengan hati-hati. Tanda kutip menjaga frasa tetap utuh. Filter tahun, bahasa, jenis studi, serta kelompok usia diterapkan setelah strategi dasar dibuat agar artikel penting tidak terlewat."
-  },
-  {
-   "t": "p",
-   "x": "Penilaian kritis mencakup validitas, pentingnya hasil, dan keterterapan. Pada uji intervensi, pembaca menilai randomisasi, kesetaraan kelompok, kehilangan subjek, ukuran efek, dan presisi. Pada studi kualitatif, perhatian diarahkan pada kedalaman data, refleksivitas, kecukupan analisis, dan keterhubungan interpretasi dengan kutipan partisipan."
-  },
-  {
-   "t": "p",
-   "x": "Artikel tidak dipindahkan langsung ke praktik. Perawat perlu membandingkan karakteristik peserta penelitian dengan pasien, sumber daya unit, nilai budaya, risiko, biaya, dan preferensi pasien. Hasil penelitian dapat diadaptasi, diuji melalui proyek perbaikan mutu, lalu dievaluasi sebelum diadopsi secara luas."
-  },
-  {
-   "t": "h",
-   "x": "Etika Sitasi dan Penggunaan Teknologi"
-  },
-  {
-   "t": "p",
-   "x": "Sitasi menunjukkan asal gagasan dan memungkinkan pembaca menelusuri sumber. Parafrasa tetap membutuhkan sitasi. Kutipan langsung harus terbatas dan akurat. Pengelola"
-  },
-  {
-   "t": "h",
-   "x": "referensi membantu konsistensi, tetapi pengguna tetap"
-  },
-  {
-   "t": "p",
-   "x": "Teknologi kecerdasan buatan dapat membantu merumuskan kata kunci, meringkas struktur artikel, atau membandingkan konsep. Hasilnya harus diverifikasi pada artikel asli. Model bahasa dapat menghasilkan referensi yang tampak ilmiah tetapi tidak ada. Karena itu, DOI, nama jurnal, dan metadata wajib diperiksa sebelum digunakan."
-  },
-  {
-   "t": "p",
-   "x": "Etika akademik juga mencakup penghormatan terhadap hak cipta dan kerahasiaan. Artikel berbayar tidak boleh disebarkan secara ilegal. Data pasien dalam tugas harus dianonimkan. Catatan pembacaan perlu membedakan pendapat penulis artikel, interpretasi mahasiswa, dan implikasi yang masih bersifat hipotesis."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q01",
-   "q": "Mahasiswa mencari bukti efektivitas edukasi kaki diabetes. Langkah pertama paling tepat adalah...",
-   "opts": [
-    "langsung memilih artikel pertama",
-    "menyusun pertanyaan PICO",
-    "membatasi hanya jurnal Indonesia",
-    "menggunakan media sosial",
-    "menyalin daftar pustaka buku"
-   ],
-   "ans": 1,
-   "exp": "Pertanyaan PICO membuat pencarian terarah sebelum filter diterapkan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q02",
-   "q": "Artikel melaporkan DOI, tetapi tautan tidak sesuai judul. Tindakan paling tepat adalah...",
-   "opts": [
-    "tetap mengutip",
-    "menghapus nama penulis",
-    "memverifikasi metadata pada laman jurnal",
-    "mengganti DOI sendiri",
-    "mengutip dari ringkasan AI"
-   ],
-   "ans": 2,
-   "exp": "Metadata harus diverifikasi pada sumber primer."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q03",
-   "q": "Sumber terbaik untuk merangkum hasil banyak uji sejenis adalah...",
-   "opts": [
-    "editorial",
-    "laporan kasus",
-    "tinjauan sistematis",
-    "surat pembaca",
-    "opini ahli"
-   ],
-   "ans": 2,
-   "exp": "Tinjauan sistematis menggunakan metode eksplisit untuk mensintesis studi."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q04",
-   "q": "Studi kualitatif paling tepat digunakan untuk memahami...",
-   "opts": [
-    "besar efek obat",
-    "akurasi alat",
-    "pengalaman pasien",
-    "insidensi penyakit",
-    "sensitivitas tes"
-   ],
-   "ans": 2,
-   "exp": "Studi kualitatif berfokus pada pengalaman dan makna."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q05",
-   "q": "Hasil penelitian efektif di kota akan diterapkan di desa. Perawat terlebih dahulu menilai...",
-   "opts": [
-    "warna jurnal",
-    "jumlah tabel",
-    "keterterapan konteks",
-    "panjang abstrak",
-    "gelar penulis"
-   ],
-   "ans": 2,
-   "exp": "Keterterapan mempertimbangkan populasi, sumber daya, dan nilai pasien."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q06",
-   "q": "Penggunaan satu artikel tanpa penilaian mutu berisiko karena...",
-   "opts": [
-    "semua jurnal salah",
-    "hasil dapat bias",
-    "DOI selalu palsu",
-    "artikel tidak boleh dipakai",
-    "buku selalu lebih baru"
-   ],
-   "ans": 1,
-   "exp": "Desain dan pelaporan dapat memiliki risiko bias."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q07",
-   "q": "Operator OR dalam pencarian digunakan untuk...",
-   "opts": [
-    "menggabungkan sinonim",
-    "menghapus istilah",
-    "membatasi tahun",
-    "menilai kualitas",
-    "mengurutkan penulis"
-   ],
-   "ans": 0,
-   "exp": "OR memperluas hasil dengan sinonim."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q08",
-   "q": "Parafrasa gagasan penulis lain harus...",
-   "opts": [
-    "tanpa sitasi",
-    "disitasi",
-    "ditulis dalam tabel",
-    "diubah datanya",
-    "disingkat tanpa sumber"
-   ],
-   "ans": 1,
-   "exp": "Parafrasa tetap menggunakan gagasan sumber."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q09",
-   "q": "Seorang perawat ingin menggunakan hasil penelitian tentang efektivitas terapi relaksasi untuk menurunkan kecemasan pasien preoperasi. Sebelum menerapkan hasil penelitian tersebut, langkah yang paling tepat adalah...",
-   "opts": [
-    "langsung menerapkan intervensi kepada semua pasien",
-    "menilai kesesuaian karakteristik pasien dengan populasi penelitian",
-    "mengganti metode penelitian agar sesuai keinginan perawat",
-    "memilih artikel berdasarkan jumlah halaman terbanyak",
-    "menggunakan pendapat pribadi tanpa mempertimbangkan bukti ilmiah"
-   ],
-   "ans": 1,
-   "exp": "Penerapan evidence-based practice membutuhkan penilaian keterterapan bukti terhadap kondisi pasien, lingkungan klinis, dan karakteristik populasi penelitian."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b01-q10",
-   "q": "Dalam melakukan telaah artikel penelitian, seorang mahasiswa menemukan bahwa penelitian memiliki sampel kecil dan metode pengambilan sampel kurang jelas. Hal yang harus dilakukan mahasiswa adalah...",
-   "opts": [
-    "tetap menggunakan hasil penelitian tanpa pertimbangan",
-    "menilai kualitas dan risiko bias penelitian tersebut",
-    "mengubah data penelitian agar lebih kuat",
-    "menghapus bagian metodologi dari artikel",
-    "mengganti hasil penelitian dengan pendapat ahli"
-   ],
-   "ans": 1,
-   "exp": "Kritik terhadap kualitas metodologi diperlukan untuk menentukan tingkat kepercayaan terhadap hasil penelitian sebelum hasil tersebut digunakan sebagai dasar praktik keperawatan."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Jelaskan inti Pengenalan Jurnal Keperawatan sebagai Rujukan Utama menggunakan bahasa Anda sendiri.",
-    "Buat peta hubungan antara jurnal ilmiah, artikel primer, dan praktik keperawatan.",
-    "Buat rancangan untuk rencana belajar terkait jurnal keperawatan"
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "Aromataris, E., Lockwood, C., Porritt, K., Pilla, B., & Jordan, Z. (Eds.). (2024). JBI manual for evidence synthesis. JBI.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Melnyk, B. M., & Fineout-Overholt, F. (2022). Evidence-based practice in nursing and healthcare: A guide to best practice (5th ed.). Wolters Kluwer.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71",
-    "Wei, Q., Pan, S., Liu, X., Hong, M., & Nong, C. (2025). The integration of artificial intelligence in nursing: Current applications, challenges, and future directions. Frontiers in Medicine, 12."
-   ]
-  }
- ]
+  id: 'buku-bab-01',
+  title: 'Pengenalan Jurnal Keperawatan sebagai Referensi Utama',
+  sumber: 'Buku Teori Keperawatan (BAB 1) & PPT Dosen TM 1 (Pengenalan Jurnal Keperawatan sebagai Rujukan Utama)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 1) yang dipadukan langsung dengan slide PPT dosen TM 1. Dipakai sebagai fondasi Evidence-Based Nursing (EBN).',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan fungsi jurnal ilmiah dalam pengembangan ilmu dan praktik keperawatan berbasis bukti (EBN).',
+        'Membedakan peran buku teks dan lima jenis artikel jurnal (riset primer, tinjauan sistematis/meta-analisis, pedoman klinis, laporan kasus, dan opini/editorial).',
+        'Merumuskan pertanyaan klinis PICO/PICo dan melakukan penelusuran literatur dengan operator Boolean di PubMed, CINAHL, Scopus, dan Cochrane.',
+        'Membaca cepat artikel ilmiah (struktur IMRAD & strategi 3-7-10-15-15 menit) serta menerapkan etika sitasi APA tanpa plagiarisme.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Triad Evidence-Based Nursing (EBN) & Posisi Jurnal',
+    },
+    {
+      t: 'p',
+      x: 'Keperawatan berkembang melalui pertemuan antara pengalaman klinis, nilai profesional, teori, dan bukti ilmiah. Jurnal keperawatan menjadi media utama untuk mendokumentasikan temuan, menguji gagasan, dan memperbaiki praktik. Dalam Evidence-Based Nursing (EBN), keputusan klinis yang aman wajib memadukan **tiga pilar (triad)**: (1) **Best Research Evidence** (bukti riset terkini), (2) **Clinical Expertise** (keahlian klinis perawat), dan (3) **Patient Values & Preferences** (nilai, budaya, dan pilihan pasien).',
+    },
+    {
+      t: 'p',
+      x: 'Kemampuan membaca jurnal berkaitan langsung dengan keselamatan pasien. Keputusan yang hanya bergantung pada kebiasaan lama berisiko mengabaikan bukti baru, sedangkan mengikuti satu artikel mentah-mentah tanpa telaah kritis juga berbahaya bila desain atau sampelnya lemah.',
+    },
+    {
+      t: 'table',
+      head: ['Aspek Pembanding', 'Buku Teks Keperawatan', 'Jurnal Ilmiah Keperawatan'],
+      rows: [
+        ['Kecepatan Pembaruan', 'Relatif lambat (revisi tiap 3–5 tahun), memuat konsep yang sudah mapan', 'Sangat cepat (terbit bulanan/kuartalan), memuat temuan terbaru'],
+        ['Tujuan Utama', 'Memberi landasan teoretis, konsep dasar, dan kerangka ilmu yang stabil', 'Menguji hipotesis, melaporkan riset terbaru, atau mengkritisi praktik/teori'],
+        ['Proses Verifikasi', 'Editorial penerbit & penyunting buku', 'Peer-review (telaah sejawat ketat oleh pakar sebelum terbit)'],
+        ['Peran bagi Mahasiswa', 'Fondasi awal memahami teori & langkah dasar', 'Rujukan utama tugas ilmiah, LKM, dan pengambilan keputusan klinis terkini'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Jenis-Jenis Artikel & Mengenal Identitas Jurnal',
+    },
+    {
+      t: 'p',
+      x: 'Jurnal ilmiah terbit berkala dengan proses *peer-review* dan mencakup ranah klinik, komunitas, manajemen, pendidikan, etik, kebijakan, serta teori. Lima jenis artikel yang wajib dibedakan:',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Artikel Penelitian Primer (Original Research):** Menyajikan data yang dikumpulkan langsung oleh peneliti (kuantitatif seperti RCT/kohort maupun kualitatif tentang pengalaman pasien).',
+        '**Tinjauan Sistematis & Meta-Analisis:** Merangkum dan mensintesis banyak penelitian sejenis dengan metode eksplisit (misal mengikuti pedoman PRISMA) — level bukti tertinggi untuk menilai efektivitas intervensi.',
+        '**Pedoman Praktik Klinis (Clinical Guidelines):** Rekomendasi praktis yang disusun berbasis bukti dan konsensus pakar.',
+        '**Laporan Kasus (Case Report/Series):** Menjelaskan fenomena klinis unik pada satu atau beberapa pasien; bermanfaat sebagai pemicu riset lanjutan, bukan bukti generalisasi.',
+        '**Editorial / Opini / Artikel Konseptual:** Mengembangkan argumen teoretis atau pandangan pakar tanpa pengumpulan data empiris baru.',
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Mutu jurnal dilihat dari penerbit, dewan editor, kebijakan etika, proses telaah sejawat, dan indeksasi (misalnya SINTA, Scopus, Web of Science, PubMed/MEDLINE). Meski begitu, indeksasi hanya alat bantu awal; pembaca tetap wajib menilai kualitas metode dan kelengkapan pelaporan tiap artikel.',
+    },
+    {
+      t: 'h',
+      x: 'Merumuskan PICO, Strategi Pencarian & 4 Database Utama',
+    },
+    {
+      t: 'p',
+      x: 'Pencarian literatur yang tajam dimulai dengan mengubah masalah lapangan menjadi pertanyaan terstruktur memakai kerangka **PICO** (untuk intervensi) atau **PICo/SPIDER** (untuk studi kualitatif/pengalaman pasien). Contoh penerapan dari materi kuliah pada kasus hipertensi:',
+    },
+    {
+      t: 'box',
+      v: 'ex',
+      label: 'Contoh PICO (Kasus Hipertensi · Diet DASH)',
+      x: '**P (Population/Problem):** Pasien dewasa dengan hipertensi primer. **I (Intervention):** Edukasi dan penerapan diet DASH (*Dietary Approaches to Stop Hypertension*). **C (Comparison):** Perawatan/diet standar tanpa diet DASH terstruktur. **O (Outcome):** Penurunan tekanan darah sistolik dan diastolik.',
+    },
+    {
+      t: 'p',
+      x: 'Gunakan **Operator Boolean** dan empat database utama berikut saat menelusuri literatur:',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**AND:** Mempersempit hasil (kedua kata wajib muncul, misal `hypertension AND "DASH diet"`).',
+        '**OR:** Memperluas hasil dengan sinonim (misal `nurse OR nursing`).',
+        '**NOT:** Mengecualikan topik tertentu (pakai hati-hati agar artikel relevan tidak ikut terbuang). Gunakan tanda kutip `"..."` untuk menjaga frasa utuh dan istilah MeSH.',
+        '**4 Database Prioritas:** **PubMed** (biomedis & klinis luas), **CINAHL** (khusus ilmu keperawatan & kesehatan terkait), **Scopus** (lintas disiplin & sitasi terindeks), dan **Cochrane Library** (sumber utama systematic review & uji klinis).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Anatomi 6 Bagian Artikel (IMRAD) & Teknik Baca Cepat 3-7-10-15-15 Menit',
+    },
+    {
+      t: 'p',
+      x: 'Artikel penelitian primer umumnya tersusun atas 6 komponen kunci: **(1) Judul & Abstrak**, **(2) Pendahuluan (Introduction)**, **(3) Metode (Methods)**, **(4) Hasil (Results)**, **(5) Pembahasan (Discussion)**, dan **(6) Kesimpulan & Daftar Pustaka**. Untuk membaca efektif tanpa terjebak menerjemahkan kata demi kata, gunakan **teknik 3-7-10-15-15 menit** dan sistem penanda stabilo warna:',
+    },
+    {
+      t: 'table',
+      head: ['Tahap Waktu', 'Bagian yang Dibaca', 'Fokus & Kode Warna Stabilo'],
+      rows: [
+        ['3 Menit', 'Judul, Abstrak, Kesimpulan Awal', 'Cek kecocokan dengan pertanyaan PICO (Hijau: definisi/konsep inti)'],
+        ['7 Menit', 'Pendahuluan (Latar Belakang & Tujuan)', 'Tangkap *research gap* dan alasan studi dilakukan'],
+        ['10 Menit', 'Metode (Desain, Sampel, Instrumen)', 'Periksa validitas, kriteria inklusi, & risiko bias (Kuning: angka/sampel/hasil penting)'],
+        ['15 Menit', 'Hasil (Tabel, Grafik, Statistik)', 'Lihat ukuran efek, presisi (*p-value*/CI), atau tema kualitatif'],
+        ['15 Menit', 'Pembahasan & Keterbatasan', 'Bandingkan dengan studi lain & nilai keterterapan klinis (Biru/Merah muda: poin krusial/keterbatasan)'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Telaah Kritis, Sitasi APA & Etika Penggunaan AI',
+    },
+    {
+      t: 'p',
+      x: 'Penilaian kritis mencakup **validitas** (randomisasi, kesetaraan kelompok, *loss to follow-up*, atau refleksivitas pada studi kualitatif), **pentingnya hasil**, dan **keterterapan (applicability)** terhadap konteks pasien Indonesia, sumber daya puskesmas/RS, nilai budaya, dan biaya.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam menulis karya ilmiah, wajib menggunakan gaya sitasi **APA** (Nama Belakang, Inisial. (Tahun). Judul. *Nama Jurnal*, *Volume*(Nomor), halaman. https://doi.org/...). Parafrasa tetap wajib disitasi. Hindari **5 kesalahan umum mahasiswa**: (1) langsung melompat mencari artikel tanpa PICO, (2) mengutip dari blog/opini populer, (3) menyalin kalimat utuh (*copy-paste*) tanpa parafrasa dan sitasi, (4) memakai satu artikel berdesain lemah untuk menyimpulkan praktik umum, dan (5) menerima referensi buatan AI tanpa memeriksa **DOI** asli di laman jurnal (karena AI bisa berhalusinasi membuat sitasi fiktif).',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Jurnal ilmiah (peer-reviewed) menjadi referensi utama EBN karena memuat bukti terkini dibanding buku teks.',
+        'Keputusan EBN mengintegrasikan bukti riset terbaik, keahlian klinis, dan nilai pasien.',
+        'Pencarian efektif memakai PICO, istilah MeSH, operator Boolean (AND/OR/NOT), serta database PubMed, CINAHL, Scopus, dan Cochrane.',
+        'Membaca artikel terstruktur mengikuti IMRAD + teknik 3-7-10-15-15 menit sebelum menerapkan hasil ke konteks pasien.',
+        'Sitasi APA dan verifikasi DOI pada artikel asli mencegah plagiarisme maupun sitasi halusinasi AI.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Soal latihan dan kunci terpadu BAB 1 (Buku + PPT TM 1). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q01',
+      q: 'Mahasiswa mencari bukti efektivitas edukasi kaki diabetes. Langkah pertama paling tepat adalah...',
+      opts: [
+        'langsung memilih artikel pertama',
+        'menyusun pertanyaan PICO',
+        'membatasi hanya jurnal Indonesia',
+        'menggunakan media sosial',
+        'menyalin daftar pustaka buku',
+      ],
+      ans: 1,
+      exp: 'Pertanyaan PICO membuat pencarian literatur terarah sebelum filter database diterapkan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q02',
+      q: 'Artikel melaporkan DOI, tetapi tautan tidak sesuai judul. Tindakan paling tepat adalah...',
+      opts: [
+        'tetap mengutip',
+        'menghapus nama penulis',
+        'memverifikasi metadata pada laman jurnal',
+        'mengganti DOI sendiri',
+        'mengutip dari ringkasan AI',
+      ],
+      ans: 2,
+      exp: 'Metadata (judul, penulis, jurnal, DOI) wajib diverifikasi langsung pada sumber primer.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q03',
+      q: 'Sumber terbaik untuk merangkum hasil banyak uji klinis sejenis adalah...',
+      opts: [
+        'editorial',
+        'laporan kasus',
+        'tinjauan sistematis',
+        'surat pembaca',
+        'opini ahli',
+      ],
+      ans: 2,
+      exp: 'Tinjauan sistematis (systematic review) mensintesis banyak uji dengan metode eksplisit seperti PRISMA.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q04',
+      q: 'Studi kualitatif paling tepat digunakan untuk memahami...',
+      opts: [
+        'besar efek obat',
+        'akurasi alat',
+        'pengalaman pasien',
+        'insidensi penyakit',
+        'sensitivitas tes',
+      ],
+      ans: 2,
+      exp: 'Studi kualitatif berfokus pada pengalaman hidup, persepsi, dan makna subjektif pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q05',
+      q: 'Hasil penelitian efektif di kota akan diterapkan di desa. Perawat terlebih dahulu menilai...',
+      opts: [
+        'warna jurnal',
+        'jumlah tabel',
+        'keterterapan konteks',
+        'panjang abstrak',
+        'gelar penulis',
+      ],
+      ans: 2,
+      exp: 'Keterterapan (applicability) mempertimbangkan karakteristik populasi desa, sumber daya lokal, dan nilai pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q06',
+      q: 'Penggunaan satu artikel tanpa penilaian mutu berisiko karena...',
+      opts: [
+        'semua jurnal salah',
+        'hasil dapat bias',
+        'DOI selalu palsu',
+        'artikel tidak boleh dipakai',
+        'buku selalu lebih baru',
+      ],
+      ans: 1,
+      exp: 'Setiap penelitian berpotensi memiliki bias desain, sampling, atau pelaporan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q07',
+      q: 'Operator OR dalam pencarian database seperti PubMed atau CINAHL digunakan untuk...',
+      opts: [
+        'menggabungkan sinonim agar hasil lebih luas',
+        'menghapus istilah yang tidak diinginkan',
+        'membatasi tahun terbit artikel',
+        'menilai kualitas metodologi',
+        'mengurutkan nama penulis',
+      ],
+      ans: 0,
+      exp: 'Operator OR memperluas pencarian dengan menyertakan sinonim atau variasi istilah.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q08',
+      q: 'Parafrasa gagasan penulis lain dalam karya ilmiah harus...',
+      opts: [
+        'tanpa sitasi karena kalimat sudah diubah',
+        'disitasi sesuai sumber aslinya',
+        'ditulis dalam tabel khusus',
+        'diubah angkanya agar unik',
+        'disingkat tanpa menyebut tahun',
+      ],
+      ans: 1,
+      exp: 'Meskipun kata-kata diubah (parafrasa), ide/gagasan tetap milik penulis asli sehingga wajib disitasi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q09',
+      q: 'Dalam strategi baca cepat 3-7-10-15-15 menit, alokasi 10 menit ketiga dipakai khusus untuk memeriksa...',
+      opts: [
+        'judul dan afiliasi penerbit saja',
+        'bagian Metode (desain, sampel, instrumen, dan potensi bias)',
+        'daftar pustaka dan ucapan terima kasih',
+        'biografi penulis utama',
+        'iklan sponsor pada laman jurnal',
+      ],
+      ans: 1,
+      exp: 'Skema 3-7-10-15-15 menit mengalokasikan 3 menit untuk judul/abstrak, 7 menit pendahuluan, 10 menit metode, 15 menit hasil, dan 15 menit pembahasan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b01-q10',
+      q: 'Pada kasus PICO "Apakah edukasi diet DASH dibanding diet standar menurunkan tekanan darah pasien hipertensi?", komponen "O" (Outcome) ditunjukkan oleh...',
+      opts: [
+        'pasien dewasa dengan hipertensi primer',
+        'edukasi diet DASH selama 8 minggu',
+        'perawatan diet standar tanpa DASH',
+        'penurunan tekanan darah sistolik dan diastolik',
+        'penggunaan database PubMed dan CINAHL',
+      ],
+      ans: 3,
+      exp: 'Outcome (O) adalah hasil klinis terukur yang ingin dicapai, yaitu penurunan tekanan darah sistolik dan diastolik.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Susun satu pertanyaan PICO lengkap dari kasus klinis yang pernah kamu temui, lalu uji di PubMed/CINAHL memakai operator AND dan OR.',
+        'Praktikkan metode baca cepat 3-7-10-15-15 menit pada satu artikel penelitian primer terbaru (5 tahun terakhir).',
+        'Tulis kutipan parafrasa dan daftar pustaka artikel tersebut dalam format APA edisi ke-7 setelah memeriksa DOI aslinya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.',
+        'Aromataris, E., Lockwood, C., Porritt, K., Pilla, B., & Jordan, Z. (Eds.). (2024). JBI manual for evidence synthesis. JBI.',
+        'International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.',
+        'Melnyk, B. M., & Fineout-Overholt, F. (2022). Evidence-based practice in nursing and healthcare: A guide to best practice (5th ed.). Wolters Kluwer.',
+        'Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71',
+        'Wei, Q., Pan, S., Liu, X., Hong, M., & Nong, C. (2025). The integration of artificial intelligence in nursing: Current applications, challenges, and future directions. Frontiers in Medicine, 12.',
+      ],
+    },
+  ],
 };

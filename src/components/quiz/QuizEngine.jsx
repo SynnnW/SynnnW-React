@@ -48,6 +48,16 @@ import {
   readQuizFontScale,
   writeQuizFontScale,
 } from '../../lib/quizFontScale';
+import {
+  hasMeaningfulProgress,
+  buildQuizProgressSnapshot,
+  computeResumedDeadline,
+  readQuizProgressLocal,
+  saveQuizProgressLocal,
+  saveQuizProgressToCloud,
+  syncQuizProgressFromCloud,
+  clearQuizProgressFromCloud,
+} from '../../lib/quizProgressCloudSync';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -286,6 +296,44 @@ const CSS = `
   cursor:pointer; font-family:var(--qz-font); transition:all 0.2s; white-space:nowrap;
 }
 .qz-back-btn:hover { color:var(--qz-text); border-color:var(--qz-primary); }
+.qz-save-exit-btn {
+  background:color-mix(in srgb, var(--warn) 14%, var(--nm-bg));
+  border:1px solid color-mix(in srgb, var(--warn) 45%, var(--border2));
+  color:var(--warn); border-radius:999px; padding:7px 13px;
+  font:700 0.78rem var(--qz-font); cursor:pointer; flex-shrink:0;
+  display:inline-flex; align-items:center; gap:6px;
+  box-shadow:var(--nm-raise-sm); transition:all 0.18s ease; white-space:nowrap;
+}
+.qz-save-exit-btn:hover {
+  background:color-mix(in srgb, var(--warn) 22%, var(--nm-bg));
+  transform:translateY(-1px);
+}
+.qz-resumed-strip {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap; padding:10px 14px; margin-bottom:14px;
+  background:color-mix(in srgb, var(--ok) 10%, var(--nm-bg));
+  border:1px solid color-mix(in srgb, var(--ok) 38%, var(--border2));
+  border-radius:var(--r-m, 12px); box-shadow:var(--nm-raise-sm);
+  font-size:0.82rem; color:var(--qz-text); animation:qz-fade-up 0.25s ease;
+}
+.qz-resumed-strip-actions {
+  display:inline-flex; align-items:center; gap:8px; flex-shrink:0;
+}
+.qz-resumed-reset-btn {
+  background:var(--nm-bg); border:1px solid var(--border2); color:var(--qz-muted);
+  border-radius:999px; padding:4px 10px; font:600 0.74rem var(--qz-font);
+  cursor:pointer; transition:all 0.15s ease;
+}
+.qz-resumed-reset-btn:hover {
+  color:var(--bad); border-color:color-mix(in srgb, var(--bad) 45%, transparent);
+}
+.qz-sync-pill {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:0.72rem; font-weight:700; color:var(--ok);
+  padding:3px 9px; border-radius:999px;
+  background:color-mix(in srgb, var(--ok) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--ok) 32%, transparent);
+}
 
 /* ── Tabs ── */
 .qz-tabs {
@@ -1022,8 +1070,13 @@ export default function QuizEngine({
   const [lbError, setLbError]     = useState('');
   const lbUnsubRef = useRef(null);
 
-  /* ── Progress ── */
+  /* ── Progress & Exit Confirmation Modal ── */
   const [savedProgress, setSavedProgress] = useState(null);
+  const [exitConfirmModal, setExitConfirmModal] = useState(null); // null | { target: 'type' | 'subjects' }
+  const [exitSaving, setExitSaving] = useState(false);
+  const [cloudSyncBadge, setCloudSyncBadge] = useState(''); // '' | 'saving' | 'saved'
+  const [resumedBanner, setResumedBanner] = useState(null); // null | { currentQ, answeredCount, fromCloud }
+  const autoResumedKeyRef = useRef('');
 
   /* ── Admin ── */
   const [adminStatus, setAdminStatus] = useState(''); // '' | 'resetting' | 'done' | 'err:...'
@@ -1091,44 +1144,147 @@ export default function QuizEngine({
     };
   }, []);
 
-  // Load personal best + saved progress saat masuk quiz screen
-  useEffect(() => {
-    if (screen !== 'quiz' || !selectedSubject || !selectedType) return;
-    setPersonalBest(loadBest(pfx, selectedSubject, selectedType));
-    try {
-      const raw = localStorage.getItem(lsProgKey(pfx, selectedSubject, selectedType));
-      setSavedProgress(raw ? JSON.parse(raw) : null);
-    } catch { setSavedProgress(null); }
-  }, [screen, selectedSubject, selectedType]);
-
   const memoQuestionIds = useMemo(() => activeQuestions.map(q => q.id), [activeQuestions]);
   const memoOptionOrders = useMemo(() => extractOptionOrders(activeQuestions), [activeQuestions]);
 
-  // Autosave progress (termasuk isPaused, optionOrders & checkpoint refleksi agar bisa dipulihkan)
+  const buildCurrentSnapshot = useCallback(() => {
+    return buildQuizProgressSnapshot({
+      answers,
+      currentQ,
+      mode,
+      deadline: deadlineRef.current ?? deadline,
+      timeLeft,
+      startTime,
+      checkedSet,
+      refleksiShown,
+      refleksiDone,
+      refleksiActive,
+      refleksiQueue,
+      refleksiStage,
+      refleksiStageTotal,
+      refleksiStageDone,
+      refleksiNextTarget,
+      refleksiAnswers,
+      refleksiChecked,
+      showRefleksiBanner,
+      questionIds: memoQuestionIds,
+      optionOrders: memoOptionOrders,
+      totalQuestions: TOTAL,
+      subjectKey: selectedSubject,
+      typeKey: selectedType,
+      storagePrefix: pfx,
+    });
+  }, [
+    answers, currentQ, mode, deadline, timeLeft, startTime, checkedSet,
+    refleksiShown, refleksiDone, refleksiActive, refleksiQueue, refleksiStage,
+    refleksiStageTotal, refleksiStageDone, refleksiNextTarget, refleksiAnswers,
+    refleksiChecked, showRefleksiBanner, memoQuestionIds, memoOptionOrders,
+    TOTAL, selectedSubject, selectedType, pfx,
+  ]);
+
+  // Load personal best + saved progress (localStorage + Supabase server) saat masuk quiz screen,
+  // serta otomatis melanjutkan (auto-resume) agar user tidak pernah mengulang dari awal!
+  useEffect(() => {
+    if (screen !== 'quiz' || !selectedSubject || !selectedType) return undefined;
+    let cancelled = false;
+    const key = lsProgKey(pfx, selectedSubject, selectedType);
+    setPersonalBest(loadBest(pfx, selectedSubject, selectedType));
+
+    const localProg = readQuizProgressLocal(key);
+    if (hasMeaningfulProgress(localProg)) {
+      setSavedProgress(localProg);
+    } else {
+      setSavedProgress(null);
+    }
+
+    syncQuizProgressFromCloud(key, quizUser).then((mergedProg) => {
+      if (cancelled) return;
+      if (hasMeaningfulProgress(mergedProg)) {
+        setSavedProgress(mergedProg);
+      }
+    }).catch(() => {});
+
+    return () => { cancelled = true; };
+  }, [screen, selectedSubject, selectedType, pfx, quizUser]);
+
+  // Auto-resume otomatis ke soal terakhir begitu progres tersimpan ditemukan & user diizinkan mulai
+  useEffect(() => {
+    if (screen !== 'quiz' || !selectedSubject || !selectedType) return;
+    if (quizStarted || showResult || tab === 'ranking') return;
+    if (!canStartQuiz || !hasMeaningfulProgress(savedProgress)) return;
+
+    const key = lsProgKey(pfx, selectedSubject, selectedType);
+    if (autoResumedKeyRef.current === key) return;
+    autoResumedKeyRef.current = key;
+
+    if (!hasReadRules) {
+      setHasReadRules(true);
+      try { localStorage.setItem('qz_rules_read_v1', '1'); } catch { /* ignore */ }
+    }
+    const toResume = savedProgress;
+    startQuiz(toResume, { isAutoResume: true });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, selectedSubject, selectedType, quizStarted, showResult, tab, canStartQuiz, savedProgress]);
+
+  // Autosave progress ke cache localStorage (instan) + sinkronisasi berkala ke server Supabase
   useEffect(() => {
     if (!quizStarted || !selectedSubject || !selectedType) return undefined;
     const key = lsProgKey(pfx, selectedSubject, selectedType);
-    const payload = {
-      answers, currentQ, mode, deadline, startTime, checkedSet,
-      refleksiShown, refleksiDone,
-      questionIds: memoQuestionIds,
-      optionOrders: memoOptionOrders,
-      pausedAt: isPaused ? pauseTimeRef.current : null,
-    };
+
     let flushed = false;
-    const flush = () => {
-      if (flushed) return;
+    const flushLocal = () => {
+      if (flushed) return null;
       flushed = true;
-      try {
-        localStorage.setItem(key, JSON.stringify(payload));
-      } catch { /* ignore */ }
+      const snap = buildCurrentSnapshot();
+      saveQuizProgressLocal(key, snap);
+      setSavedProgress(snap);
+      return snap;
     };
-    const timer = setTimeout(flush, 180);
+
+    const localTimer = setTimeout(flushLocal, 80);
+
+    // Sinkronisasi background ke server Supabase setiap ada perubahan jawaban / pindah soal
+    const cloudTimer = setTimeout(() => {
+      const snap = flushLocal() || buildCurrentSnapshot();
+      if (hasMeaningfulProgress(snap)) {
+        setCloudSyncBadge('saving');
+        saveQuizProgressToCloud(key, snap, quizUser)
+          .then((res) => {
+            setCloudSyncBadge(res?.savedCloud ? 'saved' : 'saved-local');
+          })
+          .catch(() => {
+            setCloudSyncBadge('saved-local');
+          });
+      }
+    }, 1500);
+
+    const onPageHideOrHidden = () => {
+      if (document.visibilityState === 'hidden') {
+        const snap = buildCurrentSnapshot();
+        saveQuizProgressLocal(key, snap);
+        if (hasMeaningfulProgress(snap)) {
+          saveQuizProgressToCloud(key, snap, quizUser).catch(() => {});
+        }
+      }
+    };
+
+    window.addEventListener('pagehide', onPageHideOrHidden);
+    document.addEventListener('visibilitychange', onPageHideOrHidden);
+
     return () => {
-      clearTimeout(timer);
-      flush();
+      clearTimeout(localTimer);
+      clearTimeout(cloudTimer);
+      window.removeEventListener('pagehide', onPageHideOrHidden);
+      document.removeEventListener('visibilitychange', onPageHideOrHidden);
+      flushLocal();
     };
-  }, [answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet, refleksiShown, refleksiDone, selectedSubject, selectedType, isPaused, memoQuestionIds, memoOptionOrders, pfx]);
+  }, [
+    answers, currentQ, mode, deadline, startTime, quizStarted, checkedSet,
+    refleksiShown, refleksiDone, refleksiActive, refleksiQueue, refleksiStage,
+    refleksiStageTotal, refleksiStageDone, refleksiNextTarget, refleksiAnswers,
+    refleksiChecked, showRefleksiBanner, selectedSubject, selectedType,
+    isPaused, memoQuestionIds, memoOptionOrders, pfx, buildCurrentSnapshot, quizUser,
+  ]);
 
   // Sinkronisasi deadlineRef ← deadline state (agar bisa dibaca di dalam closure timer)
   useEffect(() => { deadlineRef.current = deadline; }, [deadline]);
@@ -1288,32 +1444,28 @@ export default function QuizEngine({
 
   const clearProgress = useCallback(() => {
     if (selectedSubject && selectedType) {
-      try { localStorage.removeItem(lsProgKey(pfx, selectedSubject, selectedType)); } catch { /* ignore */ }
+      const key = lsProgKey(pfx, selectedSubject, selectedType);
+      clearQuizProgressFromCloud(key, quizUser);
     }
-  }, [selectedSubject, selectedType]);
+  }, [pfx, selectedSubject, selectedType, quizUser]);
 
-  const backToQuizType = useCallback(() => {
-    if (quizStarted) {
-      if (!window.confirm('Keluar dari quiz? Progres tersimpan, bisa dilanjutkan nanti.')) return;
-    }
-    if (initialSubject && initialType && onExit) {
-      onExit();
+  const performExitNavigation = useCallback((target = 'type') => {
+    if (target === 'type') {
+      if (initialSubject && initialType && onExit) {
+        onExit();
+        return;
+      }
+      setQuizStarted(false); setTab('mulai');
+      setShowResult(false); setFinalStat(null);
+      setAnswers({}); setCurrentQ(0); setCheckedSet({}); setIsNewBest(false);
+      setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
+      setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
+      setShowRefleksiBanner(false);
+      setSelectedType(null); setActiveQuestions([]);
+      setScreen('quiz-type');
       return;
     }
-    setQuizStarted(false); setTab('mulai');
-    setShowResult(false); setFinalStat(null);
-    setAnswers({}); setCurrentQ(0); setCheckedSet({}); setIsNewBest(false);
-    setRefleksiQueue([]); setRefleksiActive(false); setRefleksiDone({});
-    setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
-    setShowRefleksiBanner(false);
-    setSelectedType(null); setActiveQuestions([]);
-    setScreen('quiz-type');
-  }, [quizStarted, initialSubject, initialType, onExit]);
 
-  const backToSubjects = useCallback(() => {
-    if (quizStarted) {
-      if (!window.confirm('Keluar dari quiz? Progres tersimpan, bisa dilanjutkan nanti.')) return;
-    }
     if (initialSubject && onExit) {
       onExit();
       return;
@@ -1326,17 +1478,53 @@ export default function QuizEngine({
     setShowRefleksiBanner(false);
     setSelectedSubject(null); setSelectedType(null); setActiveQuestions([]);
     setScreen('subjects');
-  }, [quizStarted, initialSubject, onExit]);
+  }, [initialSubject, initialType, onExit]);
+
+  const backToQuizType = useCallback(() => {
+    if (quizStarted) {
+      setExitConfirmModal({ target: 'type' });
+      return;
+    }
+    performExitNavigation('type');
+  }, [quizStarted, performExitNavigation]);
+
+  const backToSubjects = useCallback(() => {
+    if (quizStarted) {
+      setExitConfirmModal({ target: 'subjects' });
+      return;
+    }
+    performExitNavigation('subjects');
+  }, [quizStarted, performExitNavigation]);
+
+  const handleConfirmSaveAndExit = useCallback(async () => {
+    const target = exitConfirmModal?.target || 'type';
+    if (selectedSubject && selectedType) {
+      setExitSaving(true);
+      const key = lsProgKey(pfx, selectedSubject, selectedType);
+      const snap = buildCurrentSnapshot();
+      saveQuizProgressLocal(key, snap);
+      setSavedProgress(snap);
+      try {
+        await Promise.race([
+          saveQuizProgressToCloud(key, snap, quizUser),
+          new Promise((resolve) => setTimeout(resolve, 2200)),
+        ]);
+      } catch { /* fallback local tetap tersimpan */ }
+      setExitSaving(false);
+    }
+    setExitConfirmModal(null);
+    performExitNavigation(target);
+  }, [exitConfirmModal, selectedSubject, selectedType, pfx, buildCurrentSnapshot, quizUser, performExitNavigation]);
 
   /* ─────── QUIZ HANDLERS ─────── */
-  const startQuiz = (resumeData) => {
+  const startQuiz = (resumeData, opts = {}) => {
     if (!isGoogleQuizUser(quizUser) && !allowUnlockedAccess) {
       setAuthAlert('Khusus Quiziz wajib masuk dengan akun Google sebelum mengerjakan soal.');
       setAuthErrType('err');
       setTab('mulai');
       return;
     }
-    if (resumeData) {
+    if (resumeData && hasMeaningfulProgress(resumeData)) {
       // Pulihkan urutan soal & permutasi opsi tersimpan bila ada
       if (selectedSubject && selectedType && Array.isArray(resumeData.questionIds)) {
         const baseQs = questionGetter(selectedSubject, selectedType) || [];
@@ -1350,28 +1538,39 @@ export default function QuizEngine({
           }
         }
       }
-      // Jika browser ditutup saat timer sedang dijeda, tambahkan waktu yang terlewat ke deadline
-      let adj = resumeData.deadline || null;
-      if (resumeData.mode === 'hard' && adj && resumeData.pausedAt) {
-        const elapsed = Date.now() - resumeData.pausedAt;
-        adj = adj + elapsed;
-      }
+      const resumedDl = computeResumedDeadline(resumeData, Date.now());
       setAnswers(resumeData.answers || {});
       setCurrentQ(resumeData.currentQ || 0);
       setMode(resumeData.mode || 'unlimited');
-      setDeadline(adj);
+      setDeadline(resumedDl);
+      if (resumeData.mode === 'hard' && resumedDl) {
+        setTimeLeft(Math.max(1, Math.round((resumedDl - Date.now()) / 1000)));
+      }
       setStartTime(resumeData.startTime || Date.now());
       setCheckedSet(resumeData.checkedSet || {});
       setRefleksiShown(resumeData.refleksiShown || {});
       setRefleksiDone(resumeData.refleksiDone || {});
-      setRefleksiQueue([]); setRefleksiActive(false);
-      setRefleksiAnswers({}); setRefleksiChecked({});
-      setShowRefleksiBanner(false);
+      setRefleksiQueue(Array.isArray(resumeData.refleksiQueue) ? resumeData.refleksiQueue : []);
+      setRefleksiActive(Boolean(resumeData.refleksiActive));
+      setRefleksiStage(resumeData.refleksiStage === 'end' ? 'end' : 'mid');
+      setRefleksiStageTotal(Number(resumeData.refleksiStageTotal) || 0);
+      setRefleksiStageDone(Number(resumeData.refleksiStageDone) || 0);
+      setRefleksiNextTarget(resumeData.refleksiNextTarget ?? null);
+      setRefleksiAnswers(resumeData.refleksiAnswers || {});
+      setRefleksiChecked(resumeData.refleksiChecked || {});
+      setShowRefleksiBanner(Boolean(resumeData.showRefleksiBanner));
       setIsPaused(false);
+      setResumedBanner({
+        currentQ: resumeData.currentQ || 0,
+        answeredCount: Object.keys(resumeData.answers || {}).length,
+        fromCloud: Boolean(opts?.fromCloud),
+      });
     } else {
       // Acak opsi A/B/C/D/E untuk sesi baru tanpa mengubah urutan soal
       let nextTotal = TOTAL;
       if (selectedSubject && selectedType) {
+        const key = lsProgKey(pfx, selectedSubject, selectedType);
+        autoResumedKeyRef.current = key;
         const rawQs = questionGetter(selectedSubject, selectedType) || [];
         const freshQs = shuffleQuestionsOptions(rawQs).questions;
         setActiveQuestions(freshQs);
@@ -1383,6 +1582,7 @@ export default function QuizEngine({
       setRefleksiShown({}); setRefleksiAnswers({}); setRefleksiChecked({});
       setRefleksiStage('mid'); setRefleksiStageTotal(0); setRefleksiStageDone(0);
       setRefleksiNextTarget(null); setShowRefleksiBanner(false);
+      setResumedBanner(null);
       setStartTime(now);
       if (mode === 'hard') setDeadline(now + hardModeMinutesFor(nextTotal, typeInfo?.hardModeMinutes) * 60 * 1000);
       else setDeadline(null);
@@ -1392,6 +1592,14 @@ export default function QuizEngine({
     setTab('quiz');
     recordDailyActivity(quizUser, 'ujian');
   };
+
+  const handleResetToQuestionOne = useCallback(() => {
+    clearProgress();
+    setSavedProgress(null);
+    setResumedBanner(null);
+    startQuiz(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clearProgress]);
 
   const saveToLeaderboard = async (stat) => {
     if (!isGoogleQuizUser(quizUser) || !lbCollection) return;
@@ -2017,6 +2225,18 @@ export default function QuizEngine({
             <Ico e={subjectInfo?.icon} /> {subjectInfo?.abbr}
             <span className="qz-header-sub">{typeInfo?.label} · {TOTAL} Soal</span>
           </div>
+          {quizStarted && (
+            <button
+              type="button"
+              className="qz-save-exit-btn"
+              onClick={() => setExitConfirmModal({ target: 'type' })}
+              data-testid="open-exit-confirm-btn"
+              title="Simpan progres ke server dan keluar dari kuis"
+            >
+              <i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" />
+              <span>Simpan &amp; Keluar</span>
+            </button>
+          )}
           {renderFontControls()}
         </div>
 
@@ -2065,26 +2285,29 @@ export default function QuizEngine({
             )}
 
             {/* Saved Progress */}
-            {savedProgress && !quizStarted && (
+            {hasMeaningfulProgress(savedProgress) && (
               <div className="qz-resume-card">
-                <h4><i className="fa-solid fa-thumbtack" aria-hidden="true" /> Lanjutkan Quiz?</h4>
+                <h4><i className="fa-solid fa-cloud-arrow-down" aria-hidden="true" /> Progres Terakhir Tersimpan!</h4>
                 <p>
-                  Ada quiz yang belum selesai — soal ke-{(savedProgress.currentQ || 0) + 1} dari {TOTAL},
-                  {' '}{Object.keys(savedProgress.answers || {}).length} soal sudah dijawab.
+                  Kamu terakhir mengerjakan sampai <strong>Soal ke-{(savedProgress.currentQ || 0) + 1} dari {TOTAL}</strong>
+                  {' '}({Object.keys(savedProgress.answers || {}).length} soal sudah dijawab). Lanjutkan tanpa mengulang dari awal!
                 </p>
                 <div className="qz-resume-btns">
                   <button
                     className="qz-btn qz-btn-primary"
                     disabled={!canStartQuiz}
-                    onClick={() => { const p = savedProgress; setSavedProgress(null); startQuiz(p); }}
+                    onClick={() => {
+                      if (quizStarted) setTab('quiz');
+                      else startQuiz(savedProgress);
+                    }}
                   >
-                    {canStartQuiz ? '▶ Lanjutkan' : 'Masuk Google untuk lanjut'}
+                    {canStartQuiz ? `▶ Lanjutkan (Soal #${(savedProgress.currentQ || 0) + 1})` : 'Masuk Google untuk lanjut'}
                   </button>
                   <button
                     className="qz-btn qz-btn-secondary"
-                    onClick={() => { clearProgress(); setSavedProgress(null); }}
+                    onClick={handleResetToQuestionOne}
                   >
-                    ✕ Hapus
+                    🔄 Ulang dari Awal
                   </button>
                 </div>
               </div>
@@ -2209,7 +2432,7 @@ export default function QuizEngine({
                 <li>Jawaban <strong>terkunci</strong> setelah diperiksa — tidak bisa diubah</li>
                 <li>Gunakan tombol navigator soal (<i className="fa-solid fa-clipboard-list" aria-hidden="true" />) untuk loncat ke soal lain</li>
                 <li><i className="fa-solid fa-repeat" aria-hidden="true" /> <strong>Refleksi 2× (Tengah &amp; Akhir):</strong> soal yang salah akan otomatis diulang <strong>2 kali</strong> — sekali di pertengahan dan sekali lagi tepat sebelum latsol selesai agar makin nempel di ingatan. Jawab benar = tanpa penalti; salah lagi = skor dikurangi {REFLEKSI_PENALTY} poin!</li>
-                <li>Skor terbaikmu tersimpan otomatis di leaderboard</li>
+                <li>Progres jawabanmu otomatis tersimpan di cache &amp; server saat menekan <strong>Simpan &amp; Keluar</strong></li>
                 <li>Khusus Quiziz wajib masuk dengan <strong>akun Google</strong> (anonim &amp; login email biasa tidak diizinkan) <i className="fa-brands fa-google" aria-hidden="true" /></li>
               </ol>
               {!hasReadRules && (
@@ -2222,9 +2445,23 @@ export default function QuizEngine({
             <button
               className="qz-btn qz-btn-primary"
               disabled={!canStartQuiz || !hasReadRules}
-              onClick={() => { clearProgress(); setSavedProgress(null); startQuiz(null); }}
+              onClick={() => {
+                if (quizStarted) {
+                  setTab('quiz');
+                } else if (hasMeaningfulProgress(savedProgress)) {
+                  startQuiz(savedProgress);
+                } else {
+                  startQuiz(null);
+                }
+              }}
             >
-              {!canStartQuiz ? 'Masuk dengan Google dulu untuk mulai' : !hasReadRules ? 'Baca Cara Penggunaan dulu' : 'Mulai Quiz'}
+              {!canStartQuiz
+                ? 'Masuk dengan Google dulu untuk mulai'
+                : !hasReadRules
+                  ? 'Baca Cara Penggunaan dulu'
+                  : (quizStarted || hasMeaningfulProgress(savedProgress))
+                    ? `▶ Lanjutkan Progres (Soal #${((quizStarted ? currentQ : savedProgress?.currentQ) || 0) + 1} / ${TOTAL})`
+                    : 'Mulai Quiz'}
             </button>
           </div>
         )}
@@ -2442,6 +2679,41 @@ export default function QuizEngine({
               })()
             ) : q ? (
               <>
+                {/* Banner otomatis melanjutkan dari progres cache / server */}
+                {resumedBanner && (
+                  <div className="qz-resumed-strip" role="status" data-testid="resumed-progress-banner">
+                    <div>
+                      <i className="fa-solid fa-cloud-arrow-down" aria-hidden="true" style={{ color: 'var(--ok)', marginRight: 7 }} />
+                      <strong>Melanjutkan progres tersimpan:</strong> Soal #{(resumedBanner.currentQ || 0) + 1} dari {TOTAL}
+                      {' '}({Object.keys(answers).length} soal dijawab)
+                    </div>
+                    <div className="qz-resumed-strip-actions">
+                      {cloudSyncBadge && (
+                        <span className="qz-sync-pill">
+                          <i className="fa-solid fa-check" aria-hidden="true" />
+                          {cloudSyncBadge === 'saving' ? 'Menyimpan...' : 'Tersimpan'}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        className="qz-resumed-reset-btn"
+                        onClick={handleResetToQuestionOne}
+                        title="Ulang kuis dari Soal 1"
+                      >
+                        <i className="fa-solid fa-rotate-left" aria-hidden="true" /> Ulang dari Awal
+                      </button>
+                      <button
+                        type="button"
+                        className="qz-resumed-reset-btn"
+                        onClick={() => setResumedBanner(null)}
+                        aria-label="Tutup info progres"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Banner timer dijeda */}
                 {mode === 'hard' && isPaused && (
                   <div className="qz-paused-banner" aria-live="polite">
@@ -2688,6 +2960,85 @@ export default function QuizEngine({
       </div>
 
       {/* ══════ PORTALS ══════ */}
+
+      {/* Modal Konfirmasi "Yakin Keluar & Simpan Progres ke Server" */}
+      {exitConfirmModal && createPortal(
+        <div className="qz-modal-overlay" role="dialog" aria-label="Konfirmasi keluar dan simpan progres" aria-modal="true">
+          <div className="qz-modal-box" data-lenis-prevent style={{ maxWidth: 480 }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: '50%',
+                  background: 'color-mix(in srgb, var(--warn) 14%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--warn) 40%, transparent)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '1.4rem',
+                  color: 'var(--warn)',
+                }}
+              >
+                <i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" />
+              </div>
+            </div>
+            <h2 className="qz-h2" style={{ fontSize: '1.3rem', marginBottom: 6 }}>
+              Yakin Ingin Keluar dari Kuis?
+            </h2>
+            <p className="qz-muted" style={{ fontSize: '0.88rem', marginBottom: 16 }}>
+              Saat kamu menekan tombol <strong>Yakin Keluar</strong>, progres pengerjaanmu otomatis disimpan ke cache perangkat &amp; server cloud sehingga saat masuk lagi kamu langsung lanjut dari soal terakhir tanpa mengulang.
+            </p>
+
+            <div className="qz-result-details" style={{ margin: '14px 0 20px' }}>
+              <div className="qz-result-row">
+                <span><i className="fa-solid fa-bookmark" aria-hidden="true" /> Posisi Soal Terakhir</span>
+                <span>Soal #{currentQ + 1} / {TOTAL}</span>
+              </div>
+              <div className="qz-result-row">
+                <span><i className="fa-solid fa-list-check" aria-hidden="true" /> Soal Sudah Dijawab</span>
+                <span>{Object.keys(answers).length} dari {TOTAL} soal</span>
+              </div>
+              <div className="qz-result-row">
+                <span><i className="fa-solid fa-circle-check" aria-hidden="true" /> Benar / Salah Sementara</span>
+                <span>{correctCount} benar · {wrongCount} salah</span>
+              </div>
+              {mode === 'hard' && timeLeft != null && (
+                <div className="qz-result-row">
+                  <span><i className="fa-solid fa-stopwatch" aria-hidden="true" /> Sisa Waktu (Dijeda)</span>
+                  <span>{formatDuration(timeLeft)}</span>
+                </div>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <button
+                type="button"
+                className="qz-btn qz-btn-primary"
+                onClick={handleConfirmSaveAndExit}
+                disabled={exitSaving}
+                data-testid="confirm-save-exit-btn"
+              >
+                {exitSaving ? (
+                  <>⏳ Menyimpan Progres ke Server...</>
+                ) : (
+                  <><i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" /> Yakin Keluar &amp; Simpan Progres</>
+                )}
+              </button>
+              <button
+                type="button"
+                className="qz-btn qz-btn-secondary"
+                onClick={() => setExitConfirmModal(null)}
+                disabled={exitSaving}
+                data-testid="cancel-exit-btn"
+              >
+                Batal, Lanjut Kerjakan Soal
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
 
       {/* Navigator soal (bottom-sheet) */}
       {showNav && createPortal(

@@ -1,324 +1,280 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 10 (TM 11) — Buku Teori Keperawatan + Materi PPT/Sistem Dosen + Potret Tokoh
 export default {
- "id": "buku-bab-10",
- "title": "Teori Betty Neuman",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 10 · TM 11",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dosen pengampu FTK), BAB 10 (dipetakan ke TM 11). Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan latar belakang Neuman Systems Model.",
-    "Menguraikan struktur klien, stressor, garis pertahanan. dan garis resistensi.",
-    "Membedakan pencegahan primer, sekunder, dan tersier.",
-    "Menerapkan model pada individu, keluarga, dan komunitas."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Betty Neuman memandang klien sebagai sistem terbuka yang terus berinteraksi dengan stressor. Sistem berusaha mempertahankan stabilitas. Keperawatan bertujuan mengurangi dampak stressor dan memperkuat pertahanan."
-  },
-  {
-   "t": "p",
-   "x": "Model ini berguna ketika masalah melibatkan banyak faktor. Stressor dapat berasal dari dalam diri, hubungan, atau lingkungan. Dampak tidak hanya ditentukan jenis stressor, tetapi juga kekuatan pertahanan dan sumber daya."
-  },
-  {
-   "t": "p",
-   "x": "Neuman Systems Model menekankan pencegahan. Perawat dapat bertindak sebelum reaksi terjadi, saat gejala muncul, atau setelah stabilisasi untuk mencegah kekambuhan. Latar Belakang Kehidupan dan Prestasi"
-  },
-  {
-   "t": "p",
-   "x": "Betty Neuman lahir pada tahun 1924 dan memiliki latar belakang keperawatan komunitas, kesehatan mental, pendidikan, serta konseling. Modelnya dikembangkan untuk kebutuhan pendidikan dan kemudian diperluas."
-  },
-  {
-   "t": "p",
-   "x": "Pengalaman multidisiplin memengaruhi model yang integratif. Konsep sistem, stres, dan pencegahan dipadukan dengan pandangan holistik mengenai manusia."
-  },
-  {
-   "t": "p",
-   "x": "Model digunakan pada individu, keluarga, kelompok, organisasi. dan komunitas. Fleksibilitas tersebut membuatnya relevan untuk manajemen kasus, kesehatan jiwa, bencana, dan kesehatan kerja."
-  },
-  {
-   "t": "h",
-   "x": "Sumber Teoretis dalam Pengembangan Teori"
-  },
-  {
-   "t": "p",
-   "x": "Neuman dipengaruhi teori sistem umum, teori stres, konsep tingkat pencegahan, dan psikologi Gestalt. Klien dipandang sebagai keseluruhan dengan variabel fisiologis, psikologis, sosiokultural, perkembangan, dan spiritual."
-  },
-  {
-   "t": "p",
-   "x": "Struktur dasar berisi faktor kelangsungan hidup dan karakteristik dasar. Struktur ini dilindungi garis resistensi, garis pertahanan normal, serta garis pertahanan fleksibel."
-  },
-  {
-   "t": "p",
-   "x": "Garis pertahanan fleksibel adalah penyangga dinamis. Garis pertahanan normal menggambarkan kondisi stabil yang biasa. Garis resistensi diaktifkan ketika stressor menembus pertahanan dan membantu reaksi serta pemulihan."
-  },
-  {
-   "t": "p",
-   "x": "Asumsi-asumsi teori: manusia, lingkungan, kesehatan, dan keperawatan."
-  },
-  {
-   "t": "h",
-   "x": "Asumsi Utama dan Jenis Stressor"
-  },
-  {
-   "t": "p",
-   "x": "Stressor intrapersonal berasal dari dalam, seperti nyeri, infeksi, rasa takut, atau konflik nilai. Stressor interpersonal muncul dalam hubungan, seperti konflik keluarga. Stressor ekstrapersonal berasal dari luar, seperti masalah ekonomi, akses layanan, atau kondisi kerja."
-  },
-  {
-   "t": "p",
-   "x": "Stressor dapat bersifat aktual atau potensial. Persepsi klien menentukan makna. Kehilangan pekerjaan dapat menjadi ancaman berat bagi satu orang dan peluang perubahan bagi orang lain."
-  },
-  {
-   "t": "p",
-   "x": "Reaksi terjadi ketika stressor menembus pertahanan. Derajat reaksi dipengaruhi intensitas, jumlah stressor, waktu, kondisi pertahanan, dan sumber daya. Reconstitution adalah proses kembali menuju stabilitas, yang mungkin lebih tinggi, sama, atau lebih rendah dari sebelumnya."
-  },
-  {
-   "t": "h",
-   "x": "Pencegahan Primer, Sekunder, dan Tersier"
-  },
-  {
-   "t": "p",
-   "x": "Pencegahan primer dilakukan sebelum reaksi. Tujuannya memperkuat garis pertahanan fleksibel dan mengurangi paparan. Contohnya edukasi alat pelindung, vaksinasi, pengaturan beban kerja, serta latihan koping."
-  },
-  {
-   "t": "p",
-   "x": "Pencegahan sekunder dilakukan setelah reaksi muncul. Tujuannya mendeteksi dan menangani gejala, memperkuat garis resistensi, serta membatasi kerusakan. Skrining, penanganan akut, dan dukungan krisis termasuk tahap ini."
-  },
-  {
-   "t": "p",
-   "x": "Pencegahan tersier dilakukan setelah stabilisasi. Tujuannya mendukung pemulihan, mencegah kekambuhan, dan mempertahankan reconstitution. Rehabilitasi, tindak lanjut, dukungan kelompok, dan perencanaan pemulangan termasuk contohnya."
-  },
-  {
-   "t": "p",
-   "x": "Tiga tingkat pencegahan dapat berlangsung berdekatan. Pada satu keluarga, perawat menangani anggota yang sakit secara sekunder, mencegah anggota lain secara primer, dan mendukung rehabilitasi anggota lain secara tersier."
-  },
-  {
-   "t": "h",
-   "x": "Aplikasi dan Pengaruh dalam Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Pengkajian Neuman mengidentifikasi lima variabel, stressor, persepsi klien, pertahanan, reaksi, dan sumber daya. Pengkajian dilakukan bersama agar perawat tidak menentukan stressor hanya dari sudut pandang profesional."
-  },
-  {
-   "t": "p",
-   "x": "Pada burnout perawat, stressor intrapersonal mencakup kelelahan, interpersonal mencakup konflik tim, dan ekstrapersonal mencakup rasio staf. Intervensi individual tidak cukup jika sumber utama berada pada organisasi."
-  },
-  {
-   "t": "p",
-   "x": "Dalam agronursing, stressor dapat mencakup paparan kimia, cuaca, utang, konflik lahan, perubahan harga, dan akses layanan. Pencegahan primer dapat berupa kebijakan dan edukasi. Pencegahan sekunder berupa skrining. Pencegahan tersier berupa rehabilitasi serta dukungan sosial."
-  },
-  {
-   "t": "p",
-   "x": "Kritik model adalah banyaknya konsep dan kemungkinan tumpang tindih. Pengguna perlu fokus pada stressor paling bermakna dan tindakan yang dapat mengubah stabilitas."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Klien dipandang sebagai sistem terbuka dengan lima variabel (fisiologis, psikologis, sosiokultural, perkembangan, dan spiritual).",
-    "Struktur dasar dilindungi garis pertahanan fleksibel, garis pertahanan normal, dan garis resistensi.",
-    "Stressor dibagi menjadi intrapersonal, interpersonal, dan ekstrapersonal.",
-    "Intervensi keperawatan dilakukan melalui pencegahan primer, sekunder, dan tersier untuk mendukung reconstitution."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q01",
-   "q": "Konflik komunikasi antara pasien dengan pasangan atau rekan kerja dalam Neuman Systems Model termasuk stressor...",
-   "opts": [
-    "interpersonal",
-    "intrapersonal",
-    "ekstrapersonal",
-    "garis resistensi",
-    "reconstitution"
-   ],
-   "ans": 0,
-   "exp": "Stressor interpersonal muncul dari hubungan dan interaksi antarindividu seperti keluarga, pasangan, atau rekan kerja."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q02",
-   "q": "Masalah biaya layanan merupakan stressor...",
-   "opts": [
-    "ekstrapersonal",
-    "intrapersonal",
-    "regulator",
-    "relief",
-    "orientasi"
-   ],
-   "ans": 0,
-   "exp": "Biaya berasal dari lingkungan luar."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q03",
-   "q": "Edukasi sebelum paparan termasuk pencegahan...",
-   "opts": [
-    "primer",
-    "sekunder",
-    "tersier",
-    "resolusi",
-    "kompensasi"
-   ],
-   "ans": 0,
-   "exp": "Primer dilakukan sebelum reaksi."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q04",
-   "q": "Skrining gejala setelah paparan termasuk...",
-   "opts": [
-    "primer",
-    "sekunder",
-    "tersier",
-    "suportif saja",
-    "transcendence"
-   ],
-   "ans": 1,
-   "exp": "Sekunder mendeteksi dan menangani reaksi."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q05",
-   "q": "Rehabilitasi setelah stabil termasuk...",
-   "opts": [
-    "primer",
-    "sekunder",
-    "tersier",
-    "orientasi",
-    "input"
-   ],
-   "ans": 2,
-   "exp": "Tersier mendukung pemulihan dan mencegah kekambuhan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q06",
-   "q": "Garis pertahanan fleksibel berfungsi sebagai...",
-   "opts": [
-    "penyangga dinamis",
-    "struktur dasar",
-    "output",
-    "diagnosis",
-    "hasil akhir"
-   ],
-   "ans": 0,
-   "exp": "Garis fleksibel melindungi garis normal."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q07",
-   "q": "Reconstitution adalah...",
-   "opts": [
-    "proses menuju stabilitas setelah reaksi",
-    "paparan awal",
-    "diagnosis medis",
-    "informasi jurnal",
-    "peran perawat"
-   ],
-   "ans": 0,
-   "exp": "Reconstitution menggambarkan pemulihan sistem."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q08",
-   "q": "Model Neuman mendorong intervensi organisasi karena...",
-   "opts": [
-    "stressor dapat berada di luar individu",
-    "semua masalah pribadi",
-    "hanya perawat penting",
-    "lingkungan tidak relevan",
-    "sistem tertutup"
-   ],
-   "ans": 0,
-   "exp": "Stressor ekstrapersonal dan sistem memerlukan perubahan struktural."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q09",
-   "q": "Seorang pasien mengalami kecemasan karena diagnosis penyakit kronis yang baru diketahui. Berdasarkan teori Neuman, kondisi tersebut termasuk stressor...",
-   "opts": [
-    "Intrapersonal",
-    "Interpersonal",
-    "ekstrapersonal",
-    "lingkungan organisasi",
-    "Sistem pertahanan"
-   ],
-   "ans": 0,
-   "exp": "Stressor intrapersonal berasal dari dalam diri individu, seperti kecemasan, ketakutan, nyeri, atau perubahan persepsi terhadap kondisi kesehatan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b10-q10",
-   "q": "Perawat melakukan konseling, latihan relaksasi, dan dukungan psikologis setelah pasien mengalami respons stres akibat penyakit. Intervensi tersebut termasuk pencegahan...",
-   "opts": [
-    "Primer",
-    "Sekunder",
-    "Tersier",
-    "promosi kesehatan saja",
-    "pengkajian awal"
-   ],
-   "ans": 2,
-   "exp": "Pencegahan tersier dilakukan setelah terjadi reaksi terhadap stressor dengan tujuan membantu pemulihan, mempertahankan stabilitas, dan mencegah komplikasi lebih lanjut."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Buat peta hubungan antara sistem klien, stressor, dan praktik keperawatan.",
-    "Jelaskan inti Teori Keperawatan Betty Neuman menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Teori Keperawatan Betty Neuman. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Bandingkan isi artikel dengan konsep pada bab. Jelaskan bagian yang mendukung, memperluas, atau mengkritik teori."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Luque Alcaraz, O. M., Aparicio-Martinez, P., Gomera, A., & Vaquero-Abellan, M. (2024). Nurses as agents for achieving environmentally sustainable health systems: A bibliometric analysis. Journal of Nursing Management.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization.",
-    "World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable",
-    "harm in health care. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-10',
+  title: 'Teori Betty Neuman',
+  sumber: 'Buku Teori Keperawatan (BAB 10) & Materi Kuliah Sistem TM 11 (Neuman Systems Model)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 10 · dipetakan ke TM 11) dan skema *Neuman Systems Model* pada materi kuliah dosen.',
+    },
+    {
+      t: 'img',
+      src: '/assets/ftk-tokoh/neuman.png',
+      alt: 'Potret Betty Neuman',
+      cap: 'Betty Neuman (1924–2022) — Pengembang Neuman Systems Model (diambil dari PPT dosen FTK)',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan latar belakang Betty Neuman dan pengaruh teori sistem umum (*von Bertalanffy*), stres (*Selye*), Gestalt, dan pencegahan (*Caplan*).',
+        'Menguraikan struktur sistem klien (5 variabel, *basic structure*, *lines of resistance*, *normal line of defense*, *flexible line of defense*).',
+        'Membedakan stressor intrapersonal, interpersonal, dan ekstrapersonal beserta konsep reaksi dan *reconstitution*.',
+        'Menerapkan pencegahan primer, sekunder, dan tersier pada individu, organisasi layanan, dan agronursing.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latar Belakang Kehidupan, Prestasi & Sumber Teoretis',
+    },
+    {
+      t: 'p',
+      x: '**Betty Neuman (1924–2022)** memiliki latar belakang keperawatan kesehatan komunitas, kesehatan jiwa, pendidikan, dan konseling. Awalnya ia menyusun model visual pada tahun **1970** di UCLA untuk membantu mahasiswa pascasarjana memahami berbagai dimensi keperawatan secara utuh, kemudian diterbitkan luas melalui *The Neuman Systems Model*.',
+    },
+    {
+      t: 'p',
+      x: 'Landasan teoretisnya memadukan **General System Theory** (Ludwig von Bertalanffy: klien sebagai sistem terbuka yang berinteraksi dengan lingkungan), **Teori Stres & Adaptasi** (Hans Selye: reaksi sistem terhadap stressor), **Psikologi Gestalt** (keseimbangan dinamis *homeostasis*), serta kerangka **3 tingkat pencegahan Gerald Caplan**. Klien (baik individu, keluarga, kelompok, maupun organisasi) dipandang sebagai keseluruhan dengan **5 variabel simultan**: **fisiologis, psikologis, sosiokultural, perkembangan, dan spiritual**.',
+    },
+    {
+      t: 'h',
+      x: 'Arsitektur Pertahanan Sistem Klien & Jenis Stressor',
+    },
+    {
+      t: 'p',
+      x: 'Model Neuman digambarkan sebagai lingkaran konsentris yang melindungi **Struktur Dasar (*Basic Structure / Core*)**—yaitu faktor kelangsungan hidup inti seperti mekanisme suhu, genetika, respons imun, dan kekuatan ego:',
+    },
+    {
+      t: 'table',
+      head: ['Lapisan Sistem / Stressor', 'Karakteristik & Fungsi', 'Contoh Situasi Klinis / Komunitas'],
+      rows: [
+        ['Garis Pertahanan Fleksibel (*Flexible Line of Defense*)', 'Lapisan luar dinamis (efek akordeon); cepat berubah oleh kurang tidur, stres akut, atau hidrasi', 'Petani memakai APD lengkap & cukup tidur sebelum menyemprot pestisida → penyangga kuat'],
+        ['Garis Pertahanan Normal (*Normal Line of Defense*)', 'Keseimbangan stabil yang tercapai sepanjang waktu; tolok ukur kondisi sehat biasa klien', 'Tekanan darah stabil & fungsi harian normal pasien hipertensi terkontrol'],
+        ['Garis Perlawanan (*Lines of Resistance*)', 'Diaktifkan saat stressor menembus garis normal; mengandung faktor internal (leukosit, mekanisme koping)', 'Demam dan aktivasi imun melawan infeksi; pencapaian pemulihan disebut *Reconstitution*'],
+        ['Stressor Intrapersonal', 'Berasal dari dalam batas sistem klien itu sendiri', 'Nyeri pascaoperasi, infeksi, cemas akan diagnosis kronis, konflik nilai batin'],
+        ['Stressor Interpersonal', 'Muncul dari interaksi antarindividu di luar diri namun dekat', 'Konflik pasangan, ketegangan peran pengasuh keluarga, konflik tim shift bangsal'],
+        ['Stressor Ekstrapersonal', 'Berasal dari lingkungan sosial-struktural luar yang luas', 'Biaya berobat, ketiadaan BPJS, rasio perawat tidak aman, harga panen jatuh'],
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Derajat reaksi (*degree of reaction*) saat stressor menembus pertahanan bergantung pada jumlah stressor, intensitas, durasi, persepsi klien, dan kondisi 5 variabel pertahanan. Proses kembalinya sistem menuju stabilitas setelah reaksi disebut **Reconstitution**, yang hasilnya bisa lebih tinggi, setara, atau lebih rendah dari kondisi awal (*Normal Line of Defense* sebelumnya).',
+    },
+    {
+      t: 'h',
+      x: 'Pencegahan Sebagai Intervensi: Primer, Sekunder, Tersier',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Pencegahan Primer (*Primary Prevention*)**: dilakukan **sebelum reaksi muncul** atau saat stressor baru dicurigai. Tujuannya memperkuat *flexible line of defense* dan mengurangi kontak stressor (misal vaksinasi, edukasi APD petani, manajemen beban kerja perawat, latihan relaksasi praoperasi).',
+        '**Pencegahan Sekunder (*Secondary Prevention*)**: dilakukan **setelah gejala reaksi muncul** untuk melindungi struktur dasar dan memperkuat *lines of resistance*. Mencakup skrining dini, triase krisis, terapi farmakologi akut, dan penanganan gejala.',
+        '**Pencegahan Tersier (*Tertiary Prevention*)**: dimulai **setelah stabilisasi/rekonstitusi terjadi**. Tujuannya mempertahankan energi, mencegah kekambuhan, dan memfasilitasi rehabilitasi, *discharge planning*, dukungan psikologis lanjutan, serta adaptasi ulang.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Aplikasi Klinis, Organisasi & Agronursing',
+    },
+    {
+      t: 'p',
+      x: 'Dalam manajemen *burnout* perawat rumah sakit, stressor intrapersonal mencakup kelelahan fisik, interpersonal berupa konflik antartim, sedangkan ekstrapersonal berupa rasio staf dan jadwal shift berlebih. Karena sumbernya bisa bersifat struktural, Neuman mendorong intervensi bukan hanya di tingkat individu, tetapi juga pembenahan kebijakan organisasi.',
+    },
+    {
+      t: 'p',
+      x: 'Dalam **agronursing**, petani menghadapi stressor cuaca ekstrem, paparan pestisida, utang musim tanam, dan keterbatasan akses faskes. Pencegahan primer diwujudkan lewat penyuluhan penyimpanan aman pestisida dan kebijakan desa; pencegahan sekunder lewat skrining kolinesterase atau hipertensi posbindu; dan pencegahan tersier lewat rehabilitasi pascacedera kerja serta kelompok dukungan petani.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Klien adalah sistem terbuka dengan 5 variabel (fisiologis, psikologis, sosiokultural, perkembangan, spiritual) yang melindungi struktur dasar.',
+        'Tiga lapisan pelindung meliputi *flexible line of defense*, *normal line of defense*, dan *lines of resistance*.',
+        'Stressor dapat berupa intrapersonal, interpersonal, maupun ekstrapersonal (aktual atau potensial).',
+        'Intervensi keperawatan dijalankan melalui pencegahan primer (pra-reaksi), sekunder (penanganan gejala), dan tersier (pasca-rekonstitusi).',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal terpadu BAB 10 (Buku + Materi Sistem TM 11). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q01',
+      q: 'Konflik komunikasi antara pasien dengan pasangan atau rekan kerja dalam Neuman Systems Model termasuk stressor...',
+      opts: [
+        'interpersonal',
+        'intrapersonal',
+        'ekstrapersonal',
+        'garis resistensi',
+        'reconstitution',
+      ],
+      ans: 0,
+      exp: 'Stressor interpersonal muncul dari hubungan dan interaksi antarindividu seperti keluarga, pasangan, atau rekan kerja.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q02',
+      q: 'Masalah biaya layanan merupakan stressor...',
+      opts: [
+        'ekstrapersonal',
+        'intrapersonal',
+        'regulator',
+        'relief',
+        'orientasi',
+      ],
+      ans: 0,
+      exp: 'Biaya berasal dari lingkungan luar.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q03',
+      q: 'Edukasi sebelum paparan termasuk pencegahan...',
+      opts: [
+        'primer',
+        'sekunder',
+        'tersier',
+        'resolusi',
+        'kompensasi',
+      ],
+      ans: 0,
+      exp: 'Primer dilakukan sebelum reaksi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q04',
+      q: 'Skrining gejala setelah paparan termasuk...',
+      opts: [
+        'primer',
+        'sekunder',
+        'tersier',
+        'suportif saja',
+        'transcendence',
+      ],
+      ans: 1,
+      exp: 'Sekunder mendeteksi dan menangani reaksi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q05',
+      q: 'Rehabilitasi setelah stabil termasuk...',
+      opts: [
+        'primer',
+        'sekunder',
+        'tersier',
+        'orientasi',
+        'input',
+      ],
+      ans: 2,
+      exp: 'Tersier mendukung pemulihan dan mencegah kekambuhan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q06',
+      q: 'Garis pertahanan fleksibel berfungsi sebagai...',
+      opts: [
+        'penyangga dinamis',
+        'struktur dasar',
+        'output',
+        'diagnosis',
+        'hasil akhir',
+      ],
+      ans: 0,
+      exp: 'Garis fleksibel melindungi garis normal.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q07',
+      q: 'Reconstitution adalah...',
+      opts: [
+        'proses menuju stabilitas setelah reaksi',
+        'paparan awal',
+        'diagnosis medis',
+        'informasi jurnal',
+        'peran perawat',
+      ],
+      ans: 0,
+      exp: 'Reconstitution menggambarkan pemulihan sistem.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q08',
+      q: 'Model Neuman mendorong intervensi organisasi karena...',
+      opts: [
+        'stressor dapat berada di luar individu',
+        'semua masalah pribadi',
+        'hanya perawat penting',
+        'lingkungan tidak relevan',
+        'sistem tertutup',
+      ],
+      ans: 0,
+      exp: 'Stressor ekstrapersonal dan sistem memerlukan perubahan struktural.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q09',
+      q: 'Seorang pasien mengalami kecemasan karena diagnosis penyakit kronis yang baru diketahui. Berdasarkan teori Neuman, kondisi tersebut termasuk stressor...',
+      opts: [
+        'Intrapersonal',
+        'Interpersonal',
+        'ekstrapersonal',
+        'lingkungan organisasi',
+        'Sistem pertahanan',
+      ],
+      ans: 0,
+      exp: 'Stressor intrapersonal berasal dari dalam diri individu, seperti kecemasan, ketakutan, nyeri, atau perubahan persepsi terhadap kondisi kesehatan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b10-q10',
+      q: 'Perawat melakukan konseling, latihan relaksasi, dan dukungan psikologis setelah pasien mengalami respons stres akibat penyakit. Intervensi tersebut termasuk pencegahan...',
+      opts: [
+        'Primer',
+        'Sekunder',
+        'Tersier',
+        'promosi kesehatan saja',
+        'pengkajian awal',
+      ],
+      ans: 2,
+      exp: 'Pencegahan tersier dilakukan setelah terjadi reaksi terhadap stressor dengan tujuan membantu pemulihan, mempertahankan stabilitas, dan mencegah komplikasi lebih lanjut.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Gambar skema konsentris Neuman (*Core*, *Lines of Resistance*, *Normal*, *Flexible*) dan beri contoh tembusnya stressor pada kasus nyata.',
+        'Bedakan rencana pencegahan primer, sekunder, dan tersier pada satu keluarga petani yang terpapar pestisida.',
+        'Temukan satu artikel jurnal 5 tahun terakhir tentang *Neuman Systems Model*, lalu bandingkan stressor yang ditemukan dengan 5 variabel klien.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.',
+        'Neuman, B., & Fawcett, J. (2011). The Neuman Systems Model (5th ed.). Pearson.',
+        'World Health Organization. (2021). Global patient safety action plan 2021–2030. World Health Organization.',
+      ],
+    },
+  ],
 };

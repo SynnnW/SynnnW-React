@@ -1,265 +1,278 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 2 (TM 2) — Buku Teori Keperawatan + Materi PPT Dosen
 export default {
- "id": "buku-bab-02",
- "title": "Konsep Falsafah Keperawatan",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 2",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 2. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan pengertian falsafah dan falsafah keperawatan.",
-    "Menganalisis peran ontologi, epistemologi, dan aksiologi dalam praktik.",
-    "Menelusuri perkembangan historis falsafah keperawatan.",
-    "Menggunakan refleksi filosofis untuk menilai keputusan klinis."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Falsafah keperawatan menjawab pertanyaan mendasar tentang manusia, kesehatan, lingkungan, pengetahuan, dan tindakan yang baik. Pertanyaan tersebut tidak selalu tampak saat perawat melakukan prosedur. Namun, pilihan kata, cara menyentuh pasien, penetapan prioritas, dan penghormatan terhadap keputusan pasien selalu membawa asumsi nilai."
-  },
-  {
-   "t": "p",
-   "x": "Falsafah membantu keperawatan mempertahankan identitasnya. Ilmu biomedis menjelaskan penyakit, tetapi pengalaman sakit tidak dapat dipahami hanya melalui hasil laboratorium. Keperawatan melihat manusia sebagai pribadi yang memiliki tubuh, makna, hubungan, kebiasaan, harapan, serta keterikatan dengan lingkungan."
-  },
-  {
-   "t": "p",
-   "x": "Refleksi filosofis tidak menggantikan keterampilan klinis. Refleksi memberi arah agar keterampilan digunakan secara manusiawi. Ketika sumber daya terbatas, perawat"
-  },
-  {
-   "t": "p",
-   "x": "memerlukan dasar moral untuk menentukan prioritas, menghindari diskriminasi, dan menjaga martabat setiap orang. Pengertian Falsafah Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Falsafah adalah kajian sistematis terhadap asumsi, alasan, makna, dan nilai. Dalam keperawatan, falsafah merupakan pernyataan tentang apa yang diyakini profesi mengenai manusia, kesehatan, lingkungan, serta tanggung jawab perawat. Falsafah dapat bersifat pribadi, institusional, maupun disipliner. a"
-  },
-  {
-   "t": "p",
-   "x": "Ontologi membahas apa yang dianggap nyata. Keperawatan dapat memandang manusia sebagai organisme biologis, pribadi yang mengalami dunia, anggota keluarga, atau sistem adaptif. Setiap pandangan memengaruhi data yang dianggap penting. Pengkajian yang hanya berisi tanda vital berbeda dari pengkajian yang juga menilai ketakutan, peran keluarga, keyakinan, dan kondisi kerja."
-  },
-  {
-   "t": "p",
-   "x": "Epistemologi membahas bagaimana pengetahuan diperoleh dan dibenarkan. Pengetahuan keperawatan berasal dari riset, pengalaman klinis, refleksi etik, pola hubungan, pengetahuan pasien, serta konteks budaya. Bukti kuantitatif menjawab besaran efek. Data kualitatif membantu memahami pengalaman dan makna."
-  },
-  {
-   "t": "p",
-   "x": "Aksiologi membahas nilai dan tujuan tindakan. Prinsip menghormati martabat, berbuat baik, tidak merugikan, adil, jujur, dan menjaga kesetiaan profesional membentuk keputusan. Aksiologi juga menuntut perawat memahami kekuasaan dalam hubungan klinis agar bantuan tidak berubah menjadi dominasi."
-  },
-  {
-   "t": "h",
-   "x": "Peran Falsafah dalam Ilmu Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Falsafah memberi dasar bagi konsep, teori, penelitian, pendidikan, dan kebijakan. Sebelum mengukur kualitas hidup, peneliti perlu menjelaskan makna hidup yang berkualitas. Sebelum menilai kemandirian, perawat perlu mempertimbangkan apakah ketergantungan selalu buruk atau justru wajar dalam hubungan manusia."
-  },
-  {
-   "t": "p",
-   "x": "Dalam pendidikan, falsafah menentukan gambaran lulusan. Program yang berorientasi teknis akan menekankan ketepatan prosedur. Program humanistik juga menekankan kehadiran, dialog. refleksi, dan tanggung jawab sosial. Keduanya perlu dipadukan agar kompetensi tidak kehilangan arah moral."
-  },
-  {
-   "t": "p",
-   "x": "Dalam praktik, falsafah membantu menghadapi konflik. Contohnya, pasien menolak tindakan yang dianggap bermanfaat. Pendekatan paternalistik cenderung memaksa. Pendekatan yang menghormati otonomi akan memastikan kapasitas, memberikan informasi, mendengarkan alasan, dan merundingkan pilihan yang aman."
-  },
-  {
-   "t": "p",
-   "x": "Dalam kebijakan, falsafah memengaruhi pembagian sumber daya. Keperawatan dapat mendorong sistem yang berpusat pada penyakit atau sistem yang memperhatikan pencegahan, kontinuitas, keluarga, dan determinan sosial. Pilihan tersebut bukan hanya teknis. Pilihan tersebut mencerminkan nilai masyarakat."
-  },
-  {
-   "t": "p",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Falsafah keperawatan memuat keyakinan tentang manusia, kesehatan. lingkungan, dan peran perawat.",
-    "Ontologi, epistemologi, dan aksiologi membentuk pengkajian serta keputusan.",
-    "Falsafah menjaga keterampilan klinis tetap bermakna dan etis.",
-    "Perkembangan keperawatan bergerak dari praktik tradisional menuju disiplin ilmiah.",
-    "Konteks Indonesia menuntut penerapan yang peka budaya dan adil."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q01",
-   "q": "Pasien kompeten menolak tindakan. Respons filosofis paling tepat adalah...",
-   "opts": [
-    "memaksa",
-    "mengabaikan",
-    "memastikan informasi dan alasan pasien",
-    "meminta keluarga memutuskan",
-    "menunda tanpa penjelasan"
-   ],
-   "ans": 2,
-   "exp": "Otonomi memerlukan informasi, kapasitas, dan keputusan bebas."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q02",
-   "q": "Pertanyaan “apa hakikat manusia dalam keperawatan” termasuk..,",
-   "opts": [
-    "aksiologi",
-    "ontologi",
-    "epistemologi",
-    "statistik",
-    "metodologi"
-   ],
-   "ans": 1,
-   "exp": "Ontologi membahas apa yang dianggap nyata."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q03",
-   "q": "Pertanyaan “bagaimana pengetahuan keperawatan dibenarkan” termasuk...",
-   "opts": [
-    "epistemologi",
-    "ontologi",
-    "aksiologi",
-    "ekonomi",
-    "anatomi"
-   ],
-   "ans": 0,
-   "exp": "Epistemologi membahas sumber dan pembenaran pengetahuan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q04",
-   "q": "Nilai keadilan dalam pembagian layanan termasuk ranah...",
-   "opts": [
-    "aksiologi",
-    "ontologi",
-    "fisiologi",
-    "morfologi",
-    "taksonomi"
-   ],
-   "ans": 0,
-   "exp": "Aksiologi membahas nilai dan tujuan tindakan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q05",
-   "q": "Pendekatan humanistik paling tampak ketika perawat",
-   "opts": [
-    "hanya fokus pada hasil laboratorium",
-    "melibatkan tujuan pasien",
-    "menghindari komunikasi",
-    "memutuskan sendiri",
-    "mengabaikan budaya"
-   ],
-   "ans": 1,
-   "exp": "Humanisme mengakui pasien sebagai pribadi dan mitra."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q06",
-   "q": "Falsafah penting bagi praktik karena...",
-   "opts": [
-    "menggantikan prosedur",
-    "memberi arah nilai dan makna",
-    "menghapus bukti",
-    "membatasi refleksi",
-    "menyamakan semua pasien"
-   ],
-   "ans": 1,
-   "exp": "Falsafah memberi dasar alasan dan nilai tindakan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q07",
-   "q": "Data kualitatif berguna secara epistemologis untuk...",
-   "opts": [
-    "mengukur tekanan darah",
-    "memahami makna sakit",
-    "menghitung dosis",
-    "menilai laboratorium EK, menentukan golongan darah"
-   ],
-   "ans": 1,
-   "exp": "Data kualitatif memberi akses pada pengalaman dan makna."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q09",
-   "q": "Seorang perawat memberikan asuhan kepada pasien dengan mempertimbangkan aspek fisik. psikologis, sosial, budaya, dan spiritual. Pendekatan yang digunakan perawat tersebut mencerminkan prinsip...",
-   "opts": [
-    "Reduksionisme",
-    "Holistik dalam keperawatan",
-    "Biomedis semata",
-    "Fragmentasi pelayanan",
-    "Objektivitas statistik"
-   ],
-   "ans": 1,
-   "exp": "Pendekatan holistik memandang manusia sebagai individu yang memiliki berbagai dimensi saling berkaitan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b02-q10",
-   "q": "Seorang perawat melakukan refleksi terhadap praktiknya dan mempertanyakan apakah tindakan yang dilakukan sudah sesuai dengan nilai kemanusiaan serta tujuan keperawatan. Aktivitas tersebut menunjukkan penerapan aspek filosofis berupa...",
-   "opts": [
-    "Pengembangan teknologi kesehatan",
-    "pemahaman nilai dan makna praktik keperawatan",
-    "Pengukuran efektivitas obat",
-    "Pengumpulan data epidemiologi",
-    "Perhitungan kebutuhan tenaga kesehatan"
-   ],
-   "ans": 1,
-   "exp": "Falsafah keperawatan membantu perawat memahami nilai. makna. dan tujuan profesi melalui proses refleksi terhadap praktik yang dilakukan."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 8 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Jelaskan inti Konsep Falsafah Keperawatan menggunakan bahasa Anda sendiri",
-    "Buat peta hubungan antara falsafah, ontologi, dan praktik keperawatan.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Konsep Falsafah Keperawatan. Catat tujuan, metode, sampel, hasil, dan keterbatasannya."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). American Nurses Association.",
-    "American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education. AACN.",
-    "Dewing, J., McCormack, B., & McCance, T. (2021). Person-centred nursing research: Methodology, methods and outcomes. Springer. https://doi.org/10.1007/978-3-030-27868-7",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "World Health Organization. (2021). Global strategic directions for nursing and midwifery 2021–2025. World Health Organization."
-   ]
-  }
- ]
+  id: 'buku-bab-02',
+  title: 'Konsep Falsafah Keperawatan',
+  sumber: 'Buku Teori Keperawatan (BAB 2) & PPT Dosen TM 2 (Falsafah Keperawatan)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 2) dan slide PPT dosen TM 2 (ICN 2025, 3 lensa, Pola Mengetahui Carper, Kode Etik ICN 2021, 5 era keperawatan, serta KMK 425/2020).',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan pengertian falsafah keperawatan serta posisi definisi keperawatan ICN 2025 dan KMK RI No. HK.01.07/MENKES/425/2020.',
+        'Menganalisis peran tiga cabang falsafah: ontologi, epistemologi (termasuk Pola Mengetahui Carper), dan aksiologi (Kode Etik ICN 2021).',
+        'Menelusuri 5 era perkembangan historis keperawatan serta alur Falsafah -> Model -> Teori -> Praktik -> Hasil.',
+        'Menggunakan refleksi filosofis dan 3 lensa keperawatan (filosofis, etik, ilmiah) dalam mengambil keputusan klinis.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Pengertian Falsafah Keperawatan & Definisi ICN 2025',
+    },
+    {
+      t: 'p',
+      x: 'Falsafah keperawatan menjawab pertanyaan mendasar tentang hakikat manusia, kesehatan, lingkungan, pengetahuan, dan tindakan yang bermoral. Pilihan kata, cara menyentuh pasien, penetapan prioritas, serta penghormatan terhadap otonomi selalu membawa asumsi nilai. Dalam keperawatan, falsafah membantu profesi mempertahankan jati dirinya: ilmu biomedis menjelaskan penyakit, sedangkan pengalaman sakit manusia membutuhkan pemahaman tubuh, makna, relasi, kebiasaan, harapan, serta lingkungannya.',
+    },
+    {
+      t: 'p',
+      x: 'Menurut **ICN (2025)** dalam definisi mutakhir profesi, keperawatan bertumpu pada **4 pilar utama**: (1) **Ilmu & Praktik Berbasis Bukti**, (2) **Layanan Berpusat pada Manusia (Person-Centred Care)**, (3) **Kepemimpinan & Advokasi Sistem Kesehatan**, serta (4) **Etika, Martabat Manusia, dan Keadilan Sosial**. Sementara dalam regulasi nasional (**KMK No. HK.01.07/MENKES/425/2020** tentang Standar Profesi Perawat), keperawatan dipahami sebagai pelayanan profesional bagian integral dari layanan kesehatan yang didasarkan ilmu dan kiat keperawatan, ditujukan kepada individu, keluarga, kelompok, atau masyarakat sehat maupun sakit.',
+    },
+    {
+      t: 'h',
+      x: 'Tiga Cabang Falsafah, 3 Lensa Keputusan & Pola Mengetahui Carper',
+    },
+    {
+      t: 'p',
+      x: 'Setiap keputusan klinis perawat memadukan **3 lensa utama**: **Lensa Filosofis** (makna hidup, martabat, keutuhan), **Lensa Etik** (kewajiban moral & otonomi), dan **Lensa Ilmiah** (bukti riset & indikator fisiologis). Ketiganya berakar pada tiga cabang filsafat:',
+    },
+    {
+      t: 'table',
+      head: ['Cabang Filsafat', 'Pertanyaan Kunci', 'Aplikasi Nyata di Klinik & Komunitas'],
+      rows: [
+        ['Ontologi (Hakikat Realitas)', 'Apa hakikat manusia & kesehatan yang dianggap nyata?', 'Melihat pasien sebagai pribadi bio-psiko-sosio-kultural-spiritual, bukan sekadar "kasus ruang 3".'],
+        ['Epistemologi (Sumber Ilmu)', 'Bagaimana pengetahuan diperoleh dan dibenarkan?', 'Memadukan bukti kuantitatif (efek obat/vital) dan kualitatif (makna nyeri) + Pola Mengetahui Carper.'],
+        ['Aksiologi (Nilai & Etika)', 'Nilai apa yang membenarkan tindakan yang baik dan adil?', 'Menjaga martabat, berbuat baik, tidak merugikan, adil, jujur, serta mencegah paternalisme berlebihan.'],
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Dalam epistemologi keperawatan, **Barbara Carper (1978)** merumuskan **4 Pola Mengetahui (*Ways of Knowing*)**, yang kemudian diperluas oleh Chinn & Kramer dengan pola ke-5 (**Emansipatoris**):',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Empiris (Science of Nursing):** Pengetahuan faktual, terukur, dan berbasis riset/observasi ilmiah.',
+        '**Estetik (Art of Nursing):** Kepekaan, kreativitas, dan empati saat menyikapi situasi unik tiap pasien.',
+        '**Personal (Self-Knowledge):** Kesadaran diri perawat dalam membangun hubungan autentik dan terapeutik.',
+        '**Etik (Moral Component):** Penilaian benar-salah dan kewajiban moral dalam dilema klinis.',
+        '**Emansipatoris (Tambahan Kontemporer):** Kesadaran kritis melihat ketimpangan sosial, akses, serta ketidakadilan struktural yang memengaruhi kesehatan pasien.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Kode Etik ICN 2021, 5 Era Perkembangan & Alur Berpikir Teoretis',
+    },
+    {
+      t: 'p',
+      x: 'Dalam dimensi aksiologi, **Kode Etik ICN (2021)** mengatur tanggung jawab etik perawat pada **4 domain utama**: (1) **Perawat dan Pasien/Masyarakat** (menghormati hak, nilai, dan otonomi), (2) **Perawat dan Praktik** (kompetensi berkelanjutan & keselamatan), (3) **Perawat dan Profesi** (standar pendidikan, riset, & kepemimpinan), serta (4) **Perawat dan Kesehatan Global** (ekuitas, keberlanjutan, dan kolaborasi lintas sektor).',
+    },
+    {
+      t: 'p',
+      x: 'Perkembangan falsafah keperawatan melewati **5 era historis** menuju disiplin ilmu mandiri: (1) Era Kurikulum (*fokus tugas & keterampilan dasar*), (2) Era Riset (*mulai meneliti praktik & pendidikan*), (3) Era Pendidikan Pascasarjana (*perawat menyusun kerangka konseptual sendiri*), (4) Era Teori (*konsolidasi grand/middle-range theory*), dan (5) Era Pemanfaatan Teori & Praktik Berbasis Bukti (*pengujian teori dalam klinik, teknologi, & keadilan kesehatan*). Secara logis, alurnya bergerak berurutan: **Falsafah -> Model Konseptual -> Teori -> Praktik Klinis -> Hasil (Outcome) Pasien**.',
+    },
+    {
+      t: 'box',
+      v: 'ex',
+      label: 'Studi Kasus Kuliah: Ny. A (Diabetes & Penolakan Tindakan)',
+      x: 'Ny. A (58 tahun) dengan diabetes melitus menolak jadwal kontrol rutin karena cemas biaya transportasi dan takut kakinya langsung diamputasi seperti tetangganya. Pendekatan paternalistik cenderung memaksa. Pendekatan **filosofis & humanistik** memeriksa kapasitas pemahaman Ny. A, menggali akar ketakutannya lewat komunikasi empatik, meluruskan informasi klinis secara jujur, menghormati otonomi, lalu merundingkan opsi perawatan kaki yang aman dan terjangkau.',
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Falsafah keperawatan memuat keyakinan tentang manusia, kesehatan, lingkungan, dan peran perawat, selaras dengan 4 pilar ICN 2025 dan KMK 425/2020.',
+        'Ontologi, epistemologi (termasuk 4+1 Pola Carper), dan aksiologi (Kode Etik ICN 2021) membentuk pengkajian serta keputusan etis.',
+        'Alur keilmuan bergerak berurutan: Falsafah -> Model Konseptual -> Teori -> Praktik -> Hasil (Outcome).',
+        'Falsafah menuntun perawat menggunakan 3 lensa (filosofis, etik, ilmiah) agar tetap manusiawi meski berada di bawah tekanan sumber daya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal lengkap terpadu BAB 2 (Buku + PPT TM 2). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q01',
+      q: 'Pasien kompeten menolak tindakan. Respons filosofis paling tepat adalah...',
+      opts: [
+        'memaksa demi kebaikan klinis',
+        'mengabaikan penolakan pasien',
+        'memastikan informasi dipahami dan menggali alasan pasien',
+        'langsung meminta keluarga mengambil alih keputusan',
+        'menunda tindakan tanpa penjelasan apa pun',
+      ],
+      ans: 2,
+      exp: 'Penghormatan otonomi menuntut kepastian kapasitas pasien, informasi yang jelas, serta dialog tentang alasan penolakan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q02',
+      q: 'Pertanyaan "apa hakikat manusia dalam keperawatan" termasuk kajian cabang filsafat...',
+      opts: [
+        'aksiologi',
+        'ontologi',
+        'epistemologi',
+        'statistik',
+        'metodologi',
+      ],
+      ans: 1,
+      exp: 'Ontologi membahas hakikat keberadaan atau apa yang dianggap nyata (misalnya manusia seutuhnya).',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q03',
+      q: 'Pertanyaan "bagaimana pengetahuan keperawatan diperoleh dan dibenarkan" termasuk...',
+      opts: [
+        'epistemologi',
+        'ontologi',
+        'aksiologi',
+        'ekonomi kesehatan',
+        'anatomi terapan',
+      ],
+      ans: 0,
+      exp: 'Epistemologi membahas sumber, metode, dan pembenaran pengetahuan ilmiah.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q04',
+      q: 'Nilai keadilan dalam pembagian layanan serta larangan diskriminasi termasuk ranah...',
+      opts: [
+        'aksiologi',
+        'ontologi',
+        'fisiologi',
+        'morfologi',
+        'taksonomi',
+      ],
+      ans: 0,
+      exp: 'Aksiologi membahas sistem nilai, moral, dan tujuan tindakan etis.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q05',
+      q: 'Pendekatan humanistik paling tampak ketika perawat...',
+      opts: [
+        'hanya fokus pada hasil laboratorium',
+        'melibatkan nilai dan tujuan hidup pasien',
+        'menghindari komunikasi emosional',
+        'memutuskan seluruh intervensi sendiri',
+        'mengabaikan latar belakang budaya',
+      ],
+      ans: 1,
+      exp: 'Humanisme mengakui pasien sebagai subjek yang memiliki martabat, suara, dan tujuan.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q06',
+      q: 'Dalam kerangka berpikir ilmu keperawatan, urutan alur penurunan gagasan yang paling tepat adalah...',
+      opts: [
+        'Hasil -> Praktik -> Teori -> Model -> Falsafah',
+        'Falsafah -> Model Konseptual -> Teori -> Praktik -> Hasil',
+        'Teori -> Falsafah -> Hasil -> Model -> Praktik',
+        'Praktik -> Falsafah -> Hasil -> Teori -> Model',
+        'Model -> Hasil -> Praktik -> Falsafah -> Teori',
+      ],
+      ans: 1,
+      exp: 'Falsafah memberi landasan nilai, lalu dijabarkan ke Model Konseptual, diuji dalam Teori, diterapkan di Praktik, dan menghasilkan Outcome.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q07',
+      q: 'Data kualitatif berguna secara epistemologis dalam keperawatan terutama untuk...',
+      opts: [
+        'mengukur tekanan darah sistolik',
+        'memahami makna dan pengalaman sakit pasien',
+        'menghitung dosis obat intravena',
+        'menilai hasil elektrolit serum darah',
+        'menentukan golongan darah dan rhesus',
+      ],
+      ans: 1,
+      exp: 'Data kualitatif memberi akses ilmiah terhadap pengalaman subjektif, ketakutan, dan makna sakit pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q08',
+      q: 'Seorang perawat peka melihat ekspresi cemas pasien meski pasien diam, lalu menyesuaikan nada bicara serta sentuhan lembut agar pasien tenang. Menurut Carper, perawat sedang memakai pola mengetahui...',
+      opts: [
+        'Empiris murni',
+        'Estetik (Art of Nursing)',
+        'Administratif struktural',
+        'Biomedis reduksionis',
+        'Kuantitatif deskriptif',
+      ],
+      ans: 1,
+      exp: 'Pola estetik adalah seni keperawatan yang menangkap keunikan situasi pasien secara empatik dan kreatif.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q09',
+      q: 'Seorang perawat memberikan asuhan dengan mempertimbangkan aspek fisik, psikologis, sosial, budaya, dan spiritual. Pendekatan tersebut mencerminkan prinsip...',
+      opts: [
+        'Reduksionisme',
+        'Holistik dalam keperawatan',
+        'Biomedis semata',
+        'Fragmentasi pelayanan',
+        'Objektivitas statistik',
+      ],
+      ans: 1,
+      exp: 'Pendekatan holistik memandang manusia sebagai kesatuan utuh dengan dimensi yang saling berinteraksi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b02-q10',
+      q: 'Dalam Kode Etik ICN (2021), advokasi perawat agar kelompok rentan di desa terpencil mendapat akses vaksinasi dan air bersih masuk ke domain...',
+      opts: [
+        'Perawat dan Alat Medis',
+        'Perawat dan Kesehatan Global',
+        'Prosedur Administrasi Bangsal',
+        'Evaluasi Kepatuhan Internal',
+        'Teknologi Informasi Klinis',
+      ],
+      ans: 1,
+      exp: 'Kode Etik ICN 2021 mencakup 4 domain: Perawat-Pasien, Perawat-Praktik, Perawat-Profesi, dan Perawat-Kesehatan Global (keadilan & determinan sosial).',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Jelaskan hubungan ontologi, epistemologi, dan aksiologi pada contoh kasus Ny. A menggunakan bahasamu sendiri.',
+        'Identifikasi kapan kamu menggunakan pola empiris, estetik, personal, etik, dan emansipatoris menurut Carper saat praktik.',
+        'Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang falsafah atau etika keperawatan ICN, lalu catat tujuan, metode, hasil, dan keterbatasannya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'American Nurses Association. (2021). Nursing: Scope and standards of practice (4th ed.). ANA.',
+        'Carper, B. A. (1978). Fundamental patterns of knowing in nursing. Advances in Nursing Science, 1(1), 13–23.',
+        'International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.',
+        'International Council of Nurses. (2025). Definition of Nursing & Global Strategic Framework. ICN.',
+        'Kementerian Kesehatan RI. (2020). KMK No. HK.01.07/MENKES/425/2020 tentang Standar Profesi Perawat.',
+        'McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.',
+      ],
+    },
+  ],
 };

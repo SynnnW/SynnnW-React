@@ -18,6 +18,18 @@ import {
   MateriChapterGrid,
   VisualSchemaBlock,
 } from '../../components/quiz/MateriVisualSvg';
+import {
+  GrammarComboMachineSvg,
+  SvaSplitTrackSvg,
+} from '../../components/quiz/EnglishGrammarSvg';
+import {
+  TopicGrammarCombos,
+  TopicNonFkepCampus,
+  TopicNonFkepListening,
+  TopicNonFkepGeneralGrammar,
+  TopicReadingTfngNetiquette,
+  TopicRtmProjects,
+} from '../../components/quiz/EnglishExtraTopics';
 import Ico from '../../components/Ico';
 
 /* ──────────────────────────────────────────────────────────
@@ -472,6 +484,7 @@ function TopicTenses() {
         Memahami tenses bukan sekadar menghafal rumus, tapi mengerti <em>kapan</em> dan <em>mengapa</em>
         suatu bentuk kata kerja digunakan.
       </p>
+      <GrammarComboMachineSvg initialComboId="sp-track" />
       <div className="bim-table-wrap">
         <table className="bim-table">
           <thead>
@@ -633,6 +646,7 @@ function TopicModal() {
   ];
   return (
     <div>
+      <GrammarComboMachineSvg initialComboId="modal-passive" />
       {pairs.map(p => (
         <Accordion key={p.pair} title={p.pair}>
           <div style={{ display: 'grid', gap: '.65rem' }}>
@@ -695,6 +709,8 @@ function TopicSVA() {
   ];
   return (
     <div>
+      <SvaSplitTrackSvg />
+      <GrammarComboMachineSvg initialComboId="sva-traps" />
       {rules.map((r, i) => (
         <Accordion key={i} title={r.title} defaultOpen={i === 0}>
           <ExampleBox label="Contoh kalimat"><em style={{ whiteSpace: 'pre-line' }}>{r.ex}</em></ExampleBox>
@@ -708,6 +724,7 @@ function TopicSVA() {
 function TopicConditional() {
   return (
     <div>
+      <GrammarComboMachineSvg initialComboId="time-if" />
       <div className="bim-table-wrap">
         <table className="bim-table">
           <thead>
@@ -762,6 +779,7 @@ function TopicConditional() {
 function TopicPassive() {
   return (
     <div>
+      <GrammarComboMachineSvg initialComboId="modal-passive" />
       <ExampleBox label="Cara mengubah ke Passive Voice">
         <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: 13.5, lineHeight: 1.9 }}>
           <li>Objek kalimat aktif → menjadi subjek baru.</li>
@@ -808,6 +826,7 @@ function TopicPassive() {
 function TopicGerund() {
   return (
     <div>
+      <GrammarComboMachineSvg initialComboId="prep-gerund" />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px,1fr))', gap: '.75rem', marginBottom: '1rem' }}>
         <div className="bim-ger-col" style={{ borderTop: '3px solid var(--accent)' }}>
           <div style={{ fontWeight: 700, color: 'var(--accent-text)', marginBottom: 8 }}>Verb + Gerund (V-ing)</div>
@@ -893,6 +912,7 @@ function TopicSubjunctive() {
         <strong> tuntutan, saran, keharusan, atau kepentingan</strong>. Kata kerja setelah "that"
         menggunakan bentuk dasar (V1) tanpa -s, meskipun subjeknya he/she/it.
       </p>
+      <GrammarComboMachineSvg initialComboId="subjunctive" />
       <ExampleBox label="Pola Umum: V/phrase + that + S + V1 (base form)">
         <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: 13.5, lineHeight: 1.9 }}>
           <li>The doctor <strong>insisted that</strong> the patient <strong>rest</strong> for two more days.</li>
@@ -953,6 +973,7 @@ function TopicPreposition() {
   ) : items;
   return (
     <div>
+      <GrammarComboMachineSvg initialComboId="clause-connector" />
       <input className="bim-search" placeholder="Cari ekspresi atau arti..." value={search} onChange={e => setSearch(e.target.value)} />
       <div className="bim-table-wrap">
         <table className="bim-table">
@@ -995,6 +1016,10 @@ function TopicVocab({ category }) {
       { word: 'Freshman', arti: 'Mahasiswa tingkat pertama', ex: 'As a freshman, she had to adjust to a new environment.' },
       { word: 'Achievement', arti: 'Prestasi / pencapaian', ex: 'Her achievement in the debate competition was impressive.' },
       { word: 'Collaboration', arti: 'Kerja sama / kolaborasi', ex: 'Collaboration between students improved the project outcome significantly.' },
+      { word: 'Narrowing down', arti: 'Mempersempit pilihan hingga yang paling cocok', ex: 'Narrowing down your organization choices helps you balance study and club work.' },
+      { word: 'Aligned with', arti: 'Selaras / sejalan dengan', ex: 'Choose campus organizations aligned with your personal goals and interests.' },
+      { word: 'Branch out', arti: 'Mencoba hal baru di luar jurusan/zona nyaman', ex: 'Student clubs let you branch out and meet peers from different majors.' },
+      { word: 'Invaluable', arti: 'Sangat berharga (tak ternilai, bukan tidak berharga)', ex: 'Leadership and teamwork gained in college are invaluable for your future career.' },
     ],
     'vocab-tech': [
       { word: 'Telemedicine', arti: 'Layanan kesehatan jarak jauh', ex: 'Telemedicine allows doctors to consult patients remotely.' },
@@ -1005,6 +1030,8 @@ function TopicVocab({ category }) {
       { word: 'Algorithm', arti: 'Algoritma (urutan langkah logis)', ex: 'AI algorithms help predict which patients are at higher risk.' },
       { word: 'Cybersecurity', arti: 'Keamanan siber', ex: 'Keeping personal information safe online is part of good cybersecurity practice.' },
       { word: 'Automate', arti: 'Mengotomatiskan', ex: 'Hospitals will automate routine administrative tasks using AI.' },
+      { word: 'Verify / Fact-check', arti: 'Memeriksa kebenaran informasi sebelum dibagikan', ex: 'Always check whether AI-generated health content is accurate before sharing it.' },
+      { word: 'Legal requirement', arti: 'Kewajiban hukum (bukan sekadar etika/sopan santun)', ex: 'Protecting patient confidentiality on social media is a legal requirement.' },
     ],
     'vocab-env': [
       { word: 'Pollution', arti: 'Pencemaran / polusi', ex: 'Throwing plastic waste into rivers causes serious pollution.' },
@@ -1205,39 +1232,51 @@ function TopicReadingPractice() {
    ROUTER
 ────────────────────────────────────────────────────────── */
 const TOPIC_COMPONENTS = {
-  tenses:       { label: 'Tenses',                          Component: TopicTenses },
-  verbforms:    { label: 'Verb Forms V1–V5',                Component: TopicVerbForms },
-  modal:        { label: 'Modal Verbs',                     Component: TopicModal },
-  sva:          { label: 'Subject-Verb Agreement',          Component: TopicSVA },
-  conditional:  { label: 'Conditional Sentences',           Component: TopicConditional },
-  passive:      { label: 'Passive Voice',                   Component: TopicPassive },
-  gerund:       { label: 'Gerund vs Infinitive',            Component: TopicGerund },
-  relative:     { label: 'Relative Pronouns',               Component: TopicRelative },
-  subjunctive:  { label: 'Subjunctive Mood',                Component: TopicSubjunctive },
-  comparative:  { label: 'Comparative Structures',          Component: TopicComparative },
-  preposition:  { label: 'Prepositions & Fixed Expressions',Component: TopicPreposition },
-  'vocab-campus':  { label: 'Campus Life',                     Component: () => <TopicVocab category="vocab-campus" /> },
-  'vocab-tech':    { label: 'Technology & Digital World',      Component: () => <TopicVocab category="vocab-tech" /> },
-  'vocab-env':     { label: 'Environment & Sustainable Living',Component: () => <TopicVocab category="vocab-env" /> },
-  'vocab-nursing': { label: 'Nursing / Agronursing',           Component: () => <TopicVocab category="vocab-nursing" /> },
-  'reading-short': { label: 'Short Text Strategy',             Component: TopicReadingShort },
-  'reading-long':  { label: 'Long Text Strategy',              Component: TopicReadingLong },
-  'reading-dina':  { label: 'Contoh Long Text & Analisis',     Component: TopicReadingDina },
-  'reading-practice': { label: 'Latihan Membaca (50 Contoh Soal)', Component: TopicReadingPractice },
+  'grammar-combos':          { label: 'Kamus Combo Grammar & Error Analysis',  Component: TopicGrammarCombos },
+  tenses:                    { label: 'Tenses (Simple Present – Future Perf.)',Component: TopicTenses },
+  verbforms:                 { label: 'Verb Forms V1–V5',                       Component: TopicVerbForms },
+  modal:                     { label: 'Modal Verbs',                            Component: TopicModal },
+  sva:                       { label: 'Subject-Verb Agreement & Jebakan "Of"',  Component: TopicSVA },
+  conditional:               { label: 'Conditional Sentences & Inversi Had',    Component: TopicConditional },
+  passive:                   { label: 'Passive Voice (Active -> Passive)',      Component: TopicPassive },
+  gerund:                    { label: 'Gerund (V-ing) vs Infinitive (to + V1)', Component: TopicGerund },
+  relative:                  { label: 'Relative Pronouns (Who / Which / Whose)',Component: TopicRelative },
+  subjunctive:               { label: 'Subjunctive Mood (Insist/Require + V1)', Component: TopicSubjunctive },
+  comparative:               { label: 'Comparative & Double Comparative',       Component: TopicComparative },
+  preposition:               { label: 'Prepositions & Clause vs Phrase',        Component: TopicPreposition },
+  'nonfkep-campus':          { label: 'Student Organizations & Exchange Program', Component: TopicNonFkepCampus },
+  'nonfkep-listening':       { label: 'Academic Listening & Campus Note-Taking',Component: TopicNonFkepListening },
+  'nonfkep-general-grammar': { label: 'Word Families, Uncountable & Writing',   Component: TopicNonFkepGeneralGrammar },
+  'vocab-campus':            { label: 'Campus Life & Student Orgs',             Component: () => <TopicVocab category="vocab-campus" /> },
+  'vocab-tech':              { label: 'Technology, AI & Digital Ethics',        Component: () => <TopicVocab category="vocab-tech" /> },
+  'vocab-env':               { label: 'Environment & Sustainable Living',       Component: () => <TopicVocab category="vocab-env" /> },
+  'vocab-nursing':           { label: 'Nursing & Agronursing',                  Component: () => <TopicVocab category="vocab-nursing" /> },
+  'reading-tfng-headings':   { label: 'Matching Headings, T/F/NG & Netiquette', Component: TopicReadingTfngNetiquette },
+  'rtm-projects':            { label: 'Panduan RTM 1–3 & Rubrik Penilaian',     Component: TopicRtmProjects },
+  'reading-short':           { label: 'Short Text Strategy',                    Component: TopicReadingShort },
+  'reading-long':            { label: 'Long Text Strategy',                     Component: TopicReadingLong },
+  'reading-dina':            { label: 'Contoh Long Text & Analisis',            Component: TopicReadingDina },
+  'reading-practice':        { label: 'Latihan Membaca (50 Contoh Soal)',       Component: TopicReadingPractice },
 };
 
 const BI_TOPIC_VISUALS = {
+  'grammar-combos': [{ title: 'Rumus Cepat Error Analysis & Combo Dosen', steps: ['1. Cek SVA di Kiri "of" & "The vs A number of"', '2. Cek Modal + V1 / be V3', '3. Cek Prep + V-ing vs to + V1', '4. Cek Despite + NP vs Although + S+V', '5. Cek Subjunctive & No "will" di If/Time Clause'] }],
   tenses: [{ title: 'Alur 16 Tenses (Time × Aspect)', steps: ['Present (Simple, Continuous, Perfect)', 'Past (Simple, Continuous, Perfect)', 'Future (Will / Going to / Perfect)', 'Time Signal & Clinical Context'] }],
   verbforms: [{ title: 'Pola Verb Forms V1–V5', steps: ['V1 Base Form (Infinitive)', 'V2 Past Form (lampau)', 'V3 Past Participle (Perfect & Passive)', 'V4 -ing (Continuous & Gerund)', 'V5 -s/-es (Singular Subject)'] }],
-  modal: [{ title: 'Skema Modal Verbs', steps: ['Ability (Can / Could)', 'Obligation (Must / Have to)', 'Advice (Should / Ought to)', 'Possibility (May / Might)', 'Modal + V1 Base Form'] }],
-  sva: [{ title: 'Alur Subject-Verb Agreement', steps: ['Identifikasi Subjek Utama (abaikan preposisi)', 'Singular vs Plural Subject', 'Indefinite Pronouns (Everyone = Singular)', 'Pasangkan Verb (V1 vs V5 -s/-es)'] }],
-  conditional: [{ title: '4 Tipe Conditional Sentences', steps: ['Type 0: Fakta Ilmiah (Present → Present)', 'Type 1: Mungkin Terjadi (Present → Will + V1)', 'Type 2: Tidak Nyata Saat Ini (Past → Would + V1)', 'Type 3: Penyesalan Masa Lalu (Had + V3 → Would have + V3)'] }],
+  modal: [{ title: 'Skema Modal Verbs', steps: ['Ability (Can / Could)', 'Obligation (Must / Have to)', 'Advice (Should / Ought to)', 'Possibility (May / Might)', 'Modal + V1 Base Form / be + V3'] }],
+  sva: [{ title: 'Alur Subject-Verb Agreement', steps: ['Identifikasi Subjek Utama (abaikan preposisi "of ...")', 'The number of (Tunggal) vs A number of (Jamak)', 'Each / Everyone / Uncountable = Tunggal', 'Pasangkan Verb (V1 vs V5 -s/-es)'] }],
+  conditional: [{ title: '4 Tipe Conditional + Inversi', steps: ['Type 0: Fakta Ilmiah (Present → Present)', 'Type 1: Nyata (Present → Will + V1, jangan dobel will)', 'Type 2: Pengandaian (Past → Would + V1)', 'Type 3 / Inversi: Had S + V3 → Would have + V3'] }],
   passive: [{ title: 'Transformasi Active → Passive Voice', steps: ['Objek Kalimat Aktif menjadi Subjek', 'Gunakan Be sesuai Tense (is/am/are/was/were/been)', 'Ubah Verb Utama ke V3 (Past Participle)', 'Tambahkan by + Agent bila perlu'] }],
-  gerund: [{ title: 'Pembeda Gerund vs To-Infinitive', steps: ['Gerund (V-ing) setelah Preposisi & Verb tertentu (avoid, enjoy)', 'To-Infinitive (to + V1) untuk Tujuan & setelah Adjective', 'Stop/Remember/Forget + V-ing vs + to V1'] }],
+  gerund: [{ title: 'Pembeda Gerund vs To-Infinitive', steps: ['Gerund (V-ing) setelah Preposisi & Verb tertentu (avoid, depend on)', 'To-Infinitive (to + V1) untuk Tujuan & How to + V1', 'Stop/Remember/Forget + V-ing vs + to V1'] }],
   relative: [{ title: 'Pemilihan Relative Pronouns', steps: ['Who (Subjek Orang)', 'Whom (Objek Orang)', 'Whose (Kepemilikan)', 'Which / That (Benda / Klinis)', 'Where & When (Tempat & Waktu)'] }],
-  subjunctive: [{ title: 'Pola Subjunctive Mood', steps: ['Wish + Past / Past Perfect', 'If only / As if / As though', 'Mandative Subjunctive (suggest/recommend + that + S + V1)'] }],
-  comparative: [{ title: 'Tingkat Perbandingan (Comparison)', steps: ['Positive Degree (as ... as)', 'Comparative (-er / more ... than)', 'Superlative (the -est / the most ...)', 'Double Comparative (The more ..., the more ...)'] }],
-  preposition: [{ title: 'Prepositions & Fixed Expressions', steps: ['Time & Place (AT → ON → IN)', 'Dependent Prepositions (depend on, suffer from)', 'Medical & Academic Collocations'] }],
+  subjunctive: [{ title: 'Pola Subjunctive Mood', steps: ['Wish + Past / Past Perfect', 'If only / As if / As though', 'Mandative Subjunctive (insist/require + that + S + V1 polos)'] }],
+  comparative: [{ title: 'Tingkat Perbandingan (Comparison)', steps: ['Positive Degree (as ... as)', 'Comparative (-er / more ... than)', 'Superlative (the -est / the most ...)', 'Double Comparative (The more ..., the less ...)'] }],
+  preposition: [{ title: 'Prepositions & Clause vs Phrase', steps: ['Although/Because + S+V Lengkap', 'Despite/Because of + Noun/V-ing', 'Dependent Prepositions (depend on + V-ing)', 'Be used to + V-ing vs used to + V1'] }],
+  'nonfkep-campus': [{ title: 'Peta Bacaan Akademik Umum (Non-FKEP)', steps: ['Text 1 Kate Zydor: Student Organizations & Idiom Kampus', 'Jebakan Makna Kata ("invaluable" = sangat berharga)', 'Text 2 Grace Brennan: Exchange Program', 'Matching Headings + True/False/Not Given'] }],
+  'nonfkep-listening': [{ title: 'Strategi Note-Taking & Campus Listening', steps: ['Identifikasi Profil Pembicara (Kota, Jurusan)', 'Tangkap Detail Jadwal, Durasi, Konsultasi, & Buku', 'Waspadai Koreksi Diri Pembicara & Parafrase Waktu', 'Catat Batas Aturan Perpustakaan (Maksimal & Denda)'] }],
+  'nonfkep-general-grammar': [{ title: 'Fondasi Akademik Umum & Menulis', steps: ['Kenali Akhiran Word Family (Noun/Adj/Adv)', 'Uncountable Nouns Tanpa -s (advice, information)', 'Collocation Alami (do research, make a decision)', 'Active -ing vs Passive -ed Adjective'] }],
+  'reading-tfng-headings': [{ title: 'Strategi T/F/NG & Netiquette AACN', steps: ['Bedakan FALSE (Bertentangan) vs NOT GIVEN (Tak Ada Info)', 'Cek 3 Pertanyaan AACN sebelum Posting', 'Privasi Pasien = Kewajiban Hukum & Etik', 'Verifikasi Konten AI Sebelum Disebar'] }],
+  'rtm-projects': [{ title: 'Blueprint RTM 1–3 Bahasa Inggris', steps: ['RTM 1: Monologue 60–90 detik (Grammar 25%)', 'RTM 2: Poster A3 & Presentasi Lisan (Writing 25%)', 'RTM 3: Video Grup Agronursing 3–5 mnt + Subtitles', 'Terapkan Combo Grammar di Script & Desain'] }],
 };
 
 function getBiTopicVisuals(topicId, label, catName) {
@@ -1275,11 +1314,11 @@ function LandingDashboard({ onSelectTopic, progress, navigate, onOpenPrint }) {
       <MateriLandingHero
         slug="bahasainggris"
         title="Materi Bahasa Inggris"
-        subtitle="Grammar (11 topik), Vocabulary Kontekstual & Agronursing (4 topik), serta Reading Comprehension Strategy (4 topik) lengkap dengan skema SVG interaktif."
+        subtitle="Kamus Combo Grammar & Error Analysis (12 topik), Materi Akademik Umum Non-FKEP (3 topik), Vocabulary Kontekstual (4 topik), plus Reading T/F/NG, Netiquette AACN & Panduan RTM 1–3 (6 topik) lengkap dengan skema SVG interaktif."
         totalBabs={allTopics.length}
         doneBabs={doneCount}
         onStartFirst={allTopics[0] ? () => onSelectTopic(allTopics[0].id) : undefined}
-        firstLabel="Mulai: Tenses (TM 1)"
+        firstLabel="Mulai: Kamus Combo Grammar"
         onOpenLatsol={() => navigate('/quiziz/bahasainggris')}
         latsolLabel="Latsol Bahasa Inggris"
         onOpenPrint={onOpenPrint}
@@ -1288,8 +1327,8 @@ function LandingDashboard({ onSelectTopic, progress, navigate, onOpenPrint }) {
       <div className="bim-disclaimer">
         <span style={{ fontSize: 16 }}><i className="fa-solid fa-robot" aria-hidden="true" /></span>
         <span>
-          <strong>Disclaimer AI:</strong> Materi ini disusun berbasis TM 1–7 Semester 1 Angkatan 2026 (Kelas A · B · C · D) dengan ilustrasi SVG interaktif.
-          Gunakan sebagai panduan belajar mandiri dan tetap verifikasi dengan catatan resmi dosen pengampu.
+          <strong>Disclaimer AI:</strong> Materi ini disusun dari modul kuliah KKA1105 (Grammar Practice, Meeting 2, Reading Netiquette AACN, Listening British Council, dan RTM 1–3) plus pengayaan Non-FKEP dengan diagram SVG interaktif agar lebih mudah dipahami.
+          Tetap sesuaikan dengan arahan dosen pengampu kelas masing-masing.
         </span>
       </div>
 
@@ -1417,7 +1456,7 @@ export default function BahasaInggrisMateri() {
         <div className="bim-sb-head">
           <button className="bim-sb-back" onClick={() => navigate(PATHS.berandaMateri)}>← Kembali ke daftar materi</button>
           <div className="bim-sb-title">Materi Bahasa Inggris</div>
-          <div className="bim-sb-sub">TM 1–7 · Angkatan 2026</div>
+          <div className="bim-sb-sub">KKA1105 · Grammar Combos, Non-FKEP &amp; RTM</div>
         </div>
 
         <button

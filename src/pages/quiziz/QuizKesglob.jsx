@@ -24,6 +24,7 @@ import { questions as all50Raw } from '../../data/50soal';
 import {
   UAS_SCHEDULE_DOC,
   UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_CHANGE_EVENT,
   UAS_SESSION_OPTIONS,
   UAS_SUBJECTS,
   formatExamDate,
@@ -63,6 +64,12 @@ export default function QuizKesglob() {
 
   const [session, setSession] = useState(getSavedUasSession);
   const handleSelectSession = (id) => setSession(saveUasSession(id));
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = (ev) => setSession(ev?.detail?.session === '2' ? '2' : getSavedUasSession());
+    window.addEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+    return () => window.removeEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+  }, []);
   const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
 
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -306,11 +313,11 @@ export default function QuizKesglob() {
                 </span>
                 <h1 className="uas-hero-title">Kesehatan Global (TM 1–15 &amp; UAS)</h1>
                 <p className="uas-hero-lead">
-                  Bank soal studi kasus C3–C5 berbasis PPT dosen, dokumen kuliah, makalah &amp; analisis soal:{' '}
+                  Bank soal studi kasus C3–C5 berbasis RTM, PPT dosen TM 1–15, dan analisis silang lintas konsep:{' '}
                   <strong>150 soal Bahan Belajar UAS (TM 9–15)</strong>,{' '}
-                  <strong>50 soal Simulasi UAS (50 Menit · C4–C5)</strong>,{' '}
+                  <strong>50 soal Simulasi UAS (50 Menit · C4–C5 ekstra menantang)</strong>,{' '}
                   <strong>420 soal Per-TM (14 TM × 30 soal: TM 1–7 &amp; TM 9–15)</strong>, serta{' '}
-                  <strong>150 soal Arsip UTS</strong>. Setiap soal mengaitkan skenario kasus dengan istilah ilmiah &amp; metode intervensi.
+                  <strong>150 soal Arsip UTS</strong>. Pembahasan ditulis santai, to-the-point, dan unik di tiap nomor.
                 </p>
               </div>
               <div className="uas-hero-actions">
@@ -436,11 +443,10 @@ export default function QuizKesglob() {
                   </div>
                   <h3>Bahan Belajar UAS Kesehatan Global (150 Soal · TM 9–15)</h3>
                   <p>
-                    150 soal studi kasus terarah yang merangkum seluruh materi pasca-UTS (<strong>TM 9–15</strong>):
-                    Ketenagaan &amp; Migrasi Perawat (Brain Drain, Push-Pull, WHO Global Code), Bencana &amp; Krisis Kemanusiaan (Triase, PFA, Surge Capacity),
-                    Perubahan Iklim &amp; Heatstroke, Keamanan Kesehatan Global (IHR 2005, PHEIC, One Health, 5 Moments Hand Hygiene),
-                    Transkultural Leininger (3 Modes of Culture Care), Kolaborasi Interprofesional (Theory of Change &amp; Logic Model),
-                    hingga Inovasi, Pohon Masalah &amp; Policy Brief.
+                    150 soal studi kasus lengkap buat belajar &amp; ngulang materi pasca-UTS (<strong>TM 9–15</strong>) sesuai RTM:
+                    Ketenagaan Kesehatan Global &amp; Migrasi, Keperawatan Migran-Bencana-Krisis, Perubahan Iklim &amp; Kesehatan,
+                    AMR-AMS-IPC-Keselamatan Pasien-One Health, Keperawatan Transkultural-HAM-Etika-Advokasi,
+                    Intervensi Komunitas (Theory of Change &amp; Evaluasi CDC), sampai Proyek Intervensi &amp; Policy Brief.
                   </p>
                 </div>
                 <div className="uas-pack-meta">
@@ -470,8 +476,8 @@ export default function QuizKesglob() {
                   </div>
                   <h3>Simulasi Latihan UAS Kesehatan Global (50 Soal · 50 Menit)</h3>
                   <p>
-                    50 soal studi kasus integratif tingkat sulit (<strong>C4–C5</strong>) yang merangkum inti 150 soal belajar dari{' '}
-                    <strong>TM 9–15</strong> ke dalam 1 paket ujian komprehensif berdurasi <strong>50 menit</strong> (Timed Mode) dengan pengecoh antar-konsep yang menantang.
+                    50 soal kasus dilema C4–C5 super ketat yang meracik integrasi data, determinan, sistem, isu prioritas, etika, dan intervensi keperawatan dari{' '}
+                    <strong>TM 9–15</strong> (termasuk topik luar kisi-kisi) dalam <strong>50 menit</strong> dengan pengecoh realistis.
                   </p>
                 </div>
                 <div className="uas-pack-meta">

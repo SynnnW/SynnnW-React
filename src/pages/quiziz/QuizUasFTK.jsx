@@ -16,13 +16,13 @@ import {
   chapterQuestionsByChapter,
   uasPracticeQuestions,
   uasStudyQuestions,
-  uasTambahanBab8To14Questions,
 } from '../../data/quiziz/ftk/bankSoal';
 import { questions as allUts100 } from '../../data/100soal';
 import { questions as allUts50 } from '../../data/50soal';
 import {
   UAS_SCHEDULE_DOC,
   UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_CHANGE_EVENT,
   UAS_SESSION_OPTIONS,
   UAS_SUBJECTS,
   formatExamDate,
@@ -55,6 +55,12 @@ export default function QuizUasFTK() {
   // Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D)
   const [session, setSession] = useState(getSavedUasSession);
   const handleSelectSession = (id) => setSession(saveUasSession(id));
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = (ev) => setSession(ev?.detail?.session === '2' ? '2' : getSavedUasSession());
+    window.addEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+    return () => window.removeEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+  }, []);
   const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
 
   // Live countdown khusus FTK
@@ -109,7 +115,7 @@ export default function QuizUasFTK() {
       key: 'ftk_uas_kisi',
       title: 'FTK UAS · Kisi-Kisi TM 9–15 (BAB 8–14 · TM 8 = UTS)',
       abbr: 'FTK · UAS',
-      desc: 'Bank soal UAS sesuai kisi-kisi BAB 8–14 (TM 9–15) lengkap dengan tokoh, sumber teoritis, aplikasi buku, dan pengulangan 2× untuk soal salah.',
+      desc: 'Bank soal UAS terpadu Buku + PPT dosen BAB 8–14 (TM 9–15) lengkap dengan tokoh, sumber teoritis, aplikasi klinis/agronursing, dan pengulangan 2× untuk soal salah.',
       storagePrefix: 'qz_ftk_uas_kisi',
       initialType,
       initialTab,
@@ -119,7 +125,7 @@ export default function QuizUasFTK() {
           icon: '📖',
           label: 'Bahan Belajar UAS (BAB 8–14)',
           soalCount: uasStudyQuestions.length,
-          desc: '150 soal studi kasus & konseptual-aplikatif mencakup BAB 8–14 (TM 9–15: Orem, Roy, Neuman, Kolcaba, Pender, Peplau, Konsep Sistem). Pengulangan 2× aktif!',
+          desc: '150 soal studi kasus & konsep terpadu Buku + PPT (BAB 8–14 / TM 9–15: Orem, Roy, Neuman, Kolcaba, Pender, Peplau, Konsep Sistem). Pembahasan variatif buat diulang-ulang.',
           typeClass: 'qz-type-learn',
           badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
           badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
@@ -128,34 +134,23 @@ export default function QuizUasFTK() {
         },
         {
           key: 'uas50',
-          icon: '⏱️',
-          label: 'Simulasi UAS Serius (BAB 8–14)',
+          icon: '🔥',
+          label: 'Simulasi UAS Sulit (BAB 8–14)',
           soalCount: uasPracticeQuestions.length,
-          desc: '50 soal simulasi ujian cakupan BAB 8–14 (TM 9–15). Cocok untuk uji kesiapan sebelum hari-H.',
+          hardModeMinutes: 50,
+          desc: '50 soal mode ujian sulit C4–C5 cakupan BAB 8–14 (TM 9–15): diferensial lintas teori & skenario klinis/agronursing jebakan.',
           typeClass: 'qz-type-practice',
           badgeBg: 'color-mix(in srgb, var(--warn) 12%, transparent)',
           badgeBorder: 'color-mix(in srgb, var(--warn) 40%, transparent)',
           badgeColor: 'var(--warn)',
-          badgeLabel: 'SIMULASI · 50 SOAL',
-        },
-        {
-          key: 'uas105',
-          icon: '✨',
-          label: 'Soal Tambahan Buku & Tokoh (BAB 8–14)',
-          soalCount: uasTambahanBab8To14Questions.length,
-          desc: '105 soal tambahan khusus materi buku BAB 8–14 (TM 9–15 · 15 soal/bab): biografi tokoh, sumber teoritis, aplikasi agronursing, kritik teori, dan latihan soal buku.',
-          typeClass: 'qz-type-learn',
-          badgeBg: 'color-mix(in srgb, var(--ok, #16a34a) 14%, transparent)',
-          badgeBorder: 'color-mix(in srgb, var(--ok, #16a34a) 42%, transparent)',
-          badgeColor: 'var(--ok, #16a34a)',
-          badgeLabel: 'TAMBAHAN · 105 SOAL',
+          badgeLabel: 'UJIAN SULIT · 50 SOAL',
         },
       ],
-      getQuestions: (_, type) => {
-        if (type === 'uas105') return uasTambahanBab8To14Questions.map(normalizeQ);
-        if (type === 'uas50') return uasPracticeQuestions.map(normalizeQ);
-        return uasStudyQuestions.map(normalizeQ);
-      },
+      getQuestions: (_, type) => (
+        type === 'uas50'
+          ? uasPracticeQuestions.map(normalizeQ)
+          : uasStudyQuestions.map(normalizeQ)
+      ),
     });
   };
 
@@ -230,15 +225,11 @@ export default function QuizUasFTK() {
 
   /* ── Prompt Online vs Offline Print ── */
   const promptFtkUas = (type, directPrint = false) => {
-    const is105 = type === 'uas105';
     const is150 = type === 'uas150';
-    const rawList = is105
-      ? uasTambahanBab8To14Questions
-      : (is150 ? uasStudyQuestions : uasPracticeQuestions);
-    const qs = rawList.map(normalizeQ);
-    const titleLabel = is105
-      ? 'Soal Tambahan Buku & Tokoh BAB 8–14 / TM 9–15 (105 Soal)'
-      : (is150 ? 'Bahan Belajar UAS FTK (150 Soal · BAB 8–14 / TM 9–15)' : 'Latihan Simulasi UAS FTK (50 Soal · BAB 8–14 / TM 9–15)');
+    const qs = (is150 ? uasStudyQuestions : uasPracticeQuestions).map(normalizeQ);
+    const titleLabel = is150
+      ? 'Bahan Belajar UAS FTK (150 Soal · BAB 8–14 / TM 9–15)'
+      : 'Simulasi UAS Sulit FTK (50 Soal HOTS · BAB 8–14 / TM 9–15)';
     setChoiceModal({
       key: `ftk_${type}_${directPrint ? 'p' : 'c'}`,
       showChoiceFirst: !directPrint,
@@ -316,9 +307,9 @@ export default function QuizUasFTK() {
               </span>
               <h1 className="uas-hero-title">FTK Sesuai Kisi-Kisi (BAB 8–14 · TM 9–15)</h1>
               <p className="uas-hero-lead">
-                Bank soal lengkap <strong>725 soal</strong> berbasis Buku Teori Keperawatan:
-                <strong> 200 soal paket UAS</strong> + <strong>105 soal tambahan buku &amp; tokoh</strong> (cakupan <strong>TM 9–15 / BAB 8–14</strong>, karena <strong>TM 8 adalah UTS</strong>) serta
-                <strong> 14 paket latsol Per-TM/BAB</strong> (45 soal/bab untuk BAB 8–14 dan 30 soal/bab untuk BAB 1–7). Setiap jawaban salah diulang <strong>2×</strong> (di tengah &amp; menjelang akhir) biar makin nempel.
+                Bank soal lengkap <strong>725 soal</strong> gabungan Buku Teori Keperawatan + PPT Dosen + Potret Tokoh:
+                <strong> 150 soal Bahan Belajar UAS</strong> + <strong>50 soal Simulasi UAS Sulit</strong> (cakupan <strong>TM 9–15 / BAB 8–14</strong>, karena <strong>TM 8 adalah UTS</strong>) serta
+                <strong> 525 soal Latsol Per-BAB</strong> (45 soal/bab untuk BAB 8–14 dan 30 soal/bab untuk BAB 1–7). Salah dijawab langsung diulang <strong>2×</strong> biar makin nempel.
               </p>
             </div>
             <div className="uas-hero-actions">
@@ -397,7 +388,7 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'uas'}
             onClick={() => setTab('uas')}
           >
-            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Kisi-Kisi (TM 9–15 / BAB 8–14 · 305 Soal)
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Kisi-Kisi (BAB 8–14 · 200 Soal &amp; Tokoh)
           </button>
           <button
             type="button"
@@ -419,87 +410,116 @@ export default function QuizUasFTK() {
           </button>
         </div>
 
-        {/* ── TAB 1: UAS KISI-KISI (BAB 8–14 / TM 9–15) ── */}
+        {/* ── TAB 1: UAS KISI-KISI (BAB 8–14 / TM 9–15) + GALERI POTRET TOKOH ── */}
         {tab === 'uas' && (
-          <section className="uas-pack-grid" aria-label="Paket UAS FTK sesuai kisi-kisi BAB 8 sampai 14">
-            <article className="uas-pack-card">
-              <div>
-                <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 9–15 (BAB 8–14)</span>
-                <h3>Bahan Belajar UAS FTK (150 Soal)</h3>
-                <p>
-                  Cakupan murni <strong>BAB 8–14 (TM 9–15)</strong> karena TM 8 adalah UTS: mulai dari Tokoh <strong>Dorothea E. Orem (BAB 8/TM 9)</strong>, Roy (TM 10), Neuman (TM 11), Kolcaba (TM 12), Pender (TM 13), Peplau (TM 14), hingga Konsep Sistem (BAB 14/TM 15).
-                </p>
-              </div>
-              <div className="uas-pack-meta">
-                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal (BAB 8–14)</span>
-                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
-                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
-              </div>
-              <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas150', false)}>
-                  Mulai Bahan Belajar (150 Soal) →
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas150', true)} title="Print / simpan PDF 150 soal UAS FTK">
-                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas150', 'ranking')}>
-                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
-                </button>
-              </div>
-            </article>
+          <>
+            <section className="uas-pack-grid" aria-label="Paket UAS FTK sesuai kisi-kisi BAB 8 sampai 14">
+              <article className="uas-pack-card">
+                <div>
+                  <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 9–15 (BAB 8–14)</span>
+                  <h3>Bahan Belajar UAS FTK (150 Soal)</h3>
+                  <p>
+                    Cakupan <strong>BAB 8–14 (TM 9–15)</strong> gabungan buku ajar &amp; PPT dosen: <strong>Orem (TM 9)</strong>, <strong>Roy (TM 10)</strong>, <strong>Neuman (TM 11)</strong>, <strong>Kolcaba (TM 12)</strong>, <strong>Pender (TM 13)</strong>, <strong>Peplau (TM 14)</strong>, dan <strong>Konsep Sistem (TM 15)</strong>. Cocok buat latihan berulang-ulang dengan pembahasan santai &amp; beda-beda per soal.
+                  </p>
+                </div>
+                <div className="uas-pack-meta">
+                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal (BAB 8–14)</span>
+                  <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                  <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+                </div>
+                <div className="uas-pack-actions">
+                  <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas150', false)}>
+                    Mulai Bahan Belajar (150 Soal) →
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas150', true)} title="Print / simpan PDF 150 soal UAS FTK">
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas150', 'ranking')}>
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                  </button>
+                </div>
+              </article>
 
-            <article className="uas-pack-card">
-              <div>
-                <span className="uas-pill uas-pill--ok">Simulasi Ujian · TM 9–15 (BAB 8–14)</span>
-                <h3>Latihan Simulasi UAS FTK (50 Soal)</h3>
-                <p>
-                  50 soal pilihan berstandar ujian dari cakupan <strong>BAB 8–14 (TM 9–15)</strong> termasuk soal tokoh, sumber teoritis, aplikasi klinis/agronursing, dan pendekatan sistem. Cocok untuk Timed Mode (60 menit).
-                </p>
-              </div>
-              <div className="uas-pack-meta">
-                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal (BAB 8–14)</span>
-                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
-                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
-              </div>
-              <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas50', false)}>
-                  Mulai Simulasi UAS (50 Soal) →
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas50', true)} title="Print / simpan PDF 50 soal UAS FTK">
-                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas50', 'ranking')}>
-                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
-                </button>
-              </div>
-            </article>
+              <article className="uas-pack-card uas-pack-card--featured">
+                <div>
+                  <span className="uas-pill uas-pill--urgent">Mode Ujian Sulit HOTS · TM 9–15 (BAB 8–14)</span>
+                  <h3>Simulasi UAS Sulit FTK (50 Soal)</h3>
+                  <p>
+                    50 soal tingkat tinggi (<strong>C4–C5</strong>) gabungan kasus klinis, agronursing, analisis lintas-teori (Orem vs Roy vs Neuman vs Kolcaba vs Pender vs Peplau), dan pendekatan sistem. Dirancang buat menguji ketelitian analisis sebelum hari-H.
+                  </p>
+                </div>
+                <div className="uas-pack-meta">
+                  <span><i className="fa-solid fa-fire" aria-hidden="true" /> 50 Soal Sulit / 50 Menit</span>
+                  <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
+                  <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+                </div>
+                <div className="uas-pack-actions">
+                  <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas50', false)}>
+                    Mulai Ujian Sulit (50 Soal) →
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas50', true)} title="Print / simpan PDF 50 soal UAS FTK">
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas50', 'ranking')}>
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                  </button>
+                </div>
+              </article>
+            </section>
 
-            <article className="uas-pack-card">
-              <div>
-                <span className="uas-pill uas-pill--accent">Tambahan Baru · Buku &amp; Tokoh BAB 8–14</span>
-                <h3>Soal Tambahan Buku &amp; Tokoh BAB 8–14 (105 Soal)</h3>
-                <p>
-                  105 soal tambahan khusus yang mengupas tuntas seluruh isi buku <strong>BAB 8–14 (TM 9–15 · 15 soal/bab)</strong> yang sebelumnya belum masuk: biografi &amp; prestasi tokoh, sumber teoritis, soal latihan buku, agronursing, telehealth, dan kritik teori.
-                </p>
+            {/* ── Galeri 8 Tokoh Pakar Keperawatan (Potret Asli PDF + Pasangan BAB) ── */}
+            <section className="uas-tokoh-section" aria-label="Galeri tokoh keperawatan dan pasangan bab FTK">
+              <div className="uas-sec-head">
+                <div>
+                  <h2 className="uas-sec-title">Tokoh Pakar Keperawatan &amp; Pasangan BAB (PPT Dosen + Buku FTK)</h2>
+                  <p className="uas-sec-sub">
+                    8 potret tokoh asli dari slide dosen disandingkan langsung dengan BAB pembahasannya (<strong>BAB 6–7 UTS</strong> &amp; <strong>BAB 8–13 Kisi-Kisi UAS</strong>). Klik latsol atau materi untuk mendalami tokohnya.
+                  </p>
+                </div>
               </div>
-              <div className="uas-pack-meta">
-                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 105 Soal (15 Soal × 7 BAB)</span>
-                <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× (Tengah &amp; Akhir)</span>
-                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
+
+              <div className="uas-tokoh-grid">
+                {FTK_CHAPTERS.filter((ch) => ch.portrait).map((ch) => (
+                  <article
+                    key={ch.id}
+                    className={`uas-tokoh-card${ch.scope === 'uas' ? ' uas-tokoh-card--uas' : ''}`}
+                  >
+                    <div>
+                      <div className="uas-bab-head" style={{ marginBottom: 8 }}>
+                        <span className="uas-bab-num">{ch.chapterKey} · TM {ch.tm}</span>
+                        <span className={`uas-pill${ch.scope === 'uas' ? ' uas-pill--accent' : ''}`}>
+                          {ch.scope === 'uas' ? 'UAS' : 'UTS'}
+                        </span>
+                      </div>
+                      <div className="uas-tokoh-top">
+                        <div className="uas-tokoh-portrait">
+                          <img src={ch.portrait} alt={`Potret ${ch.theorist}`} loading="lazy" />
+                        </div>
+                        <div className="uas-tokoh-info">
+                          <h3 className="uas-tokoh-name">{ch.theorist}</h3>
+                          <span className="uas-tokoh-era">{ch.era}</span>
+                          <p className="uas-tokoh-theory">{ch.theoryLabel}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="uas-tokoh-actions">
+                      <button
+                        type="button"
+                        className="qz-btn qz-btn-primary"
+                        onClick={() => promptChapterQuiz(ch, false)}
+                      >
+                        Latsol ({ch.soalCount} Soal) →
+                      </button>
+                      <Link to={babPath('ftk', 'materi', ch.materiId)} className="qz-row-link">
+                        Materi &amp; PPT
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
-              <div className="uas-pack-actions">
-                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas105', false)}>
-                  Mulai Soal Tambahan (105 Soal) →
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas105', true)} title="Print / simpan PDF 105 soal tambahan buku & tokoh BAB 8-14">
-                  <i className="fa-solid fa-print" aria-hidden="true" /> Print
-                </button>
-                <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas105', 'ranking')}>
-                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
-                </button>
-              </div>
-            </article>
-          </section>
+            </section>
+          </>
         )}
 
         {/* ── TAB 2: LATSOL PER TM / PER BAB (BAB 1–14) ── */}
@@ -509,7 +529,7 @@ export default function QuizUasFTK() {
               <div>
                 <h2 className="uas-sec-title">Latsol Per TM / Per BAB (BAB 8–14: 45 Soal/BAB · BAB 1–7: 30 Soal/BAB)</h2>
                 <p className="uas-sec-sub">
-                  <strong>TM 1–7 = BAB 1–7 (UTS)</strong> · <strong>TM 8 = Minggu UTS (Tidak ada pembagian materi)</strong> · <strong>TM 9–15 = BAB 8–14 (UAS, sudah ditambah 15 soal tokoh &amp; materi buku per bab menjadi 45 soal/bab)</strong>.
+                  <strong>TM 1–7 = BAB 1–7 (UTS)</strong> · <strong>TM 8 = Minggu UTS (Tidak ada materi baru)</strong> · <strong>TM 9–15 = BAB 8–14 (UAS · 45 soal/bab gabungan buku, PPT dosen, &amp; tokoh)</strong>.
                 </p>
               </div>
               <div className="qz-filters" role="group" aria-label="Filter cakupan BAB">
@@ -544,7 +564,19 @@ export default function QuizUasFTK() {
                         {ch.scope === 'uas' ? 'Kisi-Kisi UAS' : 'Cakupan UTS'}
                       </span>
                     </div>
-                    <h3 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h3>
+                    {ch.portrait ? (
+                      <div className="uas-bab-row">
+                        <div className="uas-bab-portrait">
+                          <img src={ch.portrait} alt={`Potret ${ch.theorist || ch.title}`} loading="lazy" />
+                        </div>
+                        <div className="uas-bab-copy">
+                          <h3 className="uas-bab-title">{ch.title}</h3>
+                          {ch.theoryLabel && <p className="uas-bab-sub">{ch.theoryLabel}</p>}
+                        </div>
+                      </div>
+                    ) : (
+                      <h3 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h3>
+                    )}
                   </div>
 
                   <div className="uas-bab-actions">

@@ -287,6 +287,28 @@ const SVG_ANIM_CSS = `
   line-height: 1.42;
   color: var(--text);
 }
+.mat-bab-body-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+}
+.mat-bab-tokoh {
+  width: 50px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mat-card-accent, var(--accent)) 35%, var(--border));
+  background: color-mix(in srgb, var(--nm-bg) 86%, #000 14%);
+}
+.mat-bab-tokoh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
 .mat-bab-foot {
   display: flex;
   justify-content: space-between;
@@ -698,9 +720,18 @@ export function MateriChapterGrid({ groups = [], progress = {}, onSelectBab }) {
                           )}
                         </span>
                       </div>
-                      <div className="mat-bab-label" style={{ marginTop: 10 }}>
-                        {b.label}
-                      </div>
+                      {b.portrait ? (
+                        <div className="mat-bab-body-row">
+                          <div className="mat-bab-tokoh">
+                            <img src={b.portrait} alt={b.label} loading="lazy" />
+                          </div>
+                          <div className="mat-bab-label">{b.label}</div>
+                        </div>
+                      ) : (
+                        <div className="mat-bab-label" style={{ marginTop: 10 }}>
+                          {b.label}
+                        </div>
+                      )}
                     </div>
 
                     <div className="mat-bab-foot">

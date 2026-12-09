@@ -1,306 +1,276 @@
-// DIHASILKAN oleh scripts/materi/build-ftk-buku.py dari Buku Teori Keperawatan (Terkoreksi)
+// Materi FTK BAB 4 (TM 4) — Buku Teori Keperawatan + Materi PPT Dosen
 export default {
- "id": "buku-bab-04",
- "title": "Konsep Holistic Care: Holisme dan Humanisme",
- "sumber": "Buku Teori Keperawatan (terkoreksi), BAB 4",
- "blocks": [
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Sumber: Buku Teori Keperawatan (buku ajar dari dosen pengampu FTK), BAB 4. Ini acuan utama ujian FTK."
-  },
-  {
-   "t": "h",
-   "x": "Capaian Pembelajaran"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Menjelaskan konsep holisme dan humanisme.",
-    "Menguraikan dimensi perawatan holistik.",
-    "Menerapkan komunikasi dan pengkajian holistik.",
-    "Menilai batas etik serta bukti intervensi komplementer."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Pendahuluan"
-  },
-  {
-   "t": "p",
-   "x": "Holistic care memandang manusia sebagai kesatuan yang tidak dapat dipisahkan menjadi bagian-bagian terisolasi. Keluhan fisik berhubungan dengan emosi, relasi, keyakinan, peran, dan lingkungan. Humanisme menegaskan bahwa setiap pasien adalah pribadi, bukan objek tindakan."
-  },
-  {
-   "t": "p",
-   "x": "Pendekatan holistik tidak berarti menggunakan semua intervensi sekaligus. Pendekatan ini menuntut pengkajian terarah dan prioritas. Perawat tetap mempertahankan keselamatan, bukti ilmiah, kewenangan, dan persetujuan pasien."
-  },
-  {
-   "t": "p",
-   "x": "Humanisme terlihat dalam tindakan sederhana. Perawat memperkenalkan diri, meminta izin, menjaga privasi, menjelaskan prosedur, merespons rasa takut, dan melibatkan pasien. Sikap tersebut dapat menentukan apakah pasien merasa aman dan dihargai."
-  },
-  {
-   "t": "h",
-   "x": "Pengertian Holistic Care"
-  },
-  {
-   "t": "p",
-   "x": "Holisme berasal dari gagasan bahwa keseluruhan"
-  },
-  {
-   "t": "p",
-   "x": "memiliki sifat yang tidak cukup dijelaskan oleh bagian-"
-  },
-  {
-   "t": "p",
-   "x": "bagiannya. Dalam keperawatan, kondisi pasien dipahami melalui interaksi tubuh, pikiran, hubungan, budaya, spiritualitas, dan lingkungan. Satu perubahan dapat memengaruhi dimensi lain."
-  },
-  {
-   "t": "p",
-   "x": "Humanisme berpusat pada nilai manusia, kebebasan, pilihan, makna, dan potensi. Perawat mengakui pasien sebagai subjek yang mengetahui hidupnya. Pengetahuan klinis perawat dan pengetahuan pengalaman pasien dipertemukan melalui dialog."
-  },
-  {
-   "t": "p",
-   "x": "Holistic care berbeda dari penggunaan terapi komplementer. Terapi relaksasi atau pijat dapat menjadi bagian pendekatan, tetapi holisme lebih luas. Perawatan tetap holistik ketika intervensi utama berupa obat atau prosedur, selama kebutuhan dan pengalaman pasien dipertimbangkan."
-  },
-  {
-   "t": "p",
-   "x": "Prinsip Dasar Holisme dan Humanisme"
-  },
-  {
-   "t": "p",
-   "x": "Prinsip pertama adalah keutuhan. Perawat mencari hubungan antardimensi. Nyeri dapat meningkatkan kecemasan, mengganggu tidur, menurunkan nafsu makan, dan mengubah peran keluarga. Intervensi hanya pada intensitas nyeri mungkin tidak cukup."
-  },
-  {
-   "t": "p",
-   "x": "Prinsip kedua adalah kemitraan. Tujuan ditetapkan bersama. Perawat memberikan informasi dan rekomendasi, sedangkan pasien menyampaikan nilai, tujuan, serta keterbatasan. Kemitraan mengurangi ketergantungan pasif dan meningkatkan keberlanjutan perawatan."
-  },
-  {
-   "t": "p",
-   "x": "Prinsip ketiga adalah kehadiran terapeutik. Kehadiran berarti perhatian yang utuh, responsif, dan tidak menghakimi. Kontak mata, nada suara, jeda, dan kemampuan mendengarkan dapat membantu pasien mengungkap masalah yang tidak muncul melalui pertanyaan tertutup."
-  },
-  {
-   "t": "p",
-   "x": "Prinsip keempat adalah keselamatan. Intervensi komplementer dinilai berdasarkan bukti, kontraindikasi, interaksi, kompetensi, dan preferensi. Produk herbal dapat berinteraksi dengan obat. Praktik spiritual tidak boleh dipaksakan. Informasi harus jujur mengenai manfaat dan ketidakpastian."
-  },
-  {
-   "t": "h",
-   "x": "Dimensi Holistic Care"
-  },
-  {
-   "t": "p",
-   "x": "Dimensi fisik mencakup gejala, fungsi, nutrisi, tidur, mobilitas, eliminasi, dan kenyamanan. Dimensi psikologis mencakup emosi, cara mengatasi masalah, citra diri, serta pengalaman trauma. Keduanya sering berinteraksi dan memerlukan penanganan terkoordinasi."
-  },
-  {
-   "t": "p",
-   "x": "Dimensi sosial mencakup keluarga, pekerjaan, ekonomi, jaringan dukungan, dan akses layanan. Dimensi budaya mencakup bahasa, kebiasaan, nilai, dan cara memahami sakit. Perawat tidak berasumsi bahwa semua anggota kelompok budaya memiliki preferensi yang sama."
-  },
-  {
-   "t": "p",
-   "x": "Dimensi spiritual berkaitan dengan makna, harapan, hubungan dengan yang dianggap suci, serta sumber kekuatan. Pengkajian spiritual dilakukan dengan hormat. Tujuannya bukan menilai keyakinan, melainkan memahami kebutuhan dan sumber koping pasien."
-  },
-  {
-   "t": "p",
-   "x": "Dimensi lingkungan mencakup kualitas udara, kebisingan,"
-  },
-  {
-   "t": "p",
-   "x": "cahaya, suhu, kebersihan, ruang pribadi, serta lingkungan"
-  },
-  {
-   "t": "p",
-   "x": "rumah dan kerja. Lingkungan digital juga relevan. Informasi"
-  },
-  {
-   "t": "p",
-   "x": "kesehatan dari media sosial dapat memengaruhi keputusan"
-  },
-  {
-   "t": "p",
-   "x": "pasien dan perlu dibahas tanpa merendahkan."
-  },
-  {
-   "t": "h",
-   "x": "Integrasi Holisme dan Humanisme dalam Keperawatan"
-  },
-  {
-   "t": "p",
-   "x": "Integrasi dimulai dari pengkajian yang ringkas namun menyeluruh. Perawat dapat bertanya, “Apa yang paling mengganggu saat ini?” dan “Apa yang paling penting bagi Bapak atau Ibu?” Jawaban tersebut membantu menentukan prioritas bersama."
-  },
-  {
-   "t": "p",
-   "x": "Rencana perawatan menyatukan intervensi klinis, edukasi, dukungan emosi, modifikasi lingkungan, keterlibatan keluarga, dan rujukan. Tidak semua kebutuhan ditangani perawat sendiri. Kolaborasi dengan dokter, ahli gizi, psikolog, pekerja sosial, rohaniawan, dan kader dapat diperlukan."
-  },
-  {
-   "t": "p",
-   "x": "Evaluasi holistik menilai hasil objektif dan pengalaman. Penurunan nyeri, kualitas tidur, kemampuan bekerja, rasa kendali, pemahaman, serta kepuasan dapat dinilai. Hasil dipilih sesuai tujuan pasien dan risiko klinis."
-  },
-  {
-   "t": "h",
-   "x": "Ringkasan"
-  },
-  {
-   "t": "p",
-   "x": "Integrasi dimulai dari pengkajian yang ringkas namun menyeluruh. Perawat dapat bertanya, “Apa yang paling mengganggu saat ini?” dan “Apa yang paling penting bagi Bapak atau Ibu?\" Jawaban tersebut membantu menentukan prioritas bersama."
-  },
-  {
-   "t": "p",
-   "x": "Rencana perawatan menyatukan intervensi klinis, edukasi, dukungan emosi, modifikasi lingkungan, keterlibatan keluarga, dan rujukan. Tidak semua kebutuhan ditangani perawat sendiri. Kolaborasi dengan dokter, ahli gizi, psikolog. pekerja sosial, rohaniawan, dan kader dapat diperlukan."
-  },
-  {
-   "t": "h",
-   "x": "Latihan Soal"
-  },
-  {
-   "t": "box",
-   "v": "tip",
-   "x": "Soal dan kunci dari buku. Pilih jawaban lalu klik Cek Jawaban; penjelasannya diambil dari Lampiran 1 buku."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q02",
-   "q": "Holisme berarti...",
-   "opts": [
-    "menggunakan terapi alternatif",
-    "melihat keterhubungan seluruh dimensi",
-    "menghindari obat",
-    "hanya spiritual",
-    "menolak teknologi"
-   ],
-   "ans": 1,
-   "exp": "Holisme adalah pandangan keutuhan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q03",
-   "q": "Humanisme tampak dalam...",
-   "opts": [
-    "pasien sebagai objek",
-    "kemitraan dan penghormatan",
-    "keputusan sepihak",
-    "komunikasi minimal",
-    "standar sama tanpa konteks"
-   ],
-   "ans": 1,
-   "exp": "Humanisme mengakui martabat dan pilihan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q04",
-   "q": "Dimensi spiritual dikaji dengan...",
-   "opts": [
-    "memaksakan keyakinan",
-    "pertanyaan hormat tentang makna dan sumber kekuatan",
-    "menghindari topik",
-    "menilai benar salah",
-    "meminta bukti agama"
-   ],
-   "ans": 1,
-   "exp": "Pengkajian spiritual harus hormat dan relevan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q05",
-   "q": "Intervensi komplementer dipilih berdasarkan...",
-   "opts": [
-    "popularitas",
-    "bukti, risiko, kompetensi, dan preferensi",
-    "harga tertinggi",
-    "saran teman",
-    "iklan"
-   ],
-   "ans": 1,
-   "exp": "Empat unsur tersebut menjaga keselamatan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q07",
-   "q": "Evaluasi holistik mencakup...",
-   "opts": [
-    "gejala saja",
-    "fungsi, pengalaman, dan konteks",
-    "diagnosis medis saja",
-    "kepatuhan saja",
-    "lama konsultasi saja"
-   ],
-   "ans": 1,
-   "exp": "Hasil perlu dinilai secara multidimensi."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q08",
-   "q": "Pendekatan holistik tidak berarti...",
-   "opts": [
-    "pengkajian luas",
-    "semua intervensi diberikan sekaligus",
-    "kemitraan",
-    "kolaborasi",
-    "evaluasi bermakna"
-   ],
-   "ans": 1,
-   "exp": "Prioritas tetap diperlukan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q09",
-   "q": "Pasien kanker mengeluhkan nyeri dan kecemasan. Pengkajian holistik paling tepat adalah...",
-   "opts": [
-    "menilai skala nyeri saja",
-    "menilai fisik, emosional, sosial, dan spiritual",
-    "menilai hasil laboratorium saja",
-    "menilai kepatuhan obat saja",
-    "menilai lama rawat saja"
-   ],
-   "ans": 1,
-   "exp": "Pengkajian holistik mencakup seluruh dimensi pasien yang saling berkaitan."
-  },
-  {
-   "t": "quiz",
-   "id": "ftk-b04-q10",
-   "q": "Perawat menemukan kebutuhan pasien melebihi kompetensinya. Tindakan paling tepat adalah...",
-   "opts": [
-    "tetap menangani sendiri",
-    "menghentikan seluruh asuhan",
-    "berkolaborasi dengan tenaga kesehatan terkait",
-    "menyerahkan keputusan kepada keluarga",
-    "mengabaikan kebutuhan tersebut"
-   ],
-   "ans": 2,
-   "exp": "Asuhan holistik membutuhkan kolaborasi sesuai kebutuhan dan batas kompetensi."
-  },
-  {
-   "t": "box",
-   "v": "warn",
-   "x": "Soal nomor 1, 6 tidak ditampilkan karena opsi jawabannya tidak utuh di file buku."
-  },
-  {
-   "t": "h",
-   "x": "Refleksi Pembelajaran Mandiri"
-  },
-  {
-   "t": "ol",
-   "items": [
-    "Jelaskan inti Konsep Holistic Care: Holisme dan Humanisme menggunakan bahasa Anda sendiri.",
-    "Temukan satu artikel jurnal terbitan 5 tahun terakhir tentang Konsep Holistic Care: Holisme dan Humanisme. Catat tujuan, metode, sampel, hasil, dan keterbatasannya.",
-    "Susun satu contoh penerapan pada individu, keluarga, komunitas, atau sistem pelayanan."
-   ]
-  },
-  {
-   "t": "h",
-   "x": "Referensi"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.",
-    "Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.",
-    "Dewing, J., McCormack, B., & McCance, T. (2021). Person-centred nursing research: Methodology, methods and outcomes. Springer. https://doi.org/10.1007/978-3-030-27868-7",
-    "International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.",
-    "Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.",
-    "McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.",
-    "McCormack, B., Slater, P. F., Gilmour, F., Edgar, D., Gschwenter, S., et al. (2024). The development and structural validity testing of the Person-centred Practice Inventory Care (PCPI-C), PLOS ONE, 19(5).",
-    "National Academies of Sciences, Engineering, and Medicine. (2021). The future of nursing 2020–2030: Charting a path to achieve health equity. The National Academies Press. https://doi.org/10.17226/25982",
-    "Nkhoma, K. B., Cook, A., Giusti, A., Farrant, T., Petrus, R., Petersen, I., et al. (2022). A systematic review of impact of person-centred interventions for serious physical illness in terms of outcomes and costs. BMJ Open, 12."
-   ]
-  }
- ]
+  id: 'buku-bab-04',
+  title: 'Konsep Holistic Care: Holisme dan Humanisme',
+  sumber: 'Buku Teori Keperawatan (BAB 4) & PPT Dosen TM 4 (Holistic Care)',
+  blocks: [
+    {
+      t: 'box',
+      v: 'tip',
+      x: 'Sumber terpadu: Buku Teori Keperawatan (BAB 4) dan slide PPT dosen TM 4 (Holisme vs Humanisme, 5 Prinsip Humanisme, Teori Caring Jean Watson, dan 7 Peran Perawat Holistik).',
+    },
+    {
+      t: 'h',
+      x: 'Capaian Pembelajaran',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Menjelaskan konsep holisme (whole person) dan humanisme serta keterpaduan keduanya dalam Holistic Care.',
+        'Menguraikan 5 prinsip humanisme dan menghubungkannya dengan Theory of Human Caring dari Jean Watson (1985/2008).',
+        'Menganalisis enam dimensi perawatan holistik (fisik, psikologis, sosial, budaya, spiritual, lingkungan/digital).',
+        'Menerapkan 7 peran perawat holistik dengan tetap menjaga keselamatan, bukti ilmiah, dan batas kompetensi etik.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Formula Holisme + Humanisme dalam Holistic Care',
+    },
+    {
+      t: 'p',
+      x: 'Holisme berasal dari gagasan bahwa keseluruhan memiliki sifat yang tidak cukup dijelaskan jika dipecah menjadi bagian-bagian terpisah (*the whole is greater than the sum of its parts*). Dalam keperawatan, keluhan fisik berinteraksi langsung dengan emosi, relasi keluarga, keyakinan spiritual, peran sosial, serta lingkungan. Sementara itu, humanisme menegaskan bahwa setiap pasien adalah pribadi bermartabat dengan kehendak bebas, makna, dan potensi — bukan sekadar objek prosedur medis.',
+    },
+    {
+      t: 'box',
+      v: 'ex',
+      label: 'Rumus Kuliah TM 4 · Holisme + Humanisme',
+      x: '**Holisme** (melihat keterpaduan bio-psiko-sosio-kultural-spiritual-lingkungan) **+** **Humanisme** (menghormati martabat, empati, pilihan bebas, dan kemitraan) **= Holistic Care**. Catatan penting: perawatan tetap holistik meski intervensi utamanya obat atau pembedahan, asalkan dimensi pengalaman pasien tetap dihargai. Holistic care lebih luas daripada sekadar terapi komplementer/alternatif.',
+    },
+    {
+      t: 'h',
+      x: '5 Prinsip Humanisme & Teori Human Caring Jean Watson',
+    },
+    {
+      t: 'p',
+      x: 'Lima prinsip humanisme dalam praktik keperawatan meliputi: (1) **Keutuhan & Keunikan Individu** (setiap pasien berbeda), (2) **Martabat & Penghormatan Tanpa Syarat** (privasi, izin, dan sapaan hormat), (3) **Kemitraan & Pilihan Bebas** (tujuan asuhan dirundingkan bersama), (4) **Kehadiran Terapeutik (*Authentic Presence*)** (mendengarkan utuh tanpa menghakimi), dan (5) **Pemberdayaan Potensi Pemulihan**.',
+    },
+    {
+      t: 'p',
+      x: 'Gagasan ini beririsan kuat dengan **Jean Watson — Theory of Human Caring (1985; revisi 2008)** yang memposisikan *caring* sebagai inti moral keperawatan dan *transpersonal caring relationship* melalui **10 Caritas Processes**: mempraktikkan cinta kasih dan ketenangan (*loving-kindness & equanimity*), menjaga keyakinan dan harapan autentik, menumbuhkan kepekaan diri serta spiritual, membangun relasi saling percaya, menerima ekspresi emosi positif-negatif pasien, memakai pemecahan masalah kreatif berbasis bukti, memfasilitasi belajar-mengajar sesuai konteks pasien, menata lingkungan penyembuhan (*healing environment*), membantu kebutuhan dasar dengan hormat, serta membuka ruang bagi makna eksistensial-spiritual.',
+    },
+    {
+      t: 'h',
+      x: 'Enam Dimensi Holistic Care & Keselamatan Terapi Komplementer',
+    },
+    {
+      t: 'ul',
+      items: [
+        '**Dimensi Fisik:** Gejala nyeri, nutrisi, tidur, mobilitas, eliminasi, serta keamanan prosedur.',
+        '**Dimensi Psikologis:** Kecemasan, mekanisme koping, citra tubuh, dan trauma emosional.',
+        '**Dimensi Sosial & Budaya:** Dukungan keluarga, beban ekonomi, bahasa, nilai adat (tanpa menggeneralisasi stereotip budaya).',
+        '**Dimensi Spiritual:** Makna hidup, harapan, dan sumber kekuatan batin (dikaji dengan hormat tanpa memaksa keyakinan).',
+        '**Dimensi Lingkungan & Digital:** Kebisingan, suhu, udara, ruang pribadi, serta informasi kesehatan dari media sosial.',
+      ],
+    },
+    {
+      t: 'p',
+      x: 'Jika intervensi komplementer (relaksasi napas, musik, pijat, atau herbal) dipertimbangkan, pemilihannya wajib mengacu pada **4 kriteria keselamatan**: bukti ilmiah, risiko/interaksi obat, kompetensi pelaksana, dan preferensi pasien.',
+    },
+    {
+      t: 'h',
+      x: '7 Peran Perawat dalam Asuhan Holistik',
+    },
+    {
+      t: 'table',
+      head: ['No', 'Peran Perawat Holistik', 'Fokus Praktik Terintegrasi'],
+      rows: [
+        ['1', 'Caregiver (Pemberi Asuhan)', 'Memberi tindakan klinis sekaligus kenyamanan fisik-emosional'],
+        ['2', 'Educator (Pendidik)', 'Meluruskan informasi & misinformasi digital sesuai literasi pasien'],
+        ['3', 'Advocate (Advokat)', 'Membela hak, privasi, otonomi, & keamanan pasien'],
+        ['4', 'Collaborator (Kolaborator)', 'Bekerja lintas profesi (dokter, gizi, psikolog, rohaniawan) saat melebihi batas kompetensi'],
+        ['5', 'Coordinator (Koordinator)', 'Mengatur alur asuhan & kesinambungan pulang agar tidak terfragmentasi'],
+        ['6', 'Counselor / Active Listener', 'Hadir secara terapeutik mendengarkan ketakutan & makna sakit pasien'],
+        ['7', 'Environmental Modifier', 'Mengatur ruang perawatan (cahaya, suara, suhu, privasi) agar mendukung pemulihan'],
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Ringkasan',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Holistic Care memadukan holisme (keutuhan multidimensi) dan humanisme (penghormatan martabat & kemitraan).',
+        'Teori Human Caring Jean Watson menegaskan hubungan transpersonal dan 10 Caritas Processes sebagai jiwa asuhan.',
+        'Pengkajian holistik bersifat terarah dan prioritas — bukan memberikan semua intervensi sekaligus tanpa alasan.',
+        'Tujuh peran perawat holistik dijalankan bersama kolaborasi lintas profesi serta evaluasi klinis maupun pengalaman pasien.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Latihan Soal',
+    },
+    {
+      t: 'box',
+      v: 'tip',
+      x: '10 soal lengkap terpadu BAB 4 (Buku + PPT TM 4). Pilih jawaban lalu klik Cek Jawaban.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q01',
+      q: 'Pasien pascaoperasi melaporkan nyeri akut (skala 7) sekaligus cemas memikirkan biaya anak sekolah. Menurut gagasan Holisme + Humanisme, alasan utama kondisi ini perlu ditangani terpadu adalah...',
+      opts: [
+        'kecemasan tidak pernah memengaruhi persepsi nyeri fisik',
+        'dimensi fisik, emosi, dan sosial saling berinteraksi sebagai kesatuan utuh',
+        'nyeri hanya boleh diturunkan memakai obat penenang tanpa komunikasi',
+        'masalah biaya tidak perlu dicatat dalam pengkajian awal',
+        'pendekatan holistik melarang penggunaan analgesik farmakologis',
+      ],
+      ans: 1,
+      exp: 'Dalam holisme, gangguan pada satu dimensi (sosial/emosional) memperberat persepsi nyeri fisik, sementara humanisme menghormati kekhawatiran hidup pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q02',
+      q: 'Holisme dalam keperawatan berarti...',
+      opts: [
+        'selalu menggunakan terapi alternatif herbal',
+        'melihat keterhubungan seluruh dimensi manusia dan lingkungannya',
+        'menghindari penggunaan obat medis',
+        'hanya fokus pada dimensi spiritual',
+        'menolak teknologi kesehatan modern',
+      ],
+      ans: 1,
+      exp: 'Holisme adalah pandangan keutuhan bahwa tubuh, pikiran, relasi, budaya, spiritual, dan lingkungan saling memengaruhi.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q03',
+      q: 'Humanisme paling jelas tampak dalam praktik ketika perawat memperlakukan...',
+      opts: [
+        'pasien sebagai objek tindakan cepat',
+        'pasien sebagai mitra bermartabat dengan penghormatan pada pilihannya',
+        'keluarga sebagai satu-satunya pengambil keputusan tanpa bertanya ke pasien',
+        'komunikasi klinis seminimal mungkin',
+        'seluruh pasien dengan standar kaku tanpa konteks',
+      ],
+      ans: 1,
+      exp: 'Humanisme mengakui martabat, suara, kebebasan memilih, dan kemitraan pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q04',
+      q: 'Dimensi spiritual pasien paling tepat dikaji dengan...',
+      opts: [
+        'memaksakan praktik ibadah tertentu',
+        'pertanyaan hormat tentang makna, harapan, dan sumber kekuatan batin',
+        'menghindari seluruh topik keyakinan',
+        'menilai benar-salah kepercayaan agama pasien',
+        'meminta bukti tertulis praktik ibadah',
+      ],
+      ans: 1,
+      exp: 'Pengkajian spiritual harus hormat, terbuka, dan bertujuan memahami sumber koping serta harapan pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q05',
+      q: 'Intervensi komplementer (seperti aromaterapi atau herbal pendamping) dipilih secara aman berdasarkan...',
+      opts: [
+        'popularitas di media sosial',
+        'bukti ilmiah, potensi interaksi/risiko, kompetensi perawat, dan preferensi pasien',
+        'harga layanan tertinggi',
+        'saran pengunjung ruangan',
+        'promosi iklan komersial',
+      ],
+      ans: 1,
+      exp: 'Empat kriteria tersebut menjaga keselamatan pasien dan etika profesional.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q06',
+      q: 'Dalam Theory of Human Caring Jean Watson (Caritas Processes), perawat yang hadir penuh ketenangan (*equanimity*), mendengarkan ekspresi duka pasien tanpa menghakimi, dan menjaga ruang aman sedang mewujudkan...',
+      opts: [
+        'kompensasi mekanis murni',
+        'hubungan *transpersonal caring* dalam asuhan humanistik',
+        'pembatasan komunikasi agar cepat selesai',
+        'standarisasi instruksi satu arah',
+        'reduksi keluhan ke skala kuantitatif saja',
+      ],
+      ans: 1,
+      exp: 'Jean Watson menekankan transpersonal caring relationship dan kehadiran autentik sebagai pusat asuhan bermartabat.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q07',
+      q: 'Evaluasi holistik mencakup penilaian terhadap...',
+      opts: [
+        'penurunan gejala fisik saja',
+        'fungsi tubuh, pengalaman subjektif, dan konteks kehidupan pasien',
+        'kode diagnosis medis saja',
+        'kepatuhan minum obat saja',
+        'lama waktu konsultasi saja',
+      ],
+      ans: 1,
+      exp: 'Evaluasi holistik menilai indikator klinis objektif sekaligus kualitas pengalaman dan tujuan pasien.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q08',
+      q: 'Pendekatan holistik TIDAK berarti...',
+      opts: [
+        'melakukan pengkajian multidimensi yang terarah',
+        'memberikan seluruh intervensi sekaligus tanpa prioritas',
+        'membangun kemitraan dengan pasien',
+        'melakukan kolaborasi lintas profesi',
+        'mengevaluasi hasil yang bermakna bagi pasien',
+      ],
+      ans: 1,
+      exp: 'Holistic care tetap menuntut prioritas klinis yang aman, fokus, dan terukur.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q09',
+      q: 'Pasien kanker mengeluhkan nyeri hebat dan kecemasan menghadapi kemoterapi. Pengkajian holistik paling tepat adalah...',
+      opts: [
+        'menilai skala nyeri numerik saja',
+        'menilai kondisi fisik, emosional, dukungan sosial, dan spiritual pasien',
+        'memeriksa hasil laboratorium darah rutin saja',
+        'menilai catatan jadwal obat saja',
+        'menghitung lama hari rawat saja',
+      ],
+      ans: 1,
+      exp: 'Pengkajian menyeluruh membantu merancang dukungan klinis, emosional, dan sosial yang sinkron.',
+    },
+    {
+      t: 'quiz',
+      id: 'ftk-b04-q10',
+      q: 'Perawat menemukan masalah distres psikologis berat pada pasien yang melebihi batas kompetensinya. Tindakan sesuai peran *Collaborator* dalam asuhan holistik adalah...',
+      opts: [
+        'tetap menangani terapi psikologis mendalam sendirian',
+        'menghentikan seluruh asuhan keperawatan dasar',
+        'berkolaborasi dan merujuk ke tenaga kesehatan terkait (misal psikolog/psikiater)',
+        'menyerahkan seluruh beban masalah kepada keluarga tanpa arahan',
+        'mengabaikan keluhan agar fokus pada luka fisik saja',
+      ],
+      ans: 2,
+      exp: 'Asuhan holistik mengakui batas kewenangan profesional dan mengutamakan kolaborasi interprofesional.',
+    },
+    {
+      t: 'h',
+      x: 'Refleksi Pembelajaran Mandiri',
+    },
+    {
+      t: 'ol',
+      items: [
+        'Bandingkan arti Holisme dan Humanisme beserta contoh nyata di bangsal rawat inap.',
+        'Pilih 3 dari 7 peran perawat holistik dan tulis tindakan konkretnya pada pasien kronis.',
+        'Temukan satu artikel 5 tahun terakhir tentang Human Caring Jean Watson atau Holistic Nursing, lalu catat tujuan, metode, hasil, dan keterbatasannya.',
+      ],
+    },
+    {
+      t: 'h',
+      x: 'Referensi',
+    },
+    {
+      t: 'ul',
+      items: [
+        'Afandi, A. T., Kurniawan, D. E., Nur, K. R. M., Purwandari, R., Ardiana, A., Asmaningrum, N., & Wijaya, D. (2023). 11 Pakar Teori Keperawatan. KHD Production.',
+        'Alligood, M. R. (Ed.). (2022). Nursing theorists and their work (11th ed.). Elsevier.',
+        'International Council of Nurses. (2021). The ICN code of ethics for nurses. ICN.',
+        'Kitson, A. T., Conroy, T., Kuluski, K., Locock, L., & Lyons, R. (2022). Reclaiming and redefining the fundamentals of care for contemporary nursing practice. International Journal of Nursing Studies Advances, 4.',
+        'McCormack, B., McCance, T., Martin, S., McMillan, A., & Bulley, C. (2021). Fundamentals of person-centred healthcare practice. Wiley-Blackwell.',
+        'Watson, J. (2008). Nursing: The philosophy and science of caring (Rev. ed.). University Press of Colorado.',
+      ],
+    },
+  ],
 };

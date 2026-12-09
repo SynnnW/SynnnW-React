@@ -100,7 +100,7 @@ export default function QuizFTK() {
               </span>
               <h2>Mau langsung latihan paket UAS sesuai kisi-kisi BAB 8–14 (TM 9–15)?</h2>
               <p>
-                Paket UAS FTK (<strong>TM 9–15 / BAB 8–14</strong>: 150 soal belajar + 50 simulasi + 105 soal tambahan buku &amp; tokoh) dan Arsip UTS BAB 1–7 sudah siap dengan pengulangan 2× soal salah.
+                Paket UAS FTK (<strong>TM 9–15 / BAB 8–14</strong>: 150 soal belajar + 50 simulasi sulit + galeri 8 tokoh PDF dosen) dan Arsip UTS BAB 1–7 sudah siap dengan pengulangan 2× soal salah.
               </p>
             </div>
             <div className="uas-home-actions">
@@ -152,7 +152,19 @@ export default function QuizFTK() {
                       {ch.scope === 'uas' ? 'Kisi-Kisi UAS' : 'Cakupan UTS'}
                     </span>
                   </div>
-                  <h2 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h2>
+                  {ch.portrait ? (
+                    <div className="uas-bab-row">
+                      <div className="uas-bab-portrait">
+                        <img src={ch.portrait} alt={`Potret ${ch.theorist || ch.title}`} loading="lazy" />
+                      </div>
+                      <div className="uas-bab-copy">
+                        <h2 className="uas-bab-title">{ch.title}</h2>
+                        {ch.theoryLabel && <p className="uas-bab-sub">{ch.theoryLabel}</p>}
+                      </div>
+                    </div>
+                  ) : (
+                    <h2 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h2>
+                  )}
                 </div>
                 <div className="uas-bab-actions">
                   <button

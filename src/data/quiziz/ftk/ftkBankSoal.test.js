@@ -6,7 +6,6 @@ import {
   chapterQuestionsByChapter,
   uasPracticeQuestions,
   uasStudyQuestions,
-  uasTambahanBab8To14Questions,
 } from './bankSoal.js';
 import bab08 from './materi/buku-bab-08.js';
 import bab09 from './materi/buku-bab-09.js';
@@ -43,8 +42,7 @@ test('FTK manifest maps BAB 1-7 to TM 1-7 (UTS), skips TM 8 (UTS exam), and maps
   assert.deepEqual(UAS_CHAPTER_KEYS, ['BAB 8', 'BAB 9', 'BAB 10', 'BAB 11', 'BAB 12', 'BAB 13', 'BAB 14']);
 });
 
-test('FTK bankSoal has 45 questions per chapter for BAB 8-14 (TM 9-15) and valid 5-option format across all packs', () => {
-  assert.equal(uasTambahanBab8To14Questions.length, 105);
+test('FTK bankSoal has 45 questions per chapter for BAB 8-14 (TM 9-15), valid 5-option format, exact schema, and zero duplicate stems', () => {
   assert.equal(chapterQuestions.length, 525);
   assert.equal(uasStudyQuestions.length, 150);
   assert.equal(uasPracticeQuestions.length, 50);
@@ -56,8 +54,18 @@ test('FTK bankSoal has 45 questions per chapter for BAB 8-14 (TM 9-15) and valid
     assert.equal(chapterQuestionsByChapter[`BAB ${b}`].length, 45);
   }
 
+  const allQuestions = [...chapterQuestions, ...uasStudyQuestions, ...uasPracticeQuestions];
+  const stemSet = new Set();
+  const expectedKeys = ['answerText', 'chapter', 'correct', 'explanation', 'id', 'options', 'pack', 'text', 'type'];
+  for (const q of allQuestions) {
+    assert.deepEqual(Object.keys(q).sort(), expectedKeys);
+    const norm = q.text.toLowerCase().replace(/\s+/g, ' ').trim();
+    assert.equal(stemSet.has(norm), false, `Duplicate stem found in FTK bank: ${q.text}`);
+    stemSet.add(norm);
+  }
+
   const uasKeySet = new Set(UAS_CHAPTER_KEYS);
-  for (const q of [...uasTambahanBab8To14Questions, ...uasStudyQuestions, ...uasPracticeQuestions]) {
+  for (const q of [...uasStudyQuestions, ...uasPracticeQuestions]) {
     assert.equal(uasKeySet.has(q.chapter), true, `Question ${q.id} should belong to BAB 8-14, got ${q.chapter}`);
     assert.equal(Array.isArray(q.options), true);
     assert.equal(q.options.length, 5, `Question ${q.id} must have 5 options`);
