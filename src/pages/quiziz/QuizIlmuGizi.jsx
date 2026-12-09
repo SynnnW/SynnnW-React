@@ -179,6 +179,7 @@ export default function QuizIlmuGizi() {
         initialType={scopeKey}
         initialTab={activeSession.tab}
         onExit={() => setActiveSession(null)}
+        allowUnlockedAccess={true}
         renderQuestionMedia={(q, meta) => (
           <IlmuGiziVisual
             question={q}

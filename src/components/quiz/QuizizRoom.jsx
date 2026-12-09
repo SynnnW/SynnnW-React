@@ -20,6 +20,14 @@ import { grammarQuestions }    from '../../data/bi-grammar';
 import { vocabularyQuestions } from '../../data/bi-vocabulary';
 import { readingQuestions }    from '../../data/bi-reading';
 import { shuffleQuestionsOptions } from '../../lib/shuffleQuizOptions';
+import {
+  FONT_SCALE_STEPS,
+  DEFAULT_FONT_SCALE,
+  stepFontScale,
+  formatFontScalePercent,
+  readQuizFontScale,
+  writeQuizFontScale,
+} from '../../lib/quizFontScale';
 
 /* ════════════════════════════════════════════════
    FIREBASE
@@ -199,6 +207,12 @@ const CSS = `
   box-shadow: 0 24px 80px rgba(0,0,0,0.6);
   position: relative; margin: auto;
 }
+@media (min-width: 768px) {
+  .mp-card.mp-card--quiz {
+    max-width: 1120px;
+    padding: 28px 30px;
+  }
+}
 .mp-close {
   position: absolute; top: 14px; right: 14px;
   background: color-mix(in srgb, var(--nm-bg) 88%, var(--text)); border: none; border-radius: 50%;
@@ -340,15 +354,55 @@ const CSS = `
   border-radius: 2px; transition: width 1s linear;
 }
 .mp-q-text {
-  font-size: 0.92rem; color: var(--text); line-height: 1.65;
-  margin-bottom: 18px; white-space: pre-wrap;
+  font-size: calc(0.98rem * var(--qz-font-scale, 1)); color: var(--text); line-height: 1.68;
+  margin-bottom: 16px; white-space: pre-wrap;
+  background: var(--nm-bg); border: 1px solid var(--border2);
+  border-left: 4px solid var(--accent-text); padding: 18px 20px; border-radius: 2px;
 }
-.mp-options { display: flex; flex-direction: column; gap: 9px; }
+.mp-options { display: flex; flex-direction: column; gap: 10px; }
 .mp-option {
-  padding: 12px 15px; border-radius: 2px; cursor: pointer;
+  padding: 14px 16px; border-radius: 2px; cursor: pointer;
   border: 1.5px solid var(--border2);
-  background: var(--nm-bg); color: var(--text); font-size: 0.86rem;
-  text-align: left; transition: all 0.2s; font-family: inherit;
+  background: var(--nm-bg); color: var(--text); font-size: calc(0.92rem * var(--qz-font-scale, 1));
+  text-align: left; transition: all 0.2s; font-family: inherit; line-height: 1.55;
+}
+.mp-split-board { display: flex; flex-direction: column; gap: 16px; }
+.mp-font-ctrl {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--nm-bg); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 2px 4px;
+}
+.mp-font-btn {
+  background: var(--nm-bg); border: 1px solid var(--border2); color: var(--text);
+  border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+}
+.mp-font-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.mp-font-badge {
+  background: transparent; border: none; color: var(--accent-text);
+  font-size: 0.75rem; font-weight: 700; padding: 2px 6px; cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  .mp-split-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 0;
+    align-items: stretch;
+  }
+  .mp-split-left {
+    padding-right: 24px;
+    border-right: 2px solid color-mix(in srgb, var(--accent) 48%, var(--border2));
+  }
+  .mp-split-right {
+    padding-left: 24px;
+  }
+  .mp-q-text {
+    font-size: calc(1.12rem * var(--qz-font-scale, 1));
+  }
+  .mp-option {
+    font-size: calc(1.0rem * var(--qz-font-scale, 1));
+    padding: 15px 18px;
+  }
 }
 .mp-option:hover:not(.locked) { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .mp-option.selected { background: color-mix(in srgb, var(--accent) 15%, transparent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); color: var(--text); }
@@ -545,6 +599,19 @@ export default function MultiplayerRoom({ user, onClose }) {
   const [timeLeft,    setTimeLeft]    = useState(0);
   const [qStartTime,  setQStartTime]  = useState(0); // ms timestamp when question started
   const [answers,     setAnswers]     = useState([]); // [{correct: bool, time: sec}]
+  const [fontScale,   setFontScale]   = useState(() => readQuizFontScale());
+
+  const handleStepFont = useCallback((dir) => {
+    setFontScale((prev) => {
+      const next = stepFontScale(prev, dir);
+      writeQuizFontScale(next);
+      return next;
+    });
+  }, []);
+  const handleResetFont = useCallback(() => {
+    setFontScale(DEFAULT_FONT_SCALE);
+    writeQuizFontScale(DEFAULT_FONT_SCALE);
+  }, []);
 
   /* ─ Results ─ */
   const [leaderboard, setLeaderboard] = useState([]);
@@ -1145,18 +1212,48 @@ export default function MultiplayerRoom({ user, onClose }) {
     const isWrongAns     = isCheckedState && selected !== q.correct && selected != null;
 
     return (
-      <div className="mp-overlay">
+      <div className="mp-overlay" style={{ '--qz-font-scale': fontScale }}>
         <style>{CSS}</style>
         <FloatingClouds />
-        <div className="mp-card">
+        <div className="mp-card mp-card--quiz">
           {/* Header */}
           <div className="mp-quiz-header">
             <div className="mp-q-counter">
               Soal {currentQ + 1} / {qMax} &nbsp;·&nbsp;
               {answers.filter(a => a.correct).length} benar
             </div>
-            <div className={`mp-timer ${timeLeft <= 5 ? 'danger' : timeLeft <= 10 ? 'warn' : ''}`}>
-              <i className="fa-solid fa-stopwatch" aria-hidden="true" /> {timeLeft}s
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="mp-font-ctrl" role="group" aria-label="Ukuran teks soal">
+                <button
+                  type="button"
+                  className="mp-font-btn"
+                  onClick={() => handleStepFont(-1)}
+                  disabled={fontScale <= FONT_SCALE_STEPS[0]}
+                  title="Perkecil ukuran teks (A-)"
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  className="mp-font-badge"
+                  onClick={handleResetFont}
+                  title="Reset ukuran teks ke 100%"
+                >
+                  {formatFontScalePercent(fontScale)}
+                </button>
+                <button
+                  type="button"
+                  className="mp-font-btn"
+                  onClick={() => handleStepFont(1)}
+                  disabled={fontScale >= FONT_SCALE_STEPS[FONT_SCALE_STEPS.length - 1]}
+                  title="Perbesar ukuran teks (A+)"
+                >
+                  A+
+                </button>
+              </div>
+              <div className={`mp-timer ${timeLeft <= 5 ? 'danger' : timeLeft <= 10 ? 'warn' : ''}`}>
+                <i className="fa-solid fa-stopwatch" aria-hidden="true" /> {timeLeft}s
+              </div>
             </div>
           </div>
 
@@ -1165,64 +1262,70 @@ export default function MultiplayerRoom({ user, onClose }) {
             <div className="mp-progress-fill" style={{ width: `${(timeLeft / qTime) * 100}%` }} />
           </div>
 
-          {/* Passage teks (khusus soal Reading) */}
-          {q.passage && (
-            <div className="mp-passage">
-              <div className="mp-passage-label"><i className="fa-solid fa-book-open" aria-hidden="true" /> Bacaan</div>
-              <div className="mp-passage-text">{q.passage}</div>
-            </div>
-          )}
+          <div className="mp-split-board">
+            <div className="mp-split-left">
+              {/* Passage teks (khusus soal Reading) */}
+              {q.passage && (
+                <div className="mp-passage">
+                  <div className="mp-passage-label"><i className="fa-solid fa-book-open" aria-hidden="true" /> Bacaan</div>
+                  <div className="mp-passage-text" style={{ fontSize: 'calc(0.88rem * var(--qz-font-scale, 1))' }}>{q.passage}</div>
+                </div>
+              )}
 
-          {/* Question */}
-          <div className="mp-q-text">{q.text}</div>
+              {/* Question */}
+              <div className="mp-q-text">{q.text}</div>
 
-          {/* Options */}
-          <div className="mp-options">
-            {q.options.map((opt, i) => {
-              let cls = 'mp-option';
-              if (isCheckedState) {
-                cls += ' locked';
-                if (i === q.correct)                    cls += ' correct';
-                else if (i === selected && i !== q.correct) cls += ' wrong';
-              } else if (i === selected) {
-                cls += ' selected';
-              }
-              return (
-                <button key={i} className={cls} onClick={() => handleSelect(i)}>
-                  <span style={{ opacity: 0.5, marginRight: 8 }}>{String.fromCharCode(65 + i)}.</span>
-                  {opt}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Feedback */}
-          {isCheckedState && (
-            <div className={`mp-feedback ${isCorrectAns ? 'correct' : 'wrong'}`}>
-              {isCorrectAns ? 'Benar!' : selected == null ? 'Waktu habis!' : 'Salah!'}
-              {!isCorrectAns && selected !== q.correct && (
-                <span style={{ fontSize: '0.78rem', opacity: 0.8 }}>
-                  &nbsp;Jawaban: {String.fromCharCode(65 + q.correct)}
-                </span>
+              {/* Feedback */}
+              {isCheckedState && (
+                <div className={`mp-feedback ${isCorrectAns ? 'correct' : 'wrong'}`}>
+                  {isCorrectAns ? 'Benar!' : selected == null ? 'Waktu habis!' : 'Salah!'}
+                  {!isCorrectAns && selected !== q.correct && (
+                    <span style={{ fontSize: '0.78rem', opacity: 0.8 }}>
+                      &nbsp;Jawaban: {String.fromCharCode(65 + q.correct)}
+                    </span>
+                  )}
+                </div>
               )}
             </div>
-          )}
 
-          {/* Actions */}
-          {!isCheckedState ? (
-            <button
-              className="mp-next-btn"
-              onClick={handleCheck}
-              disabled={selected == null}
-              style={{ opacity: selected == null ? 0.4 : 1 }}
-            >
-              ✔ Kunci Jawaban
-            </button>
-          ) : (
-            <button className="mp-next-btn" onClick={() => goNextQ()}>
-              {currentQ + 1 >= qMax ? 'Lihat Hasil' : 'Soal Berikutnya →'}
-            </button>
-          )}
+            <div className="mp-split-right">
+              {/* Options */}
+              <div className="mp-options">
+                {q.options.map((opt, i) => {
+                  let cls = 'mp-option';
+                  if (isCheckedState) {
+                    cls += ' locked';
+                    if (i === q.correct)                    cls += ' correct';
+                    else if (i === selected && i !== q.correct) cls += ' wrong';
+                  } else if (i === selected) {
+                    cls += ' selected';
+                  }
+                  return (
+                    <button key={i} className={cls} onClick={() => handleSelect(i)}>
+                      <span style={{ opacity: 0.65, fontWeight: 700, marginRight: 8 }}>{String.fromCharCode(65 + i)}.</span>
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Actions */}
+              {!isCheckedState ? (
+                <button
+                  className="mp-next-btn"
+                  onClick={handleCheck}
+                  disabled={selected == null}
+                  style={{ opacity: selected == null ? 0.4 : 1 }}
+                >
+                  ✔ Kunci Jawaban
+                </button>
+              ) : (
+                <button className="mp-next-btn" onClick={() => goNextQ()}>
+                  {currentQ + 1 >= qMax ? 'Lihat Hasil' : 'Soal Berikutnya →'}
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     );

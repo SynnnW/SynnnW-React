@@ -218,6 +218,7 @@ export default function QuizAnfisProdiLain() {
         initialType={scopeKey}
         initialTab={activeSession.tab}
         onExit={() => setActiveSession(null)}
+        allowUnlockedAccess={true}
         renderQuestionMedia={(q, meta) => (
           <AnfisVisual
             question={q}

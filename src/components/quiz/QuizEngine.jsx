@@ -40,6 +40,14 @@ import {
   computeQuizParticipationSummary,
   recordQuizCompletionActivity,
 } from '../../lib/userActivityTracker';
+import {
+  FONT_SCALE_STEPS,
+  DEFAULT_FONT_SCALE,
+  stepFontScale,
+  formatFontScalePercent,
+  readQuizFontScale,
+  writeQuizFontScale,
+} from '../../lib/quizFontScale';
 
 /* ════════════════════════════════════════════════════
    CONSTANTS
@@ -249,8 +257,14 @@ const CSS = `
 .qz-root *,.qz-root *::before,.qz-root *::after { box-sizing: border-box; }
 
 
-.qz-wrap { max-width:560px; margin:0 auto; padding:0 14px 112px; position:relative; z-index:1; }
-@media (min-width: 768px) { .qz-wrap { max-width:640px; padding:0 20px 104px; } }
+.qz-wrap { max-width:560px; margin:0 auto; padding:0 14px 112px; position:relative; z-index:1; transition:max-width 0.25s ease; }
+@media (min-width: 768px) {
+  .qz-wrap { max-width:780px; padding:0 24px 104px; }
+  .qz-wrap.qz-wrap--quiz-active { max-width:1180px; padding:0 28px 112px; }
+}
+@media (min-width: 1200px) {
+  .qz-wrap.qz-wrap--quiz-active { max-width:1280px; padding:0 36px 112px; }
+}
 
 /* ── Header ── */
 .qz-header {
@@ -398,16 +412,16 @@ padding:10px 0;
 .qz-progress-fill { height:100%; background:var(--accent); border-radius:2px; transition:width 0.35s ease; box-shadow:0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
 .qz-q-counter { text-align:right; color:var(--qz-muted); font-size:0.85rem; margin-bottom:10px; font-variant-numeric:tabular-nums; }
 
-/* ── Question & Options ── */
+/* ── Question & Options (Scalable Font + Split Board on Tablet/Laptop) ── */
 .qz-passage { background:var(--qz-surface2); border:1px solid var(--qz-border); border-left:3px solid var(--qz-primary2); border-radius:2px; padding:18px 20px; margin-bottom:14px; }
 .qz-passage-label { font-size:0.78rem; font-weight:700; color:var(--qz-primary); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
-.qz-passage-text { font-size:0.91rem; line-height:1.75; color:var(--qz-text); white-space:pre-wrap; }
-.qz-q-text { background:var(--qz-surface); padding:20px; border-radius:2px; margin-bottom:18px; border:1px solid var(--qz-border); border-left:3px solid var(--qz-primary); font-weight:500; line-height:1.65; font-size:1rem; }
-.qz-options { display:flex; flex-direction:column; gap:9px; }
-.qz-option { display:flex; align-items:flex-start; gap:12px; padding:15px 16px; background:var(--qz-surface); border:1px solid var(--qz-border); border-radius:2px; cursor:pointer; transition:all 0.18s; line-height:1.5; font-size:0.93rem; text-align:left; width:100%; color:var(--qz-text); font-family:var(--qz-font); min-height:52px; }
+.qz-passage-text { font-size:calc(0.92rem * var(--qz-font-scale, 1)); line-height:1.75; color:var(--qz-text); white-space:pre-wrap; transition:font-size 0.15s ease; }
+.qz-q-text { background:var(--qz-surface); padding:20px; border-radius:2px; margin-bottom:16px; border:1px solid var(--qz-border); border-left:4px solid var(--qz-primary); font-weight:500; line-height:1.68; font-size:calc(1.02rem * var(--qz-font-scale, 1)); transition:font-size 0.15s ease; }
+.qz-options { display:flex; flex-direction:column; gap:10px; }
+.qz-option { display:flex; align-items:flex-start; gap:12px; padding:15px 16px; background:var(--qz-surface); border:1px solid var(--qz-border); border-radius:2px; cursor:pointer; transition:all 0.18s, font-size 0.15s ease; line-height:1.55; font-size:calc(0.94rem * var(--qz-font-scale, 1)); text-align:left; width:100%; color:var(--qz-text); font-family:var(--qz-font); min-height:54px; }
 .qz-option:not(.qz-locked):hover { border-color:color-mix(in srgb, var(--accent) 50%, transparent); background:var(--qz-surface2); transform:translateX(3px); }
 .qz-option.qz-locked { cursor:default; }
-.qz-option-label { font-weight:700; color:var(--qz-muted); flex-shrink:0; font-size:0.85rem; margin-top:1px; min-width:18px; }
+.qz-option-label { font-weight:700; color:var(--qz-muted); flex-shrink:0; font-size:calc(0.86rem * var(--qz-font-scale, 1)); margin-top:1px; min-width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; }
 .qz-option.qz-sel { border-color:var(--qz-primary); background:color-mix(in srgb, var(--accent) 12%, transparent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 10%, transparent); }
 .qz-option.qz-sel .qz-option-label { color:var(--qz-primary); }
 .qz-option.qz-correct { border-color:var(--qz-success); background:color-mix(in srgb, var(--ok) 10%, transparent); }
@@ -419,14 +433,153 @@ padding:10px 0;
 .qz-feedback { margin-top:16px; padding:16px 18px; border-radius:2px; border:1px solid var(--qz-border); animation:qz-fade-up 0.3s ease; }
 .qz-feedback.qz-fb-correct { background:color-mix(in srgb, var(--ok) 8%, transparent); border-color:color-mix(in srgb, var(--ok) 40%, transparent); }
 .qz-feedback.qz-fb-incorrect { background:color-mix(in srgb, var(--bad) 8%, transparent); border-color:color-mix(in srgb, var(--bad) 40%, transparent); }
-.qz-feedback h4 { font-family:var(--qz-font-display); font-size:1.05rem; margin-bottom:6px; }
+.qz-feedback h4 { font-family:var(--qz-font-display); font-size:calc(1.05rem * var(--qz-font-scale, 1)); margin-bottom:6px; }
 .qz-fb-correct h4 { color:var(--qz-success); }
 .qz-fb-incorrect h4 { color:var(--qz-danger); }
-.qz-feedback p { color:var(--text-dim); font-size:0.9rem; line-height:1.6; margin-top:4px; }
+.qz-feedback p { color:var(--text-dim); font-size:calc(0.92rem * var(--qz-font-scale, 1)); line-height:1.65; margin-top:4px; }
 
 /* ── Nav buttons ── */
-.qz-nav-btns { display:flex; gap:10px; margin-top:20px; }
+.qz-nav-btns { display:flex; gap:10px; margin-top:18px; }
 .qz-nav-btns .qz-btn { flex:1; }
+
+/* ── Font Zoom Toolbar (Perbesar / Perkecil Font) ── */
+.qz-font-ctrl {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--nm-bg); border:1px solid var(--nm-edge);
+  border-radius:10px; padding:3px 5px; box-shadow:var(--nm-inset-sm);
+  flex-shrink:0;
+}
+.qz-font-ctrl-label {
+  font-size:0.7rem; font-weight:700; color:var(--qz-muted);
+  letter-spacing:0.04em; padding:0 4px; text-transform:uppercase;
+  display:none;
+}
+@media (min-width: 640px) {
+  .qz-font-ctrl-label { display:inline; }
+}
+.qz-font-btn {
+  appearance:none; background:var(--nm-bg); border:1px solid var(--border2);
+  color:var(--qz-text); border-radius:7px; min-width:32px; height:28px;
+  padding:0 7px; font:700 0.78rem var(--qz-font); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:var(--nm-raise-sm); transition:all 0.15s ease;
+}
+.qz-font-btn:hover:not(:disabled) {
+  border-color:var(--accent-text); color:var(--accent-text); transform:translateY(-1px);
+}
+.qz-font-btn:active:not(:disabled) {
+  box-shadow:var(--nm-inset-sm); transform:translateY(0);
+}
+.qz-font-btn:disabled {
+  opacity:0.4; cursor:not-allowed; box-shadow:none;
+}
+.qz-font-badge {
+  appearance:none; background:transparent; border:none;
+  color:var(--accent-text); font:700 0.76rem var(--font-mono, monospace);
+  font-variant-numeric:tabular-nums; padding:0 6px; height:28px;
+  cursor:pointer; border-radius:6px;
+}
+.qz-font-badge:hover {
+  background:color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* ── Two-Column Split Layout for Tablet & Laptop (Soal on Left | Divider | ABC on Right) ── */
+.qz-split-board {
+  display:flex; flex-direction:column; gap:16px;
+}
+.qz-split-col {
+  min-width:0;
+}
+.qz-col-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:12px; flex-wrap:wrap;
+}
+.qz-col-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:0.76rem; font-weight:800; letter-spacing:0.08em;
+  text-transform:uppercase; color:var(--accent-text);
+  background:color-mix(in srgb, var(--accent) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding:5px 11px; border-radius:8px; font-variant-numeric:tabular-nums;
+}
+.qz-col-hint {
+  font-size:0.78rem; color:var(--qz-muted); font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .qz-split-board {
+    display:grid;
+    grid-template-columns:minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items:stretch;
+    gap:0;
+    background:var(--nm-bg);
+    border:1px solid var(--nm-edge);
+    border-radius:var(--r-l, 16px);
+    box-shadow:var(--nm-raise);
+    padding:24px 26px;
+    margin-top:6px;
+  }
+  .qz-split-left {
+    padding-right:26px;
+    border-right:2px solid color-mix(in srgb, var(--accent) 48%, var(--border2));
+  }
+  .qz-split-right {
+    padding-left:26px;
+  }
+  .qz-split-sticky {
+    position:sticky;
+    top:124px;
+  }
+  .qz-q-text {
+    font-size:calc(1.14rem * var(--qz-font-scale, 1));
+    line-height:1.74;
+    padding:22px 24px;
+    margin-bottom:14px;
+  }
+  .qz-passage-text {
+    font-size:calc(1.0rem * var(--qz-font-scale, 1));
+    line-height:1.8;
+  }
+  .qz-options {
+    gap:12px;
+  }
+  .qz-option {
+    font-size:calc(1.02rem * var(--qz-font-scale, 1));
+    padding:16px 18px;
+    min-height:58px;
+    line-height:1.58;
+  }
+  .qz-option-label {
+    font-size:calc(0.92rem * var(--qz-font-scale, 1));
+    min-width:28px;
+    height:28px;
+  }
+  .qz-feedback h4 {
+    font-size:calc(1.1rem * var(--qz-font-scale, 1));
+  }
+  .qz-feedback p {
+    font-size:calc(0.97rem * var(--qz-font-scale, 1));
+  }
+}
+@media (min-width: 1200px) {
+  .qz-split-board {
+    grid-template-columns:minmax(0, 1.12fr) minmax(0, 0.88fr);
+    padding:28px 32px;
+  }
+  .qz-split-left {
+    padding-right:32px;
+  }
+  .qz-split-right {
+    padding-left:32px;
+  }
+  .qz-q-text {
+    font-size:calc(1.18rem * var(--qz-font-scale, 1));
+  }
+  .qz-option {
+    font-size:calc(1.05rem * var(--qz-font-scale, 1));
+  }
+}
 
 /* ── Alerts ── */
 .qz-alert { padding:12px 16px; border-radius:2px; font-size:0.9rem; margin-bottom:14px; animation:qz-fade-up 0.25s ease; }
@@ -712,6 +865,7 @@ export default function QuizEngine({
   initialTab     = 'mulai',
   onExit         = null,
   renderQuestionMedia = null,
+  allowUnlockedAccess = false,
 } = {}) {
   // shorthand agar kode di bawah tidak perlu diubah banyak
   const pfx = storagePrefix;
@@ -752,6 +906,7 @@ export default function QuizEngine({
   const [authErrType, setAuthErrType] = useState('');
   const [isAdminUser, setIsAdminUser] = useState(false);
   const isGoogleUser                  = isGoogleQuizUser(quizUser);
+  const canStartQuiz                  = isGoogleUser || Boolean(allowUnlockedAccess);
 
   /* ── Gerbang "Cara Penggunaan" — wajib discroll sampai bawah sekali per perangkat ── */
   const [hasReadRules, setHasReadRules] = useState(() => {
@@ -767,13 +922,65 @@ export default function QuizEngine({
     if (el.scrollTop + el.clientHeight >= el.scrollHeight - 20) markRulesRead();
   };
 
-  /* ── Quiz ── */
+  /* ── Quiz & Font Scale ── */
   const [tab, setTab]               = useState(() => (initialTab === 'ranking' ? 'ranking' : 'mulai'));
   const [mode, setMode]             = useState('unlimited');
   const [quizStarted, setQuizStarted] = useState(false);
   const [answers, setAnswers]         = useState({});
   const [currentQ, setCurrentQ]       = useState(0);
   const [checkedSet, setCheckedSet]   = useState({}); // { [idx]: true } hanya setelah "Periksa"
+  const [fontScale, setFontScale]     = useState(() => readQuizFontScale());
+
+  const handleStepFont = useCallback((dir) => {
+    setFontScale((prev) => {
+      const next = stepFontScale(prev, dir);
+      writeQuizFontScale(next);
+      return next;
+    });
+  }, []);
+
+  const handleResetFont = useCallback(() => {
+    setFontScale(DEFAULT_FONT_SCALE);
+    writeQuizFontScale(DEFAULT_FONT_SCALE);
+  }, []);
+
+  const isMinFont = fontScale <= FONT_SCALE_STEPS[0];
+  const isMaxFont = fontScale >= FONT_SCALE_STEPS[FONT_SCALE_STEPS.length - 1];
+
+  const renderFontControls = (extraClass = '') => (
+    <div className={`qz-font-ctrl ${extraClass}`.trim()} role="group" aria-label="Pengatur ukuran huruf soal">
+      <span className="qz-font-ctrl-label">Ukuran Teks</span>
+      <button
+        type="button"
+        className="qz-font-btn"
+        onClick={() => handleStepFont(-1)}
+        disabled={isMinFont}
+        title="Perkecil ukuran teks soal (A-)"
+        aria-label="Perkecil ukuran teks soal"
+      >
+        A−
+      </button>
+      <button
+        type="button"
+        className="qz-font-badge"
+        onClick={handleResetFont}
+        title="Reset ukuran teks ke 100%"
+        aria-label={`Ukuran teks saat ini ${formatFontScalePercent(fontScale)}, klik untuk reset ke 100%`}
+      >
+        {formatFontScalePercent(fontScale)}
+      </button>
+      <button
+        type="button"
+        className="qz-font-btn"
+        onClick={() => handleStepFont(1)}
+        disabled={isMaxFont}
+        title="Perbesar ukuran teks soal (A+)"
+        aria-label="Perbesar ukuran teks soal"
+      >
+        A+
+      </button>
+    </div>
+  );
 
   /* ── Timer ── */
   const [deadline, setDeadline]   = useState(null);
@@ -1123,7 +1330,7 @@ export default function QuizEngine({
 
   /* ─────── QUIZ HANDLERS ─────── */
   const startQuiz = (resumeData) => {
-    if (!isGoogleQuizUser(quizUser)) {
+    if (!isGoogleQuizUser(quizUser) && !allowUnlockedAccess) {
       setAuthAlert('Khusus Quiziz wajib masuk dengan akun Google sebelum mengerjakan soal.');
       setAuthErrType('err');
       setTab('mulai');
@@ -1797,9 +2004,9 @@ export default function QuizEngine({
      SCREEN 3: QUIZ (Tabs: Mulai | Quiz | Ranking)
   ════════════════════════════════════════════════════ */
   return (
-    <div className="qz-root">
+    <div className="qz-root" style={{ '--qz-font-scale': fontScale }}>
       <style>{CSS}</style>
-      <div className="qz-wrap">
+      <div className={`qz-wrap${tab === 'quiz' ? ' qz-wrap--quiz-active' : ''}`}>
 
         {/* Header */}
         <div className="qz-header">
@@ -1810,6 +2017,7 @@ export default function QuizEngine({
             <Ico e={subjectInfo?.icon} /> {subjectInfo?.abbr}
             <span className="qz-header-sub">{typeInfo?.label} · {TOTAL} Soal</span>
           </div>
+          {renderFontControls()}
         </div>
 
         {/* Tabs */}
@@ -1867,10 +2075,10 @@ export default function QuizEngine({
                 <div className="qz-resume-btns">
                   <button
                     className="qz-btn qz-btn-primary"
-                    disabled={!isGoogleUser}
+                    disabled={!canStartQuiz}
                     onClick={() => { const p = savedProgress; setSavedProgress(null); startQuiz(p); }}
                   >
-                    {isGoogleUser ? '▶ Lanjutkan' : 'Masuk Google untuk lanjut'}
+                    {canStartQuiz ? '▶ Lanjutkan' : 'Masuk Google untuk lanjut'}
                   </button>
                   <button
                     className="qz-btn qz-btn-secondary"
@@ -2013,10 +2221,10 @@ export default function QuizEngine({
 
             <button
               className="qz-btn qz-btn-primary"
-              disabled={!isGoogleUser || !hasReadRules}
+              disabled={!canStartQuiz || !hasReadRules}
               onClick={() => { clearProgress(); setSavedProgress(null); startQuiz(null); }}
             >
-              {!isGoogleUser ? 'Masuk dengan Google dulu untuk mulai' : !hasReadRules ? 'Baca Cara Penggunaan dulu' : 'Mulai Quiz'}
+              {!canStartQuiz ? 'Masuk dengan Google dulu untuk mulai' : !hasReadRules ? 'Baca Cara Penggunaan dulu' : 'Mulai Quiz'}
             </button>
           </div>
         )}
@@ -2130,63 +2338,104 @@ export default function QuizEngine({
                       <div className="qz-stat-pill qz-score"><span>{currentScore}</span><i className="fa-solid fa-star" aria-hidden="true" /></div>
                     </div>
 
-                    {renderQuestionMedia ? renderQuestionMedia(refleksiQ, { isRevealed: refleksiChk }) : null}
+                    <div className="qz-split-board">
+                      {/* KOLOM KIRI: SOAL & PEMBAHASAN */}
+                      <div className="qz-split-col qz-split-left">
+                        <div className="qz-split-sticky">
+                          <div className="qz-col-header">
+                            <span className="qz-col-tag">
+                              <i className="fa-solid fa-file-lines" aria-hidden="true" />
+                              SOAL REFLEKSI #{refleksiIdx + 1} ({refleksiStageDone + 1}/{totalInSet})
+                            </span>
+                            {renderFontControls()}
+                          </div>
 
-                    <div className="qz-q-text">{refleksiQ?.text}</div>
+                          {refleksiQ?.passage && (
+                            <div className="qz-passage">
+                              <div className="qz-passage-label"><i className="fa-solid fa-book-open" aria-hidden="true" /> Teks Bacaan</div>
+                              <div className="qz-passage-text">{refleksiQ.passage}</div>
+                            </div>
+                          )}
 
-                    <div className="qz-options" role="group" aria-label="Pilihan jawaban refleksi">
-                      {refleksiQ?.options.map((opt, i) => {
-                        let cls = 'qz-option';
-                        if (refleksiChk) {
-                          cls += ' qz-locked';
-                          if (i === refleksiQ.correct) cls += ' qz-correct';
-                          else if (i === refleksiSel) cls += ' qz-incorrect';
-                        } else if (i === refleksiSel) cls += ' qz-sel';
-                        return (
-                          <button
-                            key={i}
-                            className={cls}
-                            onClick={() => handleRefleksiSelect(i)}
-                            aria-pressed={refleksiSel === i}
-                            aria-label={`Opsi ${OPTION_LABELS[i]}: ${opt}`}
-                          >
-                            <span className="qz-option-label">{OPTION_LABELS[i]}</span>
-                            <span>{opt}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                          {renderQuestionMedia ? renderQuestionMedia(refleksiQ, { isRevealed: refleksiChk }) : null}
 
-                    {refleksiChk && (
-                      <div className={`qz-feedback ${refleksiCorrect ? 'qz-fb-correct' : 'qz-fb-incorrect'}`} aria-live="polite">
-                        <h4>
-                          {refleksiCorrect
-                            ? 'Benar! Tidak ada penalti.'
-                            : `Masih Salah — Skor dikurangi ${REFLEKSI_PENALTY} poin`
-                          }
-                        </h4>
-                        {!refleksiCorrect && (
-                          <p>Jawaban yang benar: <strong>{OPTION_LABELS[refleksiQ.correct]}. {refleksiQ?.options[refleksiQ.correct]}</strong></p>
-                        )}
-                        <p>{refleksiQ?.explanation}</p>
+                          <div className="qz-q-text">{refleksiQ?.text}</div>
+
+                          {refleksiChk && (
+                            <div className={`qz-feedback ${refleksiCorrect ? 'qz-fb-correct' : 'qz-fb-incorrect'}`} aria-live="polite">
+                              <h4>
+                                {refleksiCorrect
+                                  ? 'Benar! Tidak ada penalti.'
+                                  : `Masih Salah — Skor dikurangi ${REFLEKSI_PENALTY} poin`
+                                }
+                              </h4>
+                              {!refleksiCorrect && (
+                                <p>Jawaban yang benar: <strong>{OPTION_LABELS[refleksiQ.correct]}. {refleksiQ?.options[refleksiQ.correct]}</strong></p>
+                              )}
+                              <p>{refleksiQ?.explanation}</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
 
-                    <div className="qz-nav-btns">
-                      <div />
-                      {!refleksiChk ? (
-                        <button
-                          className="qz-btn qz-btn-primary"
-                          onClick={handleRefleksiCheck}
-                          disabled={refleksiSel == null}
-                        >
-                          Periksa Jawaban
-                        </button>
-                      ) : (
-                        <button className="qz-btn qz-btn-success" onClick={handleRefleksiNext}>
-                          {refleksiQueue.length === 1 ? 'Selesai Refleksi' : 'Soal Refleksi Berikutnya →'}
-                        </button>
-                      )}
+                      {/* KOLOM KANAN: PILIHAN JAWABAN (ABC) */}
+                      <div className="qz-split-col qz-split-right">
+                        <div className="qz-split-sticky">
+                          <div className="qz-col-header">
+                            <span className="qz-col-tag">
+                              <i className="fa-solid fa-list-check" aria-hidden="true" />
+                              PILIHAN JAWABAN (A–E)
+                            </span>
+                            <span className="qz-col-hint">
+                              {refleksiChk
+                                ? 'Jawaban terkunci'
+                                : refleksiSel != null
+                                  ? `Dipilih: Opsi ${OPTION_LABELS[refleksiSel]}`
+                                  : 'Pilih salah satu opsi'}
+                            </span>
+                          </div>
+
+                          <div className="qz-options" role="group" aria-label="Pilihan jawaban refleksi">
+                            {refleksiQ?.options.map((opt, i) => {
+                              let cls = 'qz-option';
+                              if (refleksiChk) {
+                                cls += ' qz-locked';
+                                if (i === refleksiQ.correct) cls += ' qz-correct';
+                                else if (i === refleksiSel) cls += ' qz-incorrect';
+                              } else if (i === refleksiSel) cls += ' qz-sel';
+                              return (
+                                <button
+                                  key={i}
+                                  className={cls}
+                                  onClick={() => handleRefleksiSelect(i)}
+                                  aria-pressed={refleksiSel === i}
+                                  aria-label={`Opsi ${OPTION_LABELS[i]}: ${opt}`}
+                                >
+                                  <span className="qz-option-label">{OPTION_LABELS[i]}</span>
+                                  <span>{opt}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          <div className="qz-nav-btns">
+                            <div />
+                            {!refleksiChk ? (
+                              <button
+                                className="qz-btn qz-btn-primary"
+                                onClick={handleRefleksiCheck}
+                                disabled={refleksiSel == null}
+                              >
+                                Periksa Jawaban
+                              </button>
+                            ) : (
+                              <button className="qz-btn qz-btn-success" onClick={handleRefleksiNext}>
+                                {refleksiQueue.length === 1 ? 'Selesai Refleksi' : 'Soal Refleksi Berikutnya →'}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </>
                 );
@@ -2217,63 +2466,97 @@ export default function QuizEngine({
                 <div className="qz-progress-bar" role="progressbar" aria-valuenow={currentQ + 1} aria-valuemax={TOTAL}>
                   <div className="qz-progress-fill" style={{ width: `${((currentQ + 1) / TOTAL) * 100}%` }} />
                 </div>
-                <div className="qz-q-counter">Soal {currentQ + 1} / {TOTAL}</div>
 
-                {/* Teks Bacaan (Reading) */}
-                {q.passage && (
-                  <div className="qz-passage">
-                    <div className="qz-passage-label"><i className="fa-solid fa-book-open" aria-hidden="true" /> Teks Bacaan</div>
-                    <div className="qz-passage-text">{q.passage}</div>
+                {/* TATA LETAK 2 KOLOM (TABLET & LAPTOP): Kiri = Soal & Media | Kanan = Pilihan ABC */}
+                <div className="qz-split-board">
+                  {/* KOLOM KIRI: SOAL, BACAAN, VISUAL & PEMBAHASAN */}
+                  <div className="qz-split-col qz-split-left">
+                    <div className="qz-split-sticky">
+                      <div className="qz-col-header">
+                        <span className="qz-col-tag">
+                          <i className="fa-solid fa-file-lines" aria-hidden="true" />
+                          SOAL {currentQ + 1} / {TOTAL}
+                        </span>
+                        {renderFontControls()}
+                      </div>
+
+                      {/* Teks Bacaan (Reading) */}
+                      {q.passage && (
+                        <div className="qz-passage">
+                          <div className="qz-passage-label"><i className="fa-solid fa-book-open" aria-hidden="true" /> Teks Bacaan</div>
+                          <div className="qz-passage-text">{q.passage}</div>
+                        </div>
+                      )}
+
+                      {/* Ilustrasi opsional per soal (mis. 2D/3D ANFIS atau SVG Ilmu Gizi) */}
+                      {renderQuestionMedia ? renderQuestionMedia(q, { isRevealed: isChecked }) : null}
+
+                      {/* Soal */}
+                      <div className="qz-q-text">{q.text}</div>
+
+                      {/* Feedback / Pembahasan */}
+                      {isChecked && (
+                        <div className={`qz-feedback ${isCorrectAns ? 'qz-fb-correct' : 'qz-fb-incorrect'}`} aria-live="polite">
+                          <h4>{isCorrectAns ? 'Jawaban Benar!' : 'Jawaban Salah'}</h4>
+                          {!isCorrectAns && (
+                            <p>Jawaban yang benar: <strong>{OPTION_LABELS[q.correct]}. {q.options[q.correct]}</strong></p>
+                          )}
+                          <p>{q.explanation}</p>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
 
-                {/* Ilustrasi opsional per soal (mis. 2D/3D ANFIS) */}
-                {renderQuestionMedia ? renderQuestionMedia(q, { isRevealed: isChecked }) : null}
+                  {/* KOLOM KANAN: PILIHAN JAWABAN (ABC) & TOMBOL AKSI */}
+                  <div className="qz-split-col qz-split-right">
+                    <div className="qz-split-sticky">
+                      <div className="qz-col-header">
+                        <span className="qz-col-tag">
+                          <i className="fa-solid fa-list-check" aria-hidden="true" />
+                          PILIHAN JAWABAN (A–E)
+                        </span>
+                        <span className="qz-col-hint">
+                          {isChecked
+                            ? 'Jawaban terkunci'
+                            : selectedOpt != null
+                              ? `Dipilih: Opsi ${OPTION_LABELS[selectedOpt]}`
+                              : 'Pilih salah satu opsi'}
+                        </span>
+                      </div>
 
-                {/* Soal */}
-                <div className="qz-q-text">{q.text}</div>
+                      {/* Opsi */}
+                      <div className="qz-options" role="group" aria-label="Pilihan jawaban">
+                        {q.options.map((opt, i) => (
+                          <button
+                            key={i}
+                            className={getOptClass(i)}
+                            onClick={() => selectAnswer(i)}
+                            aria-pressed={selectedOpt === i}
+                            aria-label={`Opsi ${OPTION_LABELS[i]}: ${opt}`}
+                          >
+                            <span className="qz-option-label">{OPTION_LABELS[i]}</span>
+                            <span>{opt}</span>
+                          </button>
+                        ))}
+                      </div>
 
-                {/* Opsi */}
-                <div className="qz-options" role="group" aria-label="Pilihan jawaban">
-                  {q.options.map((opt, i) => (
-                    <button
-                      key={i}
-                      className={getOptClass(i)}
-                      onClick={() => selectAnswer(i)}
-                      aria-pressed={selectedOpt === i}
-                      aria-label={`Opsi ${OPTION_LABELS[i]}: ${opt}`}
-                    >
-                      <span className="qz-option-label">{OPTION_LABELS[i]}</span>
-                      <span>{opt}</span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Feedback */}
-                {isChecked && (
-                  <div className={`qz-feedback ${isCorrectAns ? 'qz-fb-correct' : 'qz-fb-incorrect'}`} aria-live="polite">
-                    <h4>{isCorrectAns ? 'Jawaban Benar!' : 'Jawaban Salah'}</h4>
-                    {!isCorrectAns && (
-                      <p>Jawaban yang benar: <strong>{OPTION_LABELS[q.correct]}. {q.options[q.correct]}</strong></p>
-                    )}
-                    <p>{q.explanation}</p>
+                      {/* Nav buttons */}
+                      <div className="qz-nav-btns">
+                        <button className="qz-btn qz-btn-secondary" onClick={goPrev} disabled={currentQ === 0} aria-label="Soal sebelumnya">
+                          ← Kembali
+                        </button>
+                        {!isChecked ? (
+                          <button className="qz-btn qz-btn-primary" onClick={checkAnswer} disabled={!isAnswered} aria-label="Periksa jawaban">
+                            Periksa Jawaban
+                          </button>
+                        ) : (
+                          <button className="qz-btn qz-btn-success" onClick={goNext} aria-label={currentQ < TOTAL - 1 ? 'Soal berikutnya' : 'Selesai quiz'}>
+                            {currentQ < TOTAL - 1 ? 'Lanjut →' : 'Selesai'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                )}
-
-                {/* Nav buttons */}
-                <div className="qz-nav-btns">
-                  <button className="qz-btn qz-btn-secondary" onClick={goPrev} disabled={currentQ === 0} aria-label="Soal sebelumnya">
-                    ← Kembali
-                  </button>
-                  {!isChecked ? (
-                    <button className="qz-btn qz-btn-primary" onClick={checkAnswer} disabled={!isAnswered} aria-label="Periksa jawaban">
-                      Periksa Jawaban
-                    </button>
-                  ) : (
-                    <button className="qz-btn qz-btn-success" onClick={goNext} aria-label={currentQ < TOTAL - 1 ? 'Soal berikutnya' : 'Selesai quiz'}>
-                      {currentQ < TOTAL - 1 ? 'Lanjut →' : 'Selesai'}
-                    </button>
-                  )}
                 </div>
 
                 {/* Navigator toggle */}
