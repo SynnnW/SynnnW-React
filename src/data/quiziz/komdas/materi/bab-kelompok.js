@@ -1,9 +1,14 @@
-// DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
+// DIHASILKAN oleh scripts/materi/build-kesglob-tm.mjs
 export default {
  "id": "kelompok",
- "title": "Komunikasi Efektif dengan Kelompok",
- "sumber": "TM 13 — Komunikasi Efektif dalam Hubungan Interpersonal dengan Kelompok (versi PPT lengkap)",
+ "title": "Komunikasi Efektif dalam Hubungan Interpersonal dengan Kelompok",
+ "sumber": "TM 13 (UAS) — Materi PPT Dosen Komunikasi Dasar Keperawatan",
  "blocks": [
+  {
+   "t": "box",
+   "v": "ex",
+   "x": "**Ringkasan Inti (TM 13 · UAS):** Komunikasi kelompok terjadi ketika lebih dari 3 orang bertatap muka di bawah arahan pemimpin untuk mencapai sasaran bersama (pemecahan masalah, edukasi, atau terapi). Perawat berperan sebagai fasilitator demokratis yang mengelola dinamika kelompok, mencegah dominasi, dan menyelesaikan konflik secara konstruktif."
+  },
   {
    "t": "p",
    "x": "**Definisi.** Proses pengiriman dan penerimaan pesan antar anggota kelompok; pemindahan informasi dari satu orang ke orang lain dalam satu kelompok untuk mencapai tujuan yang dikehendaki, seperti pemecahan masalah, pemeliharaan diri, atau sekadar berbagi informasi. Menurut B. Curtis, James J. Floyd, dan Jerril L.: komunikasi kelompok hanya terjadi bila ada **lebih dari 3 orang** yang bertatap muka dengan arahan **satu pemimpin** untuk mencapai sasaran/target."
@@ -126,6 +131,57 @@ export default {
   {
    "t": "p",
    "x": "**Poin penting penutup:** komunikasi efektif adalah fondasi hubungan interpersonal dan kelompok dalam praktik keperawatan; dibutuhkan empati, kejelasan, konsistensi, dan kepercayaan; dalam kelompok, komunikasi efektif meningkatkan kerja sama, kepemimpinan positif, dan mutu pelayanan kesehatan."
+  },
+  {
+   "t": "h",
+   "x": "Ringkasan Poin Kunci Ujian"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Definisi & Ciri (Curtis, Floyd, & Jerril):** Terjadi pada >3 orang bertatap muka dengan pemimpin untuk mencapai target. Cirinya: ada hubungan timbal balik, sadar menjadi bagian kelompok, dan punya kesamaan norma/ideologi/tujuan.",
+    "**Kelompok Kecil vs Besar:** Kelompok kecil bersifat dialogis, ada umpan balik verbal & tanya jawab (diskusi panel, seminar kelas); Kelompok besar bersifat linier/satu arah dengan audiens heterogen (kampanye, kuliah akbar).",
+    "**4 Klasifikasi Kelompok:** (1) Primer (ikatan emosional erat, misal keluarga/sahabat) vs Sekunder (ikatan emosional kurang, fungsional); (2) Keanggotaan (terdaftar fisik/administratif) vs Rujukan (standar acuan membentuk sikap/menilai diri); (3) Deskriptif (terbentuk alamiah) vs Preskriptif (terbentuk lewat langkah/prosedur terstruktur); (4) Ingroup (orang dalam) vs Outgroup (orang luar).",
+    "**3 Dampak Dinamika Kelompok:** (1) Konformitas (mengubah perilaku/pendapat mengikuti norma mayoritas karena tekanan kelompok), (2) Fasilitas Sosial (kehadiran orang lain meningkatkan kelancaran/energi kerja), dan (3) Polarisasi (keputusan kelompok bergeser menjadi lebih ekstrem dibanding pemikiran awal anggota).",
+    "5 Gaya Manajemen Konflik (Berdasarkan Ketegasan vs Kesediaan Bekerjasama): Kompetitif (tegas tinggi, kerja sama rendah), Kolaboratif (tegas tinggi, kerja sama tinggi — win-win), Kompromis (tengah-tengah), Menghindar (keduanya rendah), dan Akomodatif (tegas rendah, kerja sama tinggi).",
+    "**4 Langkah Penyelesaian Masalah:** Kenali & jelaskan masalah → Tumbuhkan gagasan → Pilih gagasan paling bermanfaat → Buat keputusan.",
+    "**5 Penerapan Kelompok Keperawatan:** Kelompok Terapeutik (dukungan lansia), Kelompok Edukasi (edukasi hipertensi), Kelompok Kerja/Tim Kesehatan (rapat koordinasi), Kelompok Sosial (senam bersama panti wreda), dan Diskusi Kelompok Terfokus/FGD.",
+    "**Peran Perawat & Strategi:** Menjadi fasilitator demokratis, mendorong partisipasi sambil mengelola anggota dominan, menyesuaikan pesan, dan memakai alat bantu visual (poster, video, demonstrasi)."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Istilah Penting yang Wajib Dihafal"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Istilah",
+    "Arti & Penjelasan Ringkas"
+   ],
+   "rows": [
+    [
+     "**Konformitas**",
+     "Perubahan perilaku/kepercayaan individu mengikuti tekanan norma kelompok."
+    ],
+    [
+     "**Fasilitas Sosial**",
+     "Peningkatan performa/energi kerja seseorang karena kehadiran anggota kelompok lain."
+    ],
+    [
+     "**Polarisasi**",
+     "Kecenderungan kelompok mengambil keputusan lebih ekstrem dibanding sikap awal tiap anggota."
+    ],
+    [
+     "**Kelompok Rujukan**",
+     "Kelompok yang dijadikan standar acuan untuk membentuk sikap atau menilai diri sendiri."
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "v": "tip",
+   "x": "**Tips Ujian (TM 13):** Soal kasus sering menguji 3 dampak kelompok (Konformitas vs Fasilitas Sosial vs Polarisasi), 4 klasifikasi kelompok (terutama Keanggotaan vs Rujukan & Deskriptif vs Preskriptif), serta 5 gaya konflik!"
   }
  ]
 };

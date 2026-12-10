@@ -1,9 +1,14 @@
-// DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
+// DIHASILKAN oleh scripts/materi/build-kesglob-tm.mjs
 export default {
  "id": "jenis",
- "title": "Jenis Komunikasi: Verbal & Non-Verbal",
- "sumber": "TM 2 — Jenis Komunikasi: Verbal, Non-Verbal, dan Pengaruh Kata",
+ "title": "Komunikasi Verbal, Pengaruh Kata terhadap Tindakan, dan Nonverbal",
+ "sumber": "TM 2 (UTS) — Materi PPT Dosen Komunikasi Dasar Keperawatan",
  "blocks": [
+  {
+   "t": "box",
+   "v": "ex",
+   "x": "**Ringkasan Inti (TM 2 · UTS):** Komunikasi verbal mencakup lisan dan tulisan yang memakai sistem simbol bahasa, sedangkan komunikasi nonverbal mengirim makna tanpa kata (ekspresi, gestur, nada suara, sentuhan, jarak). Sering kali pesan nonverbal jauh lebih jujur dan menentukan makna emosional daripada kata-kata yang diucapkan."
+  },
   {
    "t": "p",
    "x": "*Sumber: Tim Komunikasi Dasar Keperawatan*"
@@ -45,6 +50,58 @@ export default {
   {
    "t": "p",
    "x": "**Budaya konteks-tinggi vs konteks-rendah (Edward T. Hall, 1973):** konteks-rendah → pesan eksplisit, to the point, berterus terang; konteks-tinggi → pesan implisit, tersembunyi dalam nada suara/gestur, makna sebenarnya tidak diucapkan langsung. Ini relevan untuk memahami kenapa pasien dari budaya berbeda bisa merespons instruksi dengan cara yang tampak \"tidak langsung\"."
+  },
+  {
+   "t": "h",
+   "x": "Ringkasan Poin Kunci Ujian"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Pengertian Verbal:** Di KBBI verbal berarti lisan, tetapi di ilmu komunikasi mencakup lisan (oral) dan tulisan (written). Menurut Deddy Mulyana (2005), bahasa adalah sistem kode verbal berupa seperangkat simbol dengan aturan tertentu.",
+    "**3 Fungsi Bahasa (Larry L. Barker):** (1) Penamaan/Labeling (menamai objek/orang), (2) Interaksi (berbagi gagasan & emosi), (3) Transmisi Informasi (menyampaikan info lintas ruang/waktu).",
+    "**3 Fungsi Bahasa (Cassandra L. Book, 1980):** Mengenal dunia sekitar, berhubungan dengan orang lain, dan menciptakan koherensi dalam hidup.",
+    "**Keterbatasan & Makna Kata:** Jumlah kata terbatas, ambigu & kontekstual (contoh: 'amis' di Jawa = bau tidak sedap, di Sunda = manis), bias budaya, serta sering mencampuradukkan fakta dengan penafsiran/penilaian. Makna dibagi menjadi Denotatif (arti kamus/faktual) dan Konotatif (arti subjektif/emosional).",
+    "**Hambatan Verbal:** Intelegensi, budaya, pengetahuan, kepribadian (malu bergaul), biologis (bibir sumbing/kelainan alat ucap), dan pengalaman.",
+    "**3 Faktor Psikologis Penyebab Salah Tafsir:** Selective Attention (hanya menyimak yang diinginkan), Selective Perception (menafsirkan sesuai prasangka/stereotipe lama), dan Selective Retention (hanya mengingat hal yang ingin diingat).",
+    "**Komunikasi Nonverbal (Knapp & Hall; Floyd; Rakhmat):** Lebih akurat untuk emosi, relatif bebas penipuan, lebih efisien, sarana sugesti, dan bersifat metakomunikatif (memperjelas makna pesan). Fungsinya terhadap pesan verbal: Repetisi (mengulang), Substitusi (mengganti), Kontradiksi (berlawanan), Komplemen (melengkapi), dan Aksentuasi (menekankan).",
+    "**8 Cara Nonverbal Efektif:** Gerakan tubuh, sentuhan, nada suara, ekspresi wajah, aksesoris, gerakan isyarat, jarak, dan kontekstual.",
+    "**High-Context vs Low-Context Culture (Edward T. Hall, 1973):** Budaya konteks rendah (low-context) berbicara langsung, lugas, dan eksplisit; budaya konteks tinggi (high-context) menyampaikan pesan secara implisit/tidak langsung lewat intonasi, gestur, atau sindiran halus."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Istilah Penting yang Wajib Dihafal"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Istilah",
+    "Arti & Penjelasan Ringkas"
+   ],
+   "rows": [
+    [
+     "**Denotatif vs Konotatif**",
+     "Denotatif = arti kamus sebenarnya; Konotatif = arti subjektif/kiasan."
+    ],
+    [
+     "**Metakomunikatif**",
+     "Sifat pesan nonverbal yang memberi info tambahan untuk memperjelas maksud pesan verbal."
+    ],
+    [
+     "**High-Context Culture**",
+     "Pesan implisit, tidak langsung, makna tersembunyi di nada/gestur (contoh: sindiran halus)."
+    ],
+    [
+     "**Selective Perception**",
+     "Menafsirkan pesan berdasarkan prakonsepsi atau stereotipe yang sudah ada sebelumnya."
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "v": "tip",
+   "x": "**Tips Ujian (TM 2):** Hafalkan beda 3 selective factors (attention = milih dengar, perception = salah tafsir karena stereotipe, retention = cuma ingat yang disukai) dan beda 5 fungsi nonverbal (repetisi, substitusi, kontradiksi, komplemen, aksentuasi)."
   }
  ]
 };

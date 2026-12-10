@@ -332,7 +332,8 @@ def build():
                 idx = json.load(open(idx_path, encoding='utf-8'))
                 lines = ["  { category: 'Buku Teori Keperawatan (acuan utama ujian)', babs: ["]
                 for e in idx:
-                    lines.append(f"    {{ id: {json.dumps(e['id'])}, label: {json.dumps(e['label'], ensure_ascii=False)}, badge: {json.dumps(e['badge'])}, load: () => import('./{e['file']}') }},")
+                    portrait_prop = f", portrait: {json.dumps(e['portrait'])}" if e.get('portrait') else ''
+                    lines.append(f"    {{ id: {json.dumps(e['id'])}, label: {json.dumps(e['label'], ensure_ascii=False)}, badge: {json.dumps(e['badge'])}{portrait_prop}, load: () => import('./{e['file']}') }},")
             else:                             # belum ada bukunya: daftar "Segera"
                 lines = ["  { category: 'Buku Teori Keperawatan (acuan utama ujian)', segera: true, babs: ["]
                 for (bid, label) in cfg['buku_placeholder']:
@@ -347,6 +348,9 @@ def build():
             open(os.path.join(base, 'manifest-praktikum.js'), 'w', encoding='utf-8').write(manifest_js('manifestPraktikum', prak))
         summary[slug] = (len(main), len(prak))
     print(summary)
+    # Bangun ulang 14 bab resmi PPT Dosen Kesehatan Global (tm01..tm15) & kelengkapan TM 1-14 Komdas
+    import subprocess
+    subprocess.run(['node', os.path.join(HERE, 'build-kesglob-tm.mjs')], check=True)
 
 if __name__ == '__main__':
     build()

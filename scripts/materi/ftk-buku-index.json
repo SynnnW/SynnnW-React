@@ -33,48 +33,56 @@
   "id": "buku-bab-06",
   "label": "Teori Florence Nightingale",
   "badge": "BAB 6",
+  "portrait": "/assets/ftk-tokoh/nightingale.png",
   "file": "buku-bab-06.js"
  },
  {
   "id": "buku-bab-07",
   "label": "Teori Virginia Henderson",
   "badge": "BAB 7",
+  "portrait": "/assets/ftk-tokoh/henderson.png",
   "file": "buku-bab-07.js"
  },
  {
   "id": "buku-bab-08",
   "label": "Teori Dorothea E. Orem",
   "badge": "BAB 8",
+  "portrait": "/assets/ftk-tokoh/orem.png",
   "file": "buku-bab-08.js"
  },
  {
   "id": "buku-bab-09",
   "label": "Teori Sister Callista Roy",
   "badge": "BAB 9",
+  "portrait": "/assets/ftk-tokoh/roy.png",
   "file": "buku-bab-09.js"
  },
  {
   "id": "buku-bab-10",
   "label": "Teori Betty Neuman",
   "badge": "BAB 10",
+  "portrait": "/assets/ftk-tokoh/neuman.png",
   "file": "buku-bab-10.js"
  },
  {
   "id": "buku-bab-11",
   "label": "Teori Katharine Kolcaba",
   "badge": "BAB 11",
+  "portrait": "/assets/ftk-tokoh/kolcaba.png",
   "file": "buku-bab-11.js"
  },
  {
   "id": "buku-bab-12",
   "label": "Teori Nola J. Pender",
   "badge": "BAB 12",
+  "portrait": "/assets/ftk-tokoh/pender.png",
   "file": "buku-bab-12.js"
  },
  {
   "id": "buku-bab-13",
   "label": "Teori Hildegard E. Peplau",
   "badge": "BAB 13",
+  "portrait": "/assets/ftk-tokoh/peplau.png",
   "file": "buku-bab-13.js"
  },
  {

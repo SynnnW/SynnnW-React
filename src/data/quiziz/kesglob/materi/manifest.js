@@ -1,28 +1,22 @@
-// DIHASILKAN oleh scripts/materi/build.py
+// DIHASILKAN oleh scripts/materi/build-kesglob-tm.mjs — Fokus 100% Materi PPT Dosen (TM 1–7 & TM 9–15)
 const manifest = [
-  { category: "Materi dosen", babs: [
-    { id: "konsep", label: "Konsep, Sejarah, Ruang Lingkup & Prinsip", badge: "Minggu 1", load: () => import('./bab-konsep.js') },
-    { id: "indikator", label: "Indikator Kesehatan Global, GHO, DALY & UHC Index", badge: "Minggu 2", load: () => import('./bab-indikator.js') },
-    { id: "amr-ipc", label: "Resistensi Antimikroba & IPC", badge: "Minggu 5", load: () => import('./bab-amr-ipc.js') },
-    { id: "daur-hidup", label: "Daur Kehidupan & Kelompok Rentan", badge: "Minggu 6", load: () => import('./bab-daur-hidup.js') },
-    { id: "phc-uhc", label: "Sistem Kesehatan, PHC & UHC", badge: "Minggu 7", load: () => import('./bab-phc-uhc.js') },
-    { id: "ketenagaan", label: "Ketenagaan Kesehatan Global", badge: "Minggu 9", load: () => import('./bab-ketenagaan.js') },
+  { category: "Sebelum UTS — Materi PPT Dosen (TM 1–7)", babs: [
+    { id: "tm01", label: "Konsep, Sejarah, Ruang Lingkup, dan Prinsip Dasar Kesehatan Global", badge: "TM 1", load: () => import('./bab-tm01.js') },
+    { id: "tm02", label: "Indikator Kesehatan Global, GHO, DALY, dan UHC Service Coverage Index", badge: "TM 2", load: () => import('./bab-tm02.js') },
+    { id: "tm03", label: "Determinan Sosial, Ekonomi, Politik, Budaya, dan Lingkungan (SDOH)", badge: "TM 3", load: () => import('./bab-tm03.js') },
+    { id: "tm04", label: "Penyakit Menular, Emerging & Re-emerging Diseases, dan PTM Global", badge: "TM 4", load: () => import('./bab-tm04.js') },
+    { id: "tm05", label: "Resistensi Antimikroba (AMR), Kewaspadaan Standar, dan IPC", badge: "TM 5", load: () => import('./bab-tm05.js') },
+    { id: "tm06", label: "Kesehatan sepanjang Daur Kehidupan & Kelompok Rentan (1000 HPK & Three Delays)", badge: "TM 6", load: () => import('./bab-tm06.js') },
+    { id: "tm07", label: "Sistem Kesehatan, Primary Health Care (PHC), dan Universal Health Coverage (UHC)", badge: "TM 7", load: () => import('./bab-tm07.js') },
   ] },
-  { category: "Dokumen kuliah tambahan", babs: [
-    { id: "emerging", label: "Emerging dan Re-emerging Diseases", badge: "Dokumen", load: () => import('./bab-emerging.js') },
-    { id: "ptm", label: "Penyakit Tidak Menular", badge: "Dokumen", load: () => import('./bab-ptm.js') },
-    { id: "panduan-ptm", label: "Panduan PTM dan Faktor Risiko", badge: "Panduan", load: () => import('./bab-panduan-ptm.js') },
-    { id: "lkm", label: "LKM Kesehatan Global", badge: "LKM", load: () => import('./bab-lkm.js') },
-  ] },
-  { category: "Presentasi kelompok mahasiswa", babs: [
-    { id: "klp1", label: "Penyakit Menular, Keamanan Kesehatan, Surveilans, dan Kesiapan Wabah", badge: "Kelompok 1", load: () => import('./bab-klp1.js') },
-    { id: "klp2", label: "Keperawatan Migran pada Bencana, Konflik, dan Krisis Kemanusiaan", badge: "Kelompok 2", load: () => import('./bab-klp2.js') },
-    { id: "klp3", label: "Perubahan Iklim, Kesehatan Lingkungan, dan Panas Ekstrem", badge: "Kelompok 3", load: () => import('./bab-klp3.js') },
-    { id: "klp4", label: "Ketenagaan, Migrasi, dan Resistensi Antimikroba", badge: "Kelompok 4", load: () => import('./bab-klp4.js') },
-  ] },
-  { category: "Makalah kelompok mahasiswa", babs: [
-    { id: "mk2", label: "Makalah Kelompok 2: Keperawatan Migran pada Bencana dan Konflik", badge: "Kelompok 2", load: () => import('./bab-mk2.js') },
-    { id: "mk4", label: "Makalah Kelompok 4: Ketenagaan Keperawatan Global, Migrasi, dan AMR", badge: "Kelompok 4", load: () => import('./bab-mk4.js') },
+  { category: "Setelah UTS — Materi PPT Dosen (TM 9–15)", babs: [
+    { id: "tm09", label: "Ketenagaan Kesehatan Global, Migrasi Perawat, Brain Drain & Retensi", badge: "TM 9", load: () => import('./bab-tm09.js') },
+    { id: "tm10", label: "Keperawatan Migran pada Bencana, Konflik, dan Krisis Kemanusiaan", badge: "TM 10", load: () => import('./bab-tm10.js') },
+    { id: "tm11", label: "Perubahan Iklim, Kesehatan Lingkungan, dan Panas Ekstrem (Heatstroke)", badge: "TM 11", load: () => import('./bab-tm11.js') },
+    { id: "tm12", label: "AMR, Antimicrobial Stewardship (AMS), IPC, Keselamatan Pasien, dan One Health", badge: "TM 12", load: () => import('./bab-tm12.js') },
+    { id: "tm13", label: "Keperawatan Transkultural: Komunikasi Terapeutik, HAM, Etika, dan Advokasi Pasien", badge: "TM 13", load: () => import('./bab-tm13.js') },
+    { id: "tm14", label: "Intervensi Keperawatan Komunitas: Theory of Change, Penerapan Bukti, dan Evaluasi Program", badge: "TM 14", load: () => import('./bab-tm14.js') },
+    { id: "tm15", label: "Merancang Proyek Intervensi Kesehatan Global: Evidence to Action, SMART, dan Policy Brief", badge: "TM 15", load: () => import('./bab-tm15.js') },
   ] },
 ];
 export default manifest;

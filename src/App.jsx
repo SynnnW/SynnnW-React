@@ -15,6 +15,7 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 import { recordVisitedPage } from '@/lib/lastVisitedPage';
 import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
+import PicoLoaderOverlay, { PicoSuspenseFallback } from './components/PicoLoader';
 import Home from './pages/Home';
 
 const PicoAIDock    = lazy(() => import('./components/quiz/PicoAIDock'));
@@ -227,11 +228,13 @@ function Layout({ user, loadingAuth }) {
 
   /* ── Halaman app/quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
   const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || isAnatomyLab;
+  const [routeSuspended, setRouteSuspended] = useState(false);
 
   return (
     <PicoAIProvider user={user}>
       <a className="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Lewati ke konten'}</a>
       <ScrollToTop />
+      <PicoLoaderOverlay suspenseActive={routeSuspended} />
 
       {/* FloatingUtils disembunyikan di semua halaman app & quiz */}
       {!isQuizPage && <FloatingUtils />}
@@ -249,7 +252,7 @@ function Layout({ user, loadingAuth }) {
       <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : 'var(--nav-h, 64px)', outline: 'none' }}>
         <AnimatePresence mode="wait">
           <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
-            <Suspense fallback={<PageLoader />}>
+            <Suspense fallback={<PageLoader onActiveChange={setRouteSuspended} />}>
               <Routes location={location}>
 
                 {/* ── PUBLIC PAGES ── */}
@@ -437,8 +440,12 @@ function Layout({ user, loadingAuth }) {
 }
 
 /* ══════════════════════════════════════════════════════
-   PAGE LOADER — non-blocking fallback saat lazy load
+   PAGE LOADER — Pico 0-100% jumping & running fallback saat lazy load
 ══════════════════════════════════════════════════════ */
-function PageLoader() {
-  return null;
+function PageLoader({ onActiveChange }) {
+  return (
+    <div style={{ minHeight: '72vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
+      <PicoSuspenseFallback onActiveChange={onActiveChange} />
+    </div>
+  );
 }

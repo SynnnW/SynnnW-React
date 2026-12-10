@@ -1,9 +1,14 @@
-// DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
+// DIHASILKAN oleh scripts/materi/build-kesglob-tm.mjs
 export default {
  "id": "keluarga",
- "title": "Komunikasi Efektif dengan Keluarga (PPT)",
- "sumber": "komdas-tm12-materi.md",
+ "title": "Komunikasi Efektif dalam Hubungan Interpersonal dengan Keluarga",
+ "sumber": "TM 12 (UAS) — Materi PPT Dosen Komunikasi Dasar Keperawatan",
  "blocks": [
+  {
+   "t": "box",
+   "v": "ex",
+   "x": "**Ringkasan Inti (TM 12 · UAS):** Keluarga bukan sekadar 'pengunjung', melainkan unit asuhan (unit of care), sumber dukungan emosional, sekaligus pengambil keputusan. Komunikasi efektif dengan keluarga memakai prinsip 7C dan kerangka Family Centered Care (FCC) untuk menurunkan kecemasan serta meningkatkan kepatuhan."
+  },
   {
    "t": "p",
    "x": "**Sumber:** 12__Konsep_komunikasi_Efektif_Komunikasi_efektif_dalam_hubungan_interpersonal_dengan_keluarga.pptx **Jenis:** Materi presentasi, 47 slide. Semua slide berupa gambar (tidak ada teks yang bisa diambil langsung), sehingga isinya dibaca dengan OCR dan diperiksa ulang secara visual."
@@ -664,6 +669,57 @@ export default {
   {
    "t": "p",
    "x": "Terima Kasih, Ada Pertanyaan?"
+  },
+  {
+   "t": "h",
+   "x": "Ringkasan Poin Kunci Ujian"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Prinsip 7C Komunikasi Efektif:** Clear (jelas tanpa ambigu), Concise (ringkas tidak bertele-tele), Concrete (konkret pakai fakta/data bukan asumsi), Correct (benar/akurat klinis), Coherent (runtut/logis), Complete (lengkap sesuai kebutuhan keluarga), dan Courteous (sopan, hormat, empatik).",
+    "**Keluarga sebagai Unit of Care (Salamung dkk., 2021):** Perubahan kesehatan satu anggota memengaruhi seluruh sistem keluarga, sehingga keluarga harus dilibatkan aktif dalam perencanaan & pelaksanaan asuhan.",
+    "**4 Pilar Family Centered Care (FCC):** (1) Martabat & Respek (menghargai perspektif & budaya keluarga), (2) Berbagi Informasi (terbuka, tepat waktu, lengkap, akurat), (3) Partisipasi (dilibatkan sesuai tingkat pilihan mereka), dan (4) Kolaborasi (mitra dalam perencanaan & evaluasi asuhan).",
+    "**6 Teknik Komunikasi Terapeutik dengan Keluarga:** Mendengar aktif, Pertanyaan terbuka, Klarifikasi & validasi, Refleksi perasaan, Diam terapeutik (Silence — memberi ruang/waktu mengekspresikan emosi), dan Memberi informasi (Informing).",
+    "**5 Tahap Praktik Klinis Perawat–Keluarga:** Persiapan → Membuka interaksi → Menyampaikan isi → Menggali respons → Menutup & tindak lanjut.",
+    "**5 Hambatan & Strateginya:** Keterbatasan waktu (jadwal khusus di luar jam sibuk), Perbedaan persepsi & bahasa (bahasa awam/alat bantu visual), Kondisi emosional (calming technique sebelum info sulit), Lingkungan kurang privat (ruang konseling privat), dan Latar belakang budaya (cultural competence & penerjemah/keluarga kunci).",
+    "**4 Situasi Khusus:** Keluarga dalam krisis (tenang, kalimat singkat, fokus info terpenting dulu), Berita buruk (ruang privat, bertahap, beri waktu respons emosi), Keluarga berduka (kehadiran/presence, dengar tanpa menghakimi, hindari basa-basi berlebihan), dan Beda budaya/bahasa (hindari asumsi, pakai penerjemah).",
+    "**Dampak Outcome (Data PPT TM 12):** Komunikasi & caring baik berkorelasi dengan kepuasan pelayanan (72,9% menilai baik; p = 0,028 untuk kepatuhan pencegahan infeksi) serta menurunkan kecemasan keluarga di ruang kritis (seperti kasus Ny. R di ICU)."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Istilah Penting yang Wajib Dihafal"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Istilah",
+    "Arti & Penjelasan Ringkas"
+   ],
+   "rows": [
+    [
+     "**Unit of Care**",
+     "Memandang keluarga sebagai bagian utuh dan mitra aktif asuhan, bukan sekadar pengunjung."
+    ],
+    [
+     "**Prinsip 7C**",
+     "Clear, Concise, Concrete, Correct, Coherent, Complete, Courteous."
+    ],
+    [
+     "**Family Centered Care (FCC)**",
+     "Model asuhan berpusat keluarga dengan 4 pilar: Martabat & Respek, Berbagi Informasi, Partisipasi, Kolaborasi."
+    ],
+    [
+     "**Diam Terapeutik (Silence)**",
+     "Memberi jeda hening yang suportif agar keluarga punya ruang memproses atau meluapkan emosi."
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "v": "tip",
+   "x": "**Tips Ujian (TM 12):** Hafalkan 7C (terutama Concrete = fakta/data bukan asumsi vs Coherent = runtut), 4 pilar FCC, dan cara penanganan 4 situasi khusus (krisis vs berita buruk vs berduka)!"
   }
  ]
 };

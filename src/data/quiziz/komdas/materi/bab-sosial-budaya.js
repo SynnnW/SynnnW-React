@@ -1,9 +1,14 @@
-// DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
+// DIHASILKAN oleh scripts/materi/build-kesglob-tm.mjs
 export default {
  "id": "sosial-budaya",
- "title": "Komunikasi dalam Konteks Sosial & Budaya",
- "sumber": "TM 5 — Komunikasi dalam Konteks Sosial dan Latar Belakang Budaya (akhirnya terbaca!)",
+ "title": "Komunikasi Efektif dalam Konteks Sosial, Budaya, dan Keyakinan",
+ "sumber": "TM 5 (UTS) — Materi PPT Dosen Komunikasi Dasar Keperawatan",
  "blocks": [
+  {
+   "t": "box",
+   "v": "ex",
+   "x": "**Ringkasan Inti (TM 5 · UTS):** Pesan kesehatan tidak pernah berada di ruang hampa—status sosial, norma, budaya, bahasa, serta keyakinan spiritual/agama sangat menentukan bagaimana pasien memaknai sakit dan pengobatan. Perawat perlu peka budaya agar tidak menyinggung dan komunikasi tetap produktif."
+  },
   {
    "t": "p",
    "x": "*Sumber: dosen pengampu*"
@@ -45,6 +50,51 @@ export default {
     "**Fungsi pribadi** — menyatakan identitas sosial, menyatakan integrasi sosial, menambah pengetahuan, melepaskan diri/jalan keluar.",
     "**Fungsi sosial** — pengawasan (info perkembangan lingkungan), sosialisasi nilai (mengajarkan nilai budaya antar masyarakat), menjembatani, menghibur."
    ]
+  },
+  {
+   "t": "h",
+   "x": "Ringkasan Poin Kunci Ujian"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Komunikasi Sosial:** Komunikasi untuk mencapai integrasi sosial, membangun konsep diri, eksistensi diri, kelangsungan hidup, dan kebahagiaan. Unsur konsep sosial meliputi Status Sosial (memengaruhi formalitas), Norma Sosial (aturan tidak tertulis), dan Kelompok Sosial (jargon & sudut pandang bersama).",
+    "**Komunikasi Budaya & Antarbudaya:** Dipengaruhi Nilai Budaya, Bahasa, dan Adat Istiadat. Komunikasi antarbudaya terjadi antar individu berbeda ras, etnis, atau sosioekonomi (Steward L. Tubbs; Hamid Mowlana = human flow across national boundaries; Fred E. Jandt = interaksi tatap muka beda budaya).",
+    "**5 Prinsip Komunikasi Antarbudaya:** Relativitas bahasa (bahasa cermin budaya), mengurangi ketidakpastian, kesadaran diri & perbedaan antarbudaya, interaksi awal & perbedaan budaya, serta memaksimalkan hasil interaksi.",
+    "**Akulturasi vs Enkulturasi:** Enkulturasi adalah proses mewariskan/mentradisikan budaya dari satu generasi ke generasi berikutnya; Akulturasi adalah proses penyesuaian/modifikasi budaya seseorang karena kontak langsung dengan budaya baru/lain.",
+    "**Fungsi Komunikasi Antarbudaya:** Fungsi Pribadi (identitas sosial, integrasi sosial, tambah pengetahuan, jalan keluar) dan Fungsi Sosial (pengawasan lingkungan, sosialisasi nilai, menjembatani perbedaan, menghibur seperti tarian adat).",
+    "**Pengaruh Keyakinan (Agama, Filosofi Hidup, Pengalaman Hidup):** Keyakinan memengaruhi cara pasien memandang penyakit dan terapi. Perawat wajib menunjukkan empati, meningkatkan kesadaran budaya, dan menghargai perbedaan tanpa menghakimi."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Istilah Penting yang Wajib Dihafal"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Istilah",
+    "Arti & Penjelasan Ringkas"
+   ],
+   "rows": [
+    [
+     "**Enkulturasi**",
+     "Proses pewarisan budaya/adat istiadat dari satu generasi ke generasi penerus."
+    ],
+    [
+     "**Akulturasi**",
+     "Proses penyesuaian/modifikasi budaya akibat kontak langsung dengan budaya lain."
+    ],
+    [
+     "**Relativitas Bahasa**",
+     "Bahasa mencerminkan cara pandang dan budaya penuturnya."
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "v": "tip",
+   "x": "**Tips Ujian (TM 5):** Perbedaan Enkulturasi (warisan turun-temurun) vs Akulturasi (adaptasi budaya baru) hampir selalu diujikan dalam bentuk kasus pasien perantau atau tradisi keluarga!"
   }
  ]
 };

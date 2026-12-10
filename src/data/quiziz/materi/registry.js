@@ -12,8 +12,8 @@ import ftk from '../ftk/materi/manifest';
 export const MATERI = {
   komdas:  { slug: 'komdas',  title: 'Komunikasi Dasar Keperawatan',   sub: 'Komunikasi terapeutik, budaya & multidisiplin', icon: '💬', manifest: komdas,  praktikum: komdasPraktikum },
   ibd:     { slug: 'ibd',     title: 'Ilmu Biomedik Dasar',            sub: 'Anatomi & fisiologi 12 sistem tubuh',            icon: '🧬', manifest: ibd,     praktikum: ibdPraktikum },
-  kesglob: { slug: 'kesglob', title: 'Kesehatan Global',               sub: 'Indikator, AMR, PHC/UHC, ketenagaan',            icon: '🌍', manifest: kesglob,
-           note: 'Presentasi dan makalah kelompok adalah karya mahasiswa, bukan materi dosen, jadi isinya belum tentu seluruhnya akurat. Untuk acuan, utamakan grup "Materi dosen".' },
+  kesglob: { slug: 'kesglob', title: 'Kesehatan Global',               sub: 'Materi PPT Dosen Lengkap TM 1–7 (UTS) & TM 9–15 (UAS)', icon: '🌍', manifest: kesglob,
+           note: 'Seluruh 14 bab (TM 1–7 dan TM 9–15) disusun murni dari materi PPT dosen pengampu (tanpa PPT/makalah tambahan kelompok mahasiswa), dilengkapi skema visual SVG interaktif dan latihan soal terverifikasi.' },
   kdk:     { slug: 'kdk',     title: 'Konsep Dasar Keperawatan',       sub: 'Caring, profesi, etika & advokasi',              icon: '📋', manifest: kdk },
   ftk:     { slug: 'ftk',     title: 'Falsafah dan Teori Keperawatan', sub: 'Buku Teori Keperawatan + PPT Dosen (BAB 1–14)', icon: '🩺', manifest: ftk,
            note: 'Seluruh BAB 1–14 sudah menggabungkan isi Buku Teori Keperawatan dengan materi PPT dosen dan potret tokoh keperawatan lengkap berikut 10 latihan soal di tiap bab.' },
