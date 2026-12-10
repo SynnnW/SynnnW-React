@@ -44,7 +44,7 @@ export default {
    "items": [
     "**Pencernaan–Absorpsi:** Pati → maltosa (amilase saliva & pankreas) → glukosa (maltase *brush border*) → diserap masuk enterosit lewat **SGLT-1** lalu keluar via **GLUT-2** ke vena porta → glukosa darah naik.",
     "**Regulasi Endokrin Normal:** Sel **beta pankreas** melepaskan **insulin** yang menstimulasi translokasi **GLUT-4** di otot rangka dan jaringan adiposa serta **glikogenesis** di hati sehingga gula darah turun ke rentang normal (umpan balik negatif).",
-    "**Patofisiologi Integratif (DM Tipe 2, Mashuri dkk.):** Resistensi insulin membuat glukosa gagal masuk sel walau hiperglikemia → sel kekurangan energi (*polifagia*), glukosa melampaui ambang ginjal → diuresis osmotik (**poliuria**) → dehidrasi & haus kompensatorik (**polidipsia**)."
+    "**Patofisiologi Integratif (DM Tipe 2):** Resistensi insulin membuat glukosa gagal masuk sel walau hiperglikemia → sel kekurangan energi (*polifagia*), glukosa melampaui ambang ginjal → diuresis osmotik (**poliuria**) → dehidrasi & haus kompensatorik (**polidipsia**)."
    ]
   },
   {
@@ -56,7 +56,7 @@ export default {
    "items": [
     "**Gravitasi & Penurunan Aliran Balik Vena (*Venous Return*):** Saat bangkit tiba-tiba dari posisi berbaring, darah mengumpul sementara di vena ekstremitas bawah → *preload* dan **Stroke Volume** turun → tekanan darah arteri sesaat menurun.",
     "**Kompensasi Barorefleks Cepat:** Penurunan regangan di **baroreseptor sinus karotikus dan arkus aorta** mengirim sinyal lewat N. IX dan N. X ke pusat kardiovaskular **medula oblongata** → menurunkan tonus parasimpatis (vagus) dan meningkatkan **tonus simpatis** → HR meningkat, kontraktilitas naik, dan arteriol berkontriksi sehingga tekanan darah kembali stabil.",
-    "**Konteks Klinis (Wijayanti):** Pada penderita hipertensi kronis dengan kekakuan dinding arteri atau gangguan sensitivitas baroreseptor/efek obat antihipertensi, respons barorefleks melemah sehingga mudah terjadi **hipotensi ortostatik** (pusing/berkunang-kunang)."
+    "**Konteks Klinis:** Pada penderita hipertensi kronis dengan kekakuan dinding arteri atau gangguan sensitivitas baroreseptor/efek obat antihipertensi, respons barorefleks melemah sehingga mudah terjadi **hipotensi ortostatik** (pusing/berkunang-kunang)."
    ]
   },
   {

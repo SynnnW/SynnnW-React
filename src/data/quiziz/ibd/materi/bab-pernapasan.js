@@ -6,38 +6,28 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT Anatomi dan Fisiologi Sistem Pernafasan — Ilmu Biomedik Dasar (TM 12)*"
   },
   {
    "t": "p",
-   "x": "**Saluran atas:** hidung (menyaring-menghangatkan-melembabkan) → faring (nasofaring/orofaring/laringofaring) → laring (6 kartilago: tiroid, krikoid, epiglotis, aritenoid, kornikulat, kuneiform — epiglotis menutup trakea saat menelan)."
+   "x": "Ketika oksigen menembus membran alveolus, hemoglobin mengikat O₂ sesuai tekanan parsial udara; pada pembuluh darah arteri sistemik, tekanan parsial oksigen (**PaO₂**) mencapai **~100 mmHg** dengan kandungan **~19 cc O₂ per 100 mL darah**."
   },
   {
-   "t": "p",
-   "x": "**Saluran bawah:** trakea (16-20 cincin kartilago bentuk C) → bronkus (kanan 3 lobus, kiri 2 lobus — makanya benda asing lebih sering masuk bronkus kanan karena lebih lurus/lebar) → bronkiolus → alveolus (200-500 juta, sel tipe I untuk pertukaran gas, sel tipe II hasilkan surfaktan cegah kolaps). Pleura: viseral (menempel paru) & parietal (menempel dinding dada)."
-  },
-  {
-   "t": "p",
-   "x": "**Otot pernapasan:** diafragma (utama, ±70% volume inspirasi), interkostal eksternal (angkat tulang rusuk saat inspirasi) & internal (turunkan saat ekspirasi paksa), otot aksesori perut (bantu ekspirasi paksa)."
-  },
-  {
-   "t": "p",
-   "x": "**Volume & Kapasitas Paru** — wajib hafal rumus gabungan:"
+   "t": "h",
+   "x": "A. Saluran Pernapasan Atas dan Bawah"
   },
   {
    "t": "ul",
    "items": [
-    "Volume: **Tidal (TV)**, **Inspiratory Reserve (IRV)**, **Expiratory Reserve (ERV)**, **Residual (RV)**.",
-    "Kapasitas: **Inspiratory Capacity** = TV+IRV; **Functional Residual Capacity** = ERV+RV; **Vital Capacity** = IRV+TV+ERV; **Total Lung Capacity** = semua volume."
+    "**Saluran Pernapasan Atas:**",
+    "– **Hidung (*Cavum Nasalis*):** Dilapisi selaput lendir (mengandung kelenjar sebasea dan kelenjar keringat/sudorifera) serta rambut pendek tebal (*vibrissae*) untuk menyaring partikel kotoran. Memiliki lekukan **konka nasalis** yang kaya kapiler darah untuk **menghangatkan udara**, dan di bagian posterior terhubung ke nasofaring melalui dua lubang yang disebut **koana (*choanae*)**.",
+    "– **Faring:** Saluran berbentuk corong yang membentang dari pangkal kranium hingga **vertebra servikalis VI (C6)**. Terbagi dari superior ke inferior menjadi **nasofaring** (hanya dilalui udara karena terletak superior dari cavum oris), **orofaring**, dan **laringofaring** (jalur bersama makanan dan udara).",
+    "– **Laring:** Penanda awal saluran napas bawah yang melindungi trakea dari aspirasi makanan/cairan. Tersusun atas **6 jenis tulang rawan**: 3 kartilago tunggal (**tiroid/jakun, krikoid, dan epiglotis**) serta 3 pasang kartilago kecil di posterior atas krikoid (**aritenoid, kornikulat, dan kuneiform**). **Epiglotis** tersusun atas **tulang rawan elastis** berbentuk daun/tanduk sepatu yang melipat menutup glotis saat laring terangkat ketika menelan.",
+    "**Saluran Pernapasan Bawah:**",
+    "– **Trakea:** Tersusun atas **16–20 cincin tulang rawan hialin berbentuk huruf C** yang dihubungkan di sisi posterior (yang berbatasan dengan esofagus) oleh **membran fibroelastis** dan **otot trakealis**, serta dilapisi epitel kolumnar bersilia pseudostratifikasi.",
+    "– **Bronkus & Paru:** Trakea bercabang menjadi bronkus primer kanan dan kiri. **Bronkus kanan memiliki diameter lebih lebar, lebih pendek, dan posisi lebih vertikal/lurus** dibandingkan bronkus kiri, sehingga **aspirasi benda asing jauh lebih sering masuk ke bronkus kanan**. Paru kanan terdiri atas **3 lobus**, sedangkan paru kiri terdiri atas **2 lobus**.",
+    "– **Alveolus & Pleura:** Terdapat **200–500 juta alveolus** yang disusun oleh sel alveolar **Tipe I** (tempat utama pertukaran gas), sel **Tipe II** (menyekresi **surfaktan** untuk menurunkan tegangan permukaan dan mencegah kolaps alveolus), serta **makrofag alveolar**. Paru dibungkus **pleura viseralis** (melekat pada permukaan paru) dan **pleura parietalis** (melapisi dinding dada)."
    ]
-  },
-  {
-   "t": "p",
-   "x": "**3 Proses respirasi:** **Ventilasi** (udara masuk-keluar paru, inspirasi tekanan negatif–ekspirasi tekanan positif) → **Difusi** (O2 masuk darah ikat Hb, CO2 keluar, terjadi di alveolus karena beda tekanan parsial) → **Perfusi** (aliran darah bawa O2-Hb ke jaringan, CO2 kembali ke alveolus)."
-  },
-  {
-   "t": "p",
-   "x": "**Kontrol respirasi:** pusat di medula (ritme dasar, \"pacemaker\" inspirasi/ekspirasi) & pons (perhalus ritme); faktor kimia (naik CO2/turun pH = stimulus terkuat naikkan laju napas) lebih dominan dari faktor kehendak sadar. Eupnea = laju normal 12-15x/menit."
   },
   {
    "t": "img",
@@ -46,14 +36,76 @@ export default {
    "cap": "Saluran napas atas, trakea, percabangan bronkus, paru-paru, dan struktur alveolus"
   },
   {
+   "t": "h",
+   "x": "B. Otot-Otot Pernapasan & Mekanisme Ventilasi-Difusi-Perfusi"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**3 Kelompok Otot Pernapasan (PPT TM 12):**",
+    "– **Diafragma:** Otot inspirasi utama yang menyumbang sekitar **70% volume tidal inhalasi**, bergerak turun seperti piston saat berkontraksi dan meningkatkan dimensi vertikal-transversal toraks melalui zona aposisi (dipersarafi **nervus frenikus**).",
+    "– **Otot Interkostal:** Terdiri dari 3 lapisan — **interkostal eksternal** (paling superfisial, mengangkat tulang rusuk saat inspirasi), **interkostal internal**, dan **interkostal terdalam (*innermost*)**.",
+    "– **Otot Aksesori Abdomen:** Meliputi *m. rectus abdominis, obliquus externus, obliquus internus,* dan *transversus abdominis* yang mendorong diafragma ke atas dan menarik rusuk bawah ke kaudal untuk memperkuat **ekspirasi aktif/paksa**.",
+    "**Tiga Proses Utama Respirasi:**",
+    "– **Ventilasi (V):** Aliran udara keluar-masuk alveolus. Pada awal inspirasi, kontraksi otot inspirasi menurunkan **tekanan intrapleura menjadi sekitar −6 mmHg** dan membuat tekanan saluran napas negatif terhadap atmosfer sehingga udara mengalir masuk; saat ekspirasi tenang, *elastic recoil* paru membuat tekanan saluran napas melebihi tekanan atmosfer.",
+    "– **Difusi:** Perpindahan O₂ dari alveolus ke kapiler darah (diikat Hb menjadi **oksihemoglobin**) dan pelepasan CO₂ dari darah ke alveolus akibat selisih tekanan parsial gas.",
+    "– **Perfusi (Q):** Aliran darah kapiler pulmonal dan distribusi oksi-Hb ke seluruh jaringan tubuh.",
+    "**Pernapasan Dada vs Pernapasan Perut:** Pernapasan dada didominasi kontraksi otot antartulang rusuk (*interkostal eksternal*) yang mengangkat kosta, sedangkan pernapasan perut didominasi kontraksi dan pendataran **diafragma**."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-ventilasi-tekanan.png",
+   "alt": "Skema Proses Ventilasi dan Tekanan Intrapleura",
+   "cap": "Perubahan tekanan intrapleura (-6 mmHg), ekspansi toraks, dan elastic recoil paru"
+  },
+  {
    "t": "img",
    "src": "/assets/ibd/respirasi-eksternal-internal.png",
    "alt": "Mekanisme Respirasi Eksternal dan Internal",
    "cap": "Empat tahap pertukaran O2 dan CO2 antara alveolus, kapiler darah, dan sel jaringan"
   },
   {
-   "t": "p",
-   "x": "**Pemeriksaan fungsi paru:** Spirometri (ukur FVC, FEV1, rasio FEV1/FVC — paling umum), Body plethysmography (paling sensitif, bisa ukur RV & TGV yang tak terukur spirometer biasa)."
+   "t": "h",
+   "x": "C. Volume & Kapasitas Paru, Transpor Gas, Kontrol Otak & Penilaian Faal Paru"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**4 Volume & 5 Kapasitas Paru (Wajib Hafal Rumus):**",
+    "– **Volume Tidal (TV):** Udara masuk-keluar saat napas biasa/istirahat.",
+    "– **Inspiratory Reserve Volume (IRV):** Udara tambahan maksimal yang masih bisa dihirup setelah inspirasi biasa.",
+    "– **Expiratory Reserve Volume (ERV):** Udara tambahan maksimal yang masih bisa dihembuskan setelah ekspirasi biasa.",
+    "– **Residual Volume (RV):** Udara sisa di dalam paru setelah ekspirasi maksimal; mencegah fluktuasi ekstrem gas alveolus. Rumus: **`RV = FRC − ERV`**.",
+    "– **Inspiratory Capacity (IC):** `TV + IRV`.",
+    "– **Functional Residual Capacity (FRC):** `ERV + RV` (udara tersisa setelah ekspirasi biasa).",
+    "– **Vital Capacity (VC) & Forced Vital Capacity (FVC):** `IRV + TV + ERV` (FVC dihembuskan secara cepat dan paksa maksimal).",
+    "– **Total Lung Capacity (TLC):** `IRV + TV + ERV + RV` (atau `IRV + TV + FRC`)."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-volume-kapasitas.png",
+   "alt": "Grafik Volume dan Kapasitas Paru",
+   "cap": "Hubungan TV, IRV, ERV, RV, IC, FRC, VC, dan TLC pada spizygram"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Transportasi Gas & Pengendalian Respirasi oleh Otak:**",
+    "– **Hemoglobin (Hb):** Tersusun atas 4 subunit polipeptida yang masing-masing mengandung 1 gugus heme beratom **zat besi (Fe²⁺)**.",
+    "– **3 Metode Transportasi CO₂ dalam Darah:** (a) terikat pada Hb di dalam eritrosit (karbaminohemoglobin), (b) diubah menjadi **asam karbonat (H₂CO₃) / ion bikarbonat (HCO₃⁻)** yang terlarut dalam plasma (porsi terbesar), dan (c) terlarut langsung dalam plasma.",
+    "– **Regulasi Saraf & Kimiawi:** Pusat ritme dasar (*pacemaker* inspirasi) berada di **medula oblongata**, sedangkan **pons** memperhalus transisi inspirasi–ekspirasi. Laju napas istirahat normal (**eupnea**) adalah **12–15 kali/menit**. Faktor non-neural terkuat yang meningkatkan laju dan kedalaman ventilasi adalah **faktor kimiawi berupa kenaikan kadar CO₂ dan penurunan pH darah/LCS**.",
+    "**Penilaian Fungsi Paru (PPT TM 12):**",
+    "– **Spirometri:** Tes faal paru paling mudah diakses untuk mengukur **FVC, FEV₁, dan rasio FEV₁/FVC**. Empat jenis alat spirometer: *volume-measuring spirometer*, *flow-measuring spirometer*, *autospirometer*, dan *small hand-held spirometer*.",
+    "– **Body Plethysmography:** Metode pengukuran fungsi paru **paling sensitif** karena mampu mengukur **Volume Residu (RV)** dan **Thoracic Gas Volume (TGV)** yang tidak dapat diukur oleh spirometri biasa."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-spirometer-jenis.png",
+   "alt": "Jenis-Jenis Alat Spirometer pada Pemeriksaan Faal Paru",
+   "cap": "Volume-measuring, flow-measuring, autospirometer, dan hand-held spirometer"
   }
  ]
 };

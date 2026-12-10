@@ -6,53 +6,53 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT Sistem Saraf — Ilmu Biomedik Dasar (TM 2)*"
   },
   {
    "t": "p",
-   "x": "**Pembagian anatomi:** Sistem Saraf Pusat (SSP) = otak + medula spinalis (pusat komando, memproses & mengintegrasikan informasi); Sistem Saraf Tepi (SST) = saraf kranial (12 pasang) + saraf spinal (31 pasang) — kabel komunikasi SSP ke reseptor/otot/organ."
+   "x": "**Pembagian anatomi:** **Sistem Saraf Pusat (SSP)** = otak + medula spinalis (pusat komando yang menerima, memproses, dan mengintegrasikan informasi); **Sistem Saraf Tepi (SST)** = **12 pasang saraf kranial (I–XII)** + **31 pasang saraf spinal** (kabel komunikasi dua arah antara SSP dengan reseptor, otot, dan kelenjar)."
   },
   {
    "t": "p",
-   "x": "**Pembagian fungsi:** aferen (input sensorik) → integrasi di SSP → eferen (output motorik), yang terbagi lagi jadi somatik (otot rangka) dan otonom (otot polos, jantung, kelenjar)."
+   "x": "**Pembagian fungsi:** jalur **aferen** (input sensorik menuju SSP) → **integrasi** di SSP → jalur **eferen** (output motorik keluar SSP), yang terbagi menjadi **sistem saraf somatik** (sadar/volunter ke otot rangka) dan **sistem saraf otonom** (involunter ke otot polos, otot jantung, dan kelenjar: divisi **simpatis** vs **parasimpatis**)."
   },
   {
    "t": "p",
-   "x": "**4 Lobus Otak (Serebrum)** — tabel ini paling sering diujikan via kasus klinis (\"pasien dengan gejala X, lobus mana yang terganggu?\"):"
+   "x": "**4 Lobus Otak (Serebrum)** — tabel kasus klinis:"
   },
   {
    "t": "table",
    "head": [
     "Lobus",
-    "Fungsi",
-    "Petunjuk klinis bila rusak"
+    "Fungsi Utama",
+    "Petunjuk Klinis Bila Rusak"
    ],
    "rows": [
     [
-     "Frontal",
-     "Gerak sadar, perencanaan, produksi bahasa, emosi",
-     "Perubahan perilaku, hemiparesis, bicara sulit"
+     "**Frontal**",
+     "Gerak motorik sadar, perencanaan eksekutif, produksi bicara (area Broca), kontrol emosi",
+     "Perubahan perilaku/kepribadian, hemiparesis kontralateral, afasia motorik Broca"
     ],
     [
-     "Parietal",
-     "Sensasi tubuh, integrasi ruang, atensi",
-     "Kebas, mengabaikan satu sisi, sulit kenali posisi"
+     "**Parietal**",
+     "Somatosensorik tubuh (sentuh, nyeri, suhu, propriosepsi), integrasi spasial, atensi",
+     "Kebas/parestesia, *hemineglect* (mengabaikan satu sisi ruang), gangguan stereognosis"
     ],
     [
-     "Temporal",
-     "Pendengaran, memori, pemahaman bahasa",
-     "Gangguan pemahaman/memori/persepsi suara"
+     "**Temporal**",
+     "Pendengaran, memori jangka panjang (hipokampus), pemahaman bahasa (area Wernicke)",
+     "Gangguan memori, afasia sensorik Wernicke, gangguan persepsi auditorik"
     ],
     [
-     "Oksipital",
-     "Penglihatan, interpretasi visual",
-     "Defisit lapangan pandang"
+     "**Oksipital**",
+     "Pusat pemrosesan dan interpretasi penglihatan (korteks visual primer)",
+     "Defisit lapangan pandang (hemianopsia) hingga buta kortikal"
     ]
    ]
   },
   {
    "t": "p",
-   "x": "**Serebelum (otak kecil):** mengatur keseimbangan & postur, mengoordinasikan gerakan halus (menulis, berjalan). **Batang otak:** mengatur fungsi vital otomatis (detak jantung, tekanan darah, napas) dan refleks dasar."
+   "x": "**Serebelum (otak kecil):** mengatur keseimbangan, tonus postur, dan koordinasi gerakan motorik halus. **Batang otak (mesensefalon, pons, medula oblongata):** mengatur pusat vital otonom (laju napas, denyut jantung, vasomotor tekanan darah) serta refleks protektif (menelan, batuk, muntah)."
   },
   {
    "t": "img",
@@ -62,31 +62,43 @@ export default {
   },
   {
    "t": "p",
-   "x": "**Lapisan pelindung SSP:** tulang (tengkorak, ruas tulang belakang) → meninges (dura mater terluar, arachnoid mater tengah berbentuk jaring, pia mater terdalam melekat ke otak) → cairan serebrospinal (peredam kejut + nutrisi jaringan saraf)."
+   "x": "**Lapisan pelindung SSP:** tulang (**kranium & kolumna vertebralis**) → 3 lapis **meninges** dari luar ke dalam (**dura mater** paling tebal/kuat → **arachnoid mater** berbentuk jaring laba-laba dengan ruang subaraknoid → **pia mater** tipis melekat langsung pada permukaan otak) → **cairan serebrospinal (LCS/CSF)** sebagai bantalan hidraulik peredam kejut dan transpor nutrisi."
   },
   {
    "t": "p",
-   "x": "**Medula spinalis:** 31 pasang saraf spinal (8 servikal, 12 torakal, 5 lumbal, 5 sakral, 1 koksigeal). Prinsip kunci: **akar posterior (dorsal) = jalur aferen/sensorik masuk; akar anterior (ventral) = jalur eferen/motorik keluar** — \"posterior = sensorik, anterior = motorik\"."
+   "x": "**Medula spinalis & 31 pasang saraf spinal:** terdiri atas **8 servikal (C1–C8), 12 torakal (T1–T12), 5 lumbal (L1–L5), 5 sakral (S1–S5), dan 1 koksigeal (Co1)**. Hukum Bell-Magendie: **akar posterior (dorsal) = jalur aferen/sensorik masuk** (memiliki ganglion akar dorsal); **akar anterior (ventral) = jalur eferen/motorik keluar**."
   },
   {
    "t": "p",
-   "x": "**Lengkung refleks:** reseptor sensorik → ganglion akar posterior → substansia grisea (proses lokal) → akar anterior (motorik) → otot/efektor. Ini jalur yang tidak melalui otak sadar — menjelaskan kenapa refleks berlangsung sangat cepat."
+   "x": "**Biolistrik Saraf, Konduksi Impuls & Transmisi Sinaps (PPT TM 2):**"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Neuron & Sel Glia:** Neuron terdiri atas **dendrit** (menerima input) → **soma/badan sel** (integrasi) → **akson** (menghantar potensial aksi menuju terminal sinaps). Selubung **mielin** dibentuk oleh **oligodendrosit** di SSP dan **sel Schwann** di SST, dipisahkan oleh celah **nodus Ranvier** sehingga impuls melompat cepat (**konduksi saltatorik**) dibandingkan serabut tak bermielin (**konduksi kontinu**).",
+    "**Tahap Potensial Aksi (Prinsip *All-or-None*):** Potensial membran istirahat (**−70 mV**, dijaga pompa Na⁺/K⁺-ATPase) → stimulus mencapai nilai ambang (**−55 mV**) → **depolarisasi cepat** (kanal Na⁺ berpintu tegangan terbuka, Na⁺ masuk hingga +30 mV) → **repolarisasi** (kanal Na⁺ inaktif, kanal K⁺ terbuka sehingga K⁺ keluar) → **hiperpolarisasi** → kembali ke istirahat.",
+    "**Transmisi Sinaps Kimiawi:** Potensial aksi tiba di terminal presinaptik → kanal **Ca²⁺** terbuka → influks Ca²⁺ memicu eksositosis vesikel **neurotransmiter** ke celah sinaps → berikatan dengan reseptor membran postsinaptik."
+   ]
   },
   {
    "t": "p",
-   "x": "**Neuron:** dendrit (menerima sinyal) → soma (integrasi, metabolisme) → akson (menghantar impuls listrik keluar sel), diselubungi mielin dengan nodus Ranvier untuk mempercepat konduksi (konduksi saltatorik)."
+   "x": "**Lengkung Refleks: Sistem Respons Darurat Tubuh (5 Komponen Anatomi di PPT TM 2):**"
   },
   {
-   "t": "p",
-   "x": "**Potensial aksi:** perubahan voltase membran neuron yang menghantarkan impuls listrik sepanjang akson — prinsip \"all-or-none\" (terjadi penuh atau tidak sama sekali setelah ambang batas tercapai)."
+   "t": "ol",
+   "items": [
+    "**Reseptor Sensorik** (mendeteksi stimulus, mis. panas/ketukan tendon)",
+    "**Neuron Aferen / Sensorik** (menghantar impuls masuk lewat akar dorsal)",
+    "**Pusat Integrasi** (interneuron di substansia grisea medula spinalis)",
+    "**Neuron Eferen / Motorik** (menghantar perintah keluar lewat akar ventral)",
+    "**Organ Efektor** (otot rangka berkontraksi atau kelenjar bereaksi secara cepat sebelum impuls disadari korteks serebri)."
+   ]
   },
   {
-   "t": "p",
-   "x": "**Saraf kranial:** 12 pasang, masing-masing punya fungsi spesifik (sensorik, motorik, atau campuran) — penting dihafal urutannya untuk pemeriksaan neurologis klinis."
-  },
-  {
-   "t": "p",
-   "x": "**Sistem saraf otonom:** simpatis (\"fight or flight\" — meningkatkan detak jantung, dilatasi pupil) vs parasimpatis (\"rest and digest\" — menurunkan detak jantung, kontraksi pupil) — bekerja berlawanan untuk menjaga keseimbangan fungsi organ involunter."
+   "t": "img",
+   "src": "/assets/ibd/saraf-lengkung-refleks.png",
+   "alt": "Skema 5 Komponen Lengkung Refleks Spinal",
+   "cap": "Alur reseptor, saraf aferen, pusat integrasi medula spinalis, saraf eferen, dan efektor"
   }
  ]
 };

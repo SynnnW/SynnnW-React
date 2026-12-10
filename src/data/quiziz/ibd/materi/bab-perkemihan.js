@@ -6,7 +6,7 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT & Modul Sistem Perkemihan — Ilmu Biomedik Dasar (TM 10)*"
   },
   {
    "t": "p",

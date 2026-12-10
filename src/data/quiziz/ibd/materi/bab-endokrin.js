@@ -6,11 +6,11 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: Tim Dosen IBD*"
+   "x": "*Sumber: PPT Anatomi Fisiologi Endokrin — Ilmu Biomedik Dasar (TM 4)*"
   },
   {
    "t": "p",
-   "x": "**Prinsip dasar:** sistem endokrin mengatur aktivitas organ lewat sekresi hormon langsung ke darah (tanpa duktus) — berbeda dari kelenjar eksokrin yang melepas sekresi lewat saluran (duktus) ke permukaan tubuh/organ."
+   "x": "**Prinsip dasar:** sistem endokrin mengatur homeostasis lewat sekresi **hormon langsung ke sirkulasi darah (tanpa saluran/duktus)** untuk bekerja spesifik pada sel target yang memiliki reseptor cocok — berbeda dari kelenjar eksokrin yang mengeluarkan sekret lewat duktus ke permukaan epitel."
   },
   {
    "t": "img",
@@ -20,71 +20,65 @@ export default {
   },
   {
    "t": "p",
-   "x": "**Kelenjar Hipofisis (\"Master of Gland\")** — paling sering diujikan karena mengontrol kelenjar endokrin lain:"
+   "x": "**Sumbu Hipotalamus – Kelenjar Hipofisis (\"Master of Gland\"):**"
   },
   {
    "t": "table",
    "head": [
-    "Bagian",
+    "Bagian Hipofisis",
     "Hormon",
-    "Fungsi utama"
+    "Target & Fungsi Utama"
    ],
    "rows": [
     [
-     "Anterior (Adenohipofise)",
-     "**GH**/Somatotropin",
-     "Metabolisme protein-lemak, pertumbuhan tulang & otot"
+     "**Anterior (Adenohipofisis)**",
+     "**GH (Somatotropin)**",
+     "Merangsang pertumbuhan tulang-otot & produksi **IGF-1** di hati; memobilisasi lemak"
     ],
     [
      "Anterior",
-     "TSH",
-     "Merangsang kelenjar tiroid mensekresi T3/T4"
+     "**TSH**",
+     "Merangsang folikel kelenjar tiroid menyintesis & melepas **T3 dan T4**"
     ],
     [
      "Anterior",
-     "ACTH",
-     "Merangsang korteks adrenal produksi glukokortikoid"
+     "**ACTH**",
+     "Merangsang korteks adrenal (zona fasikulata) melepas **kortisol**"
     ],
     [
      "Anterior",
-     "Gonadotropin (FSH/LH)",
-     "Mengatur siklus reproduksi pria & wanita"
+     "**FSH & LH (Gonadotropin)**",
+     "Mengatur pematangan gamet (spermatogenesis/folikulogenesis) & hormon seks"
     ],
     [
-     "Posterior (Neurohipofise)",
-     "**ADH** (vasopresin)",
-     "Reabsorpsi air di tubulus distal ginjal, naikkan tekanan darah"
+     "Anterior",
+     "**Prolaktin (PRL)**",
+     "Merangsang produksi ASI pada asinus kelenjar mammae"
+    ],
+    [
+     "**Posterior (Neurohipofisis)**",
+     "**ADH (Vasopresin)**",
+     "Meningkatkan reabsorpsi air bebas di tubulus distal & kolektivus ginjal"
     ],
     [
      "Posterior",
-     "Oksitosin",
-     "Kontraksi uterus, pelepasan ASI"
+     "**Oksitosin**",
+     "Memicu kontraksi miometrium saat persalinan & refleks ejeksi ASI (*let-down*)"
     ]
    ]
   },
   {
    "t": "p",
-   "x": "**Kelenjar Tiroid:** sel folikular menghasilkan **T3/T4** (tiroksin — atur metabolisme, pertumbuhan, aktivitas saraf); sel parafolikular menghasilkan **kalsitonin** (turunkan kadar kalsium darah). Hipotiroid → kretinisme/miksedema; hipertiroid → hipermetabolisme."
+   "x": "**Pasangan Antagonis Homeostasis & Integrasi Sumbu Stres (PPT TM 4):**"
   },
   {
-   "t": "p",
-   "x": "**Kelenjar Paratiroid:** menghasilkan **PTH (Parathormon)** — efek berlawanan dengan kalsitonin: meningkatkan kadar kalsium darah (lepaskan kalsium dari tulang, tingkatkan absorpsi kalsium di usus & reabsorpsi di ginjal). PTH dan kalsitonin adalah pasangan umpan balik klasik yang sering diujikan."
-  },
-  {
-   "t": "p",
-   "x": "**Pankreas endokrin:** insulin (sel β, turunkan gula darah) vs glukagon (sel α, naikkan gula darah) — lihat detail di bagian Pencernaan di atas."
-  },
-  {
-   "t": "p",
-   "x": "**Kelenjar Adrenal:** korteks adrenal menghasilkan kortisol (respons stres, metabolisme), aldosteron (keseimbangan natrium-kalium/cairan); medula adrenal menghasilkan epinefrin & norepinefrin (respons \"fight or flight\" akut)."
-  },
-  {
-   "t": "p",
-   "x": "**Hormon reproduksi:** **estrogen & progesteron** (ovarium) mengatur siklus menstruasi, kehamilan, karakteristik seksual sekunder wanita; testosteron (testis) mengatur spermatogenesis dan karakteristik seksual sekunder pria."
-  },
-  {
-   "t": "p",
-   "x": "**Mekanisme kerja hormon secara umum:** hormon larut air (peptida) berikatan ke reseptor membran → aktifkan pembawa pesan kedua (second messenger, mis. cAMP); hormon larut lemak (steroid) menembus membran sel → berikatan reseptor intraseluler → langsung pengaruhi ekspresi gen. Sebagian besar sistem hormon bekerja lewat **mekanisme umpan balik negatif** (negative feedback) — kadar hormon/produk akhir yang tinggi akan menekan sekresi hormon itu sendiri, menjaga homeostasis."
+   "t": "ul",
+   "items": [
+    "**Regulasi Kalsium Darah:** Sel parafolikular (sel C) tiroid menghasilkan **kalsitonin** saat Ca²⁺ darah tinggi (menekan osteoklas & menyimpan Ca²⁺ ke tulang), sedangkan kelenjar paratiroid menghasilkan **PTH (parathormon)** saat Ca²⁺ darah rendah (meningkatkan resorpsi tulang, reabsorpsi Ca²⁺ di ginjal, dan aktivasi **kalsitriol / vitamin D aktif** untuk absorpsi Ca²⁺ di usus).",
+    "**Respons Stres Menggunakan Dua Jalur Terkoordinasi (Slide PPT TM 4):**",
+    "– **Jalur Cepat — Sumbu SAM (*Sympatho-Adreno-Medullary*):** Stresor → aktivasi saraf simpatis → **medula adrenal** melepaskan **epinefrin dan norepinefrin** dalam **detik–menit** → meningkatkan denyut jantung & tekanan darah, bronkodilatasi, mobilisasi glukosa-lemak, dan memprioritaskan aliran darah ke organ vital (*fight or flight*).",
+    "– **Jalur Bertahan — Sumbu HPA (*Hypothalamic-Pituitary-Adrenal*):** Stresor → hipotalamus melepas **CRH** → adenohipofisis melepas **ACTH** → **korteks adrenal** melepas **kortisol** dalam **menit–jam** → menjaga ketersediaan glukosa (glukoneogenesis), mendukung respons vaskular, memodulasi inflamasi-imun, dan dihentikan oleh **umpan balik negatif kortisol** ke hipotalamus dan hipofisis."
+   ]
   }
  ]
 };

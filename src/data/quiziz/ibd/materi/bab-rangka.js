@@ -6,22 +6,18 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT Anatomi & Fisiologi Sistem Rangka (Skeletal) Lengkap (TM 5)*"
   },
   {
    "t": "p",
-   "x": "**Jumlah & pembagian:** rangka dewasa ≈ 206 tulang, terbagi:"
+   "x": "**Jumlah & Pembagian 206 Tulang Rangka Dewasa:**"
   },
   {
    "t": "ul",
    "items": [
-    "**Rangka Aksial** (80 tulang) — kranium (8), tulang wajah (14), hioid (1), osikula auditiva (6), kolumna vertebra (26), kosta (24), sternum (1). Fungsi utama: **melindungi organ vital** (otak, jantung, paru).",
-    "**Rangka Apendikular** (126 tulang) — gelang bahu (4), anggota gerak atas (60), gelang panggul (2), anggota gerak bawah (60). Fungsi utama: memungkinkan gerak & interaksi dengan lingkungan."
+    "**Rangka Aksial (80 tulang):** Kranium (**8**), tulang wajah (**14**), tulang hioid (**1**), osikula auditiva (**6**), kolumna vertebra (**26**), kosta/tulang rusuk (**24**), dan sternum (**1**). Fungsi utama: membentuk sumbu tubuh dan **melindungi organ vital**.",
+    "**Rangka Apendikular (126 tulang):** Gelang bahu (**4**: 2 klavikula + 2 skapula), anggota gerak atas (**60**), gelang panggul (**2** os coxae), dan anggota gerak bawah (**60**). Fungsi utama: pergerakan dan manipulasi lingkungan."
    ]
-  },
-  {
-   "t": "p",
-   "x": "**Fungsi rangka secara umum:** menopang tubuh, melindungi organ vital, gerak pasif (sebagai tuas bagi otot), hematopoiesis (pembentukan sel darah di sumsum merah), pertumbuhan & remodeling, penyimpanan mineral (kalsium, fosfor) dan lipid."
   },
   {
    "t": "img",
@@ -37,56 +33,26 @@ export default {
   },
   {
    "t": "p",
-   "x": "**Jenis kartilago (tulang rawan):**"
+   "x": "**Tiga Jenis Kartilago & Klasifikasi Sendi:**"
   },
   {
    "t": "ul",
    "items": [
-    "**Hialin** — paling umum; fleksibel, halus; di ujung tulang panjang, tulang rusuk, hidung, trakea.",
-    "**Fibrosa** — kuat, tahan tekanan tinggi (kolagen tipe I tebal); di **diskus intervertebralis** dan simfisis pubis.",
-    "**Elastik** — sangat lentur (kaya serat elastin); di daun telinga, epiglotis, tuba Eustachius."
+    "**Kartilago Hialin** (paling umum, halus-transparan: ujung tulang panjang/artikular, kosta, hidung, trakea, laring), **Kartilago Fibrosa** (tahan tekanan tinggi, kaya kolagen tipe I tebal: **diskus intervertebralis & simfisis pubis**), dan **Kartilago Elastik** (sangat lentur kaya serat elastin: **aurikula telinga, epiglotis, tuba Eustachius**).",
+    "**Klasifikasi Sendi:** **Sendi Fibrosa / Sinartrosis** (tidak bergerak, mis. sutura kranium), **Sendi Kartilaginosa / Amfiartrosis** (sedikit bergerak, mis. simfisis pubis & diskus intervertebralis), dan **Sendi Sinovial / Diartrosis** (bergerak bebas; memiliki **kartilago artikular, kapsul sendi** fibrosa luar & membran sinovial dalam, **cairan sinovial** pelumas/pemberi nutrisi, serta **ligamen** penstabil seperti *ligamen kolateral medial/lateral* dan *ligamen cruciatum anterior/posterior* pada lutut)."
    ]
   },
   {
    "t": "p",
-   "x": "**Klasifikasi sendi berdasarkan mobilitas:**"
+   "x": "**Sumsum Tulang, 4 Tahap Osifikasi, 3 Sel Tulang & 4 Fase Remodeling (PPT TM 5):**"
   },
   {
-   "t": "table",
-   "head": [
-    "Jenis sendi",
-    "Penghubung",
-    "Gerak",
-    "Contoh"
-   ],
-   "rows": [
-    [
-     "Fibrosa",
-     "Jaringan ikat fibrosa",
-     "Tidak bisa gerak (sinartrosis)",
-     "Sutura tengkorak"
-    ],
-    [
-     "Kartilaginosa",
-     "Kartilago",
-     "Sedikit gerak (amfiartrosis)",
-     "Simfisis pubis, diskus intervertebralis"
-    ],
-    [
-     "**Sinovial**",
-     "Rongga + cairan sinovial",
-     "Bergerak bebas (diartrosis)",
-     "Lutut, bahu, siku"
-    ]
+   "t": "ul",
+   "items": [
+    "**Sumsum Tulang Merah vs Kuning:** **Sumsum merah** melakukan **hematopoiesis** (produksi eritrosit, leukosit, trombosit); dominan pada bayi/anak, sedangkan pada orang dewasa terpusat di tulang pipih dan pendek (**sternum, kosta, vertebra, dan pelvis**). **Sumsum kuning** menyimpan cadangan lemak (**lipid**) di rongga diafisis tulang panjang dewasa dan dapat berubah kembali menjadi sumsum merah saat kebutuhan darurat.",
+    "**4 Tahap Osifikasi:** (1) **Inisiasi** (sel mesenkim berdiferensiasi menjadi kondroblas membentuk model tulang rawan), (2) **Osifikasi Endokondral** (penggantian tulang rawan oleh tulang sejati di lempeng epifisis tulang panjang), (3) **Osifikasi Intramembranosa** (pembentukan tulang pipih tengkorak langsung dari mesenkim tanpa model tulang rawan), dan (4) **Remodeling & Maturasi**.",
+    "**3 Jenis Sel Tulang & 4 Fase Remodeling Tulang:** **Osteoblas** (menyintesis matriks tulang baru), **Osteosit** (osteoblas dewasa yang terperangkap di dalam **lakuna** dan memelihara matriks melalui **kanalikuli** serta mendeteksi beban mekanik), dan **Osteoklas** (sel raksasa multinukleat yang mengeluarkan asam dan enzim untuk meresorpsi/melarutkan matriks kalsium fosfat **hidroksiapatit**). Siklus remodeling berlangsung berurutan melalui 4 fase: **1. Fase Aktivasi (rekrutmen osteoklas) → 2. Fase Resorpsi (degradasi tulang lama oleh osteoklas) → 3. Fase Pembentukan (pengisian matriks baru oleh osteoblas) → 4. Fase Mineralisasi (pengerasan matriks baru)**."
    ]
-  },
-  {
-   "t": "p",
-   "x": "**Sendi sinovial** (paling kompleks, paling sering diujikan) terdiri dari: kartilago artikular (lapisi permukaan tulang, kurangi gesekan), kapsul sendi (bungkus rongga sendi), cairan sinovial (lumasi + nutrisi kartilago), dan ligamen (hubungkan tulang-tulang, jaga stabilitas sendi)."
-  },
-  {
-   "t": "p",
-   "x": "**Osifikasi (pembentukan tulang) — 4 tahap:** (1) inisiasi — sel mesenkim jadi kondroblas, bentuk model tulang rawan; (2) osifikasi endokondral — tulang rawan diganti tulang sejati di lempeng epifisis tulang panjang; (3) osifikasi intramembranosa — tulang pipih (tengkorak) terbentuk langsung dari mesenkim tanpa lewat tulang rawan; (4) remodeling & maturasi — osteoblas (bentuk tulang baru) dan osteoklas (hancurkan/resorpsi tulang lama) bekerja seimbang sepanjang hidup untuk menjaga kekuatan tulang dan kadar kalsium darah — inilah proses **remodeling tulang**."
   }
  ]
 };

@@ -6,11 +6,11 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT Konsep Dasar Ilmu Biomedik (TM 1)*"
   },
   {
    "t": "p",
-   "x": "**Hierarki organisasi tubuh manusia** (urutan dari sederhana ke kompleks — sering jadi soal urutan): **Molekul → Sel → Jaringan → Organ → Sistem Organ → Organisme.** Tiap tingkatan punya fungsi spesifik yang saling terintegrasi untuk menjaga homeostasis dan kelangsungan hidup."
+   "x": "**Hierarki organisasi tubuh manusia** (urutan dari sederhana ke kompleks — sering jadi soal urutan): **Molekul → Sel → Jaringan → Organ → Sistem Organ → Organisme.** Tiap tingkatan punya fungsi spesifik yang saling terintegrasi untuk menjaga homeostasis dan kelangsungan hidup serta membantu perawat mengenali mekanisme penyakit dan menentukan intervensi klinis."
   },
   {
    "t": "p",
@@ -23,10 +23,10 @@ export default {
   {
    "t": "ul",
    "items": [
-    "**Sagital** — membagi tubuh kiri-kanan (midsagital = tepat di tengah; parasagital = di luar garis tengah).",
-    "**Frontal/Koronal** — membagi tubuh depan-belakang.",
-    "**Transversal/Aksial** — membagi tubuh atas-bawah.",
-    "**Oblique** — bidang miring."
+    "**Sagital** — membagi tubuh kiri-kanan (**midsagital/median** = tepat di garis tengah simetris; **parasagital** = sejajar di luar garis tengah).",
+    "**Frontal/Koronal** — membagi tubuh bagian depan (*anterior*) dan belakang (*posterior*).",
+    "**Transversal/Aksial/Horizontal** — membagi tubuh bagian atas (*superior*) dan bawah (*inferior*).",
+    "**Oblique** — bidang potong miring membentuk sudut selain 90°."
    ]
   },
   {
@@ -47,28 +47,28 @@ export default {
    ],
    "rows": [
     [
-     "Superior – Inferior",
+     "Superior (Kranial) – Inferior (Kaudal)",
      "ke arah kepala – ke arah kaki"
     ],
     [
-     "Anterior – Posterior",
+     "Anterior (Ventral) – Posterior (Dorsal)",
      "ke depan tubuh – ke belakang tubuh"
     ],
     [
      "Medial – Lateral",
-     "ke garis tengah – menjauhi garis tengah"
+     "mendekati garis tengah – menjauhi garis tengah"
     ],
     [
      "Proksimal – Distal",
-     "mendekati pangkal – menjauhi pangkal"
+     "mendekati pangkal ekstremitas – menjauhi pangkal"
     ],
     [
      "Superfisial – Profunda",
-     "dekat permukaan – jauh dari permukaan"
+     "dekat permukaan kulit – jauh di bagian dalam"
     ],
     [
      "Ipsilateral – Kontralateral",
-     "sisi sama – sisi berlawanan"
+     "berada pada sisi tubuh yang sama – sisi berlawanan"
     ]
    ]
   },
@@ -80,15 +80,15 @@ export default {
   },
   {
    "t": "p",
-   "x": "**Regio tubuh:** aksial (kepala, leher, batang tubuh — melindungi organ vital) vs apendikular (ekstremitas atas & bawah — memungkinkan gerak). Abdomen dibagi 4 kuadran: RUQ, LUQ, RLQ, LLQ — membantu lokalisasi nyeri/organ saat pemeriksaan fisik."
+   "x": "**Regio tubuh:** **aksial** (kepala, leher, batang tubuh — melindungi organ vital) vs **apendikular** (ekstremitas atas & bawah — memungkinkan mobilitas & gerak). Abdomen dibagi menjadi **4 kuadran (RUQ, LUQ, RLQ, LLQ)** dan **9 regio abdominopelvik** untuk lokalisasi nyeri/organ saat pemeriksaan fisik."
   },
   {
    "t": "p",
-   "x": "**Istilah gerak tubuh** (pasangan berlawanan, dasar untuk dokumentasi ROM/rehabilitasi): fleksi–ekstensi, abduksi–adduksi, pronasi–supinasi, dorsifleksi–plantarfleksi, inversi–eversi, elevasi–depresi, rotasi/sirkumduksi, protraksi–retraksi."
+   "x": "**Istilah gerak tubuh** (pasangan berlawanan, dasar dokumentasi ROM/rehabilitasi): **fleksi–ekstensi** (memperkecil–memperbesar sudut sendi), **abduksi–adduksi** (menjauhi–mendekati garis tengah), **pronasi–supinasi** (memutar telapak tangan ke belakang/bawah vs ke depan/atas), **dorsifleksi–plantarfleksi** (mengangkat punggung kaki vs menekan telapak kaki/jinjit), **inversi–eversi** (memiringkan telapak kaki ke arah medial vs lateral), **elevasi–depresi** (mengangkat–menurunkan bahu/mandibula), **rotasi & sirkumduksi**, serta **protraksi–retraksi**."
   },
   {
    "t": "p",
-   "x": "**Struktur sel eukariotik manusia:** nukleus (pusat kontrol, menyimpan DNA), sitoplasma, membran plasma (lapisan ganda fosfolipid, selektif permeabel), mitokondria (penghasil ATP), ribosom (sintesis protein), RE kasar & halus (pemrosesan protein/lipid), Golgi (penyortiran & sekresi)."
+   "x": "**Struktur sel eukariotik manusia:** **nukleus** (pusat kontrol genetik DNA & anak inti/nukleolus pembuat rRNA), **membran plasma** (bilayer fosfolipid selektif permeabel), **mitokondria** (respirasi seluler aerobik penghasil ATP), **ribosom** (translasi protein), **RE kasar** (sintesis protein sekretorik) & **RE halus** (sintesis lipid & detoksifikasi), **Badan Golgi** (modifikasi, penyortiran & pengemasan vesikel), serta **lisosom** (pencernaan intraseluler)."
   },
   {
    "t": "img",
@@ -98,7 +98,7 @@ export default {
   },
   {
    "t": "p",
-   "x": "**Homeostasis** = kemampuan tubuh mempertahankan lingkungan internal tetap stabil (suhu, pH, kadar elektrolit, glukosa dll.) meski kondisi luar berubah — konsep payung yang mendasari hampir semua sistem tubuh di bawah ini."
+   "x": "**Homeostasis** = kemampuan tubuh mempertahankan lingkungan internal tetap stabil (suhu 36,5–37,5°C, pH darah 7,35–7,45, osmolaritas, elektrolit, glukosa) melalui mekanisme umpan balik negatif (*negative feedback*) dan positif (*positive feedback*)."
   }
  ]
 };

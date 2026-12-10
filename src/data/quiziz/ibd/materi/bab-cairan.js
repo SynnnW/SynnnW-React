@@ -6,152 +6,199 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: PPT Biokimia Cairan Tubuh, Elektrolit dan Asam Basa — Ilmu Biomedik Dasar*"
+  },
+  {
+   "t": "h",
+   "x": "1. Total Body Water (TBW), Kompartemen & Elektrolit"
   },
   {
    "t": "p",
-   "x": "**Elektrolit vs Non-elektrolit** — elektrolit terionisasi & hantar listrik (Na⁺, K⁺, Cl⁻, Ca²⁺, Mg²⁺, bikarbonat); non-elektrolit tidak terionisasi (glukosa, asam amino, urea, lipid, O2, CO2)."
+   "x": "Tubuh manusia terdiri atas bagian padat (tulang, kuku, otot, jaringan) dan bagian cair yang merupakan komponen terbesar tubuh (**TBW = % Berat Air × Berat Badan**). Cairan tubuh terbagi ke dalam kompartemen **Intraseluler (ICF)** dan **Ekstraseluler (ECF: cairan interstisial & plasma intravaskular)** yang dipisahkan oleh membran sel selektif."
   },
   {
-   "t": "p",
-   "x": "**Osmolaritas cairan** — normal plasma 285-295 mOsm/L:"
+   "t": "img",
+   "src": "/assets/ibd/cairan-tbw-kompartemen.png",
+   "alt": "Total Body Water (TBW) dan Kompartemen Cairan",
+   "cap": "Rumus TBW serta proporsi cairan intraseluler dan ekstraseluler"
   },
   {
    "t": "ul",
    "items": [
-    "**Hipotonik** — osmolaritas lebih rendah dari ECF (contoh: NaCl 0,45%, air murni).",
-    "**Isotonik** — setara ECF (contoh: NaCl 0,9%, Ringer Laktat) — paling aman untuk infus umum.",
-    "**Hipertonik** — lebih tinggi dari ECF (contoh: NaCl 3%, glukosa 10%)."
-   ]
-  },
-  {
-   "t": "p",
-   "x": "**4 Mekanisme perpindahan zat antar kompartemen** — pasangan yang sering diuji:"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "**Difusi** — zat dari konsentrasi tinggi→rendah (pasif, contoh: pertukaran gas).",
-    "**Osmosis** — air melalui membran semipermeabel, dari konsentrasi air tinggi→rendah.",
-    "**Filtrasi** — zat terlarut+pelarut lewat membran karena beda tekanan (contoh: di kapiler darah).",
-    "**Transpor aktif** — melawan gradien konsentrasi, butuh energi (contoh: pompa Na-K)."
-   ]
-  },
-  {
-   "t": "p",
-   "x": "**3 Hormon pengatur cairan tubuh** (kerangka inti, konsisten dengan materi Endokrin):"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "**ADH** — tingkatkan reabsorpsi air di ginjal → atur osmolaritas.",
-    "**Aldosteron** — tahan natrium (dan air ikut) di ginjal → atur volume.",
-    "**ANP (Atrial Natriuretic Peptide)** — tingkatkan ekskresi natrium+air saat volume darah berlebih (kebalikan aldosteron)."
+    "**Elektrolit vs Non-Elektrolit:**",
+    "– **Elektrolit:** Zat terlarut yang terionisasi (pecah menjadi kation/anion) saat larut dalam air dan **mampu menghantarkan arus listrik**. Contoh: **Na⁺, K⁺, Cl⁻, Ca²⁺, Mg²⁺, dan Bikarbonat (HCO₃⁻)**.",
+    "– **Non-Elektrolit:** Zat terlarut yang tidak terionisasi dalam cairan tubuh sehingga **tidak menghantarkan listrik**. Contoh: **glukosa, asam amino, urea, lipid, O₂, dan CO₂**."
    ]
   },
   {
    "t": "img",
-   "src": "/assets/ibd/ginjal-anatomi.png",
-   "alt": "Anatomi Ginjal dalam Regulasi Cairan dan Asam-Basa",
-   "cap": "Penampang koronal korteks, medula, kaliks, dan pelvis renalis"
+   "src": "/assets/ibd/cairan-elektrolit-icf-ecf.png",
+   "alt": "Konsentrasi Elektrolit Cairan Ekstraseluler dan Intraseluler",
+   "cap": "Dominasi Na⁺ dan Cl⁻ di ECF serta K⁺ dan fosfat/protein di ICF"
   },
   {
-   "t": "img",
-   "src": "/assets/ibd/nefron-proses-urin.png",
-   "alt": "Proses Filtrasi, Reabsorpsi & Sekresi di Nefron",
-   "cap": "Regulasi elektrolit, volume cairan ekstraselular, dan bikarbonat di tubulus ginjal"
-  },
-  {
-   "t": "p",
-   "x": "**Mekanisme rasa haus** (urutan sebab-akibat yang sering diuji): makan garam → osmolaritas naik → ADH dilepas + rasa haus muncul → minum air → volume ECF naik → tekanan darah naik → ginjal buang kelebihan garam-air secara perlahan → kembali normal."
+   "t": "h",
+   "x": "2. Osmolaritas Cairan & Tonisitas Larutan"
   },
   {
    "t": "p",
-   "x": "**Jalur keluar cairan tubuh:** urin (1400-1500 ml/24jam normal), IWL/insensible water loss (200-400 ml/hari, naik saat demam/napas cepat), keringat (respons panas via hipotalamus), feses (±150 ml/hari)."
-  },
-  {
-   "t": "p",
-   "x": "**Gangguan volume & elektrolit** — tabel pasangan berlawanan, wajib hafal:"
+   "x": "**Osmolaritas** adalah jumlah total zat terlarut (elektrolit & non-elektrolit) per liter larutan. **Osmolaritas plasma normal = 285–295 mOsm/L** (penyumbang terbesar adalah **Na⁺** beserta anion **Cl⁻ dan HCO₃⁻**, diikuti glukosa dan urea)."
   },
   {
    "t": "table",
    "head": [
-    "Gangguan",
-    "Kondisi"
+    "Jenis Cairan",
+    "Definisi terhadap ECF",
+    "Contoh Klinis di PPT",
+    "Dampak pada Sel"
    ],
    "rows": [
     [
-     "Hipovolemia vs Hipervolemia",
-     "Kekurangan vs kelebihan volume ECF"
+     "**Isotonik**",
+     "Osmolaritas setara cairan tubuh (ECF)",
+     "**NaCl 0,9%**, **Ringer Laktat (RL)**",
+     "Volume sel stabil (tidak bengkak/kerut)"
     ],
     [
-     "Hiponatremia vs Hipernatremia",
-     "Na⁺ darah rendah (sel bengkak) vs tinggi (sel menyusut)"
+     "**Hipotonik**",
+     "Osmolaritas lebih rendah dari ECF",
+     "**Air murni**, **NaCl 0,45%**",
+     "Air masuk ke dalam sel → sel membengkak (*lisis*)"
     ],
     [
-     "Hipokalemia vs Hiperkalemia",
-     "K⁺ <3,5 (lemah otot, kram, aritmia) vs >5,5 mEq/L (aritmia fatal)"
+     "**Hipertonik**",
+     "Osmolaritas lebih tinggi dari ECF",
+     "**NaCl 3%**, **Glukosa 10% (D10%)**",
+     "Air tertarik keluar sel → sel menyusut (*krenasi*)"
     ]
    ]
   },
   {
-   "t": "p",
-   "x": "**Keseimbangan Asam-Basa** — pH darah normal **7,35-7,45**, diatur oleh ion H⁺."
+   "t": "h",
+   "x": "3. Permeabilitas Membran & 4 Mekanisme Perpindahan Substansi"
   },
   {
    "t": "ul",
    "items": [
-    "**Asidosis** = pH < 7,35 (asam berlebih/basa kurang). **Alkalosis** = pH > 7,45 (basa berlebih/asam kurang).",
-    "**2 regulator utama:** **Ginjal** (reabsorpsi HCO₃⁻ + buang H⁺ lewat urin — kerja lambat) dan **Paru-paru** (atur CO2 lewat laju napas — kerja cepat: napas cepat buang CO2→turunkan keasaman, napas lambat simpan CO2→naikkan keasaman)."
+    "**Tipe Membran:** **Permeabel** (zat bebas lewat, mis. O₂), **Semipermeabel** (hanya partikel/air tertentu yang dapat lewat), dan **Tidak Permeabel** (protein besar tidak dapat lewat tanpa saluran/transpor khusus).",
+    "**4 Mekanisme Perpindahan Zat Antar Kompartemen:**",
+    "– **Difusi:** Pergerakan molekul/ion dari konsentrasi tinggi ke konsentrasi rendah secara pasif (contoh: pertukaran gas O₂ dan CO₂).",
+    "– **Osmosis:** Pergerakan **air** melintasi membran semipermeabel dari daerah dengan konsentrasi air lebih tinggi (zat terlarut rendah) ke konsentrasi air lebih rendah (zat terlarut tinggi).",
+    "– **Filtrasi:** Pergerakan air dan zat terlarut melewati membran akibat **perbedaan tekanan hidrostatik** (contoh: filtrasi di kapiler darah dan glomerulus).",
+    "– **Transpor Aktif:** Pergerakan molekul atau ion **melawan gradien konsentrasi** dengan menggunakan energi **ATP** (contoh: pompa **Na⁺/K⁺-ATPase**)."
    ]
   },
   {
+   "t": "h",
+   "x": "4. Empat Kelompok Faktor Penentu, Pengeluaran Cairan & Regulasi Rasa Haus"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**4 Kelompok Faktor yang Memengaruhi Jumlah Cairan Tubuh:**",
+    "– **Faktor Fisiologis:** Usia, jenis kelamin, komposisi tubuh / berat badan (jaringan lemak rendah air), kehamilan dan menyusui.",
+    "– **Faktor Perilaku & Pola Makan:** Asupan cairan, kandungan garam dan protein makanan, serta tingkat aktivitas fisik.",
+    "– **Faktor Lingkungan:** Suhu dan kelembapan udara, ketinggian tempat (*altitude*), serta lingkungan kerja.",
+    "– **Faktor Kesehatan:** Regulasi hormonal, penyakit ginjal/jantung/hati, diabetes melitus, gangguan gastrointestinal (muntah/diare), demam, dan terapi obat-obatan (diuretik/steroid).",
+    "**4 Jalur Pengeluaran Cairan Tubuh Normal:**",
+    "– **Urin:** Normal **1.400–1.500 mL/24 jam** (atau sekitar **30–50 mL/jam**). Bila keringat meningkat, produksi urin otomatis menurun.",
+    "– **IWL (*Insensible Water Loss*):** Kehilangan cairan tak kasatmata lewat penguapan kulit dan saluran napas sekitar **200–400 mL/hari** pada dewasa normal; **meningkat saat demam dan peningkatan frekuensi napas**.",
+    "– **Keringat:** Respons terhadap panas yang diatur oleh **hipotalamus anterior**, ditransfer melalui medula spinalis menuju saraf **simpatis** kelenjar keringat kulit.",
+    "– **Feses:** Sekitar **±150 mL/hari** (sisanya direabsorpsi oleh mukosa kolon).",
+    "**Mekanisme Rasa Haus & 3 Hormon Pengatur Cairan:**",
+    "– Konsumsi garam (NaCl) → osmolaritas ECF naik tanpa perubahan volume awal → merangsang osmoreseptor hipotalamus → memicu **rasa haus** (minum air) + pelepasan **ADH (Vasopresin)** dari hipofisis posterior (meningkatkan reabsorpsi air di ginjal) → volume ECF & tekanan darah naik sedikit → refleks kardiovaskular menurunkan tekanan darah secara cepat dan ginjal mengekskresi kelebihan garam-air secara lambat.",
+    "– **Aldosteron** (korteks adrenal) menahan Na⁺ dan air di tubulus ginjal saat volume/tekanan darah turun; sebaliknya **ANP (*Atrial Natriuretic Peptide*)** meningkatkan ekskresi Na⁺ dan air saat atrium meregang akibat kelebihan volume darah."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/cairan-mekanisme-haus-adh.png",
+   "alt": "Mekanisme Rasa Haus dan Regulasi Cairan Tubuh",
+   "cap": "Skema respons asupan NaCl, sekresi vasopresin (ADH), rasa haus, dan regulasi ginjal"
+  },
+  {
+   "t": "h",
+   "x": "5. Gangguan Volume, Osmolaritas, dan Elektrolit"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Gangguan Volume & Distribusi:** **Hipovolemia** (kekurangan volume ECF akibat kehilangan cairan isotonik seperti perdarahan, muntah, diare, luka bakar) vs **Hipervolemia**; **Dehidrasi** (kehilangan air melebihi asupan) vs **Edema** (penumpukan cairan berlebih di ruang interstisial).",
+    "**Gangguan Osmolaritas (Natrium):** **Hiponatremia** (Na⁺ darah rendah → air masuk ke dalam sel → **sel membengkak**) vs **Hipernatremia** (Na⁺ darah tinggi → air keluar dari sel → **sel menyusut**).",
+    "**Gangguan Kalium:** **Hipokalemia** (K⁺ serum **< 3,5 mEq/L** → kelemahan otot, kram, dan aritmia jantung) vs **Hiperkalemia** (K⁺ serum **> 5,0–5,5 mEq/L** → gangguan konduksi dan aritmia jantung fatal)."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "6. Keseimbangan Asam-Basa, 5 Sumber Ion H⁺ & Interpretasi AGD (PPT TM 10)"
+  },
+  {
    "t": "p",
-   "x": "**4 Jenis gangguan asam-basa** (dibedakan sumber: respiratorik=masalah CO2/napas, metabolik=masalah HCO3/metabolisme) — **pola membaca AGD** (sangat penting untuk soal kasus):"
+   "x": "pH darah arteri normal dipertahankan ketat pada rentang **7,35 – 7,45**. **Asam** adalah molekul/ion yang melepaskan ion hidrogen (**H⁺**), sedangkan **basa** adalah molekul/ion yang menerima/mengikat **H⁺** (seperti **HCO₃⁻**)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**5 Sumber Produksi Ion Hidrogen (H⁺) Metabolik di Tubuh (Slide PPT TM 10):**",
+    "– **Respirasi aerobik glukosa:** menghasilkan CO₂ + H₂O yang membentuk **asam karbonat (H₂CO₃)**.",
+    "– **Respirasi anaerobik glukosa:** menghasilkan **asam laktat**.",
+    "– **Oksidasi tidak lengkap asam lemak:** menghasilkan **badan keton** (asam asetoasetat & β-hidroksibutirat, misalnya pada ketoasidosis diabetikum).",
+    "– **Oksidasi asam amino yang mengandung sulfur:** menghasilkan **asam sulfat (H₂SO₄)**.",
+    "– **Hidrolisis fosfoprotein dan nukleoprotein:** menghasilkan **asam fosfat (H₃PO₄)**.",
+    "**3 Sistem Pengatur Asam-Basa:**",
+    "– **Sistem Buffer Kimiawi** (bikarbonat-asam karbonat, fosfat, protein/hemoglobin) — bekerja paling cepat dalam hitungan detik.",
+    "– **Paru-Paru** — mengatur pembuangan atau retensi **CO₂** lewat ventilasi dalam hitungan menit.",
+    "– **Ginjal** — mengatur keseimbangan asam-basa lewat **dua cara**: (a) mereabsorpsi/memproduksi **bikarbonat (HCO₃⁻)** dan (b) mengekskresikan ion **H⁺** ke dalam urin."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/cairan-gangguan-asam-basa.png",
+   "alt": "Skema Gangguan Keseimbangan Asam-Basa",
+   "cap": "Perbandingan asidosis (pH < 7,35) dan alkalosis (pH > 7,45) beserta mekanisme kompensasi"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/cairan-interpretasi-agd.png",
+   "alt": "Tabel Interpretasi Analisis Gas Darah (AGD)",
+   "cap": "Pola pH, PaCO₂, dan HCO₃⁻ pada 4 gangguan asam-basa"
+  },
+  {
+   "t": "h",
+   "x": "7. Tiga Kasus Klinis Latihan AGD dari Slide PPT Dosen (Wajib Kuasai!)"
+  },
+  {
+   "t": "p",
+   "x": "Berikut 3 kasus latihan resmi dari slide penutup PPT TM 10 yang sering keluar pada ujian:"
   },
   {
    "t": "table",
    "head": [
-    "Jenis",
-    "pH",
-    "PCO₂",
-    "HCO₃⁻",
-    "Penyebab umum"
+    "Kasus Slide PPT TM 10",
+    "Nilai AGD pada Slide",
+    "Diagnosis Tepat",
+    "Analisis Patofisiologi Slide Dosen"
    ],
    "rows": [
     [
-     "Asidosis Respiratorik",
-     "↓",
-     "↑",
-     "normal/↑(kompensasi)",
-     "PPOK, asma, gagal napas (CO2 menumpuk)"
+     "**Kasus 1:** Pasien datang dengan keluhan sesak napas, kelelahan, dan pusing (hiperventilasi).",
+     "**pH = 7,48** (↑)<br>**PCO₂ = 28 mmHg** (↓)<br>**HCO₃⁻ = 22 mEq/L** (Normal)",
+     "**Alkalosis Respiratorik**",
+     "pH > 7,45 menunjukkan alkalosis; PCO₂ rendah (< 35 mmHg) terjadi karena hiperventilasi membuang terlalu banyak CO₂."
     ],
     [
-     "Alkalosis Respiratorik",
-     "↑",
-     "↓",
-     "normal/↓(kompensasi)",
-     "Hiperventilasi (cemas, demam, nyeri)"
+     "**Kasus 2:** Pasien **DM Tipe 1** datang ke IGD dengan mual, muntah, dan **bau napas seperti buah** (*fruity odor*).",
+     "**pH = 7,20** (↓)<br>**PCO₂ = 30 mmHg** (↓ kompensasi)<br>**HCO₃⁻ = 12 mEq/L** (↓)",
+     "**Asidosis Metabolik**",
+     "pH < 7,35 (asidosis) disertai penurunan tajam HCO₃⁻ (< 22 mEq/L) akibat penumpukan badan keton (**ketoasidosis diabetikum**); paru mengompensasi dengan napas cepat (PCO₂ turun ke 30 mmHg)."
     ],
     [
-     "Asidosis Metabolik",
-     "↓",
-     "normal/↓(kompensasi)",
-     "↓",
-     "DM tidak terkontrol (ketoasidosis), gagal ginjal, diare berat"
-    ],
-    [
-     "Alkalosis Metabolik",
-     "↑",
-     "normal/↑(kompensasi)",
-     "↑",
-     "Muntah terus-menerus, obat alkali berlebih"
+     "**Kasus 3:** Pasien baru menjalani **operasi dengan perdarahan berat** dan mengalami depresi napas.",
+     "**pH = 7,32** (↓)<br>**PCO₂ = 50 mmHg** (↑)<br>**HCO₃⁻ = 25 mEq/L** (Normal)",
+     "**Asidosis Respiratorik**",
+     "pH < 7,35 (asidosis) disertai kenaikan PCO₂ (> 45 mmHg) akibat kegagalan ventilasi mengeluarkan CO₂ dari paru."
     ]
    ]
-  },
-  {
-   "t": "p",
-   "x": "**Cara cepat baca AGD:** lihat pH dulu (asidosis/alkalosis) → lihat PCO₂ (kalau searah dengan pH = penyebab respiratorik) → lihat HCO₃⁻ (kalau searah dengan pH = penyebab metabolik; kalau berlawanan arah = itu usaha kompensasi, bukan penyebab utama)."
   }
  ]
 };
