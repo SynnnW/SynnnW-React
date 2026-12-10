@@ -1,32 +1,112 @@
 // src/pages/quiziz/QuizKDK.jsx — route: /quiziz/kdk
-// Latihan Per-TM Konsep Dasar Keperawatan (KDK · KKA1101) — TM 1–7 & TM 9–15 (15 soal/TM = 210 soal).
-// Catatan: KDK berfokus pada materi gabungan lengkap + soal latihan per-TM (tanpa paket 150/50).
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+// Hub Lengkap Konsep Dasar Keperawatan (KDK · KKA1101):
+//   1. Paket UAS KDK (100 Soal UAS TM 9–15 + 50 Soal Latihan HOTS C4–C5)
+//   2. Latihan Per-TM (14 TM Aktif × 30 Soal = 420 Soal: TM 1–7 UTS & TM 9–15 UAS)
+// Dilengkapi diagram slide resmi, bedah kasus LKM 1–4, label Bagian Materi di tiap soal, & Print Studio PDF.
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { doc, onSnapshot } from '@/lib/firestoreCompat';
 import TMPicker from '../../components/quiz/TMPicker';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import KdkQuestionMedia from '../../components/quiz/KdkQuestionMedia';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
+import { quizDb } from '../../components/quiz/useQuizAuth';
 import { availableTM, KDK_MILESTONES, KDK_TM_META } from '../../data/quiziz/kdk/manifest';
 import { soalPerTm, KDK_PER_TM_TOTAL } from '../../data/quiziz/kdk/soalPerTm';
-import { babPath } from '../../data/quiziz/routes';
+import { kdkUas100, kdkUas50Hots, KDK_UAS_TOTAL } from '../../data/quiziz/kdk/uasKdkBank';
+import {
+  UAS_SCHEDULE_DOC,
+  UAS_SCHEDULE_LS_KEY,
+  UAS_SESSION_CHANGE_EVENT,
+  UAS_SESSION_OPTIONS,
+  UAS_SUBJECTS,
+  formatExamDate,
+  getCountdownParts,
+  getSavedUasSession,
+  getSubjectExamIso,
+  getSubjectSessionTime,
+  saveUasSession,
+} from '../../data/quiziz/uasSchedule';
+import { PATHS, babPath, materiPath } from '../../data/quiziz/routes';
 import '../../styles/quizGlass.css';
 import '../../styles/quizUas.css';
 
-const normalizeQ = (q, i) => ({
-  ...q,
-  id: q.id ?? i + 1,
-  text: q.text ?? q.question,
-  correct: q.correct ?? q.correctIndex,
-});
+const normalizeQ = (q, i) => {
+  const tmNum = typeof q.tm === 'number' ? q.tm : null;
+  const meta = tmNum ? KDK_TM_META[tmNum] : null;
+  return {
+    ...q,
+    id: q.id ?? i + 1,
+    text: q.text ?? q.question,
+    correct: q.correct ?? q.correctIndex,
+    materiTag: q.materiTag || (meta ? `TM ${tmNum} · ${meta.shortTitle || meta.title}` : ''),
+    materiSub: q.materiSub || q.topic || (meta?.scope === 'uas' ? 'Cakupan UAS (TM 9–15)' : 'Cakupan UTS (TM 1–7)'),
+  };
+};
+
+const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
+const KDK_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'kdk');
 
 export default function QuizKDK() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm'
   const [selectedTm, setSelectedTm] = useState(null);
-  const [printTm, setPrintTm] = useState(null);
+  const [activeUasQuiz, setActiveUasQuiz] = useState(null); // { initialType, initialTab }
+  const [printPack, setPrintPack] = useState(null); // { key, title, subtitle, questions }
+
+  const [session, setSession] = useState(getSavedUasSession);
+  const handleSelectSession = (id) => setSession(saveUasSession(id));
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = (ev) => setSession(ev?.detail?.session === '2' ? '2' : getSavedUasSession());
+    window.addEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+    return () => window.removeEventListener(UAS_SESSION_CHANGE_EVENT, onSync);
+  }, []);
+  const activeSessionMeta = UAS_SESSION_OPTIONS.find((o) => o.id === session) || UAS_SESSION_OPTIONS[0];
+
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [overrides, setOverrides] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
+    catch { return {}; }
+  });
+
+  useEffect(() => {
+    const unsub = onSnapshot(
+      doc(quizDb, UAS_SCHEDULE_DOC.collection, UAS_SCHEDULE_DOC.docId),
+      (snap) => {
+        if (snap.exists() && snap.data()?.dates) {
+          setOverrides(snap.data().dates);
+        }
+      },
+      () => {}
+    );
+    return unsub;
+  }, []);
+
+  const examDateIso = useMemo(
+    () => getSubjectExamIso(KDK_SUBJ, session, overrides),
+    [session, overrides]
+  );
+  const examTimeLabel = getSubjectSessionTime(KDK_SUBJ, session);
+  const countdown = useMemo(() => getCountdownParts(examDateIso, nowMs), [examDateIso, nowMs]);
+
+  useEffect(() => {
+    if (activeUasQuiz || selectedTm !== null || (countdown.state !== 'upcoming' && countdown.state !== 'ongoing')) return undefined;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [activeUasQuiz, selectedTm, countdown.state]);
+
+  const setTab = (nextTab) => {
+    setParams(nextTab === 'uas' ? {} : { tab: nextTab }, { replace: true });
+  };
 
   const tmInfo = useMemo(() => {
     const out = {};
@@ -36,15 +116,147 @@ export default function QuizKDK() {
     return out;
   }, []);
 
+  const uas100Normalized = useMemo(() => kdkUas100.map(normalizeQ), []);
+  const uas50HotsNormalized = useMemo(() => kdkUas50Hots.map(normalizeQ), []);
+
   const activeMeta = selectedTm !== null ? KDK_TM_META[selectedTm] : null;
-  const activeQuestions = useMemo(() => {
+  const activeTmQuestions = useMemo(() => {
     if (selectedTm === null) return [];
     return (soalPerTm[selectedTm] || []).map(normalizeQ);
   }, [selectedTm]);
 
+  const startKdkUas = (initialType = 'uas100', initialTab = 'mulai') => {
+    setActiveUasQuiz({ initialType, initialTab });
+  };
+
+  /* ── Mode 1: QuizEngine Paket UAS KDK (100 Soal UAS / 50 Soal Latihan HOTS) ── */
+  if (activeUasQuiz) {
+    return (
+      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="qz-btn qz-btn-ghost qz-btn-sm"
+            onClick={() => setActiveUasQuiz(null)}
+          >
+            ← Kembali ke Hub UAS &amp; Per-TM KDK
+          </button>
+          <button
+            type="button"
+            className="qz-btn qz-btn-glass qz-btn-sm"
+            onClick={() => navigate(materiPath('kdk'))}
+          >
+            <i className="fa-solid fa-book-open" aria-hidden="true" /> Baca Materi KDK
+          </button>
+          <button
+            type="button"
+            className="qz-btn qz-btn-glass qz-btn-sm"
+            onClick={() =>
+              setPrintPack({
+                key: 'print_kdk_uas100',
+                title: 'UAS Konsep Dasar Keperawatan (100 Soal · TM 9–15)',
+                subtitle: 'Cakupan CPMK 3, 4, & 5: Etika/Moral, Aspek Legal UU 17/2023, Advokasi, LKM 3, Kehilangan & Berduka, LKM 4 Bullying, dan IPE-CP.',
+                questions: uas100Normalized,
+              })
+            }
+          >
+            <i className="fa-solid fa-print" aria-hidden="true" /> Print 100 Soal UAS
+          </button>
+          <button
+            type="button"
+            className="qz-btn qz-btn-glass qz-btn-sm"
+            onClick={() =>
+              setPrintPack({
+                key: 'print_kdk_hots50',
+                title: 'Latihan HOTS UAS KDK (50 Soal Studi Kasus C4–C5)',
+                subtitle: '50 soal penalaran klinis, dilema etis-legal, advokasi, asuhan berduka NANDA-NOC-NIC, pencegahan bullying, dan kolaborasi IPE-CP.',
+                questions: uas50HotsNormalized,
+              })
+            }
+          >
+            <i className="fa-solid fa-print" aria-hidden="true" /> Print 50 Soal HOTS
+          </button>
+        </div>
+
+        <AiDisclaimer />
+
+        <QuizEngine
+          key={`kdk_uas_${activeUasQuiz.initialType}_${activeUasQuiz.initialTab}`}
+          subjects={[{
+            key: 'kdk_uas',
+            icon: '📋',
+            name: 'UAS Konsep Dasar Keperawatan · TM 9–15',
+            abbr: 'KDK · UAS',
+            available: true,
+            color: 'var(--accent-text)',
+            gradient: 'var(--accent)',
+            desc: 'Bank soal UAS KDK (100 Soal UAS Komprehensif TM 9–15 + 50 Soal Latihan HOTS C4–C5) lengkap dengan diagram slide & bedah kasus LKM.',
+            materiLabel: 'Baca Materi KDK (TM 1–15 & LKM 1–4)',
+            materiUrl: materiPath('kdk'),
+            navigateTo: materiPath('kdk'),
+          }]}
+          quizTypes={[
+            {
+              key: 'uas100',
+              icon: '📖',
+              label: 'Paket UAS KDK (100 Soal · TM 9–15)',
+              soalCount: uas100Normalized.length,
+              hardModeMinutes: 100,
+              desc: '100 soal komprehensif cakupan UAS KDK (TM 9–15: Etika/Kode Etik, Hukum UU 17/2023, Advokasi, LKM 3, Loss & Grief Kübler-Ross, LKM 4 Bullying, & IPE-CP) beserta diagram slide.',
+              typeClass: 'qz-type-learn',
+              badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+              badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
+              badgeColor: 'var(--accent-text)',
+              badgeLabel: 'UAS · 100 SOAL (TM 9–15)',
+            },
+            {
+              key: 'hots50',
+              icon: '🔥',
+              label: 'Latihan HOTS UAS KDK (50 Soal C4–C5)',
+              soalCount: uas50HotsNormalized.length,
+              hardModeMinutes: 60,
+              desc: '50 soal latihan HOTS vignette klinis & dilema etis-legal tingkat tinggi (C4–C5) dengan opsi A–E seimbang dan label Bagian Materi di setiap soal.',
+              typeClass: 'qz-type-practice',
+              badgeBg: 'color-mix(in srgb, var(--warn) 14%, transparent)',
+              badgeBorder: 'color-mix(in srgb, var(--warn) 44%, transparent)',
+              badgeColor: 'var(--warn)',
+              badgeLabel: 'LATIHAN HOTS · 50 SOAL (C4–C5)',
+            },
+          ]}
+          storagePrefix="qz_kdk_uas"
+          questionGetter={(_subjKey, typeKey) =>
+            typeKey === 'hots50' ? uas50HotsNormalized : uas100Normalized
+          }
+          leaderboardKeyFor={(_subjKey, typeKey) =>
+            typeKey === 'hots50' ? 'lb_kdk_uas_l50' : 'lb_kdk_uas_p100'
+          }
+          initialSubject="kdk_uas"
+          initialType={activeUasQuiz.initialType}
+          initialTab={activeUasQuiz.initialTab}
+          onExit={() => setActiveUasQuiz(null)}
+          allowUnlockedAccess={true}
+          renderQuestionMedia={(q) => <KdkQuestionMedia question={q} />}
+        />
+
+        {printPack && (
+          <PrintStudioModal
+            key={printPack.key}
+            open
+            onClose={() => setPrintPack(null)}
+            mode="quiz"
+            title={printPack.title}
+            subtitle={printPack.subtitle}
+            questions={printPack.questions}
+          />
+        )}
+      </div>
+    );
+  }
+
+  /* ── Mode 2: QuizEngine Latihan Per-TM (30 Soal per TM) ── */
   if (selectedTm !== null && activeMeta) {
     const subjKey = `kdk_tm${String(selectedTm).padStart(2, '0')}`;
-    const typeKey = 'tm15';
+    const typeKey = 'tm30';
     return (
       <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
@@ -61,9 +273,16 @@ export default function QuizKDK() {
           <button
             type="button"
             className="qz-btn qz-btn-glass qz-btn-sm"
-            onClick={() => setPrintTm(selectedTm)}
+            onClick={() =>
+              setPrintPack({
+                key: `print_kdk_tm_${selectedTm}`,
+                title: `KDK · TM ${selectedTm} — ${activeMeta.title}`,
+                subtitle: activeMeta.desc,
+                questions: activeTmQuestions,
+              })
+            }
           >
-            <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF
+            <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF (30 Soal)
           </button>
         </div>
 
@@ -74,7 +293,7 @@ export default function QuizKDK() {
           subjects={[{
             key: subjKey,
             icon: '📋',
-            name: `KDK · TM ${selectedTm} — ${activeMeta.title.replace(/\s*\([^)]*\)$/, '')}`,
+            name: `KDK · TM ${selectedTm} — ${activeMeta.shortTitle || activeMeta.title.replace(/\s*\([^)]*\)$/, '')}`,
             abbr: `KDK · TM ${selectedTm}`,
             available: true,
             color: 'var(--accent-text)',
@@ -87,17 +306,18 @@ export default function QuizKDK() {
           quizTypes={[{
             key: typeKey,
             icon: '📝',
-            label: `Latihan Soal TM ${selectedTm}`,
-            soalCount: activeQuestions.length,
-            desc: `${activeQuestions.length} soal studi kasus & visual materi TM ${selectedTm} (${activeMeta.scope.toUpperCase()}).`,
+            label: `Latihan Soal TM ${selectedTm} (30 Soal)`,
+            soalCount: activeTmQuestions.length,
+            hardModeMinutes: 35,
+            desc: `${activeTmQuestions.length} soal studi kasus & visual materi TM ${selectedTm} (${activeMeta.scope.toUpperCase()}).`,
             typeClass: activeMeta.scope === 'uas' ? 'qz-type-practice' : 'qz-type-learn',
             badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
             badgeBorder: 'color-mix(in srgb, var(--accent) 38%, transparent)',
             badgeColor: 'var(--accent-text)',
-            badgeLabel: `TM ${selectedTm} · ${activeQuestions.length} SOAL`,
+            badgeLabel: `TM ${selectedTm} · ${activeTmQuestions.length} SOAL`,
           }]}
           storagePrefix={`qz_${subjKey}`}
-          questionGetter={() => activeQuestions}
+          questionGetter={() => activeTmQuestions}
           initialSubject={subjKey}
           initialType={typeKey}
           onExit={() => setSelectedTm(null)}
@@ -105,15 +325,15 @@ export default function QuizKDK() {
           renderQuestionMedia={(q) => <KdkQuestionMedia question={q} />}
         />
 
-        {printTm !== null && (
+        {printPack && (
           <PrintStudioModal
-            key={`print_kdk_${printTm}`}
+            key={printPack.key}
             open
-            onClose={() => setPrintTm(null)}
+            onClose={() => setPrintPack(null)}
             mode="quiz"
-            title={`KDK · TM ${printTm} — ${activeMeta.title}`}
-            subtitle={activeMeta.desc}
-            questions={activeQuestions}
+            title={printPack.title}
+            subtitle={printPack.subtitle}
+            questions={printPack.questions}
           />
         )}
       </div>
@@ -125,21 +345,328 @@ export default function QuizKDK() {
       <CourseWorkspace slug="kdk" active="latsol">
         <AiDisclaimer />
 
-        <div className="uas-hub-sub" style={{ marginBottom: '1rem' }}>
-          <span>
-            <i className="fa-solid fa-layer-group" aria-hidden="true" />{' '}
-            <strong>14 TM Aktif × 15 Soal = {KDK_PER_TM_TOTAL} Soal Latihan Per-TM</strong> (TM 1–7 UTS &amp; TM 9–15 UAS) lengkap dengan diagram slide &amp; bedah kasus LKM 1–4.
-          </span>
-        </div>
+        {/* ── Hero Banner UAS KDK + Live Countdown ── */}
+        <section className="uas-hero" aria-labelledby="kdk-uas-heading" style={{ marginBottom: 16 }}>
+          <div className="uas-hero-top">
+            <span className="uas-kicker">
+              <i className="fa-solid fa-clipboard-check" aria-hidden="true" />
+              UAS &amp; Per-TM KDK · {KDK_UAS_TOTAL + KDK_PER_TM_TOTAL} Soal Terintegrasi
+            </span>
+            <Link to={PATHS.uas} className="qz-row-link">
+              ← Semua Jadwal UAS
+            </Link>
+          </div>
 
-        <TMPicker
-          subjectName="Konsep Dasar Keperawatan"
-          subjectSlug="kdk"
-          availableTM={availableTM}
-          onSelectTM={(tm) => setSelectedTm(tm)}
-          milestones={KDK_MILESTONES}
-          tmInfo={tmInfo}
-        />
+          <h2 id="kdk-uas-heading" className="uas-title" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)' }}>
+            Konsep Dasar Keperawatan — 100 Soal UAS, 50 Latihan HOTS &amp; 14 TM (30 Soal/TM)
+          </h2>
+
+          <CollapsibleDesc label="Lihat rincian paket UAS & 14 TM KDK" closeLabel="Tutup rincian">
+            <p className="uas-sub" style={{ marginTop: 4 }}>
+              Persiapan lengkap UAS KDK (<strong>KKA1101</strong>): kerjakan <strong>100 Soal UAS KDK (TM 9–15)</strong>, uji penalaran klinis dan etis-legal pada <strong>50 Soal Latihan HOTS (C4–C5)</strong>, atau perdalam tiap pertemuan melalui <strong>14 TM × 30 Soal = {KDK_PER_TM_TOTAL} Soal Per-TM</strong> lengkap dengan diagram slide resmi dan bedah kasus LKM 1–4.
+            </p>
+          </CollapsibleDesc>
+
+          {KDK_SUBJ && (
+            <div className="uas-cd-card" role="timer" aria-live="polite" style={{ marginTop: 12 }}>
+              <div className="uas-cd-meta">
+                <div>
+                  <span className="uas-cd-tag">
+                    <i className="fa-regular fa-clock" aria-hidden="true" /> Countdown UAS KDK · {activeSessionMeta.label} ({activeSessionMeta.classes})
+                  </span>
+                  <div className="uas-cd-name">
+                    {formatExamDate(examDateIso)}
+                    {examTimeLabel ? ` (${examTimeLabel})` : ''}
+                  </div>
+                </div>
+
+                <div className="uas-session-switch" role="group" aria-label="Pilih sesi kelas UAS KDK">
+                  {UAS_SESSION_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className="uas-session-btn"
+                      aria-pressed={session === opt.id}
+                      onClick={() => handleSelectSession(opt.id)}
+                    >
+                      <span>{opt.label}</span>
+                      <small>({opt.classes})</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {countdown.state === 'upcoming' && (
+                <div className="uas-cd-boxes" aria-label="Hitung mundur menuju UAS KDK">
+                  <div className="uas-cd-unit">
+                    <span className="uas-cd-num">{pad2(countdown.days)}</span>
+                    <span className="uas-cd-lbl">Hari</span>
+                  </div>
+                  <div className="uas-cd-unit">
+                    <span className="uas-cd-num">{pad2(countdown.hours)}</span>
+                    <span className="uas-cd-lbl">Jam</span>
+                  </div>
+                  <div className="uas-cd-unit">
+                    <span className="uas-cd-num">{pad2(countdown.minutes)}</span>
+                    <span className="uas-cd-lbl">Menit</span>
+                  </div>
+                  <div className="uas-cd-unit">
+                    <span className="uas-cd-num">{pad2(countdown.seconds)}</span>
+                    <span className="uas-cd-lbl">Detik</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Tab Switcher: Paket UAS (100 + 50 HOTS) vs Per-TM (14 TM × 30 Soal) */}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+            <button
+              type="button"
+              className={`qz-btn ${tab === 'uas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
+              onClick={() => setTab('uas')}
+            >
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (100 Soal + 50 HOTS)
+            </button>
+            <button
+              type="button"
+              className={`qz-btn ${tab === 'pertm' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
+              onClick={() => setTab('pertm')}
+            >
+              <i className="fa-solid fa-layer-group" aria-hidden="true" /> Per-TM (14 TM × 30 Soal = {KDK_PER_TM_TOTAL})
+            </button>
+            <Link to={materiPath('kdk')} className="qz-btn qz-btn-glass">
+              <i className="fa-solid fa-book-open" aria-hidden="true" /> Baca Materi &amp; LKM 1–4
+            </Link>
+          </div>
+        </section>
+
+        {/* ── TAB 1: Paket UAS KDK (100 Soal UAS + 50 Soal Latihan HOTS) ── */}
+        {tab === 'uas' && (
+          <section aria-labelledby="kdk-pack-heading" style={{ marginBottom: 20 }}>
+            <div className="uas-sec-head" style={{ marginBottom: 12 }}>
+              <div>
+                <h3 id="kdk-pack-heading" className="uas-sec-title">
+                  Paket UAS Konsep Dasar Keperawatan (TM 9–15 · CPMK 3, 4 &amp; 5)
+                </h3>
+                <CollapsibleDesc label="Lihat cakupan 100 Soal UAS & 50 Soal HOTS" closeLabel="Tutup cakupan">
+                  <p className="uas-sec-sub" style={{ margin: 0 }}>
+                    Mencakup TM 9 (Prinsip Moral, Etika &amp; Kode Etik PPNI/ICN), TM 10 (Aspek Legal UU No. 17/2023 &amp; PP No. 28/2024), TM 11 (Advokasi Keperawatan), TM 12 (LKM 3 Dilema Etis-Legal: DNR, Kanker, Tranexamat 10×, TikTok OK), TM 13 (Kehilangan &amp; Berduka Kübler-Ross + NANDA-NOC-NIC), TM 14 (LKM 4 Berduka &amp; Pencegahan Bullying Remaja), serta TM 15 (IPE-CP &amp; Standar Praktik).
+                  </p>
+                </CollapsibleDesc>
+              </div>
+            </div>
+
+            <div className="uas-subj-grid">
+              {/* Kartu 1: 100 Soal UAS KDK */}
+              <article className="uas-subj-card uas-subj-card--featured">
+                <div className="uas-subj-top">
+                  <div className="uas-subj-id">
+                    <span className="uas-subj-ico" aria-hidden="true">📖</span>
+                    <div>
+                      <h4 className="uas-subj-name">Paket UAS KDK (100 Soal · TM 9–15)</h4>
+                      <CollapsibleDesc label="Lihat deskripsi paket 100 soal" closeLabel="Tutup deskripsi">
+                        <p className="uas-subj-scope" style={{ margin: 0 }}>
+                          100 soal komprehensif cakupan penuh setelah UTS (TM 9–15) proporsional di seluruh 7 bab UAS, lengkap dengan soal bergambar diagram ICN, Kode Etik PPNI, infografis Advokasi, serta bagan Kübler-Ross &amp; NANDA–NOC–NIC.
+                        </p>
+                      </CollapsibleDesc>
+                    </div>
+                  </div>
+                  <span className="uas-pill uas-pill--accent">100 SOAL UAS</span>
+                </div>
+
+                <div className="uas-subj-foot" style={{ marginTop: 12 }}>
+                  <div className="uas-subj-links">
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-primary"
+                      onClick={() => startKdkUas('uas100', 'mulai')}
+                    >
+                      Mulai 100 Soal UAS →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() => startKdkUas('uas100', 'ranking')}
+                    >
+                      <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() =>
+                        setPrintPack({
+                          key: 'print_kdk_uas100_card',
+                          title: 'UAS Konsep Dasar Keperawatan (100 Soal · TM 9–15)',
+                          subtitle: 'Cakupan penuh TM 9–15 (CPMK 3, 4, & 5) dengan kunci jawaban seimbang A–E dan pembahasan lengkap.',
+                          questions: uas100Normalized,
+                        })
+                      }
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              {/* Kartu 2: 50 Soal Latihan HOTS UAS KDK */}
+              <article className="uas-subj-card uas-subj-card--featured">
+                <div className="uas-subj-top">
+                  <div className="uas-subj-id">
+                    <span className="uas-subj-ico" aria-hidden="true">🔥</span>
+                    <div>
+                      <h4 className="uas-subj-name">Latihan HOTS UAS KDK (50 Soal C4–C5)</h4>
+                      <CollapsibleDesc label="Lihat deskripsi paket 50 soal HOTS" closeLabel="Tutup deskripsi">
+                        <p className="uas-subj-scope" style={{ margin: 0 }}>
+                          50 soal latihan HOTS vignette klinis &amp; dilema etis-legal tingkat tinggi (C4–C5): panjang opsi A–E seimbang, menguji pengambilan keputusan perawat pada kasus kritis, sengketa UU 17/2023, advokasi, duka maladaptif, bullying remaja, dan komunikasi SBAR/CPPT.
+                        </p>
+                      </CollapsibleDesc>
+                    </div>
+                  </div>
+                  <span className="uas-pill uas-pill--accent">50 SOAL HOTS</span>
+                </div>
+
+                <div className="uas-subj-foot" style={{ marginTop: 12 }}>
+                  <div className="uas-subj-links">
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-primary"
+                      onClick={() => startKdkUas('hots50', 'mulai')}
+                    >
+                      Mulai 50 Soal Latihan HOTS →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() => startKdkUas('hots50', 'ranking')}
+                    >
+                      <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() =>
+                        setPrintPack({
+                          key: 'print_kdk_hots50_card',
+                          title: 'Latihan HOTS UAS KDK (50 Soal Studi Kasus C4–C5)',
+                          subtitle: '50 soal penalaran tingkat tinggi (HOTS C4–C5) UAS Konsep Dasar Keperawatan.',
+                          questions: uas50HotsNormalized,
+                        })
+                      }
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            {/* Pintasan Cepat ke TM 9–15 (Cakupan UAS Per-TM 30 Soal) */}
+            <div style={{ marginTop: 20 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+                <h4 className="uas-sec-title" style={{ fontSize: '1rem', margin: 0 }}>
+                  Latihan Per-TM Cakupan UAS (TM 9–15 · 30 Soal per TM)
+                </h4>
+                <button
+                  type="button"
+                  className="qz-row-link"
+                  onClick={() => setTab('pertm')}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  Lihat Semua 14 TM (TM 1–15) →
+                </button>
+              </div>
+
+              <div className="uas-subj-grid">
+                {[9, 10, 11, 12, 13, 14, 15].map((tmNum) => {
+                  const meta = KDK_TM_META[tmNum];
+                  const qList = soalPerTm[tmNum] || [];
+                  return (
+                    <article key={tmNum} className="uas-subj-card">
+                      <div className="uas-subj-top">
+                        <div className="uas-subj-id">
+                          <span className="uas-subj-ico" aria-hidden="true">📋</span>
+                          <div>
+                            <h5 className="uas-subj-name" style={{ margin: 0 }}>
+                              TM {tmNum} · {meta.shortTitle}
+                            </h5>
+                            <CollapsibleDesc label={`Lihat cakupan TM ${tmNum}`} closeLabel="Tutup cakupan">
+                              <p className="uas-subj-scope" style={{ margin: 0 }}>{meta.desc}</p>
+                            </CollapsibleDesc>
+                          </div>
+                        </div>
+                        <span className="uas-pill uas-pill--accent">{qList.length} Soal</span>
+                      </div>
+
+                      <div className="uas-subj-foot" style={{ marginTop: 10 }}>
+                        <div className="uas-subj-links">
+                          <button
+                            type="button"
+                            className="qz-btn qz-btn-primary qz-btn-sm"
+                            onClick={() => setSelectedTm(tmNum)}
+                          >
+                            Latihan TM {tmNum} (30 Soal) →
+                          </button>
+                          <Link to={babPath('kdk', 'materi', meta.babId)} className="qz-row-link">
+                            Materi
+                          </Link>
+                          <button
+                            type="button"
+                            className="qz-row-link"
+                            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                            onClick={() =>
+                              setPrintPack({
+                                key: `print_kdk_tm_${tmNum}`,
+                                title: `KDK · TM ${tmNum} — ${meta.title}`,
+                                subtitle: meta.desc,
+                                questions: qList.map(normalizeQ),
+                              })
+                            }
+                          >
+                            Print
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── TAB 2: Semua 14 TM Per-TM (14 TM × 30 Soal = 420 Soal) ── */}
+        {tab === 'pertm' && (
+          <section aria-label="Daftar 14 TM Konsep Dasar Keperawatan">
+            <div className="uas-hub-sub" style={{ marginBottom: '1rem' }}>
+              <span>
+                <i className="fa-solid fa-layer-group" aria-hidden="true" />{' '}
+                <strong>14 TM Aktif × 30 Soal = {KDK_PER_TM_TOTAL} Soal Latihan Per-TM</strong> (TM 1–7 Pra-UTS &amp; TM 9–15 Pasca-UTS/UAS) lengkap dengan diagram slide &amp; bedah kasus LKM 1–4.
+              </span>
+            </div>
+
+            <TMPicker
+              subjectName="Konsep Dasar Keperawatan"
+              subjectSlug="kdk"
+              availableTM={availableTM}
+              onSelectTM={(tm) => setSelectedTm(tm)}
+              milestones={KDK_MILESTONES}
+              tmInfo={tmInfo}
+            />
+          </section>
+        )}
+
+        {printPack && (
+          <PrintStudioModal
+            key={printPack.key}
+            open
+            onClose={() => setPrintPack(null)}
+            mode="quiz"
+            title={printPack.title}
+            subtitle={printPack.subtitle}
+            questions={printPack.questions}
+          />
+        )}
       </CourseWorkspace>
     </QuizShell>
   );

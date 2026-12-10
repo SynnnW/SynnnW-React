@@ -65,8 +65,8 @@ import {
 ════════════════════════════════════════════════════ */
 const ADMIN_EMAIL       = 'aldokraksaan@gmail.com';
 const MAX_SCORE         = 2000;
-// Durasi Timed Mode tergantung jumlah soal: 30->35m, 50->60m, 100->100m, 150->150m, 200->180m.
-const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 50: 60, 100: 100, 150: 150, 200: 180 };
+// Durasi Timed Mode tergantung jumlah soal: 30->35m, 35->40m, 50->60m, 100->100m, 150->150m, 200->180m.
+const HARD_MODE_MINUTES_BY_TOTAL = { 30: 35, 35: 40, 50: 60, 100: 100, 150: 150, 200: 180 };
 const hardModeMinutesFor = (total, customMinutes) =>
   (typeof customMinutes === 'number' && customMinutes > 0)
     ? customMinutes
@@ -465,6 +465,19 @@ padding:10px 0;
 .qz-passage { background:var(--qz-surface2); border:1px solid var(--qz-border); border-left:3px solid var(--qz-primary2); border-radius:2px; padding:18px 20px; margin-bottom:14px; }
 .qz-passage-label { font-size:0.78rem; font-weight:700; color:var(--qz-primary); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
 .qz-passage-text { font-size:calc(0.92rem * var(--qz-font-scale, 1)); line-height:1.75; color:var(--qz-text); white-space:pre-wrap; transition:font-size 0.15s ease; }
+.qz-materi-strip {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:8px 12px; margin-bottom:10px;
+  border:1px solid color-mix(in srgb, var(--accent) 30%, var(--qz-border));
+  border-radius:4px;
+  background:color-mix(in srgb, var(--accent) 8%, var(--qz-surface));
+  font-size:0.78rem; line-height:1.4; color:var(--qz-text);
+}
+.qz-materi-strip-kicker {
+  font-weight:700; color:var(--qz-primary2);
+}
+.qz-materi-strip-sep { opacity:0.45; }
+.qz-materi-strip-sub { color:var(--qz-muted); font-weight:500; }
 .qz-q-text { background:var(--qz-surface); padding:20px; border-radius:2px; margin-bottom:16px; border:1px solid var(--qz-border); border-left:4px solid var(--qz-primary); font-weight:500; line-height:1.68; font-size:calc(1.02rem * var(--qz-font-scale, 1)); transition:font-size 0.15s ease; }
 .qz-options { display:flex; flex-direction:column; gap:10px; }
 .qz-option { display:flex; align-items:flex-start; gap:12px; padding:15px 16px; background:var(--qz-surface); border:1px solid var(--qz-border); border-radius:2px; cursor:pointer; transition:all 0.18s, font-size 0.15s ease; line-height:1.55; font-size:calc(0.94rem * var(--qz-font-scale, 1)); text-align:left; width:100%; color:var(--qz-text); font-family:var(--qz-font); min-height:54px; }
@@ -2632,6 +2645,18 @@ export default function QuizEngine({
 
                           {renderQuestionMedia ? renderQuestionMedia(refleksiQ, { isRevealed: refleksiChk }) : null}
 
+                          {refleksiQ?.materiTag && (
+                            <div className="qz-materi-strip" aria-label={`Bagian materi ${refleksiQ.materiTag}`}>
+                              <span className="qz-materi-strip-kicker">Bagian Materi: {refleksiQ.materiTag}</span>
+                              {refleksiQ.materiSub && (
+                                <>
+                                  <span className="qz-materi-strip-sep" aria-hidden="true">·</span>
+                                  <span className="qz-materi-strip-sub">{refleksiQ.materiSub}</span>
+                                </>
+                              )}
+                            </div>
+                          )}
+
                           <div className="qz-q-text">{refleksiQ?.text}</div>
 
                           {refleksiChk && (
@@ -2798,6 +2823,19 @@ export default function QuizEngine({
 
                       {/* Ilustrasi opsional per soal (mis. 2D/3D ANFIS atau SVG Ilmu Gizi) */}
                       {renderQuestionMedia ? renderQuestionMedia(q, { isRevealed: isChecked }) : null}
+
+                      {/* Label Bagian Materi / Tokoh di atas soal */}
+                      {q.materiTag && (
+                        <div className="qz-materi-strip" aria-label={`Bagian materi ${q.materiTag}`}>
+                          <span className="qz-materi-strip-kicker">Bagian Materi: {q.materiTag}</span>
+                          {q.materiSub && (
+                            <>
+                              <span className="qz-materi-strip-sep" aria-hidden="true">·</span>
+                              <span className="qz-materi-strip-sub">{q.materiSub}</span>
+                            </>
+                          )}
+                        </div>
+                      )}
 
                       {/* Soal */}
                       <div className="qz-q-text">{q.text}</div>

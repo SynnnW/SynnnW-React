@@ -12,6 +12,7 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KESGLOB_CHAPTERS } from '../../data/quiziz/kesglob/manifest';
@@ -20,6 +21,7 @@ import {
   questionsUAS150,
   questionsUAS50,
 } from '../../data/quiziz/kesglob/kesglobBank620';
+import { KESGLOB_QUICK_RECALL, kesglobUas35Hard } from '../../data/quiziz/kesglob/recallAndUas35';
 import { questions as all100Raw } from '../../data/100soal';
 import { questions as all50Raw } from '../../data/50soal';
 import {
@@ -39,12 +41,28 @@ import { PATHS, babPath } from '../../data/quiziz/routes';
 import '../../styles/quizGlass.css';
 import '../../styles/quizUas.css';
 
-const normalizeQ = (q, idx) => ({
-  ...q,
-  id: q.id ?? idx + 1,
-  text: q.text ?? q.question,
-  correct: q.correct ?? q.correctIndex,
-});
+const KESGLOB_TM_META = Object.fromEntries(
+  KESGLOB_CHAPTERS.map((c) => [
+    c.tm,
+    {
+      materiTag: `${c.tmLabel} · ${c.title}`,
+      materiSub: c.scope === 'uas' ? 'Cakupan UAS (TM 9–15)' : 'Cakupan UTS (TM 1–7)',
+    },
+  ])
+);
+
+const normalizeQ = (q, idx) => {
+  const tmNum = typeof q.tm === 'number' ? q.tm : Number(String(q.tm || '').replace(/\D+/g, '')) || null;
+  const mapped = tmNum ? KESGLOB_TM_META[tmNum] : null;
+  return {
+    ...q,
+    id: q.id ?? idx + 1,
+    text: q.text ?? q.question,
+    correct: q.correct ?? q.correctIndex,
+    materiTag: q.materiTag || mapped?.materiTag || '',
+    materiSub: q.materiSub || q.topic || mapped?.materiSub || '',
+  };
+};
 
 const KESGLOB_UTS_100 = all100Raw
   .filter((q) => q.id >= 1 && q.id <= 100)
@@ -142,6 +160,19 @@ export default function QuizKesglob() {
           badgeLabel: 'BELAJAR · 150 SOAL (TM 9–15)',
         },
         {
+          key: 'uas35',
+          icon: '⚡',
+          label: '35 Soal UAS Sulit Ringkas (TM 9–15)',
+          soalCount: kesglobUas35Hard.length,
+          hardModeMinutes: 40,
+          desc: '35 soal HOTS C4–C5 (5 soal × 7 TM UAS), opsi A–E seimbang & label bagian materi TM jelas di tiap soal.',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--warn) 14%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--warn) 44%, transparent)',
+          badgeColor: 'var(--warn)',
+          badgeLabel: 'HOTS RINGKAS · 35 SOAL',
+        },
+        {
           key: 'uas50',
           icon: '⏱️',
           label: 'Simulasi Latihan UAS KesGlob (50 Soal · 50 Menit)',
@@ -156,9 +187,11 @@ export default function QuizKesglob() {
         },
       ],
       getQuestions: (_, type) => (
-        type === 'uas150'
-          ? questionsUAS150.map(normalizeQ)
-          : questionsUAS50.map(normalizeQ)
+        type === 'uas35'
+          ? kesglobUas35Hard.map(normalizeQ)
+          : type === 'uas150'
+            ? questionsUAS150.map(normalizeQ)
+            : questionsUAS50.map(normalizeQ)
       ),
     });
   };
@@ -234,13 +267,16 @@ export default function QuizKesglob() {
   /* ── Prompt Online vs Offline Print ── */
   const promptKesglobUas = (type, directPrint = false) => {
     const is150 = type === 'uas150';
-    const qs = (is150 ? questionsUAS150 : questionsUAS50).map(normalizeQ);
+    const is35 = type === 'uas35';
+    const qs = (is35 ? kesglobUas35Hard : is150 ? questionsUAS150 : questionsUAS50).map(normalizeQ);
     setChoiceModal({
       key: `kesglob_${type}_${directPrint ? 'p' : 'c'}`,
       showChoiceFirst: !directPrint,
-      title: is150
-        ? 'Bahan Belajar UAS Kesehatan Global (150 Soal · TM 9–15)'
-        : 'Simulasi Latihan UAS Kesehatan Global (50 Soal · 50 Menit · TM 9–15)',
+      title: is35
+        ? '35 Soal UAS Sulit Ringkas Kesehatan Global (HOTS · 5 Soal × 7 TM)'
+        : is150
+          ? 'Bahan Belajar UAS Kesehatan Global (150 Soal · TM 9–15)'
+          : 'Simulasi Latihan UAS Kesehatan Global (50 Soal · 50 Menit · TM 9–15)',
       subtitle: 'Kesehatan Global · Studi Kasus & Pemetaan Istilah Ilmiah TM 9–15',
       questions: qs,
       onStartOnline: () => startKesglobUas(type, 'mulai'),
@@ -327,19 +363,19 @@ export default function QuizKesglob() {
                 <button
                   type="button"
                   className="qz-btn qz-btn-primary"
-                  onClick={() => promptKesglobUas('uas150', false)}
+                  onClick={() => promptKesglobUas('uas35', false)}
                 >
-                  <i className="fa-solid fa-book-open-reader" aria-hidden="true" /> Mulai 150 Soal Belajar UAS →
+                  <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 35 Soal UAS Sulit →
                 </button>
                 <button
                   type="button"
                   className="qz-row-link"
-                  onClick={() => promptKesglobUas('uas50', false)}
+                  onClick={() => setTab('ringkas')}
                 >
-                  <i className="fa-solid fa-stopwatch" aria-hidden="true" /> Simulasi 50 Soal (50 Menit)
+                  <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat (TM 9–15)
                 </button>
                 <Link to="/quiziz/kesglob/materi" className="qz-row-link">
-                  <i className="fa-solid fa-diagram-project" aria-hidden="true" /> Materi Visual SVG (14 TM)
+                  <i className="fa-solid fa-diagram-project" aria-hidden="true" /> Materi PPT Dosen (14 TM)
                 </Link>
                 <Link to={PATHS.uas} className="qz-row-link">← Pusat UAS</Link>
               </div>
@@ -413,7 +449,16 @@ export default function QuizKesglob() {
               aria-selected={tab === 'uas'}
               onClick={() => setTab('uas')}
             >
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–15 (150 Belajar + 50 Simulasi 50m)
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (35 Ringkas · 150 · 50)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              className="uas-tab-btn"
+              aria-selected={tab === 'ringkas'}
+              onClick={() => setTab('ringkas')}
+            >
+              <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat (TM 9–15)
             </button>
             <button
               type="button"
@@ -422,7 +467,7 @@ export default function QuizKesglob() {
               aria-selected={tab === 'pertm'}
               onClick={() => setTab('pertm')}
             >
-              <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM (14 TM · 420 Soal)
+              <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM (14 TM)
             </button>
             <button
               type="button"
@@ -431,14 +476,59 @@ export default function QuizKesglob() {
               aria-selected={tab === 'uts'}
               onClick={() => setTab('uts')}
             >
-              <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS TM 1–7 (150 Soal)
+              <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS TM 1–7
             </button>
           </div>
 
-          {/* ── TAB 1: UAS TM 9–15 (150 SOAL BELAJAR + 50 SOAL SIMULASI 50 MENIT) ── */}
+          {/* ── TAB RINGKAS: BACAAN MENGINGAT SEBELUM UJIAN (7 MATERI TM 9–15) ── */}
+          {tab === 'ringkas' && (
+            <QuickRecallPanel
+              data={KESGLOB_QUICK_RECALL}
+              onStartUas35={() => promptKesglobUas('uas35', false)}
+              onPrintUas35={() => promptKesglobUas('uas35', true)}
+              uas35Label="Mulai 35 Soal UAS Sulit KesGlob"
+            />
+          )}
+
+          {/* ── TAB 1: UAS TM 9–15 (35 RINGKAS HOTS + 150 BELAJAR + 50 SIMULASI) ── */}
           {tab === 'uas' && (
             <section className="uas-pack-grid" aria-label="Paket UAS Kesehatan Global TM 9 sampai 15">
               <article className="uas-pack-card uas-pack-card--featured">
+                <div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    <span className="uas-pill uas-pill--urgent">BARU · RINGKAS &amp; SULIT HOTS · 7 MATERI</span>
+                    <span className="uas-pill uas-pill--accent">TM 9–15</span>
+                  </div>
+                  <h3>35 Soal UAS Sulit KesGlob (5 Soal × 7 TM)</h3>
+                  <CollapsibleDesc label="Lihat keunggulan paket 35 soal" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      Ringkas biar tidak kebanyakan: <strong>35 soal HOTS C4–C5</strong> (5 soal tiap materi TM 9–15). Setiap soal menampilkan <strong>label bagian materi TM</strong> di atas soal supaya langsung terpetakan topiknya, dan semua opsi A–E dibuat <strong>setara panjangnya</strong> (tidak panjang sebelah).
+                    </p>
+                  </CollapsibleDesc>
+                </div>
+                <div className="uas-pack-meta">
+                  <span><i className="fa-solid fa-bolt" aria-hidden="true" /> 35 Soal / 40 Menit</span>
+                  <span><i className="fa-solid fa-tag" aria-hidden="true" /> Label TM per Soal</span>
+                  <span><i className="fa-solid fa-scale-balanced" aria-hidden="true" /> Opsi A–E Seimbang</span>
+                  <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2×</span>
+                </div>
+                <div className="uas-pack-actions">
+                  <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKesglobUas('uas35', false)}>
+                    Mulai 35 Soal UAS Sulit →
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => setTab('ringkas')}>
+                    <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => promptKesglobUas('uas35', true)} title="Print / simpan PDF 35 soal UAS sulit KesGlob">
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => startKesglobUas('uas35', 'ranking')}>
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                  </button>
+                </div>
+              </article>
+
+              <article className="uas-pack-card">
                 <div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                     <span className="uas-pill uas-pill--urgent">BAHAN BELAJAR UTAMA · TM 9–15</span>

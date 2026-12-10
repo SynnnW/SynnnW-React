@@ -11,6 +11,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as FTK_CHAPTERS } from '../../data/quiziz/ftk/manifest';
 import {
@@ -18,6 +19,7 @@ import {
   uasPracticeQuestions,
   uasStudyQuestions,
 } from '../../data/quiziz/ftk/bankSoal';
+import { FTK_QUICK_RECALL, ftkUas35Hard } from '../../data/quiziz/ftk/recallAndUas35';
 import { questions as allUts100 } from '../../data/100soal';
 import { questions as allUts50 } from '../../data/50soal';
 import {
@@ -36,11 +38,26 @@ import {
 import { PATHS, babPath } from '../../data/quiziz/routes';
 import '../../styles/quizUas.css';
 
-const normalizeQ = (q, idx) => ({
-  ...q,
-  id: q.id ?? idx + 1,
-  correct: q.correct ?? q.correctIndex,
-});
+const FTK_CHAPTER_META = Object.fromEntries(
+  FTK_CHAPTERS.map((c) => [
+    c.chapterKey,
+    {
+      materiTag: `${c.chapterKey} (TM ${c.tm}) · ${c.theorist || c.title}`,
+      materiSub: c.theoryLabel || c.title,
+    },
+  ])
+);
+
+const normalizeQ = (q, idx) => {
+  const mapped = q.chapter ? FTK_CHAPTER_META[q.chapter] : null;
+  return {
+    ...q,
+    id: q.id ?? idx + 1,
+    correct: q.correct ?? q.correctIndex,
+    materiTag: q.materiTag || mapped?.materiTag || '',
+    materiSub: q.materiSub || mapped?.materiSub || '',
+  };
+};
 
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 const FTK_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'ftk');
@@ -134,6 +151,19 @@ export default function QuizUasFTK() {
           badgeLabel: 'BELAJAR · 150 SOAL',
         },
         {
+          key: 'uas35',
+          icon: '⚡',
+          label: '35 Soal UAS Sulit Ringkas (BAB 8–14)',
+          soalCount: ftkUas35Hard.length,
+          hardModeMinutes: 40,
+          desc: '35 soal HOTS C4–C5 (5 soal × 7 materi UAS BAB 8–14), opsi A–E seimbang & label tokoh/materi jelas di tiap soal.',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--warn) 14%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--warn) 44%, transparent)',
+          badgeColor: 'var(--warn)',
+          badgeLabel: 'HOTS RINGKAS · 35 SOAL',
+        },
+        {
           key: 'uas50',
           icon: '🔥',
           label: 'Simulasi UAS Sulit (BAB 8–14)',
@@ -148,9 +178,11 @@ export default function QuizUasFTK() {
         },
       ],
       getQuestions: (_, type) => (
-        type === 'uas50'
-          ? uasPracticeQuestions.map(normalizeQ)
-          : uasStudyQuestions.map(normalizeQ)
+        type === 'uas35'
+          ? ftkUas35Hard.map(normalizeQ)
+          : type === 'uas50'
+            ? uasPracticeQuestions.map(normalizeQ)
+            : uasStudyQuestions.map(normalizeQ)
       ),
     });
   };
@@ -227,10 +259,13 @@ export default function QuizUasFTK() {
   /* ── Prompt Online vs Offline Print ── */
   const promptFtkUas = (type, directPrint = false) => {
     const is150 = type === 'uas150';
-    const qs = (is150 ? uasStudyQuestions : uasPracticeQuestions).map(normalizeQ);
-    const titleLabel = is150
-      ? 'Bahan Belajar UAS FTK (150 Soal · BAB 8–14 / TM 9–15)'
-      : 'Simulasi UAS Sulit FTK (50 Soal HOTS · BAB 8–14 / TM 9–15)';
+    const is35 = type === 'uas35';
+    const qs = (is35 ? ftkUas35Hard : is150 ? uasStudyQuestions : uasPracticeQuestions).map(normalizeQ);
+    const titleLabel = is35
+      ? '35 Soal UAS Sulit Ringkas FTK (HOTS · 5 Soal × 7 Materi BAB 8–14)'
+      : is150
+        ? 'Bahan Belajar UAS FTK (150 Soal · BAB 8–14 / TM 9–15)'
+        : 'Simulasi UAS Sulit FTK (50 Soal HOTS · BAB 8–14 / TM 9–15)';
     setChoiceModal({
       key: `ftk_${type}_${directPrint ? 'p' : 'c'}`,
       showChoiceFirst: !directPrint,
@@ -316,10 +351,24 @@ export default function QuizUasFTK() {
               </CollapsibleDesc>
             </div>
             <div className="uas-hero-actions">
-              <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
+              <button
+                type="button"
+                className="qz-btn qz-btn-primary"
+                onClick={() => promptFtkUas('uas35', false)}
+              >
+                <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 35 Soal UAS Sulit →
+              </button>
+              <button
+                type="button"
+                className="qz-row-link"
+                onClick={() => setTab('ringkas')}
+              >
+                <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat (7 Tokoh)
+              </button>
               <Link to="/quiziz/ftk/materi" className="qz-row-link">
-                <i className="fa-solid fa-book-open" aria-hidden="true" /> Baca Buku FTK (14 BAB)
+                <i className="fa-solid fa-book-open" aria-hidden="true" /> Buku FTK (14 BAB)
               </Link>
+              <Link to={PATHS.uas} className="qz-row-link">← Pusat UAS</Link>
             </div>
           </div>
 
@@ -391,7 +440,16 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'uas'}
             onClick={() => setTab('uas')}
           >
-            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Kisi-Kisi (BAB 8–14 · 200 Soal &amp; Tokoh)
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (35 Ringkas · 150 · 50)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="uas-tab-btn"
+            aria-selected={tab === 'ringkas'}
+            onClick={() => setTab('ringkas')}
+          >
+            <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat (7 Tokoh/Materi)
           </button>
           <button
             type="button"
@@ -400,7 +458,7 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'pertm'}
             onClick={() => setTab('pertm')}
           >
-            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM / BAB (14 BAB · 525 Soal)
+            <i className="fa-solid fa-layer-group" aria-hidden="true" /> Latsol Per TM / BAB (14 BAB)
           </button>
           <button
             type="button"
@@ -409,14 +467,56 @@ export default function QuizUasFTK() {
             aria-selected={tab === 'uts'}
             onClick={() => setTab('uts')}
           >
-            <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS BAB 1–7 (150 Soal)
+            <i className="fa-solid fa-box-archive" aria-hidden="true" /> Arsip UTS BAB 1–7
           </button>
         </div>
+
+        {/* ── TAB RINGKAS: BACAAN MENGINGAT SEBELUM UJIAN (7 TOKOH / MATERI UAS) ── */}
+        {tab === 'ringkas' && (
+          <QuickRecallPanel
+            data={FTK_QUICK_RECALL}
+            onStartUas35={() => promptFtkUas('uas35', false)}
+            onPrintUas35={() => promptFtkUas('uas35', true)}
+            uas35Label="Mulai 35 Soal UAS Sulit FTK"
+          />
+        )}
 
         {/* ── TAB 1: UAS KISI-KISI (BAB 8–14 / TM 9–15) + GALERI POTRET TOKOH ── */}
         {tab === 'uas' && (
           <>
             <section className="uas-pack-grid" aria-label="Paket UAS FTK sesuai kisi-kisi BAB 8 sampai 14">
+              <article className="uas-pack-card uas-pack-card--featured">
+                <div>
+                  <span className="uas-pill uas-pill--urgent">BARU · RINGKAS &amp; SULIT HOTS · 7 MATERI</span>
+                  <h3>35 Soal UAS Sulit FTK (5 Soal × 7 Materi)</h3>
+                  <CollapsibleDesc label="Lihat keunggulan paket 35 soal" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      Pas biar tidak kebanyakan: <strong>35 soal HOTS C4–C5</strong> (5 soal tiap tokoh/materi BAB 8–14). Setiap soal menampilkan <strong>label bagian materi/tokoh</strong> langsung di atas soal dan seluruh opsi A–E dibuat <strong>setara panjangnya</strong> (tidak panjang sebelah).
+                    </p>
+                  </CollapsibleDesc>
+                </div>
+                <div className="uas-pack-meta">
+                  <span><i className="fa-solid fa-bolt" aria-hidden="true" /> 35 Soal / 40 Menit</span>
+                  <span><i className="fa-solid fa-tag" aria-hidden="true" /> Label Tokoh per Soal</span>
+                  <span><i className="fa-solid fa-scale-balanced" aria-hidden="true" /> Opsi A–E Seimbang</span>
+                  <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2×</span>
+                </div>
+                <div className="uas-pack-actions">
+                  <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptFtkUas('uas35', false)}>
+                    Mulai 35 Soal UAS Sulit →
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => setTab('ringkas')}>
+                    <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => promptFtkUas('uas35', true)} title="Print / simpan PDF 35 soal UAS sulit FTK">
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print
+                  </button>
+                  <button type="button" className="qz-row-link" onClick={() => startFtkUas('uas35', 'ranking')}>
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                  </button>
+                </div>
+              </article>
+
               <article className="uas-pack-card">
                 <div>
                   <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 9–15 (BAB 8–14)</span>
@@ -445,7 +545,7 @@ export default function QuizUasFTK() {
                 </div>
               </article>
 
-              <article className="uas-pack-card uas-pack-card--featured">
+              <article className="uas-pack-card">
                 <div>
                   <span className="uas-pill uas-pill--urgent">Mode Ujian Sulit HOTS · TM 9–15 (BAB 8–14)</span>
                   <h3>Simulasi UAS Sulit FTK (50 Soal)</h3>

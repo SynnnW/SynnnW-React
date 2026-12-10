@@ -15,11 +15,26 @@ import { PATHS, babPath } from '../../data/quiziz/routes';
 import '../../styles/quizGlass.css';
 import '../../styles/quizUas.css';
 
-const normalizeQ = (q, idx) => ({
-  ...q,
-  id: q.id ?? idx + 1,
-  correct: q.correct ?? q.correctIndex,
-});
+const FTK_CHAPTER_META = Object.fromEntries(
+  chapters.map((c) => [
+    c.chapterKey,
+    {
+      materiTag: `${c.chapterKey} (TM ${c.tm}) · ${c.theorist || c.title}`,
+      materiSub: c.theoryLabel || c.title,
+    },
+  ])
+);
+
+const normalizeQ = (q, idx) => {
+  const mapped = q.chapter ? FTK_CHAPTER_META[q.chapter] : null;
+  return {
+    ...q,
+    id: q.id ?? idx + 1,
+    correct: q.correct ?? q.correctIndex,
+    materiTag: q.materiTag || mapped?.materiTag || '',
+    materiSub: q.materiSub || mapped?.materiSub || '',
+  };
+};
 
 export default function QuizFTK() {
   const [selectedChapter, setSelectedChapter] = useState(null);
@@ -108,7 +123,10 @@ export default function QuizFTK() {
             </div>
             <div className="uas-home-actions">
               <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
-                Buka UAS FTK (BAB 8–14 / TM 9–15) →
+                Buka UAS FTK (35 Ringkas · 150 · 50) →
+              </Link>
+              <Link to={`${PATHS.uasFtk}?tab=ringkas`} className="qz-row-link">
+                <i className="fa-solid fa-highlighter" aria-hidden="true" /> Bacaan Mengingat (7 Tokoh)
               </Link>
               <Link to={`${PATHS.uasFtk}?tab=uts`} className="qz-row-link">
                 Arsip UTS BAB 1–7

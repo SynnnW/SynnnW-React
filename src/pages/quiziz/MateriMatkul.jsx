@@ -290,7 +290,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
               {bab && <ReaderMeta source={bab.sumber} minutes={minutes} />}
               {hl && <div className="bim-banner" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <span>Menyorot “{hl}”</span><button className="bim-crumb-btn" onClick={() => setHl('')}>Hapus sorotan</button></div>}
-              {loading && <PicoInlineLoader label={`Pico lagi nyiapin ${entry.label}...`} />}
+              {loading && <PicoInlineLoader />}
               {error && (
                 <p className="bim-body" role="alert">
                   Bab gagal dimuat. Periksa koneksi lalu <button type="button" className="bim-crumb-btn" onClick={retry}>coba lagi</button>.

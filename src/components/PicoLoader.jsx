@@ -69,56 +69,55 @@ const PICO_LOADER_CSS = `
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent, #a3e635) 14%, transparent), transparent 60%),
-    var(--bg, #0a0d08);
+  background: rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
   user-select: none;
-  transition: opacity 0.24s ease, transform 0.24s ease;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .pico-loader-overlay.is-opening {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.02);
   pointer-events: none;
 }
 
 .pico-loader-card {
-  width: min(430px, 94vw);
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--accent, #a3e635) 35%, var(--border, rgba(255,255,255,0.14)));
-  background: color-mix(in srgb, var(--nm-bg, #121710) 94%, #000 6%);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-  padding: 1.5rem 1.4rem 1.35rem;
+  width: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pico-loader-stage {
   position: relative;
-  width: 100%;
-  height: 158px;
+  width: 220px;
+  height: 136px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
   overflow: visible;
 }
 
 .pico-loader-actor {
-  width: 118px;
-  height: 138px;
+  width: 102px;
+  height: 120px;
   position: relative;
   z-index: 2;
   will-change: transform;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
 }
 
 .pico-loader-actor.is-jumping {
@@ -137,11 +136,11 @@ const PICO_LOADER_CSS = `
 
 .pico-loader-dust-row {
   position: absolute;
-  bottom: 8px;
+  bottom: 6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 260px;
-  height: 28px;
+  width: 220px;
+  height: 24px;
   pointer-events: none;
   z-index: 1;
 }
@@ -149,8 +148,8 @@ const PICO_LOADER_CSS = `
 .pico-dust-circle {
   position: absolute;
   bottom: 2px;
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent, #a3e635) 55%, #ffffff);
   animation: pico-dust-puff 0.38s ease-out infinite;
@@ -158,43 +157,27 @@ const PICO_LOADER_CSS = `
 
 .pico-speedline-bar {
   position: absolute;
-  height: 3px;
+  height: 2.5px;
   border-radius: 999px;
   background: var(--accent, #a3e635);
   animation: pico-speedline 0.25s linear infinite;
 }
 
-.pico-loader-pct {
-  font-family: var(--font-mono, monospace);
-  font-size: clamp(2rem, 6vw, 2.65rem);
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--accent-text, var(--accent, #a3e635));
-  letter-spacing: -0.03em;
-  margin-bottom: 0.35rem;
-}
-
-.pico-loader-status {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text, #f3f4f6);
-  margin: 0 0 0.25rem;
-}
-
-.pico-loader-sub {
-  font-size: 11.5px;
-  color: var(--text-dim, #9ca3af);
-  margin: 0 0 0.85rem;
+.pico-loader-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 148px;
 }
 
 .pico-loader-track {
   width: 100%;
-  height: 9px;
+  height: 5px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text, #fff) 10%, transparent);
+  background: color-mix(in srgb, var(--text, #fff) 18%, rgba(0, 0, 0, 0.35));
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--accent, #a3e635) 28%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .pico-loader-fill {
@@ -202,6 +185,17 @@ const PICO_LOADER_CSS = `
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent, #a3e635), #38bdf8);
   transition: width 0.08s linear;
+}
+
+.pico-loader-pct {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--accent-text, var(--accent, #a3e635));
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.02em;
 }
 `;
 
@@ -214,17 +208,9 @@ function ensurePicoLoaderStyles() {
   }
 }
 
-const JUMP_MESSAGES = [
-  'Pico lagi lompat-lompat nyiapin halaman kamu...',
-  'Merapikan modul PPT dosen & bank soal...',
-  'Menyiapkan ilustrasi visual & ruang belajar...',
-  'Sedikit lagi selesai, siap-siap Pico lari!',
-];
-
 /**
- * Komponen sinyal di dalam <Suspense fallback={<PicoSuspenseFallback onChange={...} />}>
- * Memberi tahu overlay utama ketika ada halaman lazy-load yang sedang dimuat,
- * sekaligus menampilkan Pico 0-100% langsung di tengah layar agar tidak pernah blank.
+ * Komponen sinyal di dalam <Suspense fallback={<PicoSuspenseFallback onActiveChange={...} />}>
+ * Memberi tahu PicoLoaderOverlay ketika halaman lazy-load sedang dimuat tanpa menggandakan Pico di layar.
  */
 export function PicoSuspenseFallback({ onActiveChange }) {
   useEffect(() => {
@@ -232,20 +218,16 @@ export function PicoSuspenseFallback({ onActiveChange }) {
     return () => onActiveChange?.(false);
   }, [onActiveChange]);
 
-  return <PicoStageCard pct={68} phase="jumping" subtitle="Memuat modul halaman..." />;
+  return null;
 }
 
 /**
- * Kartu panggung Pico (bisa dipakai fullscreen maupun inline saat memuat bab materi).
+ * Kartu panggung Pico transparan: hanya menampilkan Pico & bar loading kecil 0-100%.
  */
-export function PicoStageCard({ pct = 0, phase = 'jumping', subtitle = '' }) {
+export function PicoStageCard({ pct = 0, phase = 'jumping' }) {
   ensurePicoLoaderStyles();
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
   const isRunning = phase === 'running' || clamped >= 100;
-  const msgIdx = Math.min(JUMP_MESSAGES.length - 1, Math.floor((clamped / 100) * JUMP_MESSAGES.length));
-  const statusText = isRunning
-    ? '100% Selesai! Pico lari buka halaman!'
-    : JUMP_MESSAGES[msgIdx];
 
   return (
     <div className="pico-loader-card" role="status" aria-live="polite" aria-label={`Memuat ${clamped}%`}>
@@ -257,9 +239,9 @@ export function PicoStageCard({ pct = 0, phase = 'jumping', subtitle = '' }) {
           {isRunning && (
             <>
               <span className="pico-dust-circle" style={{ left: '78%', animationDelay: '0.06s' }} />
-              <span className="pico-speedline-bar" style={{ top: -48, left: '12%', width: 56 }} />
-              <span className="pico-speedline-bar" style={{ top: -72, left: '52%', width: 72, animationDelay: '0.08s' }} />
-              <span className="pico-speedline-bar" style={{ top: -30, left: '34%', width: 64, animationDelay: '0.14s' }} />
+              <span className="pico-speedline-bar" style={{ top: -44, left: '12%', width: 48 }} />
+              <span className="pico-speedline-bar" style={{ top: -64, left: '52%', width: 60, animationDelay: '0.08s' }} />
+              <span className="pico-speedline-bar" style={{ top: -28, left: '34%', width: 52, animationDelay: '0.14s' }} />
             </>
           )}
         </div>
@@ -269,20 +251,17 @@ export function PicoStageCard({ pct = 0, phase = 'jumping', subtitle = '' }) {
         </div>
       </div>
 
-      <div className="pico-loader-pct">{clamped}%</div>
-      <p className="pico-loader-status">{statusText}</p>
-      <p className="pico-loader-sub">
-        {subtitle || (isRunning ? 'Wuzzz! Halaman siap dibuka...' : 'Anti-blank loader · Tunggu sebentar ya')}
-      </p>
-
-      <div
-        className="pico-loader-track"
-        role="progressbar"
-        aria-valuenow={clamped}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div className="pico-loader-fill" style={{ width: `${clamped}%` }} />
+      <div className="pico-loader-bar-wrap">
+        <div
+          className="pico-loader-track"
+          role="progressbar"
+          aria-valuenow={clamped}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div className="pico-loader-fill" style={{ width: `${clamped}%` }} />
+        </div>
+        <div className="pico-loader-pct">{clamped}%</div>
       </div>
     </div>
   );
@@ -291,7 +270,7 @@ export function PicoStageCard({ pct = 0, phase = 'jumping', subtitle = '' }) {
 /**
  * Loader inline untuk di dalam halaman (mis. saat berganti bab di MateriMatkul.jsx)
  */
-export function PicoInlineLoader({ label = 'Memuat materi bab...' }) {
+export function PicoInlineLoader() {
   ensurePicoLoaderStyles();
   const [pct, setPct] = useState(12);
 
@@ -303,8 +282,8 @@ export function PicoInlineLoader({ label = 'Memuat materi bab...' }) {
   }, []);
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', padding: '1.5rem 0' }}>
-      <PicoStageCard pct={pct} phase="jumping" subtitle={label} />
+    <div style={{ display: 'flex', justifyContent: 'center', padding: '1rem 0' }}>
+      <PicoStageCard pct={pct} phase="jumping" />
     </div>
   );
 }

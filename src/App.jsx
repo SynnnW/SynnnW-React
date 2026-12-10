@@ -443,9 +443,5 @@ function Layout({ user, loadingAuth }) {
    PAGE LOADER — Pico 0-100% jumping & running fallback saat lazy load
 ══════════════════════════════════════════════════════ */
 function PageLoader({ onActiveChange }) {
-  return (
-    <div style={{ minHeight: '72vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
-      <PicoSuspenseFallback onActiveChange={onActiveChange} />
-    </div>
-  );
+  return <PicoSuspenseFallback onActiveChange={onActiveChange} />;
 }
