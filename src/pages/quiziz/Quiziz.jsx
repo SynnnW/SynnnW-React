@@ -15,6 +15,7 @@ import { CourseRow, FilterChips, SearchButton, UasRow } from '../../components/q
 import { FILTERS, SUBJECTS } from '../../data/quiziz/registry';
 import { FILTER_VIEW, PATHS, filterFromView } from '../../data/quiziz/routes';
 import { openBeginnerTutorial } from '../../components/quiz/tutorialBus';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import '../../styles/quizUas.css';
 
 const BERANDA_CARDS = [
@@ -153,7 +154,9 @@ export default function Quiziz() {
                       <span className="qz-nav-card-badge">{card.badge}</span>
                     </div>
                     <h2 className="qz-nav-card-title">{card.title}</h2>
-                    <p className="qz-nav-card-desc">{card.desc}</p>
+                    <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
+                      <p className="qz-nav-card-desc" style={{ margin: 0 }}>{card.desc}</p>
+                    </CollapsibleDesc>
                   </div>
                   <span className="qz-nav-card-cta">
                     {card.cta} <i className="fa-solid fa-arrow-right" aria-hidden="true" />

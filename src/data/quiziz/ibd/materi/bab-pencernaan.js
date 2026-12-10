@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "pencernaan",
- "title": "Sistem Pencernaan, Biokimia & Gizi",
+ "title": "Sistem Pencernaan, Biokimia & Gizi (TM 3)",
  "sumber": "3. Sistem Pencernaan, Biokimia & Gizi",
  "blocks": [
   {
@@ -11,6 +11,12 @@ export default {
   {
    "t": "p",
    "x": "**Tiga pilar materi ini:** (1) anatomi-fisiologi saluran cerna, (2) biokimia pencernaan & metabolisme zat gizi, (3) ilmu gizi terapan — alurnya: struktur organ → reaksi biokimia → penerapan kebutuhan/status gizi."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/rongga-mulut.png",
+   "alt": "Anatomi Rongga Mulut",
+   "cap": "Bagian rongga mulut sebagai gerbang awal pencernaan mekanik dan kimiawi"
   },
   {
    "t": "p",

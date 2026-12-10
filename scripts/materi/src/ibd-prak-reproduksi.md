@@ -202,6 +202,8 @@ Gambar 4. Siklus menstruasi
 
 (Sumber: Encyclopedia Britannica, 2008)
 
+![Siklus Menstruasi 28 Hari | Hubungan fase folikular-luteal ovarium, fluktuasi LH-FSH, estrogen-progesteron, dan ketebalan endometrium](/assets/ibd/siklus-menstruasi.png)
+
 Lama rata-rata menstruasi adalah lima hari (dengan rentang tiga sampai enam hari) dan jumlah darah rata-rata yang hilang ialah 50 ml (rentang 20-80 ml) namun hal ini sangat bervariasi. Pada sekitar 50% wanita, darah menstruasi tidak membeku. Darah menstruasi
 
 membeku didalam uterus, tetapi bekuan biasanya mencair sebelum keluar dari uterus. Selain darah, rabas uterus mengandung lendir dan sel epitel (Anderson, 1999; Pearce, 2007;
@@ -348,6 +350,8 @@ Setelah terjadi ovulasi, di bawah pengaruh LH, sel granulosa mengalami hiperplas
 
 Gambar 5. Struktur ovarium (Sumber: Marieb et al, 2001).
 
+![Histologi Struktur Ovarium & Perkembangan Folikel | Folikel primordial, folikel de Graaf, ovulasi, korpus luteum, dan korpus albikans](/assets/ibd/ovarium-struktur.png)
+
 Hormon-hormon yang diproduksi dalam ovarium
 
 Ovarium memproduksi hormon yang sangat berperan dalam reproduksi yaitu estrogen dan progesteron. Estrogen dibentuk oleh sel-sel teka. Sel-sel granulosa yang telah mengalami luteinisasi menghasilkan baik estrogen maupun progesteron. Estradiol adalah estrogen utama yang dibuat oleh ovarium. Pada awal siklus menstruasi kadarnya kira-kira 50pg/ml tetapi menjelang LH surge kadarnya mencapai 400 pg/ml. Estradiol ini sebagai trigger pelepasan LH
@@ -386,6 +390,8 @@ lebih dingin) atau lebih dekat ke tubuh (dan suhunya menjadi lebih hangat). Skro
 
 Gambar 8. Organ reproduksi pria (Sumber: Pearce, 2007)
 
+![Anatomi Sagital Organ Reproduksi Pria (Pearce) | Penampang testis, epididimis, vas deferens, prostat, vesikula seminalis, dan uretra](/assets/ibd/repro-pria-sagital.png)
+
 ‘
 
 2. Organ Genetalia Dalam Pria
@@ -393,6 +399,8 @@ Gambar 8. Organ reproduksi pria (Sumber: Pearce, 2007)
 Organ genetalia interna pria terdiri atas testis, saluran reproduksi dan kelenjar kelamin.
 
 Gambar 9. Alat kelamin bagian dalam (Sumber: Syaifuddin, 2006)
+
+![Anatomi Dalam Alat Kelamin Pria (Syaifuddin) | Penampang korpus kavernosum-spongiosum penis, prostat, kelenjar Cowper, dan testis](/assets/ibd/repro-pria-dalam.png)
 
 a. Testis
 
@@ -443,6 +451,8 @@ Sedangkan batas bawah prostat yakni ujung prostat bermuara ke eksternal spinkter
 Gambar 10. Organ reproduksi pria
 
 (Sumber: Marieb et al, 2001)
+
+![Diagram Organ Reproduksi Pria (Marieb) | Potongan sagital pelvis pria beserta vesika urinaria, kelenjar aksesori, dan duktus ejakulatorius](/assets/ibd/repro-pria-marieb.png)
 
 3. Fungsi Organ Reproduksi Pria
 

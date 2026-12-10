@@ -16,6 +16,7 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { availableTM } from '../../data/quiziz/bahasaInggris/manifest';
 import { soalBelajar } from '../../data/quiziz/bahasaInggris/tm01/soal-belajar';
@@ -233,11 +234,13 @@ export default function QuizBahasaInggris() {
               <div>
                 <span className="uas-pill uas-pill--accent">Terbaru · Terbuka Tanpa Gembok</span>
                 <h3>Format Dosen: Grammar Combos &amp; Error Analysis (60 Soal)</h3>
-                <p>
-                  Mirip format tugas &amp; latihan kelas: spot kesalahan <strong>[A/B/C/D]</strong>, lengkapi klausa{' '}
-                  <strong>Despite vs Although</strong>, jebakan <strong>of / The number of</strong>,{' '}
-                  <strong>Modal + be + V3</strong>, <strong>Subjunctive</strong>, plus materi umum <strong>Non-FKEP</strong> dengan pembahasan santai.
-                </p>
+                <CollapsibleDesc label="Lihat cakupan soal" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    Mirip format tugas &amp; latihan kelas: spot kesalahan <strong>[A/B/C/D]</strong>, lengkapi klausa{' '}
+                    <strong>Despite vs Although</strong>, jebakan <strong>of / The number of</strong>,{' '}
+                    <strong>Modal + be + V3</strong>, <strong>Subjunctive</strong>, plus materi umum <strong>Non-FKEP</strong> dengan pembahasan santai.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 60 Soal</span>
@@ -270,10 +273,12 @@ export default function QuizBahasaInggris() {
               <div>
                 <span className="uas-pill uas-pill--accent">Reading, Listening &amp; RTM 1–3</span>
                 <h3>Reading T/F/NG, Netiquette AACN &amp; RTM 1–3 (50 Soal)</h3>
-                <p>
-                  Bahas tuntas <strong>Passage 1 AACN (hal. 34–36)</strong>, <strong>Student Organizations (Kate Zydor)</strong>,{' '}
-                  <strong>Exchange Program (Matching Headings + T/F/NG)</strong>, <strong>Campus Listening Note-Taking</strong>, dan kasus terapan <strong>RTM 1–3</strong>.
-                </p>
+                <CollapsibleDesc label="Lihat cakupan soal" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    Bahas tuntas <strong>Passage 1 AACN (hal. 34–36)</strong>, <strong>Student Organizations (Kate Zydor)</strong>,{' '}
+                    <strong>Exchange Program (Matching Headings + T/F/NG)</strong>, <strong>Campus Listening Note-Taking</strong>, dan kasus terapan <strong>RTM 1–3</strong>.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>

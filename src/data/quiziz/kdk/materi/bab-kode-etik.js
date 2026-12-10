@@ -1,38 +1,42 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "kode-etik",
- "title": "Kode Etik Keperawatan Internasional (ICN)",
- "sumber": "TM 7 — Kode Etik Keperawatan Internasional (ICN Code of Ethics for Nurses, revisi 2021)",
+ "title": "Kode Etik ICN & LKM 2: Perilaku Profesional",
+ "sumber": "TM 7 — Kode Etik ICN & LKM 2: Perilaku Profesional",
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: International Council of Nurses (ICN), dokumen resmi direvisi 2021. Ringkasan di bawah diparafrasekan dari dokumen aslinya.*"
+   "x": "*Sumber: ICN Code of Ethics (2021) & LKM 2 Minggu ke-7*"
+  },
+  {
+   "t": "h",
+   "x": "4 Elemen Inti Kode Etik Keperawatan Internasional (ICN, 2021)"
   },
   {
    "t": "p",
-   "x": "**Fungsi kode etik ini.** Bukan kode perilaku (code of conduct) yang kaku, tapi kerangka nilai etis & akuntabilitas profesional yang memandu pengambilan keputusan etis perawat di semua peran dan tatanan praktik — berlaku juga untuk mahasiswa keperawatan (tanggung jawabnya dibagi antara mahasiswa dan pembimbingnya)."
-  },
-  {
-   "t": "p",
-   "x": "**4 elemen inti Kode Etik ICN:**"
+   "x": "Kode etik ICN memandu akuntabilitas moral perawat dan mahasiswa keperawatan di seluruh dunia melalui **4 elemen utama**:"
   },
   {
    "t": "ol",
    "items": [
-    "**Perawat dan Pasien/Orang yang Membutuhkan Asuhan** — tanggung jawab utama perawat adalah pada pasien (individu, keluarga, komunitas, populasi). Mencakup: menghormati hak asasi, nilai, dan keyakinan budaya/spiritual pasien; memastikan informed consent disampaikan dengan cara yang bisa dipahami pasien; menjaga kerahasiaan data pasien; mendukung keadilan dalam akses layanan kesehatan; serta memastikan teknologi (termasuk AI dan alat robotik) tetap berpusat pada manusia, bukan menggantikan hubungan manusiawi.",
-    "**Perawat dan Praktik** — perawat bertanggung jawab pribadi menjaga kompetensinya lewat pembelajaran berkelanjutan, praktik sesuai batas kompetensi yang diotorisasi, menjaga kebugaran diri agar tidak membahayakan mutu asuhan, menjadi advokat pasien, dan berhak melakukan *conscientious objection* (menolak berpartisipasi dalam prosedur tertentu karena alasan moral) — dengan syarat tetap memastikan pasien mendapat asuhan yang layak dari pihak lain.",
-    "**Perawat dan Profesi** — perawat mengambil peran kepemimpinan dalam menentukan standar praktik klinis berbasis bukti, aktif mengembangkan riset keperawatan, menciptakan lingkungan kerja yang etis dan adil secara sosial-ekonomi, serta siap merespons keadaan darurat/bencana/pandemi.",
-    "**Perawat dan Kesehatan Global** — memandang layanan kesehatan sebagai hak asasi manusia, menjunjung martabat semua manusia (menentang eksploitasi seperti perdagangan manusia), berkontribusi pada kebijakan kesehatan, mendukung Tujuan Pembangunan Berkelanjutan (SDGs), serta peduli pada determinan sosial kesehatan dan kelestarian lingkungan."
+    "**Perawat dan Pasien/Orang yang Membutuhkan Asuhan** — tanggung jawab utama perawat ialah kepada pasien: menghormati hak asasi dan nilai budaya, memastikan *informed consent* dipahami secara utuh, menjaga kerahasiaan data klinis, menjamin keadilan akses, serta memastikan teknologi kesehatan (AI/robotik) tidak menggantikan sentuhan kemanusiaan.",
+    "**Perawat dan Praktik** — memelihara kompetensi berkelanjutan, mempraktikkan wewenang sesuai batas aman, menjaga kebugaran diri agar tidak membahayakan pasien, mengadvokasi keselamatan pasien, serta memahami hak *conscientious objection* secara bertanggung jawab.",
+    "**Perawat dan Profesi** — berperan dalam penyusunan standar berbasis bukti, pengembangan riset, menciptakan lingkungan kerja yang adil secara sosial-ekonomi, dan kesiapsiagaan dalam kondisi bencana/darurat.",
+    "**Perawat dan Kesehatan Global** — menjunjung kesehatan sebagai hak asasi manusia, menentang segala bentuk eksploitasi/perdagangan manusia, berperan dalam kebijakan publik, SDGs, serta kelestarian lingkungan."
    ]
   },
   {
-   "t": "p",
-   "x": "**Nilai-nilai profesional yang ditekankan di seluruh kode ini:** respek, privasi, kerahasiaan, empati, advokasi, kompetensi, keselamatan, integritas, keadilan, solidaritas, dan tanggung jawab/akuntabilitas."
+   "t": "h",
+   "x": "Bedah Kasus LKM 2 (TM 7): 4 Skenario Perilaku Profesional"
   },
   {
-   "t": "box",
-   "v": "tip",
-   "x": "(Catatan: dokumen asli ICN ini memang resmi dapat disebarluaskan ulang dengan syarat mencantumkan sumber — tapi ringkasan di atas tetap ditulis ulang dengan bahasa sendiri, bukan kutipan langsung.)"
+   "t": "ol",
+   "items": [
+    "**Kasus 1 — Perawat Baru di Ruang Bedah**: Ragu melakukan tindakan mandiri keperawatan karena belum memahami batas kewenangannya dan terus menunggu instruksi dokter → **hambatan Standar Profesi & Otonomi Praktik** (UU Kesehatan & Kepmenkes 425/2020 menjadi pelindung sekaligus batas tegas wewenang perawat).",
+    "**Kasus 2 — Pasien Lansia Nyeri Dada di IGD**: Perawat lupa mengkaji riwayat obat saat pengkajian awal sehingga diagnosis dan intervensi meleset → pelanggaran **Standar I (Pengkajian)** memicu efek domino ke **Standar II–IV** dan membahayakan keselamatan pasien.",
+    "**Kasus 3 — Orang Tua Anak Pneumonia di PICU**: Perawat menjawab cemas orang tua secara singkat tanpa empati → kegagalan **Standar Kinerja Profesional (komunikasi terapeutik & etis)** menurunkan kepercayaan keluarga pada institusi.",
+    "**Kasus 4 — Perawat Puskesmas Memimpin Posyandu Balita**: Menggerakkan bidan, kader, dan tokoh masyarakat, mengedukasi gizi, serta mendokumentasikan evaluasi bulanan → wujud nyata **kepemimpinan, kolaborasi, edukasi, dan riset terapan sederhana** yang menaikkan kredibilitas profesi."
+   ]
   }
  ]
 };

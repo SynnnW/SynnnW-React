@@ -13,6 +13,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import IlmuGiziVisual from '../../components/quiz/IlmuGiziVisual';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import {
   ILMU_GIZI_200_QUESTIONS,
   ILMU_GIZI_SECTIONS,
@@ -200,9 +201,11 @@ export default function QuizIlmuGizi() {
               <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Prodi Gizi Klinik · Mata Kuliah Ilmu Gizi
             </span>
             <h1 className="uas-hero-title">Bank Soal Ilmu Gizi ({scopedQuestions.length} Soal)</h1>
-            <p className="uas-hero-lead">
-              <strong>{visualStats.withDiagram} dari {visualStats.total} soal</strong> dilengkapi ilustrasi SVG vektor interaktif (kompartemen cairan TBW/ICF/ECF, bioavailabilitas mineral mikro, rumus %BDD &amp; 8 golongan DBMP, Tumpeng Gizi Seimbang, Isi Piringku, Tabel ING PerBPOM 10/2026, hingga Triple Burden &amp; defisiensi klinis) dengan bagian yang ditanyakan disorot <strong>kuning (#facc15)</strong>.
-            </p>
+            <CollapsibleDesc label="Lihat ringkasan materi & SVG" closeLabel="Tutup ringkasan">
+              <p className="uas-hero-lead" style={{ margin: 0 }}>
+                <strong>{visualStats.withDiagram} dari {visualStats.total} soal</strong> dilengkapi ilustrasi SVG vektor interaktif (kompartemen cairan TBW/ICF/ECF, bioavailabilitas mineral mikro, rumus %BDD &amp; 8 golongan DBMP, Tumpeng Gizi Seimbang, Isi Piringku, Tabel ING PerBPOM 10/2026, hingga Triple Burden &amp; defisiensi klinis) dengan bagian yang ditanyakan disorot <strong>kuning (#facc15)</strong>.
+              </p>
+            </CollapsibleDesc>
           </div>
           <div className="uas-hero-actions">
             <Link to={PATHS.giziKlinik} className="qz-row-link">
@@ -241,11 +244,13 @@ export default function QuizIlmuGizi() {
                 <h2 className="anfis-mode-title">
                   {activeSectionObj ? `Latihan: ${activeSectionObj.title}` : 'Paket Lengkap Ilmu Gizi (200 Soal)'}
                 </h2>
-                <p className="anfis-mode-desc">
-                  {activeSectionObj
-                    ? activeSectionObj.desc
-                    : 'Kerjakan seluruh 200 soal Ilmu Gizi dari 5 materi utama dengan pengulangan otomatis 2× untuk soal yang keliru dan pembahasan lengkap per soal.'}
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                  <p className="anfis-mode-desc" style={{ margin: 0 }}>
+                    {activeSectionObj
+                      ? activeSectionObj.desc
+                      : 'Kerjakan seluruh 200 soal Ilmu Gizi dari 5 materi utama dengan pengulangan otomatis 2× untuk soal yang keliru dan pembahasan lengkap per soal.'}
+                  </p>
+                </CollapsibleDesc>
                 <ul className="anfis-mode-list">
                   <li>
                     <i className="fa-solid fa-vector-square" aria-hidden="true" style={{ color: '#eab308' }} />
@@ -286,9 +291,11 @@ export default function QuizIlmuGizi() {
                   <span className="anfis-mode-tag">5 Topik · @40 Soal</span>
                 </div>
                 <h2 className="anfis-mode-title">Pilih Fokus Per Materi (40 Soal/Topik)</h2>
-                <p className="anfis-mode-desc">
-                  Klik salah satu topik di bawah untuk langsung fokus mengerjakan 40 soal per materi, atau pilih Semua Materi untuk simulasi 200 soal penuh.
-                </p>
+                <CollapsibleDesc label="Lihat panduan topik" closeLabel="Tutup panduan">
+                  <p className="anfis-mode-desc" style={{ margin: 0 }}>
+                    Klik salah satu topik di bawah untuk langsung fokus mengerjakan 40 soal per materi, atau pilih Semua Materi untuk simulasi 200 soal penuh.
+                  </p>
+                </CollapsibleDesc>
                 <div className="anfis-scope-grid" role="group" aria-label="Filter materi soal Ilmu Gizi" style={{ marginTop: 8 }}>
                   <button
                     type="button"

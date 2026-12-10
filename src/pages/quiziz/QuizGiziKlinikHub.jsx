@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { ANFIS_200_QUESTIONS, ANFIS_SECTIONS } from '../../data/quiziz/anfis200';
 import {
   ILMU_GIZI_200_QUESTIONS,
@@ -106,10 +107,12 @@ export default function QuizGiziKlinikHub() {
               <i className="fa-solid fa-user-doctor" aria-hidden="true" /> Ruang Khusus · Prodi Gizi Klinik
             </span>
             <h1 className="uas-hero-title">Bank Soal Khusus Prodi Gizi Klinik</h1>
-            <p className="uas-hero-lead">
-              Seluruh bank soal pada halaman ini dikhususkan untuk mahasiswa <strong>Prodi Gizi Klinik</strong> dan dilindungi{' '}
-              <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>2 mata kuliah (400 soal HOTS)</strong> lengkap dengan ilustrasi SVG &amp; visual interaktif.
-            </p>
+            <CollapsibleDesc label="Lihat rincian halaman" closeLabel="Tutup rincian">
+              <p className="uas-hero-lead" style={{ margin: 0 }}>
+                Seluruh bank soal pada halaman ini dikhususkan untuk mahasiswa <strong>Prodi Gizi Klinik</strong> dan dilindungi{' '}
+                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>2 mata kuliah (400 soal HOTS)</strong> lengkap dengan ilustrasi SVG &amp; visual interaktif.
+              </p>
+            </CollapsibleDesc>
           </div>
           <div className="uas-hero-actions">
             <Link to={PATHS.beranda} className="qz-row-link">
@@ -239,7 +242,9 @@ export default function QuizGiziKlinikHub() {
                   </div>
 
                   <h2 className="anfis-mode-title">{course.title}</h2>
-                  <p className="anfis-mode-desc">{course.desc}</p>
+                  <CollapsibleDesc label="Lihat deskripsi mata kuliah" closeLabel="Tutup deskripsi">
+                    <p className="anfis-mode-desc" style={{ margin: 0 }}>{course.desc}</p>
+                  </CollapsibleDesc>
 
                   <ul className="anfis-mode-list">
                     <li>

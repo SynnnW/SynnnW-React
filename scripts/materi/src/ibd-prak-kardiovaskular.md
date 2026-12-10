@@ -58,6 +58,8 @@ Gambar 1. Anatomi jantung
 
 Gambar 2. Penampang Diagram dari jantung (Atas). Tanda panah menunjukkan arah aliran darah. Bawah: Daftar diagram, dalam urutan, struktur melalui mana darah mengalir di sirkulasi sistemik, paru, dan koronari. Katup jantung ditandai dengan lingkaran (bawah).
 
+![Penampang Anatomi Jantung & Aliran Darah | Ruang jantung, katup, dan urutan 8 langkah sirkulasi pulmonal, sistemik & koroner](/assets/ibd/jantung-anatomi-aliran.png)
+
 ### Ruang Jantung
 
 Jantung terdiri atas 4 ruang, yaitu 2 ruang yang berdinding tipis disebut atrium (bilik) dan 2 ruang yang berdinding tebal disebut ventrikel (serambi) (gambar 1).
@@ -156,6 +158,8 @@ Dalam beberapa hal otot jantung sama dengan otot rangka. Otot tersebut berserat 
 
 (gambar 3). Otot jantung mempunyai karakteristik kontraksi. Bila nodus SA rusak otot jantung dapat terus berkontraksi walaupun pada kecepatan yang rendah, sedangkan otot rangka hanya berkontraksi bila ada rangsangan. Bila dilihat dengan mikroskop elektron serat-serat paralel tampak saling berhubungan. Kadang-kadang ditemukan 2 nukleus dalam satu sel. Sel-sel otot jantung dipisahkan pada ujung-ujungnya oleh yang disebut “intercalated discs”
 
+![Histologi Otot Jantung | Serat miokardium bercabang dengan nukleus sentral dan cakram sisipan (intercalated discs)](/assets/ibd/jantung-otot-histologi.png)
+
 Diantara setiap “intercalated discs” terdapat percabangan yang khusus dari sel otot jantung. Secara fisiologi percabangan ini sangat berguna karena di tempat sangat rendah tersebut tahanan terhadap perjalanan aksi potensial. Ion-ion bergerak dengan mudah ke percabangan yang kecil dari sitoplasma ke sel yang lain dengan demikian seluruh atrium atau ventrikel berperan sebagai satu sel yang besar. Oleh karena itu, otot jantung sering dipandang sebagai “functional syncytium” (satu unit) “syncytium” atrial dipisahkan dari “syncytium” ventrikel oleh jaringan ikat. Jadi impuls dari atrium harus melalui nodus AV sebelum merangsang ventrikel untuk berkontraksi. Karena otot jantung bersifat sebagai “syncytium”, rangsangan dari satu serat otot akan menyebabkan kontraksi dari seluruh serat otot. Dalam hal ini berlaku prinsip “all or none”.
 
 Pada otot rangka prinsip ini hanya berlaku pada setiap serat otot secara individu, sedangkan otot jantung jika rangsangan cukup kuat untuk merangsang kontraksi maka rangsangan pada satu serat menyebabkan kontraksi seluruh masa otot.Pada saat potensial aksi menjalar ke seluruh otot jantung (melewati tubulus T diantara sel), terjadi pelepasan ion kalisum dari retikulum. Ion kalsium akan berdifusi ke dalam myofibril (aktin dan miosin) dan
@@ -172,6 +176,8 @@ Potensial aksi (impuls elektrik) pada jantung berasal dari sel otot jantung khus
 
 Gambar 4. Mekanisme konduksi jantung
 
+![Sistem Konduksi Listrik Jantung | Jalur impuls dari Nodus SA → Nodus AV → Berkas His → Serat Purkinje](/assets/ibd/jantung-konduksi.png)
+
 ### Mekanisme Kontraksi Jantung
 
 Periode refrakter yang lama menghambat tetani pada otot jantung. Seperti jaringan peka ransangan lainnya, otot jantung memiliki periode refrakter. Selama periode refrakter, tidak dapat terbentuk potensial aksi kedua sampai membran peka ransang pulih dari potensial aksi sebelumnya. Di otot rangka, periode refrakter sangat singkat dibandingkan dengan durasi kontraksi yang terjadi sehingga saraf dapat diransang kembali sebelum kontraksi pertama selesai untuk menghasilkan penjumlahan kontraksi. Stimulasi berulang cepat yang tidak
@@ -186,6 +192,8 @@ Barulah setelah membran pulih dari proses inaktivasi ini (ketika membran telah m
 
 Gambar 5. Hubungan dari potensial aksi dan periode refrakter terhadap durasi respon kontraktil di otot jantung
 
+![Potensial Aksi & Periode Refrakter Otot Jantung | Fase datar 250 ms yang mencegah kontraksi tetanik pada miokardium](/assets/ibd/jantung-refrakter.png)
+
 ### Bunyi Jantung
 
 Bunyi jantung secara tradisional digambarkan sebagai lup-dup dan dapat di dengar melalui stetoskop. “lup” mengacu pada saat katup AV menutup dan “dup” mengacu pada saat katup semilunar menutup (gambar 6). Bunyi ketiga atau keempat adalah bunyi jantung yang abnormal yang disebabkan fibrasi yang terjadi pada dinding jantung saat darah mengalir dengan cepat ke dalam ventrikel, dan dapat di dengar jika bunyi jantung diperkuat dengan mikrofon.
@@ -199,6 +207,8 @@ Terdapat dua bunyi jantung lain yang kadang-kadang dapat terdengar selama diasto
 Bunyi ketiga terjadi selama periode pengisian ventrikel cepat sehingga disebut sebagai gallop ventrikular apabila abnormal. Bunyi keempat timbul pada waktu sistolik atrium dan disebut sebagai gallop atrium. Bunyi keempat biasanya sangat pelan atau tidak terdengar sama sekali, bunyi ini timbul sesaat sebelum bunyi jantung pertama. Gallop atrium terdengar bila resistensi ventrikel terhadap pengisian atrium meningkat akibat berkurangnya peregangan dinding ventrikel atau peningkatan volume ventrikel.
 
 Gambar 6. Dua bunyi jantung normal
+
+![Dua Bunyi Jantung Normal (S1 Lub & S2 Dub) | Hubungan penutupan katup AV (S1) dan semilunar (S2) pada siklus jantung](/assets/ibd/jantung-bunyi-lubdub.png)
 
 ### Elektrokardiogram
 
@@ -256,6 +266,8 @@ Ventrikel tetap berada dalam keadaan diastol selama periode ini.
 - Kontraksi ventrikel (sistol ventrikel) dimulai ketika potensi aksi nodus AV memasuki ventrikel, ventrikel terdepolarisasi, dan kompleks QRS dapat diamati pada EKG.
 
 Gambar 7. Pembagian siklus jantung: (a) sistol; (b) diastol
+
+![Pembagian Siklus Jantung Sistol & Diastol | Tabel dan diagram status katup AV serta semilunar saat pengosongan dan pengisian](/assets/ibd/jantung-siklus.png)
 
 ### Curah Jantung
 
@@ -496,6 +508,8 @@ Sel darah putih memiliki ukuran lebih besar daripada sel darah merah, tidak berp
 
 Gambar 10. Bentuk-bentuk sel darah putih
 
+![Bentuk-Bentuk Leukosit (Sel Darah Putih) | Limfosit, Basofil, Neutrofil, Monosit, dan Eosinofil](/assets/ibd/leukosit-jenis.png)
+
 Pembuluh Darah
 
 Darah mengisi jantung dan seluruh salurannya. Karena ada denyut jantung maka darah dapat mengalir. Pembuluh darah yang berhubungan dengan jantung disebut pembuluh darah utama. Makin jauh dari jantung, pembuluh darah makin bercabang-cabang dan diameter salurannya makin sempit. Akhirnya pembuluh darah tersebut sampai pada jaringan.
@@ -505,6 +519,8 @@ Mekanisme Sistem Peredaran Darah
 Pada sistem peredaran darah manusia terdapat dua lintasan peredaran darah, yaitu sirkulasi paru-paru (peredaran darah kecil), dan sirkulasi sistemik (peredaran darah besar).
 
 Kedua peredaran darah ini disebut peredaran darah ganda.
+
+![Sistem Peredaran Darah Ganda (Pulmonal & Sistemik) | Alur pembuluh arteri, kapiler paru, vena kava, dan sirkulasi portal hepatika](/assets/ibd/sirkulasi-ganda.png)
 
 Sirkulasi paru-paru, Peredaran ini dimulai dari darah kotor yang berada di dalam atrium kanan jantung terpompa keluar (saat jantung berkontraksi), menuju ke arteri pulmonalis. Arteri pulmonalis bercabang dua, satu paru kiri dan satu paru kanan. Sesampainya di paru-paru, karbon dioksida dilepaskan dari tubuh kemudian darah mengikat oksigen. Dari paru-paru, darah yang kaya oksigen mengalir ke dalam vena pulmonalis kiri dan kanan. Vena pulmonalis kiri dan kanan kemudian bersatu menjadi vena pulmonalis. Vena pulmonalis masuk ke ventrikel kiri jantung. Dibandingkan dengan peredaran darah kecil, peredaran darah besar lebih luas lintasannya.
 
@@ -521,6 +537,8 @@ Untuk dapat mengetahui akibat penyakit jantung koroner, maka kita harus mengenal
 Meskipun rongga-rongga jantung selalu terisi penuh dengan darah tetapi darah tersebut tidak dapat memenuhi kebutuhan otot-otot jantung karena tebal miokard tidak memungkinkan darah dari rongga jantung meresap ke jaringan miokard. Darah yang dapat memenuhi kebutuhan energi jantung berasal dari arteri koronari kanan dan kiri yang berasal dari pangkal aorta dan mengalir melingkari jantung pada lekuk diantara atrium dan ventrikel (gambar 12).
 
 Gambar 12. Pembuluh darah arteri koroner dan plak aterosklerosis
+
+![Pembuluh Darah Koroner & Plak Aterosklerosis | Distribusi arteri koroner serta ilustrasi penyempitan lumen akibat plak](/assets/ibd/jantung-koroner-plak.png)
 
 Sirkulasi Kolateral
 

@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "rangka",
- "title": "Sistem Rangka",
+ "title": "Sistem Rangka (TM 5)",
  "sumber": "5. Sistem Rangka",
  "blocks": [
   {
@@ -22,6 +22,18 @@ export default {
   {
    "t": "p",
    "x": "**Fungsi rangka secara umum:** menopang tubuh, melindungi organ vital, gerak pasif (sebagai tuas bagi otot), hematopoiesis (pembentukan sel darah di sumsum merah), pertumbuhan & remodeling, penyimpanan mineral (kalsium, fosfor) dan lipid."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/rangka-aksial-apendikular.png",
+   "alt": "Rangka Aksial dan Apendikular",
+   "cap": "Pembagian rangka aksial (tengkorak, vertebra, kostae) dan apendikular (ekstremitas)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/tulang-struktur.png",
+   "alt": "Struktur Makroskopik Tulang Panjang",
+   "cap": "Epifisis, diafisis, tulang kompak, tulang spongiosa, periosteum, dan sumsum"
   },
   {
    "t": "p",

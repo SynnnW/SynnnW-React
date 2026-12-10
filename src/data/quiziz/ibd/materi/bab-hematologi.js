@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "hematologi",
- "title": "Hematologi, Limfatik & Imunologi Dasar",
+ "title": "Hematologi, Limfatik & Imunologi Dasar (TM 9)",
  "sumber": "5. Sistem Hematologi, Limfatik & Imunologi Dasar",
  "blocks": [
   {
@@ -50,6 +50,12 @@ export default {
     "**Aktif** — tubuh sendiri produksi antibodi+memori, proteksi lama (vaksin, infeksi alami).",
     "**Pasif** — terima antibodi jadi dari luar, proteksi instan tapi sementara (ASI, transfer plasenta ibu-janin, serum imunoglobulin anti-rabies/tetanus)."
    ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/leukosit-jenis.png",
+   "alt": "Jenis-Jenis Sel Darah Putih (Leukosit)",
+   "cap": "Perbedaan morfolofi granulosit dan agranulosit dalam sistem imunitas"
   },
   {
    "t": "p",

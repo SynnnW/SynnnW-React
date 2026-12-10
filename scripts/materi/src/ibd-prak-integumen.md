@@ -37,6 +37,8 @@ Kulit berperan penting dalam mencegah kehilangan cairan berlebihan dan masuknya 
 
 Kulit tersusun atas tiga lapisan: **epidermis**, **dermis**, dan **subkutis (hipodermis)** (Anderson, 1999; Syaifuddin, 2012; Pearce, 2007; Junqueira & Jose, 1980; Sherwood, 2001).
 
+![Struktur Tiga Lapisan Kulit | Epidermis (5 stratum), dermis (folikel, kelenjar sebasea & keringat), dan hipodermis](/assets/ibd/kulit-lapisan.png)
+
 ## BAB 3: EPIDERMIS
 
 Epidermis berasal dari ektoderm dan tersusun dari beberapa lapis sel (multilayer). Epidermis adalah lapisan paling atas kulit. Ketebalannya berbeda-beda: 400–600 µm pada kulit tebal (telapak tangan dan kaki), dan 75–150 µm pada kulit tipis (kulit di bagian tubuh lain yang berambut). Epidermis terbagi menjadi lima lapisan berikut.
@@ -242,6 +244,8 @@ Tn. D, 45 tahun, buruh tani, bekerja di sawah terbuka 6–7 jam sehari (pukul 09
 5. (a) Bagian kuku mana yang menentukan tumbuhnya kuku baru, dan mengapa kuku ibu jari kaki pulih lebih lama daripada kuku jari tangan? (b) Jelaskan fase pertumbuhan rambut dan faktor hormonal yang dapat mendasari penipisan rambut di bagian atas kepala Tn. D. (c) Susun tiga pesan edukasi pencegahan beserta dasar fisiologisnya. **(Skor maks. 10)**
 
 ## BAB 10: LAPORAN KERJA PRAKTIKUM
+
+![Diagram Anatomi Kulit LKP (Nomor 1–16) | Lembar identifikasi struktur kulit dan aksesori bernomor 1 hingga 16](/assets/ibd/kulit-lkp-diagram.png)
 
 ### Isilah nomor-nomor berikut:
 

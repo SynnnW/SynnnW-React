@@ -32,6 +32,8 @@ Gambar 2.2 Struktur Pernafasan Utama Pada Manusia
 
 Sumber: https://openstax.org
 
+![Anatomi Saluran Pernapasan Atas hingga Alveolus | Struktur hidung, faring, laring, trakea, bronkus, paru-paru, dan alveolus](/assets/ibd/respirasi-saluran.png)
+
 Struktur Pernafasan Pada Manusia
 
 1. Rongga Hidung (Cavum Nasalis)
@@ -46,6 +48,8 @@ Udara dari rongga hidung masuk ke faring. Faring merupakan percabangan 2 saluran
 
 3. Laring Gambar 2.3 Rongga hidung, faring, laring
 
+![Potongan Sagital Rongga Hidung, Faring & Laring | Nasofaring, orofaring, laringofaring, epiglotis, dan pita suara](/assets/ibd/respirasi-laring-faring.png)
+
 Merupakan suatu saluran yang dikelilingi oleh tulang rawan.
 
 Laring berada diantaraorofaring dan trakea, didepan lariofaring.
@@ -59,6 +63,8 @@ Epiglotis terletak di ujung bagian pangkal laring.. Fungsi utama laring adalah m
 Tenggorokan berupa pipa yang panjangnya ± 10 cm, terletak sebagian di leher dan sebagian di rongga dada (torak). Dinding tenggorokan tipis dan kaku, dikelilingi oleh
 
 4 cincin tulang rawan, dan pada bagian dalam rongga bersilia. Silia-silia ini berfungsi menyaring benda-benda asing yang masuk ke saluran Gambar 2.4 Laring, trachea, bronkus, pernapasan. Batang tenggorok (trakea) terletak di sebelah depan kerongkongan. Di dalam rongga dada, batang tenggorok bercabang menjadi dua cabang tenggorok (bronkus). Di dalam paru-paru, cabang tenggorok bercabang-cabang lagi menjadi saluran yang sangat kecil disebut bronkiolus. Ujung bronkiolus berupa gelembung kecil yang disebut gelembung paru- paru (alveolus).
+
+![Struktur Laring, Trakea & Percabangan Bronkus | Cincin kartilago C trakea, karina, bronkus primer kanan-kiri, dan lobus paru](/assets/ibd/respirasi-trakea-bronkus.png)
 
 5. Bronkus
 
@@ -90,6 +96,8 @@ O2 dan CO2 antara lingkungan eksternal dan sel tubuh. Respirasi eksternal mencak
 Gambar 2.5 Proses Respirasi Internal dan Eksternal
 
 Sumber: Sherwood, 2016
+
+![Diagram 4 Tahap Respirasi Eksternal & Internal | Ventilasi, pertukaran gas alveolus, transpor darah, dan respirasi seluler mitokondria](/assets/ibd/respirasi-eksternal-internal.png)
 
 2) Mekanisme Pernapasan a. Inspirasi
 

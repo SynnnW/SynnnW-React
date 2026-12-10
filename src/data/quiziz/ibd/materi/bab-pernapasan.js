@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "pernapasan",
- "title": "Sistem Pernapasan",
+ "title": "Sistem Pernapasan (TM 12)",
  "sumber": "3. Sistem Pernapasan",
  "blocks": [
   {
@@ -38,6 +38,18 @@ export default {
   {
    "t": "p",
    "x": "**Kontrol respirasi:** pusat di medula (ritme dasar, \"pacemaker\" inspirasi/ekspirasi) & pons (perhalus ritme); faktor kimia (naik CO2/turun pH = stimulus terkuat naikkan laju napas) lebih dominan dari faktor kehendak sadar. Eupnea = laju normal 12-15x/menit."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-saluran.png",
+   "alt": "Anatomi Saluran Pernapasan Lengkap",
+   "cap": "Saluran napas atas, trakea, percabangan bronkus, paru-paru, dan struktur alveolus"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-eksternal-internal.png",
+   "alt": "Mekanisme Respirasi Eksternal dan Internal",
+   "cap": "Empat tahap pertukaran O2 dan CO2 antara alveolus, kapiler darah, dan sel jaringan"
   },
   {
    "t": "p",

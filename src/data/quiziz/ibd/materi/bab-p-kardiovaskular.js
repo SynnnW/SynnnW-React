@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-kardiovaskular",
- "title": "Praktikum Sistem Kardiovaskular",
+ "title": "Prak 8: Sistem Kardiovaskular & Konduksi",
  "sumber": "ibd-prak-kardiovaskular.md",
  "blocks": [
   {
@@ -127,6 +127,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 2. Penampang Diagram dari jantung (Atas). Tanda panah menunjukkan arah aliran darah. Bawah: Daftar diagram, dalam urutan, struktur melalui mana darah mengalir di sirkulasi sistemik, paru, dan koronari. Katup jantung ditandai dengan lingkaran (bawah)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/jantung-anatomi-aliran.png",
+   "alt": "Penampang Anatomi Jantung & Aliran Darah",
+   "cap": "Ruang jantung, katup, dan urutan 8 langkah sirkulasi pulmonal, sistemik & koroner"
   },
   {
    "t": "h",
@@ -321,6 +327,12 @@ export default {
    "x": "(gambar 3). Otot jantung mempunyai karakteristik kontraksi. Bila nodus SA rusak otot jantung dapat terus berkontraksi walaupun pada kecepatan yang rendah, sedangkan otot rangka hanya berkontraksi bila ada rangsangan. Bila dilihat dengan mikroskop elektron serat-serat paralel tampak saling berhubungan. Kadang-kadang ditemukan 2 nukleus dalam satu sel. Sel-sel otot jantung dipisahkan pada ujung-ujungnya oleh yang disebut “intercalated discs”"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/jantung-otot-histologi.png",
+   "alt": "Histologi Otot Jantung",
+   "cap": "Serat miokardium bercabang dengan nukleus sentral dan cakram sisipan (intercalated discs)"
+  },
+  {
    "t": "p",
    "x": "Diantara setiap “intercalated discs” terdapat percabangan yang khusus dari sel otot jantung. Secara fisiologi percabangan ini sangat berguna karena di tempat sangat rendah tersebut tahanan terhadap perjalanan aksi potensial. Ion-ion bergerak dengan mudah ke percabangan yang kecil dari sitoplasma ke sel yang lain dengan demikian seluruh atrium atau ventrikel berperan sebagai satu sel yang besar. Oleh karena itu, otot jantung sering dipandang sebagai “functional syncytium” (satu unit) “syncytium” atrial dipisahkan dari “syncytium” ventrikel oleh jaringan ikat. Jadi impuls dari atrium harus melalui nodus AV sebelum merangsang ventrikel untuk berkontraksi. Karena otot jantung bersifat sebagai “syncytium”, rangsangan dari satu serat otot akan menyebabkan kontraksi dari seluruh serat otot. Dalam hal ini berlaku prinsip “all or none”."
   },
@@ -353,6 +365,12 @@ export default {
    "x": "Gambar 4. Mekanisme konduksi jantung"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/jantung-konduksi.png",
+   "alt": "Sistem Konduksi Listrik Jantung",
+   "cap": "Jalur impuls dari Nodus SA → Nodus AV → Berkas His → Serat Purkinje"
+  },
+  {
    "t": "h",
    "x": "Mekanisme Kontraksi Jantung"
   },
@@ -381,6 +399,12 @@ export default {
    "x": "Gambar 5. Hubungan dari potensial aksi dan periode refrakter terhadap durasi respon kontraktil di otot jantung"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/jantung-refrakter.png",
+   "alt": "Potensial Aksi & Periode Refrakter Otot Jantung",
+   "cap": "Fase datar 250 ms yang mencegah kontraksi tetanik pada miokardium"
+  },
+  {
    "t": "h",
    "x": "Bunyi Jantung"
   },
@@ -407,6 +431,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 6. Dua bunyi jantung normal"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/jantung-bunyi-lubdub.png",
+   "alt": "Dua Bunyi Jantung Normal (S1 Lub & S2 Dub)",
+   "cap": "Hubungan penutupan katup AV (S1) dan semilunar (S2) pada siklus jantung"
   },
   {
    "t": "h",
@@ -524,6 +554,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 7. Pembagian siklus jantung: (a) sistol; (b) diastol"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/jantung-siklus.png",
+   "alt": "Pembagian Siklus Jantung Sistol & Diastol",
+   "cap": "Tabel dan diagram status katup AV serta semilunar saat pengosongan dan pengisian"
   },
   {
    "t": "h",
@@ -1007,6 +1043,12 @@ export default {
    "x": "Gambar 10. Bentuk-bentuk sel darah putih"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/leukosit-jenis.png",
+   "alt": "Bentuk-Bentuk Leukosit (Sel Darah Putih)",
+   "cap": "Limfosit, Basofil, Neutrofil, Monosit, dan Eosinofil"
+  },
+  {
    "t": "p",
    "x": "Pembuluh Darah"
   },
@@ -1025,6 +1067,12 @@ export default {
   {
    "t": "p",
    "x": "Kedua peredaran darah ini disebut peredaran darah ganda."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/sirkulasi-ganda.png",
+   "alt": "Sistem Peredaran Darah Ganda (Pulmonal & Sistemik)",
+   "cap": "Alur pembuluh arteri, kapiler paru, vena kava, dan sirkulasi portal hepatika"
   },
   {
    "t": "p",
@@ -1057,6 +1105,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 12. Pembuluh darah arteri koroner dan plak aterosklerosis"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/jantung-koroner-plak.png",
+   "alt": "Pembuluh Darah Koroner & Plak Aterosklerosis",
+   "cap": "Distribusi arteri koroner serta ilustrasi penyempitan lumen akibat plak"
   },
   {
    "t": "p",

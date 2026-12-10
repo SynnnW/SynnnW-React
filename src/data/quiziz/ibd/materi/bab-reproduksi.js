@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "reproduksi",
- "title": "Sistem Reproduksi",
+ "title": "Sistem Reproduksi (TM 13)",
  "sumber": "4. Sistem Reproduksi",
  "blocks": [
   {
@@ -31,6 +31,24 @@ export default {
   {
    "t": "p",
    "x": "**Fertilisasi** di ampula tuba, 12-24 jam pertama. **Implantasi** blastokista hari ke-5-7 pasca-ovulasi, trofoblas hasilkan hCG. **Penentu jenis kelamin**: sperma X+ovum X=perempuan, sperma Y+ovum X=laki-laki (ovum selalu bawa X)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/siklus-menstruasi.png",
+   "alt": "Siklus Menstruasi & Fluktuasi Hormon 28 Hari",
+   "cap": "Hubungan fase folikular/luteal ovarium, puncak LH, estrogen, progesteron, dan endometrium"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/ovarium-struktur.png",
+   "alt": "Histologi Siklus Perkembangan Folikel Ovarium",
+   "cap": "Dari folikel primordial, folikel de Graaf, ovulasi, hingga korpus luteum dan korpus albikans"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/repro-pria-marieb.png",
+   "alt": "Anatomi Sistem Reproduksi Pria",
+   "cap": "Organ reproduksi interna dan eksterna pria beserta kelenjar aksesori"
   },
   {
    "t": "p",

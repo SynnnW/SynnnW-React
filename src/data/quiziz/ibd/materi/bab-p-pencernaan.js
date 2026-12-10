@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-pencernaan",
- "title": "Praktikum Sistem Pencernaan",
+ "title": "Prak 4: Sistem Pencernaan, Gizi & POCT",
  "sumber": "ibd-prak-pencernaan.md",
  "blocks": [
   {
@@ -361,6 +361,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 1. Rongga mulut (Sumber: Anderson, 1999)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/rongga-mulut.png",
+   "alt": "Anatomi Rongga Mulut",
+   "cap": "Gigi, palatum durum/molle, uvula, tonsil palatina, lidah, dan bibir dalam bahasa Indonesia"
   },
   {
    "t": "p",

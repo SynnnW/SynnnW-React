@@ -16,9 +16,13 @@ Sistem rangka terdiri atas tulang, sendi, dan tulang rawan (kartilago); menjadi 
 
 **Berdasarkan matriks:** tulang kompak (padat, halus, homogen; medullary cavity berisi yellow bone marrow; unit osteon = sistem Havers; dikelilingi periosteum) dan tulang spongiosa (jaringan "honeycomb" trabekula, tahan tekanan, rongga berisi red bone marrow dan pembuluh nutrisi; contoh pelvis, rusuk, tulang belakang, tengkorak, ujung tulang lengan dan paha).
 
+![Struktur Tulang Panjang | Epifisis, diafisis, tulang kompak, tulang spongiosa, periosteum, dan endosteum](/assets/ibd/tulang-struktur.png)
+
 **Berdasarkan bentuk (5 jenis):** ossa longa/panjang (humerus, femur), ossa brevia/pendek (pangkal kaki dan lengan, ruas tulang belakang), ossa plana/pipih (skapula, tengkorak, rusuk), ossa irregular/tak beraturan (vertebrae), ossa pneumatica/berongga udara (os maxilla).
 
 **Pembagian sistem:** **aksial** (tengkorak dan tulang muka, columna vertebralis, costae, sternum) dan **apendikular** (ekstremitas superior: korset pektoralis [skapula dan klavikula] → lengan atas → lengan bawah → tangan; ekstremitas inferior: korset pelvis → paha → tungkai bawah → kaki).
+
+![Pembagian Rangka Aksial dan Apendikular | Tampak anterior dan posterior tulang rangka manusia](/assets/ibd/rangka-aksial-apendikular.png)
 
 **3 sel penyusun tulang:** osteoblas (sel muda, menghasilkan jaringan osteosit, menyekresi fosfatase untuk pengendapan Ca-fosfat ke matriks), osteosit (sel dewasa, lintasan pertukaran kimiawi lewat tulang padat), osteoklas (absorpsi mineral dan matriks tulang).
 

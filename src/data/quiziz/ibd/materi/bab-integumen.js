@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "integumen",
- "title": "Sistem Integumen",
+ "title": "Sistem Integumen (TM 14)",
  "sumber": "Sistem Integumen",
  "blocks": [
   {
@@ -30,6 +30,12 @@ export default {
   {
    "t": "p",
    "x": "**5 Lapisan Epidermis** (dari luar ke dalam, wajib hafal urutan): **Stratum korneum** (lapisan tanduk, pelindung utama, 20-30 lapis sel mati) → **Stratum lusidum** (hanya di kulit tebal: telapak tangan/kaki) → **Stratum granulosum** (mengandung keratohialin) → **Stratum spinosum** (sel berduri/desmosom, melekatkan sel) → **Stratum basale** (lapisan paling dalam, tempat sel terus membelah/regenerasi)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/kulit-lapisan.png",
+   "alt": "Struktur Lapisan Kulit Manusia",
+   "cap": "Epidermis 5 lapisan, dermis beserta kelenjar keringat-sebasea, dan hipodermis subkutan"
   },
   {
    "t": "p",

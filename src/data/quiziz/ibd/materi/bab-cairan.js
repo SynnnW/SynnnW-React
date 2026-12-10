@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "cairan",
- "title": "Keseimbangan Cairan, Elektrolit & Asam-Basa",
+ "title": "Keseimbangan Cairan, Elektrolit & Asam-Basa (TM 10)",
  "sumber": "Keseimbangan Cairan, Elektrolit & Asam-Basa",
  "blocks": [
   {
@@ -48,6 +48,18 @@ export default {
     "**Aldosteron** — tahan natrium (dan air ikut) di ginjal → atur volume.",
     "**ANP (Atrial Natriuretic Peptide)** — tingkatkan ekskresi natrium+air saat volume darah berlebih (kebalikan aldosteron)."
    ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/ginjal-anatomi.png",
+   "alt": "Anatomi Ginjal dalam Regulasi Cairan dan Asam-Basa",
+   "cap": "Penampang koronal korteks, medula, kaliks, dan pelvis renalis"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/nefron-proses-urin.png",
+   "alt": "Proses Filtrasi, Reabsorpsi & Sekresi di Nefron",
+   "cap": "Regulasi elektrolit, volume cairan ekstraselular, dan bikarbonat di tubulus ginjal"
   },
   {
    "t": "p",

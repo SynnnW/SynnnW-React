@@ -9,6 +9,7 @@ import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth, { ADMIN_EMAIL, quizDb } from '../../components/quiz/useQuizAuth';
 import QuizShell from '../../components/quiz/QuizShell';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import Ico from '../../components/Ico';
 import {
   UAS_SCHEDULE_DOC,
@@ -319,10 +320,12 @@ export default function QuizizUAS() {
                 <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Quiziz · Pusat UAS &amp; Arsip UTS
               </span>
               <h1 className="uas-hero-title">Persiapan UAS Keperawatan</h1>
-              <p className="uas-hero-lead">
-                Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (620 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, dan <strong>FTK (725 soal + Potret Tokoh)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
-              </p>
+              <CollapsibleDesc label="Lihat ringkasan UAS" closeLabel="Tutup ringkasan">
+                <p className="uas-hero-lead" style={{ margin: 0 }}>
+                  Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
+                  <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (770 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, <strong>FTK (725 soal + Potret Tokoh)</strong>, <strong>IBD (1.150 soal + 3D/2D)</strong>, dan <strong>KDK (210 soal)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
+                </p>
+              </CollapsibleDesc>
             </div>
             <div className="uas-hero-actions">
               <Link to="/quiziz/kesglob" className="qz-btn qz-btn-primary">
@@ -509,7 +512,9 @@ export default function QuizizUAS() {
                       <span className="uas-subj-ico" aria-hidden="true"><Ico e={s.icon} /></span>
                       <div>
                         <h3 className="uas-subj-name">{s.name}</h3>
-                        <p className="uas-subj-scope">{s.scope}</p>
+                        <CollapsibleDesc label="Lihat cakupan materi" closeLabel="Tutup cakupan">
+                          <p className="uas-subj-scope" style={{ margin: 0 }}>{s.scope}</p>
+                        </CollapsibleDesc>
                       </div>
                     </div>
                     <span className={`uas-pill${s.statusReady ? ' uas-pill--accent' : ''}`}>

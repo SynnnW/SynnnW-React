@@ -182,6 +182,8 @@ Mulut merupakan suatu rongga terbuka tempat masuknya makanan dan air. Mulut meru
 
 Gambar 1. Rongga mulut (Sumber: Anderson, 1999)
 
+![Anatomi Rongga Mulut | Gigi, palatum durum/molle, uvula, tonsil palatina, lidah, dan bibir dalam bahasa Indonesia](/assets/ibd/rongga-mulut.png)
+
 Lidah merupakan suatu massa otot lurik yang diliputi oleh membrane mukosa. Serabut - serabut otot satu sama lain saling bersilangan dalam 3 bidang, berkelompok dalam berkas- berkas, biasanya dipisahkan oleh jaringan penyambung. Pada permukaan bawah lidah, membrane mukosanya halus, sedangkan permukaan dorsalnya ireguler, diliputi oleh banyak tonjolan - tonjolan kecil yang dinamakan papilae. Papilae lidah merupakan tonjolan - tonjolan epitel mulut dan lamina propria yang diduga bentuk dan fungsinya berbeda.
 
 **2. TENGGOROKAN (*FARING*)**

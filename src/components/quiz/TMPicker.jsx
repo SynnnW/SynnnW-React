@@ -30,6 +30,7 @@
 import { useState, useEffect } from 'react';
 import { doc, onSnapshot, setDoc } from '@/lib/firestoreCompat';
 import useQuizAuth, { quizDb, ADMIN_EMAIL } from './useQuizAuth';
+import CollapsibleDesc from './CollapsibleDesc';
 import '../../styles/quizGlass.css';
 
 const DEFAULT_MILESTONES = { 8: 'UTS', 16: 'UAS' };
@@ -109,7 +110,7 @@ export default function TMPicker({
               onClick={clickable ? () => onSelectTM(tm) : adminClickable ? () => toggleTM(tm) : undefined}
               role={(clickable || adminClickable) ? 'button' : undefined}
               tabIndex={(clickable || adminClickable) ? 0 : undefined}
-              onKeyDown={(clickable || adminClickable) ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickable ? onSelectTM(tm) : toggleTM(tm); } } : undefined}
+              onKeyDown={(clickable || adminClickable) ? (e) => { if (e.target.closest('button')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickable ? onSelectTM(tm) : toggleTM(tm); } } : undefined}
               aria-disabled={!isLive && !adminClickable}
             >
               <div className="tmp-num">
@@ -127,9 +128,11 @@ export default function TMPicker({
                     {isLive ? 'Bisa Dipelajari' : hasContent ? 'Dimatikan Admin' : 'Coming Soon'}
                   </span>
                 </div>
-                <p className="tmp-desc">
-                  {info?.desc || (hasContent ? 'Materi & latihan soal sudah tersedia.' : 'Materi belum tersedia — menyusul.')}
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
+                  <p className="tmp-desc" style={{ margin: 0 }}>
+                    {info?.desc || (hasContent ? 'Materi & latihan soal sudah tersedia.' : 'Materi belum tersedia — menyusul.')}
+                  </p>
+                </CollapsibleDesc>
                 {adminClickable && (
                   <div className="tmp-admin-hint">{isLive ? 'Klik: matikan' : 'Klik: nyalakan'}</div>
                 )}

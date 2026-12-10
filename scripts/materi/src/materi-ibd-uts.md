@@ -17,6 +17,8 @@
 - **Transversal/Aksial** — membagi tubuh atas-bawah.
 - **Oblique** — bidang miring.
 
+![Bidang Anatomi Tubuh | Pembagian bidang sagital, frontal/koronal, dan transversal/aksial](/assets/ibd/bidang-anatomi.png)
+
 **Arah Utama dalam Anatomi** (pasangan istilah yang sering diujikan berlawanan):
 
 | Pasangan | Arti |
@@ -28,11 +30,15 @@
 | Superfisial – Profunda | dekat permukaan – jauh dari permukaan |
 | Ipsilateral – Kontralateral | sisi sama – sisi berlawanan |
 
+![Arah Anatomi Tubuh | Superior-Inferior, Anterior-Posterior, Medial-Lateral, Proksimal-Distal](/assets/ibd/arah-anatomi.png)
+
 **Regio tubuh:** aksial (kepala, leher, batang tubuh — melindungi organ vital) vs apendikular (ekstremitas atas & bawah — memungkinkan gerak). Abdomen dibagi 4 kuadran: RUQ, LUQ, RLQ, LLQ — membantu lokalisasi nyeri/organ saat pemeriksaan fisik.
 
 **Istilah gerak tubuh** (pasangan berlawanan, dasar untuk dokumentasi ROM/rehabilitasi): fleksi–ekstensi, abduksi–adduksi, pronasi–supinasi, dorsifleksi–plantarfleksi, inversi–eversi, elevasi–depresi, rotasi/sirkumduksi, protraksi–retraksi.
 
 **Struktur sel eukariotik manusia:** nukleus (pusat kontrol, menyimpan DNA), sitoplasma, membran plasma (lapisan ganda fosfolipid, selektif permeabel), mitokondria (penghasil ATP), ribosom (sintesis protein), RE kasar & halus (pemrosesan protein/lipid), Golgi (penyortiran & sekresi).
+
+![Struktur Sel Eukariotik | Organel sel hewan beserta komponen nukleus dan membran](/assets/ibd/sel-eukariotik.png)
 
 **Homeostasis** = kemampuan tubuh mempertahankan lingkungan internal tetap stabil (suhu, pH, kadar elektrolit, glukosa dll.) meski kondisi luar berubah — konsep payung yang mendasari hampir semua sistem tubuh di bawah ini.
 
@@ -56,6 +62,8 @@
 
 **Serebelum (otak kecil):** mengatur keseimbangan & postur, mengoordinasikan gerakan halus (menulis, berjalan). **Batang otak:** mengatur fungsi vital otomatis (detak jantung, tekanan darah, napas) dan refleks dasar.
 
+![Anatomi Otak & Lobus Serebrum | Lobus frontal, parietal, temporal, oksipital, insula, serebelum, dan batang otak](/assets/ibd/otak-anatomi.png)
+
 **Lapisan pelindung SSP:** tulang (tengkorak, ruas tulang belakang) → meninges (dura mater terluar, arachnoid mater tengah berbentuk jaring, pia mater terdalam melekat ke otak) → cairan serebrospinal (peredam kejut + nutrisi jaringan saraf).
 
 **Medula spinalis:** 31 pasang saraf spinal (8 servikal, 12 torakal, 5 lumbal, 5 sakral, 1 koksigeal). Prinsip kunci: **akar posterior (dorsal) = jalur aferen/sensorik masuk; akar anterior (ventral) = jalur eferen/motorik keluar** — "posterior = sensorik, anterior = motorik".
@@ -76,6 +84,8 @@
 *Sumber: Tim Dosen IBD*
 
 **Tiga pilar materi ini:** (1) anatomi-fisiologi saluran cerna, (2) biokimia pencernaan & metabolisme zat gizi, (3) ilmu gizi terapan — alurnya: struktur organ → reaksi biokimia → penerapan kebutuhan/status gizi.
+
+![Anatomi Rongga Mulut | Bagian rongga mulut sebagai gerbang awal pencernaan mekanik dan kimiawi](/assets/ibd/rongga-mulut.png)
 
 **Ringkasan enzim pencernaan utama** (sumber → enzim → substrat → produk) — sering jadi soal jodoh/pilihan ganda:
 
@@ -115,6 +125,8 @@ Catatan penting: enzim proteolitik disekresi sebagai zimogen (bentuk tidak aktif
 
 **Prinsip dasar:** sistem endokrin mengatur aktivitas organ lewat sekresi hormon langsung ke darah (tanpa duktus) — berbeda dari kelenjar eksokrin yang melepas sekresi lewat saluran (duktus) ke permukaan tubuh/organ.
 
+![Sistem Kelenjar Endokrin | Lokasi kelenjar endokrin utama pada tubuh pria dan wanita](/assets/ibd/sistem-endokrin.png)
+
 **Kelenjar Hipofisis ("Master of Gland")** — paling sering diujikan karena mengontrol kelenjar endokrin lain:
 
 | Bagian | Hormon | Fungsi utama |
@@ -148,6 +160,10 @@ Catatan penting: enzim proteolitik disekresi sebagai zimogen (bentuk tidak aktif
 - **Rangka Apendikular** (126 tulang) — gelang bahu (4), anggota gerak atas (60), gelang panggul (2), anggota gerak bawah (60). Fungsi utama: memungkinkan gerak & interaksi dengan lingkungan.
 
 **Fungsi rangka secara umum:** menopang tubuh, melindungi organ vital, gerak pasif (sebagai tuas bagi otot), hematopoiesis (pembentukan sel darah di sumsum merah), pertumbuhan & remodeling, penyimpanan mineral (kalsium, fosfor) dan lipid.
+
+![Rangka Aksial dan Apendikular | Pembagian rangka aksial (tengkorak, vertebra, kostae) dan apendikular (ekstremitas)](/assets/ibd/rangka-aksial-apendikular.png)
+
+![Struktur Makroskopik Tulang Panjang | Epifisis, diafisis, tulang kompak, tulang spongiosa, periosteum, dan sumsum](/assets/ibd/tulang-struktur.png)
 
 **Jenis kartilago (tulang rawan):**
 - **Hialin** — paling umum; fleksibel, halus; di ujung tulang panjang, tulang rusuk, hidung, trakea.
@@ -194,6 +210,10 @@ Catatan: lurik bukan berarti volunter — otot jantung berlurik tapi bekerja inv
 
 **Neuromuscular junction (sambungan saraf-otot)** = titik pertemuan ujung saraf motorik dengan serat otot, tempat ACh dilepas dan memulai seluruh rangkaian kontraksi di atas — struktur kunci yang jadi target banyak soal (mis. penyakit myasthenia gravis menyerang titik ini, meski detail penyakit di luar cakupan UTS).
 
+![Triad Eksitasi-Kontraksi Otot Rangka | Sarkolema, tubulus T, sisterna terminalis, dan retikulum sarkoplasma](/assets/ibd/otot-sarkolema-triad.png)
+
+![Koordinasi Gerak Otot Agonis dan Antagonis | Infografis kerja agonis, antagonis, sinergis, dan rekrutmen unit motorik](/assets/ibd/otot-gerak-koordinasi.png)
+
 ---
 
 ## 7. Sistem Kardiovaskular
@@ -218,8 +238,12 @@ Catatan: lurik bukan berarti volunter — otot jantung berlurik tapi bekerja inv
 - **Sirkulasi pulmonal** — ventrikel kanan → arteri pulmonalis → paru (oksigenasi darah) → vena pulmonalis → atrium kiri.
 - **Sirkulasi sistemik** — ventrikel kiri → aorta → seluruh tubuh (antar oksigen & nutrisi) → vena cava → atrium kanan.
 
+![Anatomi Ruang, Katup & Arah Aliran Darah Jantung | Urutan aliran sirkulasi sistemik, pulmonal, dan koroner pada jantung](/assets/ibd/jantung-anatomi-aliran.png)
+
 **Sistem konduksi jantung (biolistrik)** — urutan penghantaran impuls yang WAJIB hafal urutannya:
 **Nodus SA (pemacu utama/pacemaker) → Nodus AV → Berkas His → Serabut Purkinje** → memicu kontraksi serentak ventrikel. Nodus SA terletak di atrium kanan dan secara alami melepas impuls paling cepat, makanya jadi "pacemaker" jantung.
+
+![Sistem Konduksi Listrik Jantung | Jalur impuls dari Nodus SA, Nodus AV, Berkas His, hingga Serabut Purkinje](/assets/ibd/jantung-konduksi.png)
 
 **Pembuluh darah:** arteri (bawa darah kaya O₂ dari jantung ke jaringan, kecuali arteri pulmonalis), vena (bawa darah miskin O₂ kembali ke jantung, kecuali vena pulmonalis), kapiler (tempat pertukaran zat).
 

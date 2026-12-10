@@ -50,18 +50,18 @@ const SUBJECT_BANNER_COPY = {
     secondaryLabel: 'Materi & Rumus Combo',
   },
   kdk: {
-    title: 'Persiapan UAS KDK · Konsep Dasar Keperawatan',
-    desc: 'Review rangkuman lengkap Konsep Dasar Keperawatan per bab sebelum hari ujian.',
-    ctaLabel: 'Baca Materi KDK →',
-    secondaryTo: PATHS.uas,
-    secondaryLabel: 'Lihat Jadwal UAS',
+    title: 'Persiapan UAS KDK · Materi Gabungan TM 1–15 & 14 Latsol Per-TM',
+    desc: 'Lengkap TM 1–15 (Caring, Yankes, Etik-Legal UU 17/2023, LKM 1–4, Bullying, Berduka & IPE-CP) dengan diagram slide & 210 soal per-TM.',
+    ctaLabel: 'Buka Latsol Per-TM KDK →',
+    secondaryTo: '/quiziz/kdk/materi',
+    secondaryLabel: 'Baca Materi + Visual KDK',
   },
   ibd: {
-    title: 'Persiapan UAS IBD · 7 Sistem Biomedik + Anatomy Lab 3D',
-    desc: 'Pelajari 7 sistem akhir IBD (Indera–Cairan), eksplorasi model 3D organ, dan bank soal UTS 250 soal.',
-    ctaLabel: 'Buka Materi IBD →',
-    secondaryTo: '/anatomy-lab',
-    secondaryLabel: 'Buka Anatomy 3D',
+    title: 'Persiapan UAS IBD · 150 + 50 Soal TM 9–15, 14 TM & 14 Praktikum + Visual 3D/2D',
+    desc: 'Paket UAS murni PPT TM 9–15 (150 Belajar + 50 Simulasi), 14 TM (420 soal), serta 14 modul Praktikum terpisah dengan opsi Model 3D atau Skema 2D/Gambar Modul.',
+    ctaLabel: 'Buka UAS & 14 Prak IBD →',
+    secondaryTo: '/quiziz/ibd/materi',
+    secondaryLabel: 'Baca Materi IBD',
   },
 };
 

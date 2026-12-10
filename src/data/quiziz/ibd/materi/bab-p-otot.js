@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-otot",
- "title": "Praktikum Sistem Otot",
+ "title": "Prak 7: Sistem Otot & Kontraksi",
  "sumber": "ibd-prak-otot.md",
  "blocks": [
   {
@@ -117,6 +117,12 @@ export default {
    "x": "**Eksitasi-kontraksi: triad (PPT).** T-tubulus membawa potensial aksi ke dalam serabut; triad = 1 T-tubulus + 2 sisterna terminal retikulum sarkoplasma; **CaV1.1/DHPR** mendeteksi perubahan tegangan dan berkopel mekanik dengan **RyR1**; RyR1 melepas Ca²⁺ dari retikulum ke sarkoplasma; Ca²⁺ mengikat troponin C dan membuka akses aktin."
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/otot-sarkolema-triad.png",
+   "alt": "Triad Sarkolema dan Retikulum Sarkoplasma",
+   "cap": "Hubungan tubulus T, sisterna terminalis, dan pelepasan ion Ca²⁺"
+  },
+  {
    "t": "p",
    "x": "**Siklus jembatan silang (PPT):** Ca²⁺ menggeser tropomiosin dan membuka aktin → kepala miosin berenergi mengikat aktin → pelepasan Pi memicu power stroke, ADP lepas → ATP baru mengikat miosin → miosin lepas → ATP dihidrolisis → kepala miosin siap lagi."
   },
@@ -162,6 +168,12 @@ export default {
   {
    "t": "p",
    "x": "**Fungsi sistem muskulo:** gerak tubuh (agonis = gerakan utama, antagonis = mengontrol gerak berlawanan, sinergis = membantu gerak lebih efektif dan stabil), postur, stabilitas sendi, produksi panas (menggigil meningkatkan kontraksi). **Produksi panas (PPT):** ATP tidak seluruhnya menjadi kerja mekanik; ATPase miosin, SERCA, dan Na⁺/K⁺-ATPase menghasilkan panas; aliran darah dan keringat membantu membuang panas."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otot-gerak-koordinasi.png",
+   "alt": "Koordinasi Gerak Otot dan Rekrutmen Unit Motorik",
+   "cap": "Kerja agonis, antagonis, sinergis, dan adaptasi latihan beban"
   },
   {
    "t": "h",

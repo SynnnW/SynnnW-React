@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-saraf",
- "title": "Praktikum Sistem Saraf",
+ "title": "Prak 3: Sistem Saraf & Biolistrik",
  "sumber": "ibd-prak-saraf.md",
  "blocks": [
   {
@@ -47,6 +47,12 @@ export default {
     "**Otak kecil (cerebellum):** di belakang-bawah otak besar; 2 lapis (luar kelabu, dalam putih); 2 belahan dihubungkan jembatan Varol; mengatur keseimbangan tubuh dan koordinasi kerja otot. Pembagian 3 daerah otak: **otak depan** (hipotalamus: mengatur suhu, selera makan, keseimbangan cairan, rasa haus, tingkah laku, reproduksi, regulasi pituitari; talamus: pusat sensori yang menerima semua rangsang sensorik ke cerebrum; kelenjar pituitari: sekresi hormon), **otak tengah** (lobus optikus = pusat refleks mata), **otak belakang** (cerebellum dan medula oblongata).",
     "**Batang otak (3 struktur):** **medula oblongata** (sumsum lanjutan/penghubung; 2 lapis [dalam kelabu banyak neuron, luar putih berisi neurit dan dendrit]; ±2,5 cm dari pons sampai medula spinalis dan foramen magnum; nuklei mengendalikan frekuensi jantung, tekanan darah, pernapasan, batuk, menelan, muntah; asal saraf kranial IX, X, XI, XII); **pons** (bagian atas batang otak, antara medula oblongata dan talamus sebagai penghubung; materi putih, ±2,5 cm; 3 fungsi: jalur transfer sinyal otak besar dan kecil, mengirim sinyal saraf kranial ke wajah dan telinga, mengendalikan fungsi tak sadar respirasi dan kesadaran; asal 4 dari 12 saraf kranial: trigeminal, abdusen, fasialis, vestibulokoklear; berperan dalam mengunyah, menelan, bernapas, tidur, pendengaran); **mesensefalon/otak tengah** (penghubung otak depan dan belakang; lobus optikus = pusat refleks pupil, gerak bola mata, dan refleks akomodasi)."
    ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otak-anatomi.png",
+   "alt": "Anatomi Otak & Pembagian Lobus",
+   "cap": "Empat lobus serebrum, girus/sulkus, insula, serebelum, dan batang otak"
   },
   {
    "t": "p",
@@ -380,6 +386,12 @@ export default {
   {
    "t": "h",
    "x": "LKP (soal resmi praktikum)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otak-sagital-lkp.png",
+   "alt": "Diagram Penampang Sagital Otak LKP",
+   "cap": "Identifikasi struktur bernomor 1–7 pada serebrum, ventrikel, diensefalon, batang otak, dan serebelum"
   },
   {
    "t": "ol",

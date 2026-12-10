@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-perkemihan",
- "title": "Praktikum Sistem Perkemihan",
+ "title": "Prak 11: Sistem Perkemihan & Nefron",
  "sumber": "ibd-prak-perkemihan.md",
  "blocks": [
   {
@@ -141,6 +141,12 @@ export default {
    "x": "Garis-garis yang terlihat di piramid disebut tubulus nefron yang merupakan bagian terkecil dari ginjal yang terdiri dari glomerulus, tubulus proksimal (tubulus kontorti satu), ansa henle, tubulus distal (tubulus kontorti dua) dan tubulus urinarius (papilla vateri)."
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/ginjal-anatomi.png",
+   "alt": "Anatomi Potongan Longitudinal Ginjal",
+   "cap": "Kapsula renalis, korteks, piramid medula, papila renalis, kaliks minor-mayor, dan pelvis renalis"
+  },
+  {
    "t": "p",
    "x": "Pada setiap ginjal diperkirakan ada 1.000.000 nefron, selama 24 jam dapat menyaring darah 170 liter. Arteri renalis membawa darah murni dari aorta ke ginjal, lubang-lubang yang terdapat pada piramid renal masing-masing membentuk simpul dari kapiler satu badan malfigi yang disebut glomerulus. Pembuluh aferen yang bercabang membentuk kapiler menjadi vena renalis yang membawa darah dari ginjal ke vena kava inferior."
   },
@@ -195,6 +201,12 @@ export default {
   {
    "t": "p",
    "x": "Kenaikan ini terjadi karena anteriole aferen yang mengarah ke glomerulus mempunyai diameter yang lebih besar dan memberikan sedikit tahanan dari kapiler yang lain. Darah didorong ke dalam ruangan yang lebih kecil, sehingga darah mending air dan partikel yang terlarutdalam plasma masuk ke dalam kapsula bowman. Tekanan darah terhadap dinding pembuluh ini disebut tekanan hidrostatik (TH). Gerakan masuknya ke dalam kapsula bowman disebut sebagai filtrasi glomerulus."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/glomerulus-filtrasi.png",
+   "alt": "Badan Malpighi & Filtrasi Glomerulus",
+   "cap": "Arteriol aferen, anyaman glomerulus, arteriol eferen, kapsula Bowman, dan tubulus kontortus proksimal"
   },
   {
    "t": "p",
@@ -269,6 +281,12 @@ export default {
   {
    "t": "p",
    "x": "Sisanya penyerapan urine kembali yang terjadi pada tubulus dan diteruskan ke piala ginjal selanjutnya diteruskan ke ureter masuk ke vesika urinaria."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/nefron-proses-urin.png",
+   "alt": "Proses Pembentukan Urin di Nefron",
+   "cap": "Filtrasi glomerulus, reabsorpsi tubuler, dan sekresi menuju tubulus kolektivus"
   },
   {
    "t": "p",
@@ -369,6 +387,12 @@ export default {
    "items": [
     "Verteks, bagian yang mancung ke arah muka dan berhubungan dengan ligamentum vesika umbilikalis."
    ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/vesika-urinaria.png",
+   "alt": "Anatomi Vesika Urinaria dan Uretra",
+   "cap": "Fundus, korpus, trigonum vesicae, prostat, uretra, dan sfingter"
   },
   {
    "t": "p",

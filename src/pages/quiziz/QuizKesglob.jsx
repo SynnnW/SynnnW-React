@@ -11,6 +11,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KESGLOB_CHAPTERS } from '../../data/quiziz/kesglob/manifest';
@@ -312,13 +313,15 @@ export default function QuizKesglob() {
                   <i className="fa-solid fa-earth-asia" aria-hidden="true" /> Kesehatan Global · Bank Soal Lengkap (770 Soal)
                 </span>
                 <h1 className="uas-hero-title">Kesehatan Global (TM 1–15 &amp; UAS)</h1>
-                <p className="uas-hero-lead">
-                  Bank soal studi kasus C3–C5 berbasis RTM, PPT dosen TM 1–15, dan analisis silang lintas konsep:{' '}
-                  <strong>150 soal Bahan Belajar UAS (TM 9–15)</strong>,{' '}
-                  <strong>50 soal Simulasi UAS (50 Menit · C4–C5 ekstra menantang)</strong>,{' '}
-                  <strong>420 soal Per-TM (14 TM × 30 soal: TM 1–7 &amp; TM 9–15)</strong>, serta{' '}
-                  <strong>150 soal Arsip UTS</strong>. Pembahasan ditulis santai, to-the-point, dan unik di tiap nomor.
-                </p>
+                <CollapsibleDesc label="Lihat rincian bank soal" closeLabel="Tutup rincian">
+                  <p className="uas-hero-lead" style={{ margin: 0 }}>
+                    Bank soal studi kasus C3–C5 berbasis RTM, PPT dosen TM 1–15, dan analisis silang lintas konsep:{' '}
+                    <strong>150 soal Bahan Belajar UAS (TM 9–15)</strong>,{' '}
+                    <strong>50 soal Simulasi UAS (50 Menit · C4–C5 ekstra menantang)</strong>,{' '}
+                    <strong>420 soal Per-TM (14 TM × 30 soal: TM 1–7 &amp; TM 9–15)</strong>, serta{' '}
+                    <strong>150 soal Arsip UTS</strong>. Pembahasan ditulis santai, to-the-point, dan unik di tiap nomor.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-hero-actions">
                 <button
@@ -442,12 +445,14 @@ export default function QuizKesglob() {
                     <span className="uas-pill uas-pill--accent">Studi Kasus + Istilah Ilmiah</span>
                   </div>
                   <h3>Bahan Belajar UAS Kesehatan Global (150 Soal · TM 9–15)</h3>
-                  <p>
-                    150 soal studi kasus lengkap buat belajar &amp; ngulang materi pasca-UTS (<strong>TM 9–15</strong>) sesuai RTM:
-                    Ketenagaan Kesehatan Global &amp; Migrasi, Keperawatan Migran-Bencana-Krisis, Perubahan Iklim &amp; Kesehatan,
-                    AMR-AMS-IPC-Keselamatan Pasien-One Health, Keperawatan Transkultural-HAM-Etika-Advokasi,
-                    Intervensi Komunitas (Theory of Change &amp; Evaluasi CDC), sampai Proyek Intervensi &amp; Policy Brief.
-                  </p>
+                  <CollapsibleDesc label="Lihat cakupan TM 9–15" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      150 soal studi kasus lengkap buat belajar &amp; ngulang materi pasca-UTS (<strong>TM 9–15</strong>) sesuai RTM:
+                      Ketenagaan Kesehatan Global &amp; Migrasi, Keperawatan Migran-Bencana-Krisis, Perubahan Iklim &amp; Kesehatan,
+                      AMR-AMS-IPC-Keselamatan Pasien-One Health, Keperawatan Transkultural-HAM-Etika-Advokasi,
+                      Intervensi Komunitas (Theory of Change &amp; Evaluasi CDC), sampai Proyek Intervensi &amp; Policy Brief.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal Studi Kasus</span>
@@ -475,10 +480,12 @@ export default function QuizKesglob() {
                     <span className="uas-pill">Difficulty C4–C5</span>
                   </div>
                   <h3>Simulasi Latihan UAS Kesehatan Global (50 Soal · 50 Menit)</h3>
-                  <p>
-                    50 soal kasus dilema C4–C5 super ketat yang meracik integrasi data, determinan, sistem, isu prioritas, etika, dan intervensi keperawatan dari{' '}
-                    <strong>TM 9–15</strong> (termasuk topik luar kisi-kisi) dalam <strong>50 menit</strong> dengan pengecoh realistis.
-                  </p>
+                  <CollapsibleDesc label="Lihat deskripsi simulasi" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      50 soal kasus dilema C4–C5 super ketat yang meracik integrasi data, determinan, sistem, isu prioritas, etika, dan intervensi keperawatan dari{' '}
+                      <strong>TM 9–15</strong> (termasuk topik luar kisi-kisi) dalam <strong>50 menit</strong> dengan pengecoh realistis.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-stopwatch" aria-hidden="true" /> 50 Soal / 50 Menit</span>
@@ -587,9 +594,11 @@ export default function QuizKesglob() {
                 <div>
                   <span className="uas-pill">Arsip UTS · TM 1–7</span>
                   <h3>Bahan Belajar UTS Kesehatan Global (100 Soal)</h3>
-                  <p>
-                    100 soal komprehensif mencakup definisi global health, beban penyakit (DALY/YLL/YLD), UHC, SDGs, epidemiologi, dan determinan sosial.
-                  </p>
+                  <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      100 soal komprehensif mencakup definisi global health, beban penyakit (DALY/YLL/YLD), UHC, SDGs, epidemiologi, dan determinan sosial.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 100 Soal</span>
@@ -613,9 +622,11 @@ export default function QuizKesglob() {
                 <div>
                   <span className="uas-pill">Arsip UTS · Simulasi</span>
                   <h3>Simulasi UTS Kesehatan Global (50 Soal)</h3>
-                  <p>
-                    50 soal simulasi ujian UTS Kesehatan Global TM 1–7 lengkap dengan pembahasan.
-                  </p>
+                  <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      50 soal simulasi ujian UTS Kesehatan Global TM 1–7 lengkap dengan pembahasan.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>

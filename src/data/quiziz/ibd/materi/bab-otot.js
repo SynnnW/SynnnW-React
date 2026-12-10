@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "otot",
- "title": "Sistem Otot",
+ "title": "Sistem Otot (TM 6)",
  "sumber": "6. Sistem Otot",
  "blocks": [
   {
@@ -72,6 +72,18 @@ export default {
   {
    "t": "p",
    "x": "**Neuromuscular junction (sambungan saraf-otot)** = titik pertemuan ujung saraf motorik dengan serat otot, tempat ACh dilepas dan memulai seluruh rangkaian kontraksi di atas — struktur kunci yang jadi target banyak soal (mis. penyakit myasthenia gravis menyerang titik ini, meski detail penyakit di luar cakupan UTS)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otot-sarkolema-triad.png",
+   "alt": "Triad Eksitasi-Kontraksi Otot Rangka",
+   "cap": "Sarkolema, tubulus T, sisterna terminalis, dan retikulum sarkoplasma"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otot-gerak-koordinasi.png",
+   "alt": "Koordinasi Gerak Otot Agonis dan Antagonis",
+   "cap": "Infografis kerja agonis, antagonis, sinergis, dan rekrutmen unit motorik"
   }
  ]
 };

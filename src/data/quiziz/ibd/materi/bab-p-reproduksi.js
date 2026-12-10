@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-reproduksi",
- "title": "Praktikum Sistem Reproduksi",
+ "title": "Prak 13: Sistem Reproduksi & Siklus Haid",
  "sumber": "ibd-prak-reproduksi.md",
  "blocks": [
   {
@@ -425,6 +425,12 @@ export default {
    "x": "(Sumber: Encyclopedia Britannica, 2008)"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/siklus-menstruasi.png",
+   "alt": "Siklus Menstruasi 28 Hari",
+   "cap": "Hubungan fase folikular-luteal ovarium, fluktuasi LH-FSH, estrogen-progesteron, dan ketebalan endometrium"
+  },
+  {
    "t": "p",
    "x": "Lama rata-rata menstruasi adalah lima hari (dengan rentang tiga sampai enam hari) dan jumlah darah rata-rata yang hilang ialah 50 ml (rentang 20-80 ml) namun hal ini sangat bervariasi. Pada sekitar 50% wanita, darah menstruasi tidak membeku. Darah menstruasi"
   },
@@ -717,6 +723,12 @@ export default {
    "x": "Gambar 5. Struktur ovarium (Sumber: Marieb et al, 2001)."
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/ovarium-struktur.png",
+   "alt": "Histologi Struktur Ovarium & Perkembangan Folikel",
+   "cap": "Folikel primordial, folikel de Graaf, ovulasi, korpus luteum, dan korpus albikans"
+  },
+  {
    "t": "p",
    "x": "Hormon-hormon yang diproduksi dalam ovarium"
   },
@@ -795,6 +807,12 @@ export default {
    "x": "Gambar 8. Organ reproduksi pria (Sumber: Pearce, 2007)"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/repro-pria-sagital.png",
+   "alt": "Anatomi Sagital Organ Reproduksi Pria (Pearce)",
+   "cap": "Penampang testis, epididimis, vas deferens, prostat, vesikula seminalis, dan uretra"
+  },
+  {
    "t": "p",
    "x": "‘"
   },
@@ -811,6 +829,12 @@ export default {
   {
    "t": "p",
    "x": "Gambar 9. Alat kelamin bagian dalam (Sumber: Syaifuddin, 2006)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/repro-pria-dalam.png",
+   "alt": "Anatomi Dalam Alat Kelamin Pria (Syaifuddin)",
+   "cap": "Penampang korpus kavernosum-spongiosum penis, prostat, kelenjar Cowper, dan testis"
   },
   {
    "t": "p",
@@ -911,6 +935,12 @@ export default {
   {
    "t": "p",
    "x": "(Sumber: Marieb et al, 2001)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/repro-pria-marieb.png",
+   "alt": "Diagram Organ Reproduksi Pria (Marieb)",
+   "cap": "Potongan sagital pelvis pria beserta vesika urinaria, kelenjar aksesori, dan duktus ejakulatorius"
   },
   {
    "t": "ol",

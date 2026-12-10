@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-endokrin",
- "title": "Praktikum Sistem Endokrin",
+ "title": "Prak 5: Sistem Endokrin & Umpan Balik",
  "sumber": "ibd-prak-endokrin.md",
  "blocks": [
   {
@@ -23,6 +23,12 @@ export default {
   {
    "t": "p",
    "x": "Modul membuka dengan menyebut **6 kelenjar endokrin**, tetapi badan teksnya membahas 7 kelenjar bernomor 1, 2, 3, 5, 6, 7, 8 (lihat catatan di bagian akhir)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/sistem-endokrin.png",
+   "alt": "Anatomi Kelenjar Sistem Endokrin",
+   "cap": "Sebaran kelenjar endokrin utama pada tubuh laki-laki dan perempuan"
   },
   {
    "t": "p",

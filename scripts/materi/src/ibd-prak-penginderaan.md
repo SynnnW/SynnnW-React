@@ -59,6 +59,8 @@ Telinga luar terdiri atas daun telinga, gendang telinga, dan membran timpani. St
 
 Gambar 2. Telinga Luar atau Eksternal (Fawcett,1994)
 
+![Anatomi Daun Telinga Luar | Heliks, skafa, antiheliks, konka, tragus, lobulus, dan meatus akustikus eksternus](/assets/ibd/telinga-luar.png)
+
 Daun telinga (pinna atau aurikula) yakni daun kartilago yang menangkap gelombang bunyi dan menjalarkannya ke kanal auditori eksternal (meatus atau lubang telinga), suatu lintasan sempit panjangnya 2,5 cm yang merentang dari aurikula sampai membran timpani
 
 (gendang telinga). Gendang telinga atau membran timpani adalah perbatasan telinga tengah.
@@ -92,6 +94,8 @@ Telinga dalam (interna) berisi cairan dan terletak dalam tulang temporal di sisi
 Gambar 4. Telinga Dalam
 
 (Sumber: Marrieb, 2001)
+
+![Struktur Telinga Tengah hingga Koklea | Membran timpani, osikel (maleus-inkus-stapes), jendela oval/bundar, dan rumah siput](/assets/ibd/telinga-dalam-koklea.png)
 
 Telinga dalam terdiri dari dua bagian yakni labirin tulang dan labirin membranosa yang terletak di dalam labirin tulang.
 
@@ -190,9 +194,13 @@ Gambar 5. Hidung Bagian Luar
 
 (Sumber: Marrieb, 2001)
 
+![Anatomi Hidung Bagian Luar | Penampang pangkal, batang, puncak, nares, dan ala nasi](/assets/ibd/hidung-luar.png)
+
 Hidung manusia dibagi menjadi dua bagian rongga yang sama besar yang disebut dengan nostril. Dinding pemisah disebut dengan septum, septum terbuat dari tulang yang sangat tipis. Rongga hidung dilapisi dengan rambut dan membran yang mensekresi lendir lengket. Selanjutnya, gambar 6 berikut ini menyajikan gambaran terkait bagian-bagian hidung.
 
 Gambar 6. Struktur Hidung
+
+![Anatomi Rongga Hidung & Reseptor Olfaktori | Konka nasalis, bulbus olfaktorius, lempeng kribriformis, dan silia pembau](/assets/ibd/hidung-olfaktori.png)
 
 - Rongga hidung (nasal cavity) berfungsi untuk mengalirkan udara dari luar ke tenggorokan menuju paru paru. Rongga hidung ini dihubungkan dengan bagian belakang tenggorokan. Rongga hidung dipisahkan oleh langit-langit mulut kita yang disebut dengan palate. Di rongga hidung bagian atas terdapat sel-sel reseptor atau ujung- ujung saraf pembau. Ujung-ujung saraf pembau ini timbul bersama dengan rambut-rambut halus pada selaput lendir yang berada di dalam rongga hidung bagian atas. Rongga ini dapat membau dengan baik.
 - Mucous membrane berfungsi menghangatkan udara dan melembabkannya. Bagian ini membuat mucus (lendir atau ingus) yang berguna untuk menangkap debu, bakteri, dan partikel-partikel kecil lainnya yang dapat merusak paru-paru.
@@ -240,6 +248,8 @@ Sebagian besar lidah tersusun atas otot rangka yang terlekat pada tulang hyoideu
 
 Gambar 7. Struktur Lidah
 
+![Peta Dorsum Lidah & Jenis Papila | Papila sirkumvalata, foliata, filiformis, dan fungiformis beserta tonsil palatina](/assets/ibd/lidah-papila.png)
+
 Tunas pengecap adalah bagian pengecap yang ada di pinggir papila, terdiri dari dua sel yaitu sel penyokong dan sel pengecap. Sel pengecap berfungsi sebagai reseptor, sedangkan sel penyokong berfungsi untuk menopang. Bagian-bagian lidah terdiri dari bagian depan, pinggir, dan belakang.
 
 - Bagian depan lidah, fungsinya untuk mengecap rasa manis.
@@ -280,6 +290,8 @@ Gambar 8. Struktur Mata
 
 (Sumber: Ethel, 2004)
 
+![Anatomi Penampang Bola Mata | Kornea, sklera, koroid, iris, lensa, makula, bintik buta/diskus optik, dan otot ekstrinsik](/assets/ibd/mata-struktur.png)
+
 Struktur mata secara esensial pada gambar 8, terdiri dari:
 
 1) Lapisan terluar yang keras pada bola mata adalh tunika fibrosa. Bagian posterior tunika fibrosa adalah sklera opaque yang berisi jaringan ikat fibriso putih. a. Sklera memberi bentuk pada bola mata dan memberikan tempat pelepasan pada otot ekstrinsik. b. Kornea adalah perpanjangan anterior yang teransparan pada skelara di bagian depan mata. Bagian ini menstransmisikan cahaya dan mefokuskan berkas cahaya (Ethel, 2004).
@@ -298,6 +310,8 @@ Jika tidak ada cahaya yang dipantulkan benda, maka mata tidak bisa melihat benda
 Gambar 13 Proses Melihat
 
 (Sumber: Wibowo, 2008)
+
+![Diagram Alur Proses Melihat | Pantulan cahaya → kornea → pupil → lensa → bintik kuning/retina → korteks otak](/assets/ibd/mata-proses-melihat.png)
 
 Proses mata melihat benda adalah sebagai berikut.
 

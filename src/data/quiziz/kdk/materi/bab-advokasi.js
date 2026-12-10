@@ -6,31 +6,62 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "**Definisi:** advokasi keperawatan = peran sentral perawat dalam membela hak dan kesejahteraan pasien, berlandaskan prinsip etis & legal (kode etik), menuntut pemahaman nilai keperawatan, komunikasi efektif, dan keberanian moral. Tujuannya: menjamin keselamatan, otonomi, dan keadilan bagi pasien."
+   "x": "*Sumber: Slide Infografis TM 11 KDK, Fakultas Keperawatan Universitas Jember*"
+  },
+  {
+   "t": "h",
+   "x": "Konsep & 5 Ruang Lingkup Advokasi Keperawatan"
   },
   {
    "t": "p",
-   "x": "**5 Ruang Lingkup Advokasi:** individu (membantu memahami kondisi & pilihan terapi), keluarga (melibatkan dalam pengambilan keputusan), komunitas (memperjuangkan akses layanan adil), organisasi (mendorong kebijakan keselamatan pasien), profesi & masyarakat (membentuk kebijakan publik pro-kesehatan)."
+   "x": "**Advokasi keperawatan** adalah peran sentral perawat sebagai pembela dan pelindung hak, keselamatan, martabat, serta otonomi pasien — terutama ketika pasien lemah, cemas, tidak tahu pilihan medisnya, atau menghadapi kesenjangan sistem layanan."
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm11-ruang-lingkup.png",
+   "alt": "5 Ruang Lingkup Advokasi",
+   "cap": "Infografis 5 Ruang Lingkup Advokasi Keperawatan: Individu, Keluarga, Komunitas, Organisasi, serta Profesi dan Masyarakat."
+  },
+  {
+   "t": "h",
+   "x": "3 Bentuk Advokasi & 5 Aspek Kunci"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm11-bentuk-advokasi.png",
+   "alt": "3 Bentuk Advokasi",
+   "cap": "Infografis 3 Bentuk Advokasi Keperawatan: Advokasi langsung, Advokasi kebijakan, dan Advokasi etis."
   },
   {
    "t": "p",
-   "x": "**3 Bentuk Advokasi:**"
+   "x": "Lima aspek kunci advokasi agar efektif di lapangan:"
   },
   {
    "t": "ol",
    "items": [
-    "**Advokasi langsung** — memfasilitasi informasi & mendukung keputusan pasien.",
-    "**Advokasi kebijakan** — memengaruhi regulasi & sistem kesehatan.",
-    "**Advokasi etis** — menegakkan nilai moral, melaporkan praktik tidak aman."
+    "**Perlindungan hak pasien** (termasuk hak atas informasi jelas & penolakan tindakan).",
+    "**Pemberdayaan (*empowerment*)** agar pasien mampu bersuara atas pilihan terapinya.",
+    "**Kualitas informasi klinis** yang netral, jujur, dan mudah dipahami awam.",
+    "**Kepatuhan etis-legal** dalam setiap tindakan pembelaan.",
+    "**Menjaga akuntabilitas profesional** tanpa menyalahgunakan wewenang."
    ]
   },
   {
-   "t": "p",
-   "x": "**Tantangan dalam advokasi:** lingkungan/penempatan staf tidak ideal, hambatan komunikasi lintas disiplin, kondisi kerja tidak aman, minimnya kepemimpinan & pemberdayaan, kurangnya pendidikan/pelatihan, dilema etis-legal, kelelahan fisik-mental, keterbatasan sumber daya & teknologi."
+   "t": "h",
+   "x": "7 Strategi, Tantangan & 6 Karakteristik Perawat Advokat"
   },
   {
-   "t": "p",
-   "x": "**Karakteristik perawat advokat yang efektif:** empati & kepedulian, ketegasan & ketekunan, tanggung jawab etis-moral, komunikasi efektif, pengetahuan & kompetensi profesional, sikap kolaboratif & mendukung."
+   "t": "img",
+   "src": "/assets/kdk/tm11-strategi-advokasi.png",
+   "alt": "7 Strategi Perawat dalam Mengadvokasi Pasien",
+   "cap": "Tujuh strategi advokasi: keterlibatan kebijakan publik, quality improvement, kepemimpinan, asuhan berpusat pasien, kolaborasi interprofesional, dukungan sejawat, dan pendidikan berkelanjutan."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**8 Tantangan Advokasi**: rasio staf tidak ideal, hambatan komunikasi lintas profesi (hierarki klinis), kondisi kerja tidak aman, minimnya kepemimpinan, kurang pelatihan advokasi, dilema etis-legal, kelelahan fisik-mental, dan keterbatasan sumber daya/teknologi.",
+    "**6 Karakteristik Perawat Advokat**: empati & kepedulian, ketegasan & ketekunan (*moral courage*), tanggung jawab etis-moral, komunikasi efektif, pengetahuan & kompetensi profesional tinggi, serta sikap kolaboratif & suportif."
+   ]
   }
  ]
 };

@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-respirasi",
- "title": "Praktikum Sistem Respirasi",
+ "title": "Prak 10: Sistem Respirasi & Pertukaran Gas",
  "sumber": "ibd-prak-respirasi.md",
  "blocks": [
   {
@@ -79,6 +79,12 @@ export default {
    "x": "Sumber: https://openstax.org"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-saluran.png",
+   "alt": "Anatomi Saluran Pernapasan Atas hingga Alveolus",
+   "cap": "Struktur hidung, faring, laring, trakea, bronkus, paru-paru, dan alveolus"
+  },
+  {
    "t": "p",
    "x": "Struktur Pernafasan Pada Manusia"
   },
@@ -113,6 +119,12 @@ export default {
    ]
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-laring-faring.png",
+   "alt": "Potongan Sagital Rongga Hidung, Faring & Laring",
+   "cap": "Nasofaring, orofaring, laringofaring, epiglotis, dan pita suara"
+  },
+  {
    "t": "p",
    "x": "Merupakan suatu saluran yang dikelilingi oleh tulang rawan."
   },
@@ -141,6 +153,12 @@ export default {
   {
    "t": "p",
    "x": "4 cincin tulang rawan, dan pada bagian dalam rongga bersilia. Silia-silia ini berfungsi menyaring benda-benda asing yang masuk ke saluran Gambar 2.4 Laring, trachea, bronkus, pernapasan. Batang tenggorok (trakea) terletak di sebelah depan kerongkongan. Di dalam rongga dada, batang tenggorok bercabang menjadi dua cabang tenggorok (bronkus). Di dalam paru-paru, cabang tenggorok bercabang-cabang lagi menjadi saluran yang sangat kecil disebut bronkiolus. Ujung bronkiolus berupa gelembung kecil yang disebut gelembung paru- paru (alveolus)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-trakea-bronkus.png",
+   "alt": "Struktur Laring, Trakea & Percabangan Bronkus",
+   "cap": "Cincin kartilago C trakea, karina, bronkus primer kanan-kiri, dan lobus paru"
   },
   {
    "t": "ol",
@@ -208,6 +226,12 @@ export default {
   {
    "t": "p",
    "x": "Sumber: Sherwood, 2016"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/respirasi-eksternal-internal.png",
+   "alt": "Diagram 4 Tahap Respirasi Eksternal & Internal",
+   "cap": "Ventilasi, pertukaran gas alveolus, transpor darah, dan respirasi seluler mitokondria"
   },
   {
    "t": "ol",

@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-rangka",
- "title": "Praktikum Sistem Rangka",
+ "title": "Prak 6: Sistem Rangka & Sendi",
  "sumber": "ibd-prak-rangka.md",
  "blocks": [
   {
@@ -40,12 +40,24 @@ export default {
    "x": "**Berdasarkan matriks:** tulang kompak (padat, halus, homogen; medullary cavity berisi yellow bone marrow; unit osteon = sistem Havers; dikelilingi periosteum) dan tulang spongiosa (jaringan \"honeycomb\" trabekula, tahan tekanan, rongga berisi red bone marrow dan pembuluh nutrisi; contoh pelvis, rusuk, tulang belakang, tengkorak, ujung tulang lengan dan paha)."
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/tulang-struktur.png",
+   "alt": "Struktur Tulang Panjang",
+   "cap": "Epifisis, diafisis, tulang kompak, tulang spongiosa, periosteum, dan endosteum"
+  },
+  {
    "t": "p",
    "x": "**Berdasarkan bentuk (5 jenis):** ossa longa/panjang (humerus, femur), ossa brevia/pendek (pangkal kaki dan lengan, ruas tulang belakang), ossa plana/pipih (skapula, tengkorak, rusuk), ossa irregular/tak beraturan (vertebrae), ossa pneumatica/berongga udara (os maxilla)."
   },
   {
    "t": "p",
    "x": "**Pembagian sistem:** **aksial** (tengkorak dan tulang muka, columna vertebralis, costae, sternum) dan **apendikular** (ekstremitas superior: korset pektoralis [skapula dan klavikula] → lengan atas → lengan bawah → tangan; ekstremitas inferior: korset pelvis → paha → tungkai bawah → kaki)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/rangka-aksial-apendikular.png",
+   "alt": "Pembagian Rangka Aksial dan Apendikular",
+   "cap": "Tampak anterior dan posterior tulang rangka manusia"
   },
   {
    "t": "p",

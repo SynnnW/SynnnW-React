@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "konsep-dasar",
- "title": "Konsep Dasar Ilmu Biomedik",
+ "title": "Konsep Dasar Ilmu Biomedik (TM 1)",
  "sumber": "1. Konsep Dasar Ilmu Biomedik",
  "blocks": [
   {
@@ -28,6 +28,12 @@ export default {
     "**Transversal/Aksial** — membagi tubuh atas-bawah.",
     "**Oblique** — bidang miring."
    ]
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/bidang-anatomi.png",
+   "alt": "Bidang Anatomi Tubuh",
+   "cap": "Pembagian bidang sagital, frontal/koronal, dan transversal/aksial"
   },
   {
    "t": "p",
@@ -67,6 +73,12 @@ export default {
    ]
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/arah-anatomi.png",
+   "alt": "Arah Anatomi Tubuh",
+   "cap": "Superior-Inferior, Anterior-Posterior, Medial-Lateral, Proksimal-Distal"
+  },
+  {
    "t": "p",
    "x": "**Regio tubuh:** aksial (kepala, leher, batang tubuh — melindungi organ vital) vs apendikular (ekstremitas atas & bawah — memungkinkan gerak). Abdomen dibagi 4 kuadran: RUQ, LUQ, RLQ, LLQ — membantu lokalisasi nyeri/organ saat pemeriksaan fisik."
   },
@@ -77,6 +89,12 @@ export default {
   {
    "t": "p",
    "x": "**Struktur sel eukariotik manusia:** nukleus (pusat kontrol, menyimpan DNA), sitoplasma, membran plasma (lapisan ganda fosfolipid, selektif permeabel), mitokondria (penghasil ATP), ribosom (sintesis protein), RE kasar & halus (pemrosesan protein/lipid), Golgi (penyortiran & sekresi)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/sel-eukariotik.png",
+   "alt": "Struktur Sel Eukariotik",
+   "cap": "Organel sel hewan beserta komponen nukleus dan membran"
   },
   {
    "t": "p",

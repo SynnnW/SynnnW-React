@@ -10,6 +10,8 @@ Sistem endokrin menghasilkan (sekresi) hormon untuk mengatur seluruh kegiatan or
 
 Modul membuka dengan menyebut **6 kelenjar endokrin**, tetapi badan teksnya membahas 7 kelenjar bernomor 1, 2, 3, 5, 6, 7, 8 (lihat catatan di bagian akhir).
 
+![Anatomi Kelenjar Sistem Endokrin | Sebaran kelenjar endokrin utama pada tubuh laki-laki dan perempuan](/assets/ibd/sistem-endokrin.png)
+
 **1. Kelenjar hipofisis (glandula pituitaria).** Terletak di sella turcica (lekukan os sphenoidale di basis cranii), berbentuk oval berdiameter sekitar 1 cm, terdiri atas 2 lobus (anterior dan posterior): adenohipofisis (berasal dari orofaring) dan neurohipofisis (berasal dari kantong Rathke). Disebut **"master of gland"** karena memengaruhi dan mengontrol aktivitas kelenjar endokrin lain. Berdasarkan letak ada 3 bagian: anterior, tengah (central), dan posterior; bekerja sama dengan hipotalamus mengendalikan organ tubuh.
 - **Hipofisis anterior / adenohipofise (5 hormon):** **STH/somatotropin** (merangsang metabolisme protein dan lemak serta pertumbuhan tulang dan otot); **TSH/tirotropin** (merangsang pertumbuhan dan perkembangan tiroid serta sekresi tiroksin); **ACTH/adenokortikotropin** (merangsang adrenal memproduksi glukokortikoid); **hormon laktogenik** (memelihara korpus luteum sehingga menghasilkan progesteron, dan ASI); **hormon gonadotropin** (wanita: mematangkan folikel ovarium/siklus menstruasi dan menghasilkan estrogen serta progesteron; pria: merangsang spermatogenesis dan sel interstitial testis menghasilkan androgen dan testosteron).
 - **Hipofise tengah:** 1 hormon, **MSH/melanosit stimulating hormone** (bertanggung jawab atas pewarnaan kulit; makin banyak melanosit, kulit makin gelap).

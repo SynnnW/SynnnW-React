@@ -1,63 +1,82 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "etika-moral",
- "title": "Prinsip Moral, Etika, dan Kode Etik",
- "sumber": "TM 9 — Prinsip Moral, Etika, dan Kode Etik Keperawatan",
+ "title": "Prinsip Moral, Etika & Kode Etik Indonesia",
+ "sumber": "TM 9 — Prinsip Moral, Etika & Kode Etik Indonesia",
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: Alfid Tri Afandi*"
+   "x": "*Sumber: Slide TM 9 KDK (Alfid Tri Afandi), Fakultas Keperawatan Universitas Jember*"
   },
   {
-   "t": "p",
-   "x": "**Etika vs Moral vs Nilai** — tiga istilah yang sering tertukar:"
+   "t": "h",
+   "x": "Membedakan Etika, Moral, dan Nilai"
   },
   {
    "t": "ul",
    "items": [
-    "**Etika** — dari bahasa Yunani *ethos* (kebiasaan/adat/watak); ilmu tentang apa yang biasa dilakukan; berkaitan dengan \"benar/salah\" perilaku dan motivasi di baliknya; cakupannya lebih luas dari hukum.",
-    "**Moral** — kode individu untuk perilaku yang dapat diterima; muncul dari hati nurani, jadi panduan perilaku personal; bisa dipelajari.",
-    "**Nilai** — keyakinan/sikap menetap tentang seseorang/objek/ide/tindakan; memengaruhi keputusan & tindakan termasuk keputusan etis perawat; dipelajari lewat pengamatan & dipengaruhi lingkungan sosiokultural (tradisi, budaya, agama, keluarga)."
+    "**Etika** (*ethos* / *ta etha* = watak, adat kebiasaan): ilmu dan kerangka normatif mengenai perilaku benar-salah beserta alasan di baliknya; cakupannya lebih luas dari peraturan hukum tertulis.",
+    "**Moral**: keyakinan dan standar perilaku personal yang bersumber dari hati nurani individu mengenai baik dan buruk.",
+    "**Nilai (*Values*)**: keyakinan menetap tentang harga/kelayakan suatu ide atau tindakan yang terbentuk dari pengalaman, budaya, keluarga, dan agama."
    ]
   },
   {
    "t": "p",
-   "x": "**5 Nilai Keperawatan Esensial** (sangat sering diuji):"
+   "x": "**5 Nilai Esensial Keperawatan:** **Altruisme** (mengutamakan kesejahteraan orang lain), **Otonomi** (menghargai hak pilih pasien), **Martabat Manusia** (*human dignity*), **Integritas** (konsisten jujur sesuai standar etika), dan **Keadilan Sosial** (*social justice*)."
+  },
+  {
+   "t": "h",
+   "x": "8 Prinsip Bioetik Inti Keperawatan"
   },
   {
    "t": "ol",
    "items": [
-    "**Altruisme** — kepedulian pada kesejahteraan orang lain (pasien, sejawat, nakes lain).",
-    "**Otonomi** — hak menentukan nasib sendiri; perawat menghormati hak pasien membuat keputusan perawatannya.",
-    "**Martabat manusia** — penghormatan atas nilai & keunikan tiap individu.",
-    "**Integritas** — bertindak sesuai kode etik & standar yang diterima; jujur.",
-    "**Keadilan sosial** — perlakuan adil tanpa memandang status ekonomi, ras, etnis, usia, kewarganegaraan, disabilitas, atau orientasi seksual."
+    "**Autonomy (Otonomi)** — menghormati hak pasien yang kompeten untuk memutuskan tindakan atau menolak intervensi terhadap tubuhnya.",
+    "**Nonmaleficence (Tidak Merugikan)** — *primum non nocere*: menghindari tindakan yang menimbulkan cedera fisik, psikologis, atau kelalaian.",
+    "**Beneficence (Berbuat Baik)** — bertindak proaktif memberi manfaat optimal dan mengupayakan kesembuhan/kenyamanan pasien.",
+    "**Justice (Keadilan)** — membagikan layanan, waktu, dan sumber daya kesehatan secara setara tanpa diskriminasi status sosial, suku, atau agama.",
+    "**Fidelity (Tepat Janji / Kesetiaan)** — menepati janji profesional yang disampaikan kepada pasien, keluarga, dan rekan sejawat.",
+    "**Confidentiality (Kerahasiaan)** — menjaga seluruh informasi medis, identitas, dan kondisi pasien agar tidak bocor kepada pihak yang tidak berhak.",
+    "**Veracity (Kejujuran)** — menyampaikan kebenaran klinis dengan cara yang tepat dan empatik.",
+    "**Accountability (Akuntabilitas)** — berani bertanggung jawab dan mempertanggungjawabkan keputusan maupun tindakan asuhan secara moral dan hukum."
    ]
   },
   {
-   "t": "p",
-   "x": "**Ethics of Care (Carol Gilligan, 1982)** — menekankan hubungan manusia, empati, perhatian; dalam keperawatan fokus pada hubungan perawat-pasien; prinsipnya: empati, tanggung jawab, keterlibatan emosional, sensitivitas."
+   "t": "h",
+   "x": "Peta Nilai ICN & 5 Pokok Kode Etik Perawat Nasional Indonesia (PPNI)"
   },
   {
-   "t": "p",
-   "x": "**8 Prinsip Etik** — kerangka paling inti, wajib hafal:"
+   "t": "img",
+   "src": "/assets/kdk/tm09-icn-values.png",
+   "alt": "ICN Code of Ethics Professional Values",
+   "cap": "Diagram nilai konsentris Kode Etik ICN: 4 kuadran tanggung jawab perawat (Pasien, Praktik, Profesi, Kesehatan Global) dengan 25+ nilai inti di sekitarnya."
   },
   {
-   "t": "ol",
-   "items": [
-    "**Autonomy** (otonomi)",
-    "**Nonmaleficence** (tidak merugikan)",
-    "**Beneficence** (berbuat baik)",
-    "**Justice** (adil)",
-    "**Fidelity** (tepat janji)",
-    "**Confidentiality** (kerahasiaan)",
-    "**Veracity** (jujur)",
-    "**Accountability** (tanggung jawab)"
-   ]
+   "t": "img",
+   "src": "/assets/kdk/tm09-kode-etik-ppni.png",
+   "alt": "5 Pokok Kode Etik PPNI",
+   "cap": "Lima hubungan pokok Kode Etik Perawat Nasional Indonesia: Perawat dan Klien, Praktik, Masyarakat, Sejawat, serta Profesi."
   },
   {
-   "t": "p",
-   "x": "**Kode etik keperawatan** = pernyataan standar profesional sebagai pedoman perilaku & kerangka kerja pengambilan keputusan (lihat juga Kode Etik ICN di materi FTK TM7 — konsisten/saling melengkapi)."
+   "t": "h",
+   "x": "Kasus Nyata Pelanggaran Etik di Media Sosial"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm09-kasus-medsos-1.png",
+   "alt": "Kasus Pelanggaran Etik Medsos 1",
+   "cap": "Contoh kasus viral pelanggaran confidentiality di media sosial: unggahan cerita pemasangan kateter pria dan konten menyakiti bayi pasien."
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm09-kasus-medsos-2.png",
+   "alt": "Kasus Pelanggaran Etik Medsos 2",
+   "cap": "Contoh kasus pelanggaran privasi pasien melalui foto/video di ruang persalinan dan ruang operasi yang diunggah ke media sosial."
+  },
+  {
+   "t": "box",
+   "v": "ex",
+   "x": "Larangan keras bermedia sosial saat bertugas: dilarang mengunggah foto/video prosedur tindakan, wajah/identitas pasien, rekam medis, atau curhatan merendahkan pasien di media sosial meski berniat \"edukasi\" tanpa *informed consent* tertulis dan persetujuan resmi institusi — hal ini melanggar prinsip **Confidentiality**, **Nonmaleficence**, kode etik PPNI, serta berisiko pidana privasi/UU ITE."
   }
  ]
 };

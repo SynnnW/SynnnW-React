@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "endokrin",
- "title": "Sistem Endokrin",
+ "title": "Sistem Endokrin (TM 4)",
  "sumber": "4. Sistem Endokrin",
  "blocks": [
   {
@@ -11,6 +11,12 @@ export default {
   {
    "t": "p",
    "x": "**Prinsip dasar:** sistem endokrin mengatur aktivitas organ lewat sekresi hormon langsung ke darah (tanpa duktus) — berbeda dari kelenjar eksokrin yang melepas sekresi lewat saluran (duktus) ke permukaan tubuh/organ."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/sistem-endokrin.png",
+   "alt": "Sistem Kelenjar Endokrin",
+   "cap": "Lokasi kelenjar endokrin utama pada tubuh pria dan wanita"
   },
   {
    "t": "p",

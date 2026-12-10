@@ -21,6 +21,8 @@ SSP terdiri atas otak dan medula spinalis, dilindungi kranium dan kanal vertebra
 - **Otak kecil (cerebellum):** di belakang-bawah otak besar; 2 lapis (luar kelabu, dalam putih); 2 belahan dihubungkan jembatan Varol; mengatur keseimbangan tubuh dan koordinasi kerja otot. Pembagian 3 daerah otak: **otak depan** (hipotalamus: mengatur suhu, selera makan, keseimbangan cairan, rasa haus, tingkah laku, reproduksi, regulasi pituitari; talamus: pusat sensori yang menerima semua rangsang sensorik ke cerebrum; kelenjar pituitari: sekresi hormon), **otak tengah** (lobus optikus = pusat refleks mata), **otak belakang** (cerebellum dan medula oblongata).
 - **Batang otak (3 struktur):** **medula oblongata** (sumsum lanjutan/penghubung; 2 lapis [dalam kelabu banyak neuron, luar putih berisi neurit dan dendrit]; ±2,5 cm dari pons sampai medula spinalis dan foramen magnum; nuklei mengendalikan frekuensi jantung, tekanan darah, pernapasan, batuk, menelan, muntah; asal saraf kranial IX, X, XI, XII); **pons** (bagian atas batang otak, antara medula oblongata dan talamus sebagai penghubung; materi putih, ±2,5 cm; 3 fungsi: jalur transfer sinyal otak besar dan kecil, mengirim sinyal saraf kranial ke wajah dan telinga, mengendalikan fungsi tak sadar respirasi dan kesadaran; asal 4 dari 12 saraf kranial: trigeminal, abdusen, fasialis, vestibulokoklear; berperan dalam mengunyah, menelan, bernapas, tidur, pendengaran); **mesensefalon/otak tengah** (penghubung otak depan dan belakang; lobus optikus = pusat refleks pupil, gerak bola mata, dan refleks akomodasi).
 
+![Anatomi Otak & Pembagian Lobus | Empat lobus serebrum, girus/sulkus, insula, serebelum, dan batang otak](/assets/ibd/otak-anatomi.png)
+
 **2. Medula spinalis (sumsum tulang belakang):** memanjang dalam rongga tulang belakang dari ruas leher sampai ruas pinggang ke-2. 2 lapis (luar putih = serabut saraf, dalam kelabu = badan saraf); berisi saraf sensorik, motorik, dan penghubung; fungsi menghantar impuls antara otak dan bagian tubuh serta pusat pengatur gerak. Bentuk silinder berongga agak pipih, diameter sekitar jari kelingking, panjang rata-rata **42 cm**. Pembesaran lumbal dan serviks adalah sisi keluar saraf spinal besar yang menyuplai lengan dan tungkai. **31 pasang saraf spinal** keluar lewat foramina intervertebral. Substansi abu-abu berbentuk H (tanduk/kolumna dorsal = badan sel, dendrit asosiasi, neuron eferen, dan akson tak termielinisasi; tanduk ventral = batang bawah; tanduk lateral = protrusi antara dorsal dan anterior di area toraks-lumbal); komisura abu-abu menghubungkan sisi kiri dan kanan. Tiap saraf spinal memiliki 1 radiks dorsal dan 1 radiks ventral. Substansi putih (akson termielinisasi) = funikulus anterior, posterior, lateral, berisi fasikulus/traktus (dinamai sesuai lokasi, asal, dan tujuan).
 
 ### Sistem saraf tepi (SST)
@@ -135,6 +137,8 @@ Batas interpretasi dari modul: "Pemeriksaan refleks memiliki variasi antar pemer
 **Lembar observasi** (8 aspek dicatat untuk kanan dan kiri): posisi dan relaksasi memadai, lokasi ketukan tepat, kontraksi kuadrisep terlihat atau teraba, ekstensi lutut, skor 0–4+, manuver Jendrassik digunakan, simetri bilateral, faktor pengganggu.
 
 ### LKP (soal resmi praktikum)
+
+![Diagram Penampang Sagital Otak LKP | Identifikasi struktur bernomor 1–7 pada serebrum, ventrikel, diensefalon, batang otak, dan serebelum](/assets/ibd/otak-sagital-lkp.png)
 
 1. Pelajari model/gambar SSP dan tulis nama bagian yang bertanda.
 2. Jelaskan fungsi tiap bagian SSP (dalam tabel).

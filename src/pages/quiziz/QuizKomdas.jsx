@@ -8,6 +8,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { chapters } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
@@ -160,9 +161,11 @@ export default function QuizKomdas() {
                 <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Bank Soal Komdas Lengkap (850 Soal)
               </span>
               <h2>Mau langsung ke paket UAS TM 9–14 (260 Soal) atau Simulasi OSCE?</h2>
-              <p>
-                Paket Kisi-Kisi Resmi 60 Soal HOTS + UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE sudah siap dengan ranking terpisah per paket.
-              </p>
+              <CollapsibleDesc label="Lihat rincian paket" closeLabel="Tutup rincian">
+                <p style={{ margin: 0 }}>
+                  Paket Kisi-Kisi Resmi 60 Soal HOTS + UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE sudah siap dengan ranking terpisah per paket.
+                </p>
+              </CollapsibleDesc>
             </div>
             <div className="uas-home-actions">
               <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">

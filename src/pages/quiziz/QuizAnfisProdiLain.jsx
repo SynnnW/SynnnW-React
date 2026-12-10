@@ -9,6 +9,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import AnfisVisual from '../../components/quiz/AnfisVisual';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { ANFIS_200_QUESTIONS, ANFIS_SECTIONS } from '../../data/quiziz/anfis200';
 import { PATHS } from '../../data/quiziz/routes';
 import { estimateDownloadSize, loadOrganModels } from '../../lib/anatomy3d/loadOrganModel';
@@ -242,9 +243,11 @@ export default function QuizAnfisProdiLain() {
               <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Prodi Gizi Klinik · Anatomi &amp; Fisiologi
             </span>
             <h1 className="uas-hero-title">Bank Soal HOTS ANFIS ({scopedQuestions.length} Soal)</h1>
-            <p className="uas-hero-lead">
-              <strong>{visualStats.withDiagram} dari {visualStats.total} soal</strong> sudah dianalisis dan dipasangkan ilustrasi anatomi/histologi yang relevan — bagian yang ditanyakan otomatis ditandai <strong>warna kuning (#facc15)</strong>. Soal konsep murni &amp; perhitungan tetap tampil bersih tanpa gambar yang membingungkan.
-            </p>
+            <CollapsibleDesc label="Lihat ringkasan visual ANFIS" closeLabel="Tutup ringkasan">
+              <p className="uas-hero-lead" style={{ margin: 0 }}>
+                <strong>{visualStats.withDiagram} dari {visualStats.total} soal</strong> sudah dianalisis dan dipasangkan ilustrasi anatomi/histologi yang relevan — bagian yang ditanyakan otomatis ditandai <strong>warna kuning (#facc15)</strong>. Soal konsep murni &amp; perhitungan tetap tampil bersih tanpa gambar yang membingungkan.
+              </p>
+            </CollapsibleDesc>
           </div>
           <div className="uas-hero-actions">
             <Link to={PATHS.giziKlinik} className="qz-row-link">
@@ -329,9 +332,11 @@ export default function QuizAnfisProdiLain() {
                   </span>
                 </div>
                 <h2 className="anfis-mode-title">1. Pakai 3D Interaktif</h2>
-                <p className="anfis-mode-desc">
-                  Memuat semua {uniqueMeshKeys.length} model organ 3D sekaligus di awal supaya bisa diputar &amp; dizoom tiap soal. Loading awal memang agak lama.
-                </p>
+                <CollapsibleDesc label="Lihat detail mode 3D" closeLabel="Tutup detail">
+                  <p className="anfis-mode-desc" style={{ margin: 0 }}>
+                    Memuat semua {uniqueMeshKeys.length} model organ 3D sekaligus di awal supaya bisa diputar &amp; dizoom tiap soal. Loading awal memang agak lama.
+                  </p>
+                </CollapsibleDesc>
                 <ul className="anfis-mode-list">
                   <li>
                     <i className="fa-solid fa-cube" aria-hidden="true" style={{ color: '#eab308' }} />
@@ -367,9 +372,11 @@ export default function QuizAnfisProdiLain() {
                   <span className="anfis-mode-tag">Instan · 0 MB Load 3D</span>
                 </div>
                 <h2 className="anfis-mode-title">2. Tanpa 3D (Langsung Loss)</h2>
-                <p className="anfis-mode-desc">
-                  Tanpa unduh model 3D dan tanpa loading tambahan — langsung masuk ke soal seketika dengan diagram anatomi 2D ringan.
-                </p>
+                <CollapsibleDesc label="Lihat detail mode cepat" closeLabel="Tutup detail">
+                  <p className="anfis-mode-desc" style={{ margin: 0 }}>
+                    Tanpa unduh model 3D dan tanpa loading tambahan — langsung masuk ke soal seketika dengan diagram anatomi 2D ringan.
+                  </p>
+                </CollapsibleDesc>
                 <ul className="anfis-mode-list">
                   <li>
                     <i className="fa-solid fa-gauge-high" aria-hidden="true" style={{ color: 'var(--accent-text)' }} />

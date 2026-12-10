@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "persarafan",
- "title": "Sistem Persarafan",
+ "title": "Sistem Persarafan (TM 2)",
  "sumber": "2. Sistem Persarafan",
  "blocks": [
   {
@@ -53,6 +53,12 @@ export default {
   {
    "t": "p",
    "x": "**Serebelum (otak kecil):** mengatur keseimbangan & postur, mengoordinasikan gerakan halus (menulis, berjalan). **Batang otak:** mengatur fungsi vital otomatis (detak jantung, tekanan darah, napas) dan refleks dasar."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/otak-anatomi.png",
+   "alt": "Anatomi Otak & Lobus Serebrum",
+   "cap": "Lobus frontal, parietal, temporal, oksipital, insula, serebelum, dan batang otak"
   },
   {
    "t": "p",

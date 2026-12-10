@@ -30,6 +30,7 @@ import SubjectComments from '../SubjectComments';
 import SaranWebsite from '../SaranWebsite';
 import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
+import CollapsibleDesc from './CollapsibleDesc';
 import { recordDailyActivity } from '../../lib/dailyStreak';
 
 const QuizizRoom = lazy(() => import('./QuizizRoom'));
@@ -1963,9 +1964,15 @@ export default function QuizEngine({
             <div
               key={s.key}
               className="qz-subject-card qz-subj-available"
-              onClick={() => handleSelectSubject(s.key)}
+              onClick={e => {
+                if (e.target.closest('button')) return;
+                handleSelectSubject(s.key);
+              }}
               role="button" tabIndex={0}
-              onKeyDown={e => e.key === 'Enter' && handleSelectSubject(s.key)}
+              onKeyDown={e => {
+                if (e.target.closest('button')) return;
+                if (e.key === 'Enter') handleSelectSubject(s.key);
+              }}
             >
               <div className="qz-subj-icon" style={{ background: s.gradient }}>
                 <Ico e={s.icon} />
@@ -1973,7 +1980,16 @@ export default function QuizEngine({
               <div className="qz-subj-info">
                 <div className="qz-subj-name">{s.name}</div>
                 <div className="qz-subj-meta">{s.abbr} · 100 soal belajar + 50 soal latihan</div>
-                <div className="qz-subj-meta" style={{ marginTop: 3, opacity: 0.8 }}>{s.desc}</div>
+                {s.desc && (
+                  <CollapsibleDesc
+                    className="qz-subj-meta"
+                    label="Lihat deskripsi"
+                    closeLabel="Tutup deskripsi"
+                    style={{ marginTop: 4 }}
+                  >
+                    <span style={{ opacity: 0.85 }}>{s.desc}</span>
+                  </CollapsibleDesc>
+                )}
               </div>
               <div className="qz-subj-right">
                 <span className="qz-badge-avail">✓ Aktif</span>
@@ -2112,10 +2128,16 @@ export default function QuizEngine({
                 key={qt.key}
                 className={`qz-type-card ${qt.typeClass}`}
                 style={qt.locked ? { opacity: 0.5, cursor: 'default' } : undefined}
-                onClick={qt.locked ? undefined : openTypeChoice}
+                onClick={qt.locked ? undefined : (e => {
+                  if (e.target.closest('button')) return;
+                  openTypeChoice();
+                })}
                 role="button" tabIndex={qt.locked ? -1 : 0}
                 aria-disabled={!!qt.locked}
-                onKeyDown={qt.locked ? undefined : (e => e.key === 'Enter' && openTypeChoice())}
+                onKeyDown={qt.locked ? undefined : (e => {
+                  if (e.target.closest('button')) return;
+                  if (e.key === 'Enter') openTypeChoice();
+                })}
               >
                 <div className="qz-type-icon">{qt.locked ? <Ico e="🔒" /> : <Ico e={qt.icon} />}</div>
                 <div className="qz-type-info">
@@ -2129,9 +2151,15 @@ export default function QuizEngine({
                   <div className="qz-type-soal" style={{ color: qt.badgeColor }}>
                     {qt.soalCount} Soal{!qt.locked ? ' · Bisa Online atau Print Offline' : ''}
                   </div>
-                  <div className="qz-type-desc">
-                    {qt.locked ? (qt.lockedMsg || 'Selesaikan tipe sebelumnya dulu untuk membuka ini.') : qt.desc}
-                  </div>
+                  <CollapsibleDesc
+                    className="qz-type-desc"
+                    label="Lihat deskripsi"
+                    closeLabel="Tutup deskripsi"
+                  >
+                    <p style={{ margin: 0 }}>
+                      {qt.locked ? (qt.lockedMsg || 'Selesaikan tipe sebelumnya dulu untuk membuka ini.') : qt.desc}
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 {!qt.locked && (
                   <div style={{ alignSelf: 'center', color: 'var(--qz-primary)', fontSize: '1.2rem', marginLeft: 4 }}>→</div>
@@ -2322,12 +2350,20 @@ export default function QuizEngine({
                 <div
                   key={m.key}
                   className={`qz-mode-card${mode === m.key ? ' qz-selected' : ''}`}
-                  onClick={() => setMode(m.key)}
+                  onClick={e => {
+                    if (e.target.closest('button')) return;
+                    setMode(m.key);
+                  }}
                   role="radio" aria-checked={mode === m.key} tabIndex={0}
-                  onKeyDown={e => e.key === 'Enter' && setMode(m.key)}
+                  onKeyDown={e => {
+                    if (e.target.closest('button')) return;
+                    if (e.key === 'Enter') setMode(m.key);
+                  }}
                 >
                   <h4>{m.label}</h4>
-                  <p>{m.desc}</p>
+                  <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>{m.desc}</p>
+                  </CollapsibleDesc>
                 </div>
               ))}
             </div>

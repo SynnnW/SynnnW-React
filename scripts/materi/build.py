@@ -21,18 +21,24 @@ OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'quiziz')
 KDK_UTS, KDK_UAS = 'Sebelum UTS (TM 1–7)', 'Setelah UTS'
 CONFIG = {
   'kdk': {
-    'title': 'Konsep Dasar Keperawatan', 'sub': 'Caring, profesi, etika & advokasi',
+    'title': 'Konsep Dasar Keperawatan', 'sub': 'Gabungan lengkap TM 1–15: Caring, Sistem Yankes, Profesi, Etik-Legal, Advokasi, Berduka & IPE-CP',
     'icon': '📋', 'color': 'var(--accent-text)',
     'items': [
-      ('materi-kdk-tm02-tm07.md', r'^TM 2 ',  'caring',      'Konsep dan Teori Caring', 'TM 2', KDK_UTS),
-      ('materi-kdk-tm02-tm07.md', r'^TM 3 ',  'paradigma',   'Paradigma Keperawatan', 'TM 3', KDK_UTS),
-      ('materi-kdk-tm02-tm07.md', r'^TM 4 ',  'pelayanan',   'Pelayanan Keperawatan dalam Sistem Kesehatan', 'TM 4', KDK_UTS),
-      ('materi-kdk-tm02-tm07.md', r'^TM 5 ',  'profesi',     'Keperawatan sebagai Profesi', 'TM 5', KDK_UTS),
-      ('materi-kdk-tm02-tm07.md', r'^TM 6 ',  'standar',     'Standar Praktik Keperawatan Profesional', 'TM 6', KDK_UTS),
-      ('materi-kdk-tm02-tm07.md', r'^TM 7 ',  'kode-etik',   'Kode Etik Keperawatan Internasional (ICN)', 'TM 7', KDK_UTS),
-      ('materi-kdk-tambahan.md',  r'^TM 9 ',  'etika-moral', 'Prinsip Moral, Etika, dan Kode Etik', 'TM 9', KDK_UAS),
-      ('materi-kdk-tambahan.md',  r'^TM 11 ', 'advokasi',    'Advokasi dalam Keperawatan', 'TM 11', KDK_UAS),
-      ('materi-kdk-tambahan.md',  r'^Bahan studi kasus', 'studi-kasus-lkm', 'Studi Kasus LKM 1–3', 'LKM', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 1 ',  'kontrak-pengenalan', 'Kontrak Kuliah & Pengenalan KDK', 'TM 1', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 2 ',  'caring',             'Konsep dan Teori Caring dalam Keperawatan', 'TM 2', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 3 ',  'paradigma',          'Paradigma Keperawatan & LKM 1: Caring', 'TM 3', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 4 ',  'pelayanan',          'Pelayanan Keperawatan dalam Sistem Kesehatan', 'TM 4', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 5 ',  'profesi',            'Keperawatan sebagai Profesi', 'TM 5', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 6 ',  'standar',            'Standar Praktik Keperawatan Profesional', 'TM 6', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 7 ',  'kode-etik',          'Kode Etik ICN & LKM 2: Perilaku Profesional', 'TM 7', KDK_UTS),
+      ('materi-kdk-lengkap.md', r'^TM 9 ',  'etika-moral',        'Prinsip Moral, Etika & Kode Etik Indonesia', 'TM 9', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 10 ', 'aspek-legal',        'Aspek Legal, Regulasi UU 17/2023 & Hukum Keperawatan', 'TM 10', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 11 ', 'advokasi',           'Advokasi dalam Keperawatan', 'TM 11', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 12 ', 'lkm3-etis-legal',    'LKM 3: Dilema Etis-Legal & Sengketa Hukum', 'TM 12', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 13 ', 'kehilangan-berduka', 'Konsep Kehilangan & Berduka (Loss & Grief)', 'TM 13', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 14 ', 'lkm4-kasus-bullying','LKM 4: Praktik Berduka & Pencegahan Bullying Remaja', 'TM 14', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^TM 15 ', 'ipe-cp',             'Interprofessional Education & Collaborative Practice (IPE-CP)', 'TM 15', KDK_UAS),
+      ('materi-kdk-lengkap.md', r'^Ringkasan Studi Kasus LKM', 'studi-kasus-lkm', 'Kompilasi Studi Kasus LKM 1–4', 'LKM 1–4', 'Kompilasi Studi Kasus'),
     ],
   },
   'komdas': {
@@ -67,38 +73,42 @@ CONFIG = {
     ],
   },
   'ibd': {
-    'title': 'Ilmu Biomedik Dasar', 'sub': 'Anatomi & fisiologi 12 sistem tubuh',
+    'title': 'Ilmu Biomedik Dasar', 'sub': 'Anatomi, fisiologi 12 sistem tubuh & praktikum biomedik',
     'icon': '🧬', 'color': 'var(--accent-text)',
     'items': [
-      ('materi-ibd-uts.md', r'^1\. ', 'konsep-dasar', 'Konsep Dasar Ilmu Biomedik', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^2\. ', 'persarafan',   'Sistem Persarafan', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^3\. ', 'pencernaan',   'Sistem Pencernaan, Biokimia & Gizi', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^4\. ', 'endokrin',     'Sistem Endokrin', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^5\. ', 'rangka',       'Sistem Rangka', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^6\. ', 'otot',         'Sistem Otot', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uts.md', r'^7\. ', 'kardiovaskular','Sistem Kardiovaskular', 'UTS', 'Cakupan UTS'),
-      ('materi-ibd-uas.md', r'^1\. ', 'indera',       'Sistem Indera', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-uas.md', r'^2\. ', 'perkemihan',   'Sistem Perkemihan', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-uas.md', r'^3\. ', 'pernapasan',   'Sistem Pernapasan', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-uas.md', r'^4\. ', 'reproduksi',   'Sistem Reproduksi', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-uas.md', r'^5\. ', 'hematologi',   'Hematologi, Limfatik & Imunologi Dasar', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-integumen-cairan.md', r'^Sistem Integumen', 'integumen', 'Sistem Integumen', 'UAS', 'Cakupan UAS'),
-      ('materi-ibd-integumen-cairan.md', r'^Keseimbangan Cairan', 'cairan', 'Keseimbangan Cairan, Elektrolit & Asam-Basa', 'UAS', 'Cakupan UAS'),
+      ('materi-ibd-uts.md', r'^1\. ', 'konsep-dasar', 'Konsep Dasar Ilmu Biomedik (TM 1)', 'UTS · TM 1', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^2\. ', 'persarafan',   'Sistem Persarafan (TM 2)', 'UTS · TM 2', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^3\. ', 'pencernaan',   'Sistem Pencernaan, Biokimia & Gizi (TM 3)', 'UTS · TM 3', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^4\. ', 'endokrin',     'Sistem Endokrin (TM 4)', 'UTS · TM 4', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^5\. ', 'rangka',       'Sistem Rangka (TM 5)', 'UTS · TM 5', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^6\. ', 'otot',         'Sistem Otot (TM 6)', 'UTS · TM 6', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uts.md', r'^7\. ', 'kardiovaskular','Sistem Kardiovaskular (TM 7)', 'UTS · TM 7', 'Cakupan UTS (TM 1–7)'),
+      ('materi-ibd-uas.md', r'^5\. ', 'hematologi',   'Hematologi, Limfatik & Imunologi Dasar (TM 9)', 'UAS · TM 9', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-uas.md', r'^2\. ', 'perkemihan',   'Sistem Perkemihan (TM 10)', 'UAS · TM 10', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-integumen-cairan.md', r'^Keseimbangan Cairan', 'cairan', 'Keseimbangan Cairan, Elektrolit & Asam-Basa (TM 10)', 'UAS · TM 10', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-uas.md', r'^1\. ', 'indera',       'Sistem Penginderaan (TM 11)', 'UAS · TM 11', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-uas.md', r'^3\. ', 'pernapasan',   'Sistem Pernapasan (TM 12)', 'UAS · TM 12', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-uas.md', r'^4\. ', 'reproduksi',   'Sistem Reproduksi (TM 13)', 'UAS · TM 13', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-integumen-cairan.md', r'^Sistem Integumen', 'integumen', 'Sistem Integumen (TM 14)', 'UAS · TM 14', 'Cakupan UAS (TM 9–15)'),
+      ('materi-ibd-uas.md', r'^6\. ', 'homeostasis',  'Integrasi 12 Sistem Tubuh & Homeostasis (TM 15)', 'UAS · TM 15', 'Cakupan UAS (TM 9–15)'),
     ],
     'praktikum': [],
-    # modul LKP praktikum: satu file markdown = satu bab (sisanya menyusul dari paket md hasil analisis)
+    # 14 modul praktikum berdiri sendiri (satu-satu, tidak digabung) + 8 panduan LKP
     'praktikum_files': [
-      ('ibd-prak-saraf.md',   'saraf',   'Praktikum Sistem Saraf',   'Praktikum', 'Modul praktikum'),
-      ('ibd-prak-endokrin.md','endokrin','Praktikum Sistem Endokrin','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-rangka.md',  'rangka',  'Praktikum Sistem Rangka',  'Praktikum', 'Modul praktikum'),
-      ('ibd-prak-otot.md',    'otot',    'Praktikum Sistem Otot',    'Praktikum', 'Modul praktikum'),
-      ('ibd-prak-pencernaan.md','pencernaan','Praktikum Sistem Pencernaan','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-kardiovaskular.md','kardiovaskular','Praktikum Sistem Kardiovaskular','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-respirasi.md','respirasi','Praktikum Sistem Respirasi','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-perkemihan.md','perkemihan','Praktikum Sistem Perkemihan','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-penginderaan.md','penginderaan','Praktikum Sistem Penginderaan','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-reproduksi.md','reproduksi','Praktikum Sistem Reproduksi','Praktikum', 'Modul praktikum'),
-      ('ibd-prak-integumen.md','integumen','Praktikum Sistem Integumen','Praktikum', 'Modul praktikum'),
+      ('ibd-prak-sel-genetika.md',  'sel-genetika',   'Prak 1: Biologi Sel & Konsep Genetika', 'Prak 1', '14 Modul Praktikum'),
+      ('ibd-prak-konsep-anatomi.md','konsep-anatomi', 'Prak 2: Konsep Anatomi Fisiologi & Terminologi Dasar', 'Prak 2', '14 Modul Praktikum'),
+      ('ibd-prak-saraf.md',         'saraf',          'Prak 3: Sistem Saraf & Biolistrik', 'Prak 3', '14 Modul Praktikum'),
+      ('ibd-prak-pencernaan.md',    'pencernaan',     'Prak 4: Sistem Pencernaan, Gizi & POCT', 'Prak 4', '14 Modul Praktikum'),
+      ('ibd-prak-endokrin.md',      'endokrin',       'Prak 5: Sistem Endokrin & Umpan Balik', 'Prak 5', '14 Modul Praktikum'),
+      ('ibd-prak-rangka.md',        'rangka',         'Prak 6: Sistem Rangka & Sendi', 'Prak 6', '14 Modul Praktikum'),
+      ('ibd-prak-otot.md',          'otot',           'Prak 7: Sistem Otot & Kontraksi', 'Prak 7', '14 Modul Praktikum'),
+      ('ibd-prak-kardiovaskular.md','kardiovaskular', 'Prak 8: Sistem Kardiovaskular & Konduksi', 'Prak 8', '14 Modul Praktikum'),
+      ('ibd-prak-hematologi.md',    'hematologi',     'Prak 9: Hematologi (Golongan Darah ABO & Rhesus)', 'Prak 9', '14 Modul Praktikum'),
+      ('ibd-prak-respirasi.md',     'respirasi',      'Prak 10: Sistem Respirasi & Pertukaran Gas', 'Prak 10', '14 Modul Praktikum'),
+      ('ibd-prak-perkemihan.md',    'perkemihan',     'Prak 11: Sistem Perkemihan & Nefron', 'Prak 11', '14 Modul Praktikum'),
+      ('ibd-prak-penginderaan.md',  'penginderaan',   'Prak 12: Sistem Penginderaan & Bio-optik/Akustik', 'Prak 12', '14 Modul Praktikum'),
+      ('ibd-prak-reproduksi.md',    'reproduksi',     'Prak 13: Sistem Reproduksi & Siklus Haid', 'Prak 13', '14 Modul Praktikum'),
+      ('ibd-prak-integumen.md',     'integumen',      'Prak 14: Sistem Integumen & Kulit', 'Prak 14', '14 Modul Praktikum'),
       ('ibd-pandu-umum.md','pandu-umum','Panduan Pengerjaan Tugas LKP (umum)','Panduan', 'Panduan pengerjaan LKP'),
       ('ibd-pandu-endokrin.md','pandu-endokrin','Panduan LKP Endokrin','Panduan', 'Panduan pengerjaan LKP'),
       ('ibd-pandu-otot.md','pandu-otot','Panduan LKP Otot','Panduan', 'Panduan pengerjaan LKP'),
@@ -207,6 +217,15 @@ def parse_blocks(lines):
         m = re.match(r'^(#{3,6})\s+(.*)$', s)
         if m:
             flush(); blocks.append({'t': 'h', 'x': clean_inline(m.group(2))}); i += 1; continue
+        mi = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', s)
+        if mi:
+            flush()
+            raw_alt, src, title_cap = mi.group(1), mi.group(2), mi.group(3)
+            if '|' in raw_alt:
+                alt_txt, cap_txt = [x.strip() for x in raw_alt.split('|', 1)]
+            else:
+                alt_txt, cap_txt = raw_alt.strip(), (title_cap or raw_alt).strip()
+            blocks.append({'t': 'img', 'src': src, 'alt': alt_txt, 'cap': cap_txt}); i += 1; continue
         if s.startswith('|') and i + 1 < n and is_sep_row(lines[i + 1]):
             flush()
             head = parse_row(s); rows = []; i += 2

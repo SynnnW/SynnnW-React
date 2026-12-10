@@ -57,6 +57,8 @@ Kontraksi mengubah energi kimia menjadi mekanik; butuh 3 komponen: **impuls sara
 
 **Eksitasi-kontraksi: triad (PPT).** T-tubulus membawa potensial aksi ke dalam serabut; triad = 1 T-tubulus + 2 sisterna terminal retikulum sarkoplasma; **CaV1.1/DHPR** mendeteksi perubahan tegangan dan berkopel mekanik dengan **RyR1**; RyR1 melepas Ca²⁺ dari retikulum ke sarkoplasma; Ca²⁺ mengikat troponin C dan membuka akses aktin.
 
+![Triad Sarkolema dan Retikulum Sarkoplasma | Hubungan tubulus T, sisterna terminalis, dan pelepasan ion Ca²⁺](/assets/ibd/otot-sarkolema-triad.png)
+
 **Siklus jembatan silang (PPT):** Ca²⁺ menggeser tropomiosin dan membuka aktin → kepala miosin berenergi mengikat aktin → pelepasan Pi memicu power stroke, ADP lepas → ATP baru mengikat miosin → miosin lepas → ATP dihidrolisis → kepala miosin siap lagi.
 
 **4 sumber energi ATP (PPT):**
@@ -69,6 +71,8 @@ Kontraksi mengubah energi kimia menjadi mekanik; butuh 3 komponen: **impuls sara
 | Oksidatif | Lebih lambat | Besar | Memakai mitokondria dan O₂ |
 
 **Fungsi sistem muskulo:** gerak tubuh (agonis = gerakan utama, antagonis = mengontrol gerak berlawanan, sinergis = membantu gerak lebih efektif dan stabil), postur, stabilitas sendi, produksi panas (menggigil meningkatkan kontraksi). **Produksi panas (PPT):** ATP tidak seluruhnya menjadi kerja mekanik; ATPase miosin, SERCA, dan Na⁺/K⁺-ATPase menghasilkan panas; aliran darah dan keringat membantu membuang panas.
+
+![Koordinasi Gerak Otot dan Rekrutmen Unit Motorik | Kerja agonis, antagonis, sinergis, dan adaptasi latihan beban](/assets/ibd/otot-gerak-koordinasi.png)
 
 ### Integrasi dan relevansi klinis (hanya di PPT)
 

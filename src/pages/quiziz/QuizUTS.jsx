@@ -9,6 +9,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import Ico from '../../components/Ico';
 import { questions as ibd200Raw } from '../../data/quiziz/uts/ibd200';
 import { questions50 as ibd50Raw } from '../../data/quiziz/uts/ibd50';
@@ -250,10 +251,12 @@ export default function QuizUTS() {
               <i className="fa-solid fa-box-archive" aria-hidden="true" /> Quiziz · Arsip Bank Soal UTS
             </span>
             <h1 className="uas-hero-title">Bank Soal UTS Lengkap (750 Soal)</h1>
-            <p className="uas-hero-lead">
-              Seluruh bank soal UTS untuk <strong>Komdas TM 1–7 (200 soal)</strong>, <strong>IBD (250 soal)</strong>,{' '}
-              <strong>Kesehatan Global (150 soal)</strong>, dan <strong>FTK BAB 1–6 (150 soal)</strong> siap dikerjakan kapan saja lengkap dengan pengulangan 2× untuk soal salah.
-            </p>
+            <CollapsibleDesc label="Lihat ringkasan bank UTS" closeLabel="Tutup ringkasan">
+              <p className="uas-hero-lead" style={{ margin: 0 }}>
+                Seluruh bank soal UTS untuk <strong>Komdas TM 1–7 (200 soal)</strong>, <strong>IBD (250 soal)</strong>,{' '}
+                <strong>Kesehatan Global (150 soal)</strong>, dan <strong>FTK BAB 1–6 (150 soal)</strong> siap dikerjakan kapan saja lengkap dengan pengulangan 2× untuk soal salah.
+              </p>
+            </CollapsibleDesc>
           </div>
           <div className="uas-hero-actions">
             <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
@@ -313,7 +316,9 @@ export default function QuizUTS() {
                     {p.badge}
                   </span>
                   <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
+                  <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>{p.desc}</p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> {p.soalCount} Soal</span>

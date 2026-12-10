@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-penginderaan",
- "title": "Praktikum Sistem Penginderaan",
+ "title": "Prak 12: Sistem Penginderaan & Bio-optik/Akustik",
  "sumber": "ibd-prak-penginderaan.md",
  "blocks": [
   {
@@ -144,6 +144,12 @@ export default {
    "x": "Gambar 2. Telinga Luar atau Eksternal (Fawcett,1994)"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/telinga-luar.png",
+   "alt": "Anatomi Daun Telinga Luar",
+   "cap": "Heliks, skafa, antiheliks, konka, tragus, lobulus, dan meatus akustikus eksternus"
+  },
+  {
    "t": "p",
    "x": "Daun telinga (pinna atau aurikula) yakni daun kartilago yang menangkap gelombang bunyi dan menjalarkannya ke kanal auditori eksternal (meatus atau lubang telinga), suatu lintasan sempit panjangnya 2,5 cm yang merentang dari aurikula sampai membran timpani"
   },
@@ -214,6 +220,12 @@ export default {
   {
    "t": "p",
    "x": "(Sumber: Marrieb, 2001)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/telinga-dalam-koklea.png",
+   "alt": "Struktur Telinga Tengah hingga Koklea",
+   "cap": "Membran timpani, osikel (maleus-inkus-stapes), jendela oval/bundar, dan rumah siput"
   },
   {
    "t": "p",
@@ -421,12 +433,24 @@ export default {
    "x": "(Sumber: Marrieb, 2001)"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/hidung-luar.png",
+   "alt": "Anatomi Hidung Bagian Luar",
+   "cap": "Penampang pangkal, batang, puncak, nares, dan ala nasi"
+  },
+  {
    "t": "p",
    "x": "Hidung manusia dibagi menjadi dua bagian rongga yang sama besar yang disebut dengan nostril. Dinding pemisah disebut dengan septum, septum terbuat dari tulang yang sangat tipis. Rongga hidung dilapisi dengan rambut dan membran yang mensekresi lendir lengket. Selanjutnya, gambar 6 berikut ini menyajikan gambaran terkait bagian-bagian hidung."
   },
   {
    "t": "p",
    "x": "Gambar 6. Struktur Hidung"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/hidung-olfaktori.png",
+   "alt": "Anatomi Rongga Hidung & Reseptor Olfaktori",
+   "cap": "Konka nasalis, bulbus olfaktorius, lempeng kribriformis, dan silia pembau"
   },
   {
    "t": "ul",
@@ -529,6 +553,12 @@ export default {
    "x": "Gambar 7. Struktur Lidah"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/lidah-papila.png",
+   "alt": "Peta Dorsum Lidah & Jenis Papila",
+   "cap": "Papila sirkumvalata, foliata, filiformis, dan fungiformis beserta tonsil palatina"
+  },
+  {
    "t": "p",
    "x": "Tunas pengecap adalah bagian pengecap yang ada di pinggir papila, terdiri dari dua sel yaitu sel penyokong dan sel pengecap. Sel pengecap berfungsi sebagai reseptor, sedangkan sel penyokong berfungsi untuk menopang. Bagian-bagian lidah terdiri dari bagian depan, pinggir, dan belakang."
   },
@@ -609,6 +639,12 @@ export default {
    "x": "(Sumber: Ethel, 2004)"
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/mata-struktur.png",
+   "alt": "Anatomi Penampang Bola Mata",
+   "cap": "Kornea, sklera, koroid, iris, lensa, makula, bintik buta/diskus optik, dan otot ekstrinsik"
+  },
+  {
    "t": "p",
    "x": "Struktur mata secara esensial pada gambar 8, terdiri dari:"
   },
@@ -646,6 +682,12 @@ export default {
   {
    "t": "p",
    "x": "(Sumber: Wibowo, 2008)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/mata-proses-melihat.png",
+   "alt": "Diagram Alur Proses Melihat",
+   "cap": "Pantulan cahaya → kornea → pupil → lensa → bintik kuning/retina → korteks otak"
   },
   {
    "t": "p",

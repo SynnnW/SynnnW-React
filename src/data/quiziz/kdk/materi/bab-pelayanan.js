@@ -6,66 +6,98 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "*Sumber: dosen pengampu*"
+   "x": "*Sumber: Slide TM 4 KDK, Fakultas Keperawatan Universitas Jember*"
+  },
+  {
+   "t": "h",
+   "x": "Sistem Kesehatan Nasional & 5 Peran Lulusan Ners"
   },
   {
    "t": "p",
-   "x": "**Lanskap sistem kesehatan Indonesia.** Sistem kesehatan nasional sifatnya terintegrasi sekaligus terdesentralisasi — dikelola bersama oleh pemerintah pusat, daerah, dan swasta, dengan BPJS Kesehatan sebagai penyelenggara Jaminan Kesehatan Nasional (JKN). Dasar hukumnya UUD 1945 dan UU Kesehatan terkait."
+   "x": "Sistem pelayanan kesehatan Indonesia bersifat **terintegrasi sekaligus terdesentralisasi** (pemerintah pusat, daerah, swasta, dan pembiayaan JKN-BPJS Kesehatan) berlandaskan UUD 1945 dan UU Kesehatan. Di dalamnya, lulusan Ners mengemban **5 peran utama**:"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Care Provider** — pemberi asuhan keperawatan langsung dari pengkajian hingga evaluasi (mencakup 10 kewenangan upaya kesehatan perorangan & 13 kewenangan upaya kesehatan masyarakat).",
+    "**Communicator** — menjalin komunikasi terapeutik dengan klien/keluarga serta koordinasi efektif lintas tim kesehatan.",
+    "**Health Educator & Promoter** — meningkatkan literasi dan kemandirian klien dalam menjaga kesehatan.",
+    "**Manager & Leader** — mengelola asuhan, delegasi, supervisi, serta memimpin perbaikan mutu layanan.",
+    "**Researcher** — menerapkan pola pikir ilmiah dan *evidence-based practice* dalam pelayanan keperawatan."
+   ]
   },
   {
    "t": "p",
-   "x": "**5 peran lulusan Ners dalam pelayanan** (sering muncul sebagai soal \"perawat berperan sebagai...\"):"
+   "x": "Menurut **Kozier (1991)**, perawat menjalankan tiga fungsi operasional: **Independen** (mandiri atas keputusan keperawatan), **Dependen** (melaksanakan instruksi medis tertulis), dan **Interdependen/Kolaboratif** (bekerja sama setara dengan dokter, farmasis, nutrisionis, dan tenaga kesehatan lain)."
+  },
+  {
+   "t": "h",
+   "x": "5 Tingkatan Pencegahan Pelayanan Kesehatan (Leavell & Clark)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm04-tingkatan-pencegahan.png",
+   "alt": "Tingkatan Pelayanan Kesehatan",
+   "cap": "Diagram tangga 5 tingkatan pelayanan/pencegahan kesehatan: Health Promotion, Specific Protection, Early Diagnosis & Prompt Treatment, Disability Limitation, Rehabilitation."
   },
   {
    "t": "ul",
    "items": [
-    "**Care Provider** — pemberi asuhan langsung (pengkajian sampai evaluasi, termasuk tindakan gawat darurat sesuai kompetensi).",
-    "**Communicator** — berkolaborasi dan berkomunikasi efektif dengan tim.",
-    "**Health Educator & Promoter** — edukasi dan promosi kesehatan untuk kemandirian klien.",
-    "**Manager & Leader** — mengelola asuhan dan menunjukkan kepemimpinan.",
-    "**Researcher** — menerapkan langkah ilmiah dalam praktik."
+    "**Health Promotion**: promosi kesehatan menyeluruh untuk meningkatkan derajat kesehatan masyarakat umum.",
+    "**Specific Protection**: perlindungan spesifik sebelum sakit (imunisasi, APD kerja, sanitasi air).",
+    "**Early Diagnosis & Prompt Treatment**: skrining dini dan pengobatan segera guna mencegah penyebaran atau keparahan penyakit.",
+    "**Disability Limitation**: pembatasan kecacatan agar penyakit yang sudah terjadi tidak menimbulkan komplikasi berat atau kematian.",
+    "**Rehabilitation**: pemulihan fungsi fisik, psikologis, dan sosial pasca fase akut/sembuh agar pasien kembali produktif."
    ]
   },
   {
-   "t": "p",
-   "x": "**3 fungsi perawat (Kozier, 1991):** mandiri (independen), ketergantungan (dependen — menjalankan instruksi/resep tenaga medis), dan kolaboratif (interdependen — bekerja sama lintas profesi)."
+   "t": "h",
+   "x": "Stratifikasi Fasilitas Kesehatan & Sistem Rujukan Berjenjang"
   },
   {
-   "t": "p",
-   "x": "**Tingkatan fasilitas pelayanan kesehatan** — berjenjang supaya pasien mendapat layanan sesuai kebutuhan & kontinuitas terjaga:"
+   "t": "img",
+   "src": "/assets/kdk/tm04-piramida-faskes.png",
+   "alt": "Tingkat Fasilitas Pelayanan Kesehatan",
+   "cap": "Piramida stratifikasi fasilitas pelayanan kesehatan: Primer (PKM/Klinik), Sekunder (RS Daerah Tipe C/D), dan Tersier (RS Rujukan Subspesialis Tipe A/B)."
   },
   {
    "t": "table",
    "head": [
-    "Tingkat",
-    "Fokus",
-    "Contoh fasilitas"
+    "Jenjang Faskes",
+    "Fokus Pelayanan & Kompetensi",
+    "Contoh Fasilitas & Peran Perawat"
    ],
    "rows": [
     [
-     "**Primer**",
-     "Promosi, pencegahan, deteksi dini, penyakit umum",
-     "Puskesmas, Posyandu, klinik pratama"
+     "**Primer (FKTP)**",
+     "Promotif, preventif, deteksi dini, penyakit umum",
+     "Puskesmas, Posyandu, klinik pratama, praktik mandiri (perawat komunitas, edukator, koordinator rujukan)"
     ],
     [
-     "**Sekunder**",
-     "Diagnosis & terapi lebih kompleks, rawat inap",
-     "RS tipe C/D, RS swasta dengan dokter spesialis dasar"
+     "**Sekunder (FKTL)**",
+     "Diagnosis/terapi spesialistik dasar & rawat inap",
+     "RS tipe C/D dengan dokter spesialis dasar (asuhan keperawatan medikal-bedah, maternitas, anak, IGD)"
     ],
     [
      "**Tersier**",
-     "Sub-spesialis, teknologi canggih, kasus kritis",
-     "RS tipe A/B, RS rujukan (ICU, bedah jantung, onkologi)"
+     "Subspesialistik kompleks, kasus kritis, teknologi tinggi",
+     "RS tipe A/B rujukan nasional/provinsi (ICU/ICCU, onkologi, bedah jantung; kolaborasi riset & *case manager*)"
     ]
    ]
   },
   {
-   "t": "p",
-   "x": "Sistem rujukan berjalan berjenjang: FKTP → FKTL → RS rujukan, jadi komponen kunci JKN-BPJS, dengan perawat berperan dalam asesmen, edukasi, dan koordinasi proses rujukan."
+   "t": "img",
+   "src": "/assets/kdk/tm04-kesimpulan-infografis.png",
+   "alt": "Kesimpulan Pelayanan Keperawatan dalam Sistem Kesehatan",
+   "cap": "Infografis ringkas TM 4: makna pelayanan keperawatan holistik, peran JKN-BPJS, 5 peran Ners, serta alur pelayanan primer-sekunder-tersier."
+  },
+  {
+   "t": "h",
+   "x": "Sistem Klien & Determinan Sosial Kesehatan"
   },
   {
    "t": "p",
-   "x": "**Sistem klien dalam keperawatan.** Klien bukan cuma individu — bisa keluarga (unit terkecil, berpengaruh besar ke kesehatan anggotanya), kelompok (mis. ibu hamil, lansia, penderita hipertensi — intervensi kelompok lebih efisien), atau komunitas (populasi dengan nilai & norma bersama). Pendekatannya selalu holistik: bio-psiko-sosial-spiritual-kultural, plus memperhatikan **determinan sosial kesehatan** (kondisi tempat seseorang lahir, tumbuh, bekerja, dan menua) — karena faktor non-medis seperti gizi, air bersih, dan dukungan sosial sering jadi akar masalah kesehatan pasien."
+   "x": "Klien keperawatan tidak hanya **individu**, melainkan juga **keluarga** (unit terkecil pengambil keputusan kesehatan), **kelompok khusus** (ibu hamil, balita, lansia, kelompok hipertensi), hingga **komunitas/masyarakat**. Keperawatan modern wajib melihat **determinan sosial kesehatan** (kondisi ekonomi, pendidikan, sanitasi air bersih, pangan, dan lingkungan kerja) yang memengaruhi keberhasilan terapi."
   }
  ]
 };

@@ -18,6 +18,8 @@ Plus: **pembaruan sel** (regenerasi epidermis) dan **sintesis vitamin D** (UVB �
 **5 Lapisan Epidermis** (dari luar ke dalam, wajib hafal urutan):
 **Stratum korneum** (lapisan tanduk, pelindung utama, 20-30 lapis sel mati) → **Stratum lusidum** (hanya di kulit tebal: telapak tangan/kaki) → **Stratum granulosum** (mengandung keratohialin) → **Stratum spinosum** (sel berduri/desmosom, melekatkan sel) → **Stratum basale** (lapisan paling dalam, tempat sel terus membelah/regenerasi).
 
+![Struktur Lapisan Kulit Manusia | Epidermis 5 lapisan, dermis beserta kelenjar keringat-sebasea, dan hipodermis subkutan](/assets/ibd/kulit-lapisan.png)
+
 **Dermis** — berisi kolagen & elastin (kekuatan & elastisitas), pembuluh darah, saraf, 2 kelenjar: **kelenjar keringat** (ekrin=tersebar luas, atur suhu, pH asam 4-6; apokrin=ketiak & genital, bermuara ke folikel rambut) dan **kelenjar sebasea** (hasilkan sebum, pelumas anti-bakteri, aktif saat pubertas).
 
 **Hipodermis** — lapisan lemak subkutan, cadangan energi + isolator panas + bantalan organ; paling tebal di gluteal, paling tipis di periorbital.
@@ -48,6 +50,10 @@ Plus: **pembaruan sel** (regenerasi epidermis) dan **sintesis vitamin D** (UVB �
 - **ADH** — tingkatkan reabsorpsi air di ginjal → atur osmolaritas.
 - **Aldosteron** — tahan natrium (dan air ikut) di ginjal → atur volume.
 - **ANP (Atrial Natriuretic Peptide)** — tingkatkan ekskresi natrium+air saat volume darah berlebih (kebalikan aldosteron).
+
+![Anatomi Ginjal dalam Regulasi Cairan dan Asam-Basa | Penampang koronal korteks, medula, kaliks, dan pelvis renalis](/assets/ibd/ginjal-anatomi.png)
+
+![Proses Filtrasi, Reabsorpsi & Sekresi di Nefron | Regulasi elektrolit, volume cairan ekstraselular, dan bikarbonat di tubulus ginjal](/assets/ibd/nefron-proses-urin.png)
 
 **Mekanisme rasa haus** (urutan sebab-akibat yang sering diuji): makan garam → osmolaritas naik → ADH dilepas + rasa haus muncul → minum air → volume ECF naik → tekanan darah naik → ginjal buang kelebihan garam-air secara perlahan → kembali normal.
 

@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "p-integumen",
- "title": "Praktikum Sistem Integumen",
+ "title": "Prak 14: Sistem Integumen & Kulit",
  "sumber": "ibd-prak-integumen.md",
  "blocks": [
   {
@@ -78,6 +78,12 @@ export default {
   {
    "t": "p",
    "x": "Kulit tersusun atas tiga lapisan: **epidermis**, **dermis**, dan **subkutis (hipodermis)** (Anderson, 1999; Syaifuddin, 2012; Pearce, 2007; Junqueira & Jose, 1980; Sherwood, 2001)."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/kulit-lapisan.png",
+   "alt": "Struktur Tiga Lapisan Kulit",
+   "cap": "Epidermis (5 stratum), dermis (folikel, kelenjar sebasea & keringat), dan hipodermis"
   },
   {
    "t": "h",
@@ -474,6 +480,12 @@ export default {
   {
    "t": "h",
    "x": "BAB 10: LAPORAN KERJA PRAKTIKUM"
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/kulit-lkp-diagram.png",
+   "alt": "Diagram Anatomi Kulit LKP (Nomor 1–16)",
+   "cap": "Lembar identifikasi struktur kulit dan aksesori bernomor 1 hingga 16"
   },
   {
    "t": "h",

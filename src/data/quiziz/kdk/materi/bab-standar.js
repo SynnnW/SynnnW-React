@@ -6,58 +6,90 @@ export default {
  "blocks": [
   {
    "t": "p",
-   "x": "**Standar vs kompetensi.** Standar = ukuran/patokan yang disepakati; kompetensi = kemampuan terobservasi (pengetahuan + keterampilan + sikap) untuk memenuhi standar itu. Standar profesi keperawatan menetapkan batas kemampuan minimal perawat untuk praktik mandiri, disusun oleh organisasi profesi (PPNI) agar setara dengan standar internasional."
+   "x": "*Sumber: Slide TM 6 KDK, Fakultas Keperawatan Universitas Jember*"
+  },
+  {
+   "t": "h",
+   "x": "Pengertian Standar, Kompetensi & Peta Infografis TM 6"
   },
   {
    "t": "p",
-   "x": "**Dasar hukum yang relevan** (sering muncul di soal regulasi): UU No. 17/2023 tentang Kesehatan, UU No. 38/2014 tentang Keperawatan, PP No. 28/2024, Permenkes No. 26/2019, dan Kepmenkes No. HK.01.07/MENKES/425/2020 tentang Standar Profesi Perawat."
+   "x": "**Standar** adalah patokan/ukuran minimal yang disepakati profesi, sedangkan **kompetensi** adalah kemampuan terobservasi yang memadukan **pengetahuan, keterampilan, dan sikap (*knowledge, skill, attitude*)** dalam melaksanakan tugas klinis secara aman dan bermutu."
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm06-infografis-standar.png",
+   "alt": "Infografis Standar Praktik Keperawatan Profesional",
+   "cap": "Ringkasan lengkap TM 6: Pengertian standar & kompetensi, 4 pilar PPNI 2005, 6 dasar hukum regulasi Indonesia, dan 3 ranah kompetensi Kepmenkes 425/2020."
+  },
+  {
+   "t": "h",
+   "x": "Kerangka Kerja & 5 Standar Praktik (PPNI, 2005)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm06-kerangka-ppni.png",
+   "alt": "Kerangka Kerja Kompetensi Perawat PPNI 2005",
+   "cap": "Bagan hierarki Kerangka Kerja Kompetensi Perawat Indonesia (PPNI, 2005)."
   },
   {
    "t": "p",
-   "x": "**5 Standar Praktik Keperawatan Profesional (PPNI, 2005)** — ini kerangka proses keperawatan yang paling sering diuji:"
+   "x": "**5 Standar Praktik Keperawatan Profesional (PPNI, 2005)** mengikuti alur dinamis proses keperawatan:"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm06-standar-ppni.png",
+   "alt": "5 Standar Praktik Keperawatan PPNI 2005",
+   "cap": "Lima tahap Standar Praktik Keperawatan PPNI (2005): Pengkajian, Diagnosis Keperawatan, Perencanaan, Pelaksanaan/Implementasi, dan Evaluasi."
   },
   {
    "t": "table",
    "head": [
     "Standar",
-    "Isi",
-    "Rasional singkat"
+    "Tahap Asuhan",
+    "Inti Pelaksanaan"
    ],
    "rows": [
     [
-     "I — Pengkajian",
-     "Mengumpulkan data status kesehatan pasien secara sistematis, menyeluruh, berkesinambungan",
-     "Jadi data dasar untuk merumuskan masalah & rencana"
+     "**Standar I**",
+     "**Pengkajian**",
+     "Mengumpulkan data bio-psiko-sosio-spiritual-riwayat obat secara sistematis, akurat, dan berkesinambungan."
     ],
     [
-     "II — Diagnosis Keperawatan",
-     "Menganalisis data pengkajian untuk merumuskan diagnosis",
-     "Dasar pengembangan rencana intervensi"
+     "**Standar II**",
+     "**Diagnosis Keperawatan**",
+     "Menganalisis dan mengelompokkan data pengkajian untuk merumuskan diagnosis keperawatan yang tepat."
     ],
     [
-     "III — Perencanaan",
-     "Menyusun rencana tindakan untuk mengatasi masalah & meningkatkan kesehatan",
-     "Dikembangkan dari diagnosis yang sudah ditetapkan"
+     "**Standar III**",
+     "**Perencanaan**",
+     "Menyusun prioritas masalah, luaran terukur, dan rencana intervensi bersama pasien/keluarga."
     ],
     [
-     "IV — Pelaksanaan (Implementasi)",
-     "Menjalankan tindakan sesuai rencana asuhan",
-     "Partisipasi pasien memengaruhi hasil akhir"
+     "**Standar IV**",
+     "**Pelaksanaan (Implementasi)**",
+     "Menjalankan tindakan keperawatan sesuai standar operasional prosedur dan keselamatan pasien."
     ],
     [
-     "V — Evaluasi",
-     "Menilai perkembangan kesehatan pasien terhadap tujuan yang ditetapkan",
-     "Proses keperawatan sifatnya dinamis — bisa merevisi data/rencana"
+     "**Standar V**",
+     "**Evaluasi**",
+     "Menilai respons pasien terhadap luaran serta merevisi rencana asuhan bila belum tercapai."
     ]
    ]
   },
   {
-   "t": "p",
-   "x": "**5 area kompetensi utama perawat (Kepmenkes 425/2020):** praktik profesional-etis-legal-peka budaya; pemberian & manajemen asuhan; kepemimpinan & manajemen; pendidikan & penelitian; serta pengembangan kualitas personal-profesional."
+   "t": "h",
+   "x": "5 Area Kompetensi Utama (Kepmenkes No. HK.01.07/MENKES/425/2020)"
+  },
+  {
+   "t": "img",
+   "src": "/assets/kdk/tm06-area-kepmenkes425.png",
+   "alt": "Area Kompetensi Perawat Kepmenkes 425/2020",
+   "cap": "Diagram melingkar 5 area kompetensi perawat Indonesia menurut Kepmenkes RI No. HK.01.07/MENKES/425/2020."
   },
   {
    "t": "p",
-   "x": "**Pilar kinerja profesional:** praktik etis (integritas + advokasi pasien), kolaborasi tim interdisipliner, kepemimpinan, komunikasi yang jelas & empatik, edukasi, dan penelitian berbasis bukti. Manfaatnya tiga arah: bagi pasien (layanan aman & konsisten), bagi perawat (panduan praktik & pengembangan diri), dan bagi institusi (mutu, efisiensi, kepatuhan hukum)."
+   "x": "Inti lingkaran kompetensi bertumpu pada **Praktik berdasarkan Etik, Legal, dan Peka Budaya**, yang memancar ke empat area penopang: **Praktik Keperawatan Profesional**, **Kepemimpinan dan Manajemen**, **Pendidikan dan Penelitian**, serta **Pengembangan Kualitas Personal dan Profesional**."
   }
  ]
 };

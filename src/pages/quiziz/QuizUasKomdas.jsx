@@ -11,6 +11,7 @@ import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KOMDAS_CHAPTERS } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
@@ -354,13 +355,15 @@ export default function QuizUasKomdas() {
                 <i className="fa-solid fa-comments" aria-hidden="true" /> Komunikasi Dasar Keperawatan · UAS
               </span>
               <h1 className="uas-hero-title">Komdas Lengkap (850 Soal)</h1>
-              <p className="uas-hero-lead">
-                Update lengkap berbasis Kisi-Kisi Resmi, RPS &amp; PPT FKEP UNEJ:{' '}
-                <strong>60 soal HOTS Kisi-Kisi Resmi UAS (7 Topik)</strong>,{' '}
-                <strong>200 soal UAS TM 9–14 (150 Belajar + 50 Tryout)</strong>,{' '}
-                <strong>390 soal Per-TM (13 TM × 30 soal)</strong>, dan <strong>200 soal Arsip UTS (TM 1–7)</strong>.
-                Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus opsi A–E diacak otomatis!
-              </p>
+              <CollapsibleDesc label="Lihat rincian bank soal" closeLabel="Tutup rincian">
+                <p className="uas-hero-lead" style={{ margin: 0 }}>
+                  Update lengkap berbasis Kisi-Kisi Resmi, RPS &amp; PPT FKEP UNEJ:{' '}
+                  <strong>60 soal HOTS Kisi-Kisi Resmi UAS (7 Topik)</strong>,{' '}
+                  <strong>200 soal UAS TM 9–14 (150 Belajar + 50 Tryout)</strong>,{' '}
+                  <strong>390 soal Per-TM (13 TM × 30 soal)</strong>, dan <strong>200 soal Arsip UTS (TM 1–7)</strong>.
+                  Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus opsi A–E diacak otomatis!
+                </p>
+              </CollapsibleDesc>
             </div>
             <div className="uas-hero-actions">
               <button
@@ -480,13 +483,15 @@ export default function QuizUasKomdas() {
                   <span className="uas-pill uas-pill--accent">7 Topik · Proporsi 50 Soal Kasus (CPMK 15%)</span>
                 </div>
                 <h3>Paket Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS Tambahan)</h3>
-                <p>
-                  60 soal studi kasus HOTS terbaru yang dipetakan langsung ke <strong>7 topik kisi-kisi resmi UAS</strong>:
-                  (1) Perspektif, Trend &amp; Isu Yankes [10 soal / bobot 8], (2) Lingkup Agronursing [10 soal / bobot 8],
-                  (3) Interpersonal Klien [8 soal / bobot 7], (4) Interpersonal Keluarga [8 soal / bobot 7],
-                  (5) Interpersonal Kelompok [7 soal / bobot 6], (6) Interpersonal Perawat [8 soal / bobot 7], dan
-                  (7) Interpersonal Tenaga Kesehatan Lain [9 soal / bobot 7].
-                </p>
+                <CollapsibleDesc label="Lihat 7 topik kisi-kisi" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    60 soal studi kasus HOTS terbaru yang dipetakan langsung ke <strong>7 topik kisi-kisi resmi UAS</strong>:
+                    (1) Perspektif, Trend &amp; Isu Yankes [10 soal / bobot 8], (2) Lingkup Agronursing [10 soal / bobot 8],
+                    (3) Interpersonal Klien [8 soal / bobot 7], (4) Interpersonal Keluarga [8 soal / bobot 7],
+                    (5) Interpersonal Kelompok [7 soal / bobot 6], (6) Interpersonal Perawat [8 soal / bobot 7], dan
+                    (7) Interpersonal Tenaga Kesehatan Lain [9 soal / bobot 7].
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 60 Soal HOTS Kasus</span>
@@ -511,10 +516,12 @@ export default function QuizUasKomdas() {
               <div>
                 <span className="uas-pill uas-pill--accent">Kisi-Kisi UAS · TM 9–14</span>
                 <h3>Bahan Belajar UAS Komdas (150 Soal)</h3>
-                <p>
-                  150 soal HOTS studi kasus (25 soal/TM) mencakup <strong>TM 9–14</strong>: Tren &amp; Isu Pelayanan Kesehatan,
-                  Agronursing, Klien (Peplau), Keluarga (7C &amp; FCC), Kelompok, hingga Perawat–Perawat (SBAR, I-PASS, DESC, CUS).
-                </p>
+                <CollapsibleDesc label="Lihat cakupan TM 9–14" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    150 soal HOTS studi kasus (25 soal/TM) mencakup <strong>TM 9–14</strong>: Tren &amp; Isu Pelayanan Kesehatan,
+                    Agronursing, Klien (Peplau), Keluarga (7C &amp; FCC), Kelompok, hingga Perawat–Perawat (SBAR, I-PASS, DESC, CUS).
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal</span>
@@ -538,10 +545,12 @@ export default function QuizUasKomdas() {
               <div>
                 <span className="uas-pill uas-pill--ok">Tryout Ujian · 0% Duplikat</span>
                 <h3>Latihan / Tryout UAS Komdas (50 Soal)</h3>
-                <p>
-                  50 soal studi kasus HOTS baru (100% berbeda dari paket 150) untuk simulasi ujian UAS <strong>TM 9–14</strong>{' '}
-                  dengan kunci jawaban acak merata A–E.
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    50 soal studi kasus HOTS baru (100% berbeda dari paket 150) untuk simulasi ujian UAS <strong>TM 9–14</strong>{' '}
+                    dengan kunci jawaban acak merata A–E.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>
@@ -649,10 +658,12 @@ export default function QuizUasKomdas() {
               <div>
                 <span className="uas-pill">Arsip UTS · TM 1–7</span>
                 <h3>Bahan Belajar UTS Komdas (150 Soal)</h3>
-                <p>
-                  150 soal studi kasus HOTS mencakup <strong>TM 1–7</strong> (Konsep Dasar, Verbal/Nonverbal, Terapeutik,
-                  Hambatan Klien, Sosial Budaya, Agronursing, &amp; Multidisiplin).
-                </p>
+                <CollapsibleDesc label="Lihat cakupan TM 1–7" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    150 soal studi kasus HOTS mencakup <strong>TM 1–7</strong> (Konsep Dasar, Verbal/Nonverbal, Terapeutik,
+                    Hambatan Klien, Sosial Budaya, Agronursing, &amp; Multidisiplin).
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal</span>
@@ -676,9 +687,11 @@ export default function QuizUasKomdas() {
               <div>
                 <span className="uas-pill">Arsip UTS · Tryout</span>
                 <h3>Latihan / Tryout UTS Komdas (50 Soal)</h3>
-                <p>
-                  50 soal simulasi UTS <strong>TM 1–7</strong> (0% duplikat dari paket Belajar 150) lengkap dengan kunci acak merata &amp; pembahasan.
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    50 soal simulasi UTS <strong>TM 1–7</strong> (0% duplikat dari paket Belajar 150) lengkap dengan kunci acak merata &amp; pembahasan.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>

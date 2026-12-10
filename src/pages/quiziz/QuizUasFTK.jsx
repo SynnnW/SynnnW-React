@@ -10,6 +10,7 @@ import { doc, onSnapshot } from '@/lib/firestoreCompat';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as FTK_CHAPTERS } from '../../data/quiziz/ftk/manifest';
 import {
@@ -306,11 +307,13 @@ export default function QuizUasFTK() {
                 <i className="fa-solid fa-stethoscope" aria-hidden="true" /> Falsafah &amp; Teori Keperawatan · UAS
               </span>
               <h1 className="uas-hero-title">FTK Sesuai Kisi-Kisi (BAB 8–14 · TM 9–15)</h1>
-              <p className="uas-hero-lead">
-                Bank soal lengkap <strong>725 soal</strong> gabungan Buku Teori Keperawatan + PPT Dosen + Potret Tokoh:
-                <strong> 150 soal Bahan Belajar UAS</strong> + <strong>50 soal Simulasi UAS Sulit</strong> (cakupan <strong>TM 9–15 / BAB 8–14</strong>, karena <strong>TM 8 adalah UTS</strong>) serta
-                <strong> 525 soal Latsol Per-BAB</strong> (45 soal/bab untuk BAB 8–14 dan 30 soal/bab untuk BAB 1–7). Salah dijawab langsung diulang <strong>2×</strong> biar makin nempel.
-              </p>
+              <CollapsibleDesc label="Lihat rincian bank soal" closeLabel="Tutup rincian">
+                <p className="uas-hero-lead" style={{ margin: 0 }}>
+                  Bank soal lengkap <strong>725 soal</strong> gabungan Buku Teori Keperawatan + PPT Dosen + Potret Tokoh:
+                  <strong> 150 soal Bahan Belajar UAS</strong> + <strong>50 soal Simulasi UAS Sulit</strong> (cakupan <strong>TM 9–15 / BAB 8–14</strong>, karena <strong>TM 8 adalah UTS</strong>) serta
+                  <strong> 525 soal Latsol Per-BAB</strong> (45 soal/bab untuk BAB 8–14 dan 30 soal/bab untuk BAB 1–7). Salah dijawab langsung diulang <strong>2×</strong> biar makin nempel.
+                </p>
+              </CollapsibleDesc>
             </div>
             <div className="uas-hero-actions">
               <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
@@ -418,9 +421,11 @@ export default function QuizUasFTK() {
                 <div>
                   <span className="uas-pill uas-pill--accent">Sesuai Kisi-Kisi · TM 9–15 (BAB 8–14)</span>
                   <h3>Bahan Belajar UAS FTK (150 Soal)</h3>
-                  <p>
-                    Cakupan <strong>BAB 8–14 (TM 9–15)</strong> gabungan buku ajar &amp; PPT dosen: <strong>Orem (TM 9)</strong>, <strong>Roy (TM 10)</strong>, <strong>Neuman (TM 11)</strong>, <strong>Kolcaba (TM 12)</strong>, <strong>Pender (TM 13)</strong>, <strong>Peplau (TM 14)</strong>, dan <strong>Konsep Sistem (TM 15)</strong>. Cocok buat latihan berulang-ulang dengan pembahasan santai &amp; beda-beda per soal.
-                  </p>
+                  <CollapsibleDesc label="Lihat cakupan BAB 8–14" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      Cakupan <strong>BAB 8–14 (TM 9–15)</strong> gabungan buku ajar &amp; PPT dosen: <strong>Orem (TM 9)</strong>, <strong>Roy (TM 10)</strong>, <strong>Neuman (TM 11)</strong>, <strong>Kolcaba (TM 12)</strong>, <strong>Pender (TM 13)</strong>, <strong>Peplau (TM 14)</strong>, dan <strong>Konsep Sistem (TM 15)</strong>. Cocok buat latihan berulang-ulang dengan pembahasan santai &amp; beda-beda per soal.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal (BAB 8–14)</span>
@@ -444,9 +449,11 @@ export default function QuizUasFTK() {
                 <div>
                   <span className="uas-pill uas-pill--urgent">Mode Ujian Sulit HOTS · TM 9–15 (BAB 8–14)</span>
                   <h3>Simulasi UAS Sulit FTK (50 Soal)</h3>
-                  <p>
-                    50 soal tingkat tinggi (<strong>C4–C5</strong>) gabungan kasus klinis, agronursing, analisis lintas-teori (Orem vs Roy vs Neuman vs Kolcaba vs Pender vs Peplau), dan pendekatan sistem. Dirancang buat menguji ketelitian analisis sebelum hari-H.
-                  </p>
+                  <CollapsibleDesc label="Lihat deskripsi simulasi" closeLabel="Tutup deskripsi">
+                    <p style={{ margin: 0 }}>
+                      50 soal tingkat tinggi (<strong>C4–C5</strong>) gabungan kasus klinis, agronursing, analisis lintas-teori (Orem vs Roy vs Neuman vs Kolcaba vs Pender vs Peplau), dan pendekatan sistem. Dirancang buat menguji ketelitian analisis sebelum hari-H.
+                    </p>
+                  </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-fire" aria-hidden="true" /> 50 Soal Sulit / 50 Menit</span>
@@ -620,9 +627,11 @@ export default function QuizUasFTK() {
               <div>
                 <span className="uas-pill">Arsip UTS · BAB 1–6</span>
                 <h3>Latihan Soal UTS FTK (100 Soal)</h3>
-                <p>
-                  100 soal latihan UTS dari naskah FTK BAB 1–6 (Falsafah, Paradigma, Holisme &amp; Humanisme, Konsep Teori, hingga Nightingale).
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    100 soal latihan UTS dari naskah FTK BAB 1–6 (Falsafah, Paradigma, Holisme &amp; Humanisme, Konsep Teori, hingga Nightingale).
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 100 Soal</span>
@@ -646,9 +655,11 @@ export default function QuizUasFTK() {
               <div>
                 <span className="uas-pill">Arsip UTS · Prediksi Sulit</span>
                 <h3>Prediksi Sulit UTS FTK (50 Soal)</h3>
-                <p>
-                  50 soal studi kasus tingkat sulit cakupan UTS BAB 1–6 lengkap dengan kunci jawaban dan pembahasan konseptual.
-                </p>
+                <CollapsibleDesc label="Lihat deskripsi paket" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    50 soal studi kasus tingkat sulit cakupan UTS BAB 1–6 lengkap dengan kunci jawaban dan pembahasan konseptual.
+                  </p>
+                </CollapsibleDesc>
               </div>
               <div className="uas-pack-meta">
                 <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 50 Soal</span>

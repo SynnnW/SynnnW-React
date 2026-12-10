@@ -62,6 +62,8 @@ lubang-lubang kecil disebut papilla renalis. Masing-masing piramid dilapisi oleh
 
 Garis-garis yang terlihat di piramid disebut tubulus nefron yang merupakan bagian terkecil dari ginjal yang terdiri dari glomerulus, tubulus proksimal (tubulus kontorti satu), ansa henle, tubulus distal (tubulus kontorti dua) dan tubulus urinarius (papilla vateri).
 
+![Anatomi Potongan Longitudinal Ginjal | Kapsula renalis, korteks, piramid medula, papila renalis, kaliks minor-mayor, dan pelvis renalis](/assets/ibd/ginjal-anatomi.png)
+
 Pada setiap ginjal diperkirakan ada 1.000.000 nefron, selama 24 jam dapat menyaring darah 170 liter. Arteri renalis membawa darah murni dari aorta ke ginjal, lubang-lubang yang terdapat pada piramid renal masing-masing membentuk simpul dari kapiler satu badan malfigi yang disebut glomerulus. Pembuluh aferen yang bercabang membentuk kapiler menjadi vena renalis yang membawa darah dari ginjal ke vena kava inferior.
 
 Fisiologi ginjal
@@ -89,6 +91,8 @@ Filtrasi glomerulus
 Kapiler glomerulus secara relatif bersifat impermeabel terhadap protein plasma yang lebih besar dan permeabel terhadap air dan larutan yang lebih kecil sepeti elektrolit, asam amino, glukosa dan sisa nitrogen. Glomerulus mengalami kenaikan tekanan darah 90 mmHg.
 
 Kenaikan ini terjadi karena anteriole aferen yang mengarah ke glomerulus mempunyai diameter yang lebih besar dan memberikan sedikit tahanan dari kapiler yang lain. Darah didorong ke dalam ruangan yang lebih kecil, sehingga darah mending air dan partikel yang terlarutdalam plasma masuk ke dalam kapsula bowman. Tekanan darah terhadap dinding pembuluh ini disebut tekanan hidrostatik (TH). Gerakan masuknya ke dalam kapsula bowman disebut sebagai filtrasi glomerulus.
+
+![Badan Malpighi & Filtrasi Glomerulus | Arteriol aferen, anyaman glomerulus, arteriol eferen, kapsula Bowman, dan tubulus kontortus proksimal](/assets/ibd/glomerulus-filtrasi.png)
 
 Tiga faktor pada proses filtrasi dalam kapsula bowman menggambarkan integrasi ketiga faktor tersebut yaitu:
 
@@ -123,6 +127,8 @@ bawah. Penyerapannya terjadi secara aktif dikenal dengan reabsorpsi fakultatif d
 3) Proses sekresi
 
 Sisanya penyerapan urine kembali yang terjadi pada tubulus dan diteruskan ke piala ginjal selanjutnya diteruskan ke ureter masuk ke vesika urinaria.
+
+![Proses Pembentukan Urin di Nefron | Filtrasi glomerulus, reabsorpsi tubuler, dan sekresi menuju tubulus kolektivus](/assets/ibd/nefron-proses-urin.png)
 
 Peredaran darah ginjal
 
@@ -167,6 +173,8 @@ Bagian vesika urinaria terdiri dari:
 2. Korpus, yaitu bagian antara verteks dan fundus.
 
 3. Verteks, bagian yang mancung ke arah muka dan berhubungan dengan ligamentum vesika umbilikalis.
+
+![Anatomi Vesika Urinaria dan Uretra | Fundus, korpus, trigonum vesicae, prostat, uretra, dan sfingter](/assets/ibd/vesika-urinaria.png)
 
 Dinding kandung kemih terdiri dari lapisan sebelah luar (peritonium), tunika muskularis (lapisan otot), tunika submukosa, dan lapisan mukosa (lapisan bagian dalam).
 

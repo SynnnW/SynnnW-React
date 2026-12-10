@@ -1,7 +1,7 @@
 // DIHASILKAN oleh scripts/materi/build.py — jangan edit manual, ubah sumbernya di scripts/materi/src/
 export default {
  "id": "kardiovaskular",
- "title": "Sistem Kardiovaskular",
+ "title": "Sistem Kardiovaskular (TM 7)",
  "sumber": "7. Sistem Kardiovaskular",
  "blocks": [
   {
@@ -66,8 +66,20 @@ export default {
    ]
   },
   {
+   "t": "img",
+   "src": "/assets/ibd/jantung-anatomi-aliran.png",
+   "alt": "Anatomi Ruang, Katup & Arah Aliran Darah Jantung",
+   "cap": "Urutan aliran sirkulasi sistemik, pulmonal, dan koroner pada jantung"
+  },
+  {
    "t": "p",
    "x": "**Sistem konduksi jantung (biolistrik)** — urutan penghantaran impuls yang WAJIB hafal urutannya: **Nodus SA (pemacu utama/pacemaker) → Nodus AV → Berkas His → Serabut Purkinje** → memicu kontraksi serentak ventrikel. Nodus SA terletak di atrium kanan dan secara alami melepas impuls paling cepat, makanya jadi \"pacemaker\" jantung."
+  },
+  {
+   "t": "img",
+   "src": "/assets/ibd/jantung-konduksi.png",
+   "alt": "Sistem Konduksi Listrik Jantung",
+   "cap": "Jalur impuls dari Nodus SA, Nodus AV, Berkas His, hingga Serabut Purkinje"
   },
   {
    "t": "p",

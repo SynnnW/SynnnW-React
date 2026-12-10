@@ -7,6 +7,7 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import QuizShell from '../../components/quiz/QuizShell';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
+import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { chapters } from '../../data/quiziz/ftk/manifest';
 import { chapterQuestionsByChapter } from '../../data/quiziz/ftk/bankSoal';
@@ -99,9 +100,11 @@ export default function QuizFTK() {
                 <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket Ujian FTK Tersedia (TM 8 = UTS · BAB 8–14 = TM 9–15)
               </span>
               <h2>Mau langsung latihan paket UAS sesuai kisi-kisi BAB 8–14 (TM 9–15)?</h2>
-              <p>
-                Paket UAS FTK (<strong>TM 9–15 / BAB 8–14</strong>: 150 soal belajar + 50 simulasi sulit + galeri 8 tokoh PDF dosen) dan Arsip UTS BAB 1–7 sudah siap dengan pengulangan 2× soal salah.
-              </p>
+              <CollapsibleDesc label="Lihat rincian paket" closeLabel="Tutup rincian">
+                <p style={{ margin: 0 }}>
+                  Paket UAS FTK (<strong>TM 9–15 / BAB 8–14</strong>: 150 soal belajar + 50 simulasi sulit + galeri 8 tokoh PDF dosen) dan Arsip UTS BAB 1–7 sudah siap dengan pengulangan 2× soal salah.
+                </p>
+              </CollapsibleDesc>
             </div>
             <div className="uas-home-actions">
               <Link to={PATHS.uasFtk} className="qz-btn qz-btn-primary">
