@@ -48,8 +48,8 @@ async function post(body) {
  * history = [{role:'user'|'model', text}] (maks 10 terakhir dikirim).
  * needTitle = true pada pesan pertama thread baru agar server sekalian membuatkan judul singkat.
  */
-export const sendChat = ({ message, history, pageContext, materiText, latsolText, needTitle = false }) =>
-  post({ mode: 'chat', message, history, pageContext, materiText, latsolText, needTitle });
+export const sendChat = ({ message, history, pageContext, materiText, latsolText, pagesText = '', needTitle = false }) =>
+  post({ mode: 'chat', message, history, pageContext, materiText, latsolText, pagesText, needTitle });
 
 /** Penjelasan soal; server meng-cache per questionId di tabel quiz_ai_explanations. */
 export const explainQuestion = ({ questionId, question, options, correctIndex, pageContext }) =>

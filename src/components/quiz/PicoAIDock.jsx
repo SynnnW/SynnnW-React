@@ -920,12 +920,13 @@ export default function PicoAIDock() {
       ? ['Kenapa jawaban ini benar?', 'Beda sama opsi lain?', 'Trik cepat hafal']
       : ['Kasih clue soal ini dong', 'Bocorin jawaban + alasan', 'Trik cepat hafal']
     : activeMateri?.bab
-      ? ['Ringkas bab ini 3 poin', 'Istilah penting bab ini', 'Kasih 1 contoh soal singkat']
+      ? ['Ringkas bab ini 3 poin', 'Istilah penting bab ini', 'Latihan soalnya di halaman mana?']
       : isAnatomyPage
-        ? ['Fungsi katup jantung?', 'Beda sel hewan & neuron', 'Tips hafal saraf kranial', 'Ringkas sistem rangka']
-        : ['Rangkum SBAR Komdas', 'Teori Orem FTK apa?', 'Beda PHC & UHC KesGlob', 'Jadwal UAS'];
+        ? ['Fungsi katup jantung?', 'Beda sel hewan & neuron', 'Halaman flashcard di mana?', 'Ringkas sistem rangka']
+        : ['Di mana latihan verb Inggris?', 'Ringkasan FTK bagian mana?', 'Lihat riwayat salah di mana?', 'Jadwal UAS'];
 
-  if (!ai || !inPicoArea) return null;
+  const onDedicatedAiPage = ai?.pathname === '/quiziz/ai' || ai?.pathname?.startsWith('/quiziz/ai/');
+  if (!ai || !inPicoArea || onDedicatedAiPage) return null;
 
   const {
     isLoggedIn,
@@ -1260,21 +1261,38 @@ export default function PicoAIDock() {
                       {m.role === 'user' ? m.text : <PicoRichText text={m.text} />}
                     </div>
 
-                    {m.role === 'model' && Array.isArray(m.sources) && m.sources.length > 0 && (
+                    {m.role === 'model' && ((Array.isArray(m.sources) && m.sources.length > 0) || (Array.isArray(m.webSources) && m.webSources.length > 0)) && (
                       <div className="pk-sources">
-                        {m.sources.map((s) => (
-                          <Link
-                            key={`${m.id}_${s.to}`}
-                            to={s.to}
+                        {(m.sources || []).map((s) => {
+                          const isPage = s.kind === 'page';
+                          return (
+                            <Link
+                              key={`${m.id}_${s.to}`}
+                              to={s.to}
+                              className="pk-src-link"
+                              title={isPage ? `Buka ${s.label} — Bagian: ${s.section}` : `Buka materi: ${s.matkul} — ${s.label}`}
+                            >
+                              <i className={isPage ? 'fa-solid fa-compass' : 'fa-solid fa-book-open'} aria-hidden="true" />
+                              <span>
+                                {isPage
+                                  ? `${s.label}${s.section ? ` · ${s.section}` : ''}`
+                                  : `${s.matkul}${s.badge ? ` · ${s.badge}` : ''}: ${s.label}`}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                        {(m.webSources || []).map((w) => (
+                          <a
+                            key={`${m.id}_${w.url}`}
+                            href={w.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="pk-src-link"
-                            title={`Buka materi: ${s.matkul} — ${s.label}`}
+                            title={`Sumber pencarian Google: ${w.title}`}
                           >
-                            <i className="fa-solid fa-book-open" aria-hidden="true" />
-                            <span>
-                              {s.matkul}
-                              {s.badge ? ` · ${s.badge}` : ''}: {s.label}
-                            </span>
-                          </Link>
+                            <i className="fa-solid fa-globe" aria-hidden="true" />
+                            <span>{w.title}</span>
+                          </a>
                         ))}
                       </div>
                     )}

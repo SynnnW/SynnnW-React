@@ -28,6 +28,7 @@ export const PATHS = {
   anfis: '/quiziz/anfis',
   giziKlinik: '/quiziz/gizi-klinik',
   ilmuGizi: '/quiziz/gizi-klinik/ilmu-gizi',
+  ai: '/quiziz/ai',
 };
 
 export const osceHub = () => PATHS.osce;
@@ -57,6 +58,7 @@ export const NAV_ITEMS = [
   { id: 'uts', label: 'UTS', to: PATHS.uasUts, icon: 'fa-box-archive' },
   { id: 'uas', label: 'UAS', to: PATHS.uas, icon: 'fa-graduation-cap' },
   { id: 'anatomy', label: 'Anatomy Lab', shortLabel: 'Anatomy', to: PATHS.anatomyLab, icon: 'fa-cube' },
+  { id: 'ai', label: 'Tanya AI', shortLabel: 'AI', to: PATHS.ai, icon: 'fa-robot' },
 ];
 
 /**
@@ -74,6 +76,7 @@ export function activeNav(pathname, search = '') {
   }
   const [, root, slug, section] = path.split('/');
   if (root !== 'quiziz') return null;
+  if (slug === 'ai' && !section) return 'ai';
   if (slug === 'materi' && !section) return 'materi';
   if (slug === 'anfis' && !section) return 'latsol';
   if (slug === 'gizi-klinik') return 'latsol';

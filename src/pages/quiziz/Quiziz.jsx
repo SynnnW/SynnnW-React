@@ -75,6 +75,15 @@ const BERANDA_CARDS = [
     desc: 'Ruang khusus bank soal berkode untuk Prodi Gizi Klinik: Ilmu Gizi (200 Soal + Ilustrasi SVG) serta Anatomi & Fisiologi (200 Soal HOTS 3D/2D).',
     cta: 'Buka Halaman Gizi Klinik',
   },
+  {
+    id: 'tanya-ai',
+    title: 'Tanya Pico AI',
+    badge: 'Keperawatan · Gizi Klinik',
+    icon: 'fa-robot',
+    to: PATHS.ai,
+    desc: 'Halaman tanya jawab penuh untuk bertanya apa saja tentang Keperawatan maupun Gizi Klinik (ADIME, dietetik, TKPI/DBMP, ANFIS) serta cari lokasi halaman materi otomatis.',
+    cta: 'Buka Halaman Tanya AI',
+  },
 ];
 
 export default function Quiziz() {

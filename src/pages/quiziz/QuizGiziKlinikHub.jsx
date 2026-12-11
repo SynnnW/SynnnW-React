@@ -115,6 +115,9 @@ export default function QuizGiziKlinikHub() {
             </CollapsibleDesc>
           </div>
           <div className="uas-hero-actions">
+            <Link to={PATHS.ai} className="qz-btn qz-btn-primary" style={{ textDecoration: 'none' }}>
+              <i className="fa-solid fa-robot" aria-hidden="true" /> Tanya AI Gizi Klinik
+            </Link>
             <Link to={PATHS.beranda} className="qz-row-link">
               ← Kembali ke Beranda
             </Link>

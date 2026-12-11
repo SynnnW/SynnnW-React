@@ -56,7 +56,11 @@ function inferPageLabel(pathname = '') {
   if (pathname.startsWith('/quizizuas/osce')) return 'Simulasi OSCE';
   if (pathname.includes('/materi')) return 'Halaman Materi';
   if (pathname.includes('/praktikum')) return 'Halaman Praktikum';
+  if (pathname === '/quiziz/ai') return 'Tanya Pico AI · Keperawatan & Gizi Klinik';
+  if (pathname.startsWith('/quiziz/gizi-klinik')) return 'Prodi Gizi Klinik';
+  if (pathname === '/quiziz/anfis') return 'ANFIS · Prodi Gizi Klinik';
   if (pathname.startsWith('/quiziz/profil')) return 'Profil Quiziz';
+  if (pathname.startsWith('/quiziz/riwayat')) return 'Riwayat & Refleksi Latsol';
   return 'Latihan Soal Quiziz';
 }
 
@@ -310,12 +314,14 @@ export function PicoAIProvider({ user, children }) {
       setMood('annoyed');
 
       try {
-        // 1. Pencarian materi otomatis lintas matkul (bahkan saat di luar halaman materi)
+        // 1. Pencarian halaman/bagian website + materi otomatis lintas matkul (bahkan saat di luar halaman materi)
+        const topicScope = ['keperawatan', 'gizi-klinik', 'all'].includes(opts.topicScope) ? opts.topicScope : 'all';
         const { resolveAutoMateri } = await import('../../data/quiziz/picoMateriSearch');
-        const { materiText, sources } = await resolveAutoMateri({
+        const { materiText, pagesText, sources } = await resolveAutoMateri({
           query: message,
           activeMateri,
           activeSlug: currentSlug,
+          topicScope,
         });
 
         // 2. Konteks soal latsol aktif (jika pengguna sedang berada di latsol)
@@ -330,10 +336,12 @@ export function PicoAIProvider({ user, children }) {
             matkul: currentMatkul,
             bab: latsolBridge?.quizContext?.packLabel || activeMateri?.bab || '',
             babId: activeMateri?.babId || '',
+            topicScope,
             persona: 'temperamental',
           },
           materiText,
           latsolText,
+          pagesText,
           needTitle: isFirstMessage,
         });
 
@@ -343,6 +351,7 @@ export function PicoAIProvider({ user, children }) {
           text: r.reply || 'Hmph, jawabannya kosong. Coba tanya pakai kalimat lain!',
           ts: Date.now(),
           ...(sources.length ? { sources } : {}),
+          ...(Array.isArray(r.webSources) && r.webSources.length ? { webSources: r.webSources } : {}),
         };
 
         const finalNext = threadsRef.current

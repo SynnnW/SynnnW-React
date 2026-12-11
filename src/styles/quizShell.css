@@ -191,7 +191,7 @@
   [data-area='quiziz'] .qz-top-admin { width: 42px; padding: 0; border-radius: 50%; }
   [data-area='quiziz'] .qz-top-home span,
   [data-area='quiziz'] .qz-top-admin span { display: none; }
-  [data-area='quiziz'] .qz-top-link { padding: 0 11px; }
+  [data-area='quiziz'] .qz-top-link { padding: 0 10px; }
 }
 
 /* ── Tab bar bawah (tablet potret & HP) ── */
@@ -200,7 +200,7 @@
   position: fixed;
   inset: auto 0 0 0;
   z-index: var(--z-nav);
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   padding: 6px var(--qz-s1) calc(6px + var(--qz-safe-bottom));
   background: var(--qzg-bg);
@@ -274,8 +274,8 @@
     padding: 0 10px;
   }
   [data-area='quiziz'] .qz-top-profile-name { max-width: 62px; }
-  [data-area='quiziz'] .qz-tab { font-size: .62rem; padding: 0 2px; }
-  [data-area='quiziz'] .qz-tab-ico { width: 36px; height: 24px; font-size: .86rem; }
+  [data-area='quiziz'] .qz-tab { font-size: .59rem; padding: 0 1px; }
+  [data-area='quiziz'] .qz-tab-ico { width: 32px; height: 24px; font-size: .84rem; }
 }
 
 /* HP sempit (<= 460px): tombol Profil tetap tampil penuh sebagai ikon bulat; sembunyikan tautan Website utama agar tidak penuh */

@@ -8,8 +8,8 @@ import { usePicoAI } from './picoContextDef';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../styles/leoHome.css';
 
-const GREETING = 'Hmph, mau belajar apa hari ini? Tanya materi matkul apa aja (Komdas, FTK, IBD, KesGlob, KDK, Inggris) — aku jawab singkat & obrolannya ikut kamu jalan-jalan!';
-const STARTERS = ['Rangkum SBAR Komdas', 'Teori Dorothea Orem FTK apa?', 'Beda PHC & UHC KesGlob', 'Jadwal UAS apa aja?'];
+const GREETING = 'Hmph, mau belajar apa hari ini? Tanya materi, cari fitur halaman/bagian mana, atau soal keperawatan apa aja — aku cariin dulu & obrolannya ikut kamu jalan-jalan!';
+const STARTERS = ['Di mana latihan verb Inggris?', 'Teori Dorothea Orem FTK apa?', 'Ringkasan FTK di bagian mana?', 'Jadwal UAS apa aja?'];
 
 // Renderer markdown terbatas: paragraf, daftar, **tebal**, *miring*, `kode`.
 const TOKEN = /(\*\*[^*]+?\*\*|\*[^*\s][^*]*?\*|`[^`]+`)/g;
@@ -155,12 +155,28 @@ export default function LeoHomeChat() {
             <div className={`qz-leo-msg ${m.role === 'user' ? 'user' : 'model'}`}>
               {m.role === 'user' ? m.text : <PicoHomeText text={m.text} />}
             </div>
-            {m.role === 'model' && Array.isArray(m.sources) && m.sources.length > 0 && (
+            {m.role === 'model' && ((Array.isArray(m.sources) && m.sources.length > 0) || (Array.isArray(m.webSources) && m.webSources.length > 0)) && (
               <div className="qz-leo-links">
-                {m.sources.map((s) => (
-                  <Link key={`${m.id}_${s.to}`} to={s.to} className="qz-leo-chip">
-                    📖 {s.matkul}{s.badge ? ` · ${s.badge}` : ''}: {s.label}
-                  </Link>
+                {(m.sources || []).map((s) => {
+                  const isPage = s.kind === 'page';
+                  return (
+                    <Link key={`${m.id}_${s.to}`} to={s.to} className="qz-leo-chip">
+                      {isPage
+                        ? `🧭 ${s.label}${s.section ? ` (${s.section})` : ''}`
+                        : `📖 ${s.matkul}${s.badge ? ` · ${s.badge}` : ''}: ${s.label}`}
+                    </Link>
+                  );
+                })}
+                {(m.webSources || []).map((w) => (
+                  <a
+                    key={`${m.id}_${w.url}`}
+                    href={w.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="qz-leo-chip"
+                  >
+                    🌐 {w.title}
+                  </a>
                 ))}
               </div>
             )}
