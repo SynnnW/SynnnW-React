@@ -5,14 +5,17 @@
 //   - <StreakNavPill />    : tombol api mungil di topbar QuizShell yang membuka modal streak
 // Catatan: Streak TIDAK dinyalakan secara manual, melainkan otomatis menyala saat menekan
 // tombol mulai Ujian / Latsol / Simulasi atau membuka / mengecek Materi.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import MascotSprite from '../mascot/MascotSprite';
 import {
   STREAK_EVENT,
+  getStreakFlameTier,
   getWeekCalendar,
   readDailyStreak,
   syncDailyStreakFromCloud,
 } from '../../lib/dailyStreak';
+import { PATHS } from '../../data/quiziz/routes';
 import { readPetState, savePetState } from '../../lib/learningProgressSync';
 import '../../styles/dailyStreak.css';
 
@@ -53,26 +56,109 @@ const QUICK_EMOTES = [
   { id: 'sleepy',    ico: '😴', label: 'Ngantuk' },
 ];
 
-function FlameIcon({ active = false, frozen = false, size = 28 }) {
+export function FlameIcon({ active = false, frozen = false, tier = 'orange', size = 28 }) {
+  const uid = useId().replace(/:/g, '');
+  const outerGradId = `ds-fl-out-${uid}`;
+  const innerGradId = `ds-fl-in-${uid}`;
+
+  const effectiveTier = frozen
+    ? 'frozen'
+    : !active
+      ? 'unlit'
+      : (tier || 'orange');
+
+  const isRainbow = effectiveTier === 'rainbow';
+  const isPurple = effectiveTier === 'purple';
+  const isBlue = effectiveTier === 'blue';
+  const isOrange = effectiveTier === 'orange';
+
+  let outerFill = '#94A3B8';
+  let innerFill = '#CBD5E1';
+  if (effectiveTier === 'frozen') {
+    outerFill = '#38BDF8';
+    innerFill = '#BAE6FD';
+  } else if (isOrange || isBlue || isPurple || isRainbow) {
+    outerFill = `url(#${outerGradId})`;
+    innerFill = `url(#${innerGradId})`;
+  }
+
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 36 36"
       fill="none"
-      className={`ds-flame-svg${active ? ' is-lit' : ''}${frozen ? ' is-frozen' : ''}`}
+      className={`ds-flame-svg ds-flame--${effectiveTier}${active ? ' is-lit' : ''}${frozen ? ' is-frozen' : ''}`}
       aria-hidden="true"
     >
+      <defs>
+        {isOrange && (
+          <>
+            <linearGradient id={outerGradId} x1="18" y1="3" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF922B" />
+              <stop offset="55%" stopColor="#FF6B00" />
+              <stop offset="100%" stopColor="#E8590C" />
+            </linearGradient>
+            <linearGradient id={innerGradId} x1="18" y1="14" x2="18" y2="28.2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFF3BF" />
+              <stop offset="100%" stopColor="#FFD43B" />
+            </linearGradient>
+          </>
+        )}
+        {isBlue && (
+          <>
+            <linearGradient id={outerGradId} x1="18" y1="3" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="52%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#1D4ED8" />
+            </linearGradient>
+            <linearGradient id={innerGradId} x1="18" y1="14" x2="18" y2="28.2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F0F9FF" />
+              <stop offset="100%" stopColor="#7DD3FC" />
+            </linearGradient>
+          </>
+        )}
+        {isPurple && (
+          <>
+            <linearGradient id={outerGradId} x1="18" y1="3" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#C084FC" />
+              <stop offset="50%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#6D28D9" />
+            </linearGradient>
+            <linearGradient id={innerGradId} x1="18" y1="14" x2="18" y2="28.2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FAF5FF" />
+              <stop offset="100%" stopColor="#F0ABFC" />
+            </linearGradient>
+          </>
+        )}
+        {isRainbow && (
+          <>
+            <linearGradient id={outerGradId} x1="7" y1="3" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF3B30" />
+              <stop offset="20%" stopColor="#FF9500" />
+              <stop offset="40%" stopColor="#FFD60A" />
+              <stop offset="58%" stopColor="#22C55E" />
+              <stop offset="78%" stopColor="#3B82F6" />
+              <stop offset="100%" stopColor="#A855F7" />
+            </linearGradient>
+            <linearGradient id={innerGradId} x1="18" y1="14" x2="18" y2="28.2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="55%" stopColor="#FEF08A" />
+              <stop offset="100%" stopColor="#F9A8D4" />
+            </linearGradient>
+          </>
+        )}
+      </defs>
       <path
         d="M18 3C18 3 27 10.2 27 19.8C27 25.6 22.9 31 18 31C13.1 31 9 25.6 9 19.8C9 15.2 11.4 11.4 13.4 9.2C13.2 12.1 14.5 13.8 15.4 14.2C14.7 10.3 16.5 5.8 18 3Z"
-        fill={active ? '#FF6B00' : frozen ? '#38BDF8' : '#94A3B8'}
+        fill={outerFill}
         stroke="#17160F"
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
       <path
         d="M18 14C18 14 22.5 18 22.5 22.6C22.5 25.7 20.5 28.2 18 28.2C15.5 28.2 13.5 25.7 13.5 22.6C13.5 19.6 16 16.4 18 14Z"
-        fill={active ? '#FFD43B' : frozen ? '#BAE6FD' : '#CBD5E1'}
+        fill={innerFill}
       />
     </svg>
   );
@@ -102,6 +188,7 @@ function useDailyStreak(user) {
 export function DailyStreakCard({ user, compact = false }) {
   const streak = useDailyStreak(user);
   const week = useMemo(() => getWeekCalendar(streak), [streak]);
+  const flameTier = useMemo(() => getStreakFlameTier(streak), [streak]);
   const initialPet = useMemo(() => readPetState(user), [user]);
 
   const [emoteIdx, setEmoteIdx] = useState(0);
@@ -164,11 +251,12 @@ export function DailyStreakCard({ user, compact = false }) {
 
   const count = streak.effectiveStreak;
   const isFrozenRisk = streak.status === 'freeze_ready';
+  const tierClass = streak.todayActive ? ` ds-tier--${flameTier.id}` : '';
 
   return (
     <section
       data-tour="streak"
-      className={`ds-card${streak.todayActive ? ' is-lit' : ''}${compact ? ' ds-card--compact' : ''}`}
+      className={`ds-card${streak.todayActive ? ' is-lit' : ''}${tierClass}${compact ? ' ds-card--compact' : ''}`}
       aria-label="Streak Harian Pico"
     >
       {/* Kiri: Panggung Kartun Pico 2D yang Emote Sendiri */}
@@ -214,20 +302,30 @@ export function DailyStreakCard({ user, compact = false }) {
       <div className="ds-info">
         <div className="ds-top-row">
           <div className="ds-counter-wrap">
-            <FlameIcon active={streak.todayActive} frozen={isFrozenRisk} size={34} />
+            <FlameIcon
+              active={streak.todayActive}
+              frozen={isFrozenRisk}
+              tier={flameTier.id}
+              size={36}
+            />
             <div>
               <div className="ds-count-line">
                 <strong className="ds-count-num">{count}</strong>
                 <span className="ds-count-unit">Hari Streak</span>
+                {streak.todayActive && (
+                  <span className={`ds-tier-label ds-tier-label--${flameTier.id}`}>
+                    · {flameTier.label}
+                  </span>
+                )}
               </div>
               <p className="ds-sub">
                 {streak.todayActive
-                  ? `Api hari ini menyala · ${streak.todayActions} aktivitas · Rekor: ${streak.longestStreak} hari`
+                  ? `${streak.todayActions} aktivitas hari ini · Rekor: ${streak.longestStreak} hari · ${flameTier.nextHint}`
                   : isFrozenRisk
                     ? `Kemarin bolong 1 hari — mulai ujian atau cek materi hari ini agar Streak Freeze ❄️ menyelamatkan apimu!`
                     : count > 0
-                      ? `Api belum menyala hari ini · Rekor terbaik: ${streak.longestStreak} hari`
-                      : 'Nyalakan api pertamamu hari ini dengan mulai ujian/latsol atau membuka materi!'}
+                      ? `Api belum menyala hari ini (${flameTier.label} siap menyala) · Rekor: ${streak.longestStreak} hari`
+                      : flameTier.nextHint}
               </p>
             </div>
           </div>
@@ -261,14 +359,17 @@ export function DailyStreakCard({ user, compact = false }) {
           {streak.todayActive ? (
             <div className="ds-lit-status">
               <i className="fa-solid fa-circle-check" aria-hidden="true" />
-              <span>Api hari ini sudah menyala! Tercatat otomatis saat kamu mulai ujian atau cek materi.</span>
+              <span>
+                Api hari ini menyala! 3 hari Biru · 7 hari Ungu (+Border) · 10 hari / 18 Des Warna-Warni (+Border).{' '}
+                <Link to={PATHS.profil} className="ds-border-link">Cek Border Profil →</Link>
+              </span>
             </div>
           ) : (
             <div className="ds-unlit-status">
               <i className="fa-solid fa-bolt" aria-hidden="true" />
               <span>
-                Belum menyala hari ini — tekan tombol <strong>Mulai Quiz / Simulasi Ujian</strong> atau buka{' '}
-                <strong>Materi</strong> untuk menyalakan api secara otomatis.
+                Belum menyala hari ini — tekan <strong>Mulai Quiz / Simulasi</strong> atau buka{' '}
+                <strong>Materi</strong> untuk menyalakan api otomatis.
               </span>
             </div>
           )}
@@ -281,6 +382,7 @@ export function DailyStreakCard({ user, compact = false }) {
 /** Tombol api mungil di topbar QuizShell yang menampilkan jumlah streak + buka popover streak. */
 export function StreakNavPill({ user }) {
   const streak = useDailyStreak(user);
+  const flameTier = useMemo(() => getStreakFlameTier(streak), [streak]);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -290,16 +392,23 @@ export function StreakNavPill({ user }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const tierClass = streak.todayActive ? ` ds-tier--${flameTier.id}` : '';
+
   return (
     <>
       <button
         type="button"
-        className={`ds-nav-pill${streak.todayActive ? ' is-lit' : ''}`}
+        className={`ds-nav-pill${streak.todayActive ? ' is-lit' : ''}${tierClass}`}
         onClick={() => setOpen(true)}
-        aria-label={`Streak harian ${streak.effectiveStreak} hari${streak.todayActive ? ', sudah menyala hari ini' : ', belum menyala hari ini'}`}
-        title={streak.todayActive ? `Streak ${streak.effectiveStreak} hari (aman hari ini)` : 'Streak harian — nyalakan dengan mulai ujian atau cek materi'}
+        aria-label={`Streak harian ${streak.effectiveStreak} hari (${flameTier.label})${streak.todayActive ? ', sudah menyala hari ini' : ', belum menyala hari ini'}`}
+        title={streak.todayActive ? `Streak ${streak.effectiveStreak} hari · ${flameTier.label}` : 'Streak harian — nyalakan dengan mulai ujian atau cek materi'}
       >
-        <FlameIcon active={streak.todayActive} frozen={streak.status === 'freeze_ready'} size={18} />
+        <FlameIcon
+          active={streak.todayActive}
+          frozen={streak.status === 'freeze_ready'}
+          tier={flameTier.id}
+          size={18}
+        />
         <span className="ds-nav-num">{streak.effectiveStreak}</span>
       </button>
 
@@ -313,7 +422,7 @@ export function StreakNavPill({ user }) {
         >
           <div className="ds-modal-box">
             <div className="ds-modal-head">
-              <strong>🔥 Streak Harian · Pico</strong>
+              <strong>🔥 Streak Harian · {flameTier.label}</strong>
               <button
                 type="button"
                 className="ds-modal-close"
@@ -330,3 +439,4 @@ export function StreakNavPill({ user }) {
     </>
   );
 }
+

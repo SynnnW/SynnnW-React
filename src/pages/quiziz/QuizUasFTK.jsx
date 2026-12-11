@@ -12,6 +12,7 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
+import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as FTK_CHAPTERS } from '../../data/quiziz/ftk/manifest';
 import {
@@ -72,6 +73,7 @@ export default function QuizUasFTK() {
 
   // Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D)
   const [session, setSession] = useState(getSavedUasSession);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
   const handleSelectSession = (id) => setSession(saveUasSession(id));
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -335,7 +337,7 @@ export default function QuizUasFTK() {
     <QuizShell maxWidth={1120}>
       <div className="uas-page">
         {/* ── Hero FTK UAS Kisi-Kisi ── */}
-        <section className="uas-hero-grid">
+        <section className={`uas-hero-grid${showCountdown ? '' : ' uas-hero-grid--single'}`}>
           <div className="uas-hero-card">
             <div>
               <span className="uas-hero-kicker">
@@ -368,10 +370,12 @@ export default function QuizUasFTK() {
               <Link to="/quiziz/ftk/materi" className="qz-row-link">
                 <i className="fa-solid fa-book-open" aria-hidden="true" /> Buku FTK (14 BAB)
               </Link>
+              <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
               <Link to={PATHS.uas} className="qz-row-link">← Pusat UAS</Link>
             </div>
           </div>
 
+          {showCountdown && (
           <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
             <div>
               <span className="uas-hero-kicker">
@@ -429,6 +433,7 @@ export default function QuizUasFTK() {
               ))}
             </div>
           </div>
+          )}
         </section>
 
         {/* ── Tabs Mode FTK ── */}

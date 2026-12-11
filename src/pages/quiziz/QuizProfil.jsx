@@ -2,9 +2,10 @@
 // Halaman profil khusus area Quiziz: pengguna dapat mengubah Nama Tampilan (dipakai di ranking semua latsol),
 // Kelas (otomatis sinkron dengan Sesi 1/2 UAS), NIM, Program Studi/Angkatan, dan Bio/Target Belajar.
 // Foto profil dikunci (mengikuti akun Google / avatar bawaan) dan tidak dapat diganti.
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
+import AvatarWithBorder from '../../components/quiz/AvatarWithBorder';
 import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
 import { ADMIN_EMAIL } from '../../components/quiz/useQuizAuth';
 import { useQuizSession } from '../../components/quiz/quizOnboarding';
@@ -14,8 +15,21 @@ import { isGoogleQuizUser } from '@/lib/quizAuth';
 import {
   QUIZ_KELAS_OPTIONS,
   readQuizProfile,
+  saveAvatarBorder,
   saveQuizProfile,
 } from '@/lib/quizProfile';
+import {
+  STREAK_EVENT,
+  readDailyStreak,
+  syncDailyStreakFromCloud,
+} from '@/lib/dailyStreak';
+import {
+  AVATAR_BORDERS,
+  extractBorderProgress,
+  getAvatarBorderMeta,
+  isAvatarBorderUnlocked,
+  resolveEquippedAvatarBorder,
+} from '@/lib/avatarBorders';
 import { PATHS } from '../../data/quiziz/routes';
 import '../../styles/quizUas.css';
 
@@ -54,24 +68,90 @@ function QuizProfilForm({ user, isAdmin }) {
   const [nim, setNim] = useState(initial.nim);
   const [prodi, setProdi] = useState(initial.prodi || 'Ilmu Keperawatan · 2026');
   const [bio, setBio] = useState(initial.bio);
+  const [avatarBorder, setAvatarBorder] = useState(initial.avatarBorder || 'none');
+
+  const [streak, setStreak] = useState(() => readDailyStreak(user));
+  const [borderSavingId, setBorderSavingId] = useState(null);
+  const [borderMsg, setBorderMsg] = useState({ type: '', text: '' });
 
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState({ type: '', text: '' });
+
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => { if (alive) setStreak(readDailyStreak(user)); };
+    window.addEventListener(STREAK_EVENT, refresh);
+    window.addEventListener('storage', refresh);
+    syncDailyStreakFromCloud(user).then((next) => {
+      if (alive && next) setStreak(next);
+    });
+    return () => {
+      alive = false;
+      window.removeEventListener(STREAK_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, [user]);
+
+  const progress = useMemo(() => extractBorderProgress(streak), [streak]);
+  const unlockCtx = useMemo(
+    () => ({ maxStreak: progress.maxStreak, isAdmin, reachedDec18: progress.reachedDec18 }),
+    [progress.maxStreak, progress.reachedDec18, isAdmin]
+  );
+
+  const equippedBorder = resolveEquippedAvatarBorder(avatarBorder, unlockCtx);
+  const equippedBorderMeta = getAvatarBorderMeta(equippedBorder);
+
+  const unlockedCount = useMemo(
+    () => AVATAR_BORDERS.filter((b) => isAvatarBorderUnlocked(b.id, unlockCtx)).length,
+    [unlockCtx]
+  );
+
+  const handleSelectBorder = async (border) => {
+    const unlocked = isAvatarBorderUnlocked(border.id, unlockCtx);
+    if (!unlocked) return;
+    if (equippedBorder === border.id) return;
+
+    setAvatarBorder(border.id);
+    setBorderSavingId(border.id);
+    setBorderMsg({ type: '', text: '' });
+    try {
+      await saveAvatarBorder(user, border.id);
+      setBorderMsg({
+        type: 'ok',
+        text: `Border "${border.name}" berhasil dipasang ke foto profil Google-mu.`,
+      });
+    } catch (err) {
+      setBorderMsg({
+        type: 'err',
+        text: err?.message || 'Border terpasang di perangkat ini, namun gagal sinkron ke cloud.',
+      });
+    } finally {
+      setBorderSavingId(null);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
     setStatus({ type: '', text: '' });
     try {
-      const saved = await saveQuizProfile(user, { displayName, kelas, nim, prodi, bio });
+      const saved = await saveQuizProfile(user, {
+        displayName,
+        kelas,
+        nim,
+        prodi,
+        bio,
+        avatarBorder: equippedBorder,
+      });
       setDisplayName(saved.displayName);
       setKelas(saved.kelas);
       setNim(saved.nim);
       setProdi(saved.prodi);
       setBio(saved.bio);
+      setAvatarBorder(saved.avatarBorder);
       setStatus({
         type: 'ok',
-        text: 'Profil Quiziz berhasil disimpan! Nama & kelas terbaru langsung aktif di ranking semua latsol.',
+        text: 'Profil Quiziz berhasil disimpan! Nama, kelas, dan border terbaru langsung aktif.',
       });
     } catch (err) {
       setStatus({ type: 'err', text: err?.message || 'Gagal menyimpan profil. Coba lagi sebentar.' });
@@ -86,7 +166,6 @@ function QuizProfilForm({ user, isAdmin }) {
   };
 
   const previewName = (displayName || user.displayName || 'Peserta').trim();
-  const initials = previewName.slice(0, 2).toUpperCase();
   const sesiHint = kelas === 'A' || kelas === 'B'
     ? 'Otomatis disetel ke Sesi 1 UAS (Kelas A & B)'
     : kelas === 'C' || kelas === 'D'
@@ -101,11 +180,11 @@ function QuizProfilForm({ user, isAdmin }) {
           <div className="uas-sec-head">
             <div>
               <span className="uas-hero-kicker">
-                <i className="fa-solid fa-id-card" aria-hidden="true" /> Quiziz · Profil Akun
+                <i className="fa-solid fa-id-card" aria-hidden="true" /> Quiziz · Profil &amp; Border Avatar
               </span>
               <h1 className="uas-hero-title">Profil Quiziz</h1>
               <p className="uas-hero-lead">
-                Ubah nama tampilan, kelas, NIM, prodi, atau target belajarmu di sini. Nama &amp; kelas yang kamu simpan dipakai di seluruh papan ranking per-latsol.
+                Foto profil otomatis mengikuti akun Google-mu. Kumpulkan api streak 7 hari &amp; 10 hari untuk membuka border eksklusif, lalu atur nama dan kelasmu untuk papan ranking.
               </p>
             </div>
             <div className="uas-hero-actions">
@@ -121,37 +200,129 @@ function QuizProfilForm({ user, isAdmin }) {
 
         <DailyStreakCard user={user} />
 
-        {/* ── Grid 2 Kolom: Kartu Identitas (Foto Terkunci) + Form Edit ── */}
+        {/* ── Koleksi Border Foto Profil (2 Terkunci Streak + 1 Khusus Admin) ── */}
+        <section className="qzp-border-section" aria-labelledby="qzp-border-heading">
+          <div className="qzp-border-head">
+            <div>
+              <h2 id="qzp-border-heading">Border Foto Profil</h2>
+              <p>
+                Pasang bingkai di sekeliling foto Google-mu. Ada 2 border yang terkunci (terbuka di 7 hari &amp; 10 hari api streak) plus 1 border khusus Admin.
+              </p>
+            </div>
+            <span className="qzp-border-summary">
+              {unlockedCount} / {AVATAR_BORDERS.length} terbuka · Rekor api {progress.maxStreak} hari
+            </span>
+          </div>
+
+          <div className="qzp-border-grid" role="radiogroup" aria-label="Pilih border avatar">
+            {AVATAR_BORDERS.map((border) => {
+              const unlocked = isAvatarBorderUnlocked(border.id, unlockCtx);
+              const selected = equippedBorder === border.id;
+              const isBusy = borderSavingId === border.id;
+
+              const reqDays = border.requiredDays || 0;
+              const currentDays = Math.min(progress.maxStreak, reqDays);
+              const pct = reqDays > 0 ? Math.min(100, Math.round((currentDays / reqDays) * 100)) : 100;
+
+              let statusText = 'Terbuka · Klik untuk pakai';
+              if (selected) {
+                statusText = isBusy ? 'Menyimpan…' : 'Sedang dipakai';
+              } else if (!unlocked) {
+                if (border.kind === 'admin') {
+                  statusText = 'Terkunci · Khusus Admin';
+                } else {
+                  statusText = `Terkunci · ${currentDays}/${reqDays} hari api`;
+                }
+              }
+
+              return (
+                <button
+                  key={border.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  disabled={!unlocked || Boolean(borderSavingId)}
+                  className={`qzp-border-item${selected ? ' is-selected' : ''}${!unlocked ? ' is-locked' : ''}`}
+                  onClick={() => handleSelectBorder(border)}
+                >
+                  {selected ? (
+                    <span className="qzp-border-check" aria-hidden="true">
+                      <i className="fa-solid fa-check" />
+                    </span>
+                  ) : !unlocked ? (
+                    <span className="qzp-border-lock-veil" aria-hidden="true">
+                      <i className="fa-solid fa-lock" />
+                    </span>
+                  ) : null}
+
+                  <AvatarWithBorder
+                    photoURL={user.photoURL}
+                    name={previewName}
+                    borderId={border.id}
+                    size="md"
+                    showCornerBadge={border.id !== 'none'}
+                  />
+
+                  <div>
+                    <div className="qzp-border-name">{border.name}</div>
+                    <div className="qzp-border-sub">{border.subtitle}</div>
+                  </div>
+
+                  <div
+                    className={`qzp-border-req${unlocked ? ' is-unlocked' : ''}${border.kind === 'admin' && unlocked ? ' is-admin' : ''}`}
+                  >
+                    <span>{statusText}</span>
+                    {border.kind === 'streak' && !unlocked && (
+                      <div className="qzp-border-bar" aria-hidden="true">
+                        <span style={{ width: `${pct}%` }} />
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {borderMsg.text && (
+            <div
+              className={`qzp-alert ${borderMsg.type === 'ok' ? 'qzp-alert--ok' : 'qzp-alert--err'}`}
+              role={borderMsg.type === 'err' ? 'alert' : 'status'}
+            >
+              <i className={`fa-solid ${borderMsg.type === 'ok' ? 'fa-circle-check' : 'fa-circle-exclamation'}`} aria-hidden="true" />
+              <span>{borderMsg.text}</span>
+            </div>
+          )}
+        </section>
+
+        {/* ── Grid 2 Kolom: Kartu Identitas (Foto Google + Border) + Form Edit ── */}
         <div className="qzp-grid">
           <aside className="qzp-side">
             <div className="qzp-card">
               <div className="qzp-avatar-wrap">
-                <div className="qzp-avatar" aria-label="Foto profil akun (terkunci)">
-                  {user.photoURL ? (
-                    <img src={user.photoURL} alt={previewName} referrerPolicy="no-referrer" />
-                  ) : (
-                    <span>{initials}</span>
-                  )}
-                  <span className="qzp-avatar-lock" title="Foto profil tidak dapat diubah">
-                    <i className="fa-solid fa-lock" aria-hidden="true" />
-                  </span>
-                </div>
+                <AvatarWithBorder
+                  photoURL={user.photoURL}
+                  name={previewName}
+                  borderId={equippedBorder}
+                  size="lg"
+                  showCornerBadge
+                  showGoogleLock
+                  ariaLabel={`Foto profil ${previewName} dengan border ${equippedBorderMeta.name}`}
+                />
                 <div className="qzp-identity">
                   <h2>{previewName}</h2>
                   <p className="qzp-email">{user.email}</p>
-                  <div className="qzp-badges">
-                    <span className={`uas-pill${isAdmin ? ' uas-pill--accent' : ''}`}>
-                      {isAdmin ? 'Admin' : 'Mahasiswa'}
-                    </span>
-                    {kelas && <span className="uas-pill">Kelas {kelas}</span>}
-                  </div>
+                  <p className="qzp-email" style={{ marginTop: 6 }}>
+                    {isAdmin ? 'Admin' : 'Mahasiswa'}
+                    {kelas ? ` · Kelas ${kelas}` : ''}
+                    {equippedBorder !== 'none' ? ` · Border ${equippedBorderMeta.name}` : ''}
+                  </p>
                 </div>
               </div>
 
               <div className="qzp-lock-note">
                 <i className="fa-solid fa-circle-info" aria-hidden="true" />
                 <span>
-                  <strong>Foto profil dikunci.</strong> Foto mengikuti akun Google / avatar bawaan dan tidak dapat diganti dari halaman ini.
+                  <strong>Foto profil dari Google.</strong> Foto otomatis mengikuti akun Google-mu; kamu bisa mengganti bingkai/border-nya lewat koleksi di atas.
                 </span>
               </div>
 
@@ -160,13 +331,12 @@ function QuizProfilForm({ user, isAdmin }) {
                 <span className="qzp-preview-label">Pratinjau di Ranking Latsol</span>
                 <div className="qzp-preview-row">
                   <span className="qzp-preview-rank">#1</span>
-                  <div className="qzp-preview-av">
-                    {user.photoURL ? (
-                      <img src={user.photoURL} alt="" referrerPolicy="no-referrer" />
-                    ) : (
-                      initials
-                    )}
-                  </div>
+                  <AvatarWithBorder
+                    photoURL={user.photoURL}
+                    name={previewName}
+                    borderId={equippedBorder}
+                    size="sm"
+                  />
                   <div className="qzp-preview-info">
                     <strong>
                       {previewName}
@@ -295,3 +465,4 @@ function QuizProfilForm({ user, isAdmin }) {
     </QuizShell>
   );
 }
+

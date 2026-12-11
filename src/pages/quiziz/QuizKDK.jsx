@@ -13,11 +13,14 @@ import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import KdkQuestionMedia from '../../components/quiz/KdkQuestionMedia';
+import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
+import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { availableTM, KDK_MILESTONES, KDK_TM_META } from '../../data/quiziz/kdk/manifest';
 import { soalPerTm, KDK_PER_TM_TOTAL } from '../../data/quiziz/kdk/soalPerTm';
 import { kdkUas100, kdkUas50Hots, KDK_UAS_TOTAL } from '../../data/quiziz/kdk/uasKdkBank';
+import { KDK_QUICK_RECALL, kdkUas35Hard } from '../../data/quiziz/kdk/recallAndUas35';
 import {
   UAS_SCHEDULE_DOC,
   UAS_SCHEDULE_LS_KEY,
@@ -60,6 +63,7 @@ export default function QuizKDK() {
   const [printPack, setPrintPack] = useState(null); // { key, title, subtitle, questions }
 
   const [session, setSession] = useState(getSavedUasSession);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
   const handleSelectSession = (id) => setSession(saveUasSession(id));
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -116,6 +120,7 @@ export default function QuizKDK() {
     return out;
   }, []);
 
+  const uas35HardNormalized = useMemo(() => kdkUas35Hard.map(normalizeQ), []);
   const uas100Normalized = useMemo(() => kdkUas100.map(normalizeQ), []);
   const uas50HotsNormalized = useMemo(() => kdkUas50Hots.map(normalizeQ), []);
 
@@ -197,6 +202,19 @@ export default function QuizKDK() {
           }]}
           quizTypes={[
             {
+              key: 'uas35',
+              icon: '🎯',
+              label: '35 Soal UAS Sulit Ringkas KDK (HOTS)',
+              soalCount: uas35HardNormalized.length,
+              hardModeMinutes: 40,
+              desc: '35 soal HOTS C4–C5 terfokus (5 soal × 7 bab UAS TM 9–15) dengan panjang opsi A–E sama rata, diagram slide, dan label Bagian Materi di setiap soal.',
+              typeClass: 'qz-type-practice',
+              badgeBg: 'color-mix(in srgb, var(--accent) 14%, transparent)',
+              badgeBorder: 'color-mix(in srgb, var(--accent) 44%, transparent)',
+              badgeColor: 'var(--accent-text)',
+              badgeLabel: 'HOTS RINGKAS · 35 SOAL',
+            },
+            {
               key: 'uas100',
               icon: '📖',
               label: 'Paket UAS KDK (100 Soal · TM 9–15)',
@@ -224,12 +242,16 @@ export default function QuizKDK() {
             },
           ]}
           storagePrefix="qz_kdk_uas"
-          questionGetter={(_subjKey, typeKey) =>
-            typeKey === 'hots50' ? uas50HotsNormalized : uas100Normalized
-          }
-          leaderboardKeyFor={(_subjKey, typeKey) =>
-            typeKey === 'hots50' ? 'lb_kdk_uas_l50' : 'lb_kdk_uas_p100'
-          }
+          questionGetter={(_subjKey, typeKey) => {
+            if (typeKey === 'uas35') return uas35HardNormalized;
+            if (typeKey === 'hots50') return uas50HotsNormalized;
+            return uas100Normalized;
+          }}
+          leaderboardKeyFor={(_subjKey, typeKey) => {
+            if (typeKey === 'uas35') return 'lb_kdk_uas_h35';
+            if (typeKey === 'hots50') return 'lb_kdk_uas_l50';
+            return 'lb_kdk_uas_p100';
+          }}
           initialSubject="kdk_uas"
           initialType={activeUasQuiz.initialType}
           initialTab={activeUasQuiz.initialTab}
@@ -350,15 +372,18 @@ export default function QuizKDK() {
           <div className="uas-hero-top">
             <span className="uas-kicker">
               <i className="fa-solid fa-clipboard-check" aria-hidden="true" />
-              UAS &amp; Per-TM KDK · {KDK_UAS_TOTAL + KDK_PER_TM_TOTAL} Soal Terintegrasi
+              UAS &amp; Per-TM KDK · {KDK_UAS_TOTAL + KDK_PER_TM_TOTAL + uas35HardNormalized.length} Soal Terintegrasi
             </span>
-            <Link to={PATHS.uas} className="qz-row-link">
-              ← Semua Jadwal UAS
-            </Link>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
+              <Link to={PATHS.uas} className="qz-row-link">
+                ← Semua Jadwal UAS
+              </Link>
+            </div>
           </div>
 
           <h2 id="kdk-uas-heading" className="uas-title" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)' }}>
-            Konsep Dasar Keperawatan — 100 Soal UAS, 50 Latihan HOTS &amp; 14 TM (30 Soal/TM)
+            Konsep Dasar Keperawatan — Ringkas, 35 Sulit, 100 UAS, 50 HOTS &amp; 14 TM
           </h2>
 
           <CollapsibleDesc label="Lihat rincian paket UAS & 14 TM KDK" closeLabel="Tutup rincian">
@@ -367,7 +392,7 @@ export default function QuizKDK() {
             </p>
           </CollapsibleDesc>
 
-          {KDK_SUBJ && (
+          {KDK_SUBJ && showCountdown && (
             <div className="uas-cd-card" role="timer" aria-live="polite" style={{ marginTop: 12 }}>
               <div className="uas-cd-meta">
                 <div>
@@ -419,14 +444,21 @@ export default function QuizKDK() {
             </div>
           )}
 
-          {/* Tab Switcher: Paket UAS (100 + 50 HOTS) vs Per-TM (14 TM × 30 Soal) */}
+          {/* Tab Switcher: Bacaan Mengingat vs Paket UAS vs Per-TM */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+            <button
+              type="button"
+              className={`qz-btn ${tab === 'ringkas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
+              onClick={() => setTab('ringkas')}
+            >
+              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Bab UAS)
+            </button>
             <button
               type="button"
               className={`qz-btn ${tab === 'uas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
               onClick={() => setTab('uas')}
             >
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (100 Soal + 50 HOTS)
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (35 Sulit + 100 + 50 HOTS)
             </button>
             <button
               type="button"
@@ -441,7 +473,26 @@ export default function QuizKDK() {
           </div>
         </section>
 
-        {/* ── TAB 1: Paket UAS KDK (100 Soal UAS + 50 Soal Latihan HOTS) ── */}
+        {/* ── TAB 0: Bacaan Mengingat Sebelum Ujian (7 Bab UAS KDK) ── */}
+        {tab === 'ringkas' && (
+          <div style={{ marginBottom: 20 }}>
+            <QuickRecallPanel
+              data={KDK_QUICK_RECALL}
+              onStartUas35={() => startKdkUas('uas35', 'mulai')}
+              onPrintUas35={() =>
+                setPrintPack({
+                  key: 'print_kdk_uas35_recall',
+                  title: '35 Soal UAS Sulit Ringkas KDK (HOTS · TM 9–15)',
+                  subtitle: '5 Soal × 7 Bab UAS KDK (TM 9–15) dengan panjang opsi A–E sama rata & label Bagian Materi.',
+                  questions: uas35HardNormalized,
+                })
+              }
+              uas35Label="Latihan 35 Soal UAS Sulit"
+            />
+          </div>
+        )}
+
+        {/* ── TAB 1: Paket UAS KDK (35 Sulit + 100 Soal UAS + 50 Soal Latihan HOTS) ── */}
         {tab === 'uas' && (
           <section aria-labelledby="kdk-pack-heading" style={{ marginBottom: 20 }}>
             <div className="uas-sec-head" style={{ marginBottom: 12 }}>
@@ -449,7 +500,7 @@ export default function QuizKDK() {
                 <h3 id="kdk-pack-heading" className="uas-sec-title">
                   Paket UAS Konsep Dasar Keperawatan (TM 9–15 · CPMK 3, 4 &amp; 5)
                 </h3>
-                <CollapsibleDesc label="Lihat cakupan 100 Soal UAS & 50 Soal HOTS" closeLabel="Tutup cakupan">
+                <CollapsibleDesc label="Lihat cakupan 35 Sulit, 100 Soal UAS & 50 Soal HOTS" closeLabel="Tutup cakupan">
                   <p className="uas-sec-sub" style={{ margin: 0 }}>
                     Mencakup TM 9 (Prinsip Moral, Etika &amp; Kode Etik PPNI/ICN), TM 10 (Aspek Legal UU No. 17/2023 &amp; PP No. 28/2024), TM 11 (Advokasi Keperawatan), TM 12 (LKM 3 Dilema Etis-Legal: DNR, Kanker, Tranexamat 10×, TikTok OK), TM 13 (Kehilangan &amp; Berduka Kübler-Ross + NANDA-NOC-NIC), TM 14 (LKM 4 Berduka &amp; Pencegahan Bullying Remaja), serta TM 15 (IPE-CP &amp; Standar Praktik).
                   </p>
@@ -458,6 +509,64 @@ export default function QuizKDK() {
             </div>
 
             <div className="uas-subj-grid">
+              {/* Kartu 0: 35 Soal UAS Sulit Ringkas KDK */}
+              <article className="uas-subj-card uas-subj-card--featured" style={{ gridColumn: '1 / -1' }}>
+                <div className="uas-subj-top">
+                  <div className="uas-subj-id">
+                    <span className="uas-subj-ico" aria-hidden="true">🎯</span>
+                    <div>
+                      <h4 className="uas-subj-name">35 Soal UAS Sulit Ringkas KDK (5 Soal × 7 Bab TM 9–15)</h4>
+                      <CollapsibleDesc label="Lihat deskripsi paket 35 soal sulit" closeLabel="Tutup deskripsi">
+                        <p className="uas-subj-scope" style={{ margin: 0 }}>
+                          35 soal HOTS C4–C5 terfokus (5 soal per bab TM 9–15) dengan panjang opsi A–E sama rata agar tidak mudah ditebak, lengkap dengan label Bagian Materi &amp; diagram slide resmi. Pas dikerjakan setelah membaca tab Bacaan Mengingat!
+                        </p>
+                      </CollapsibleDesc>
+                    </div>
+                  </div>
+                  <span className="uas-pill uas-pill--accent">35 SOAL SULIT</span>
+                </div>
+
+                <div className="uas-subj-foot" style={{ marginTop: 12 }}>
+                  <div className="uas-subj-links">
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-primary"
+                      onClick={() => startKdkUas('uas35', 'mulai')}
+                    >
+                      Mulai 35 Soal Sulit KDK →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() => setTab('ringkas')}
+                    >
+                      <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() => startKdkUas('uas35', 'ranking')}
+                    >
+                      <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() =>
+                        setPrintPack({
+                          key: 'print_kdk_uas35_card',
+                          title: '35 Soal UAS Sulit Ringkas KDK (HOTS · TM 9–15)',
+                          subtitle: '5 Soal × 7 Bab UAS KDK (TM 9–15) dengan opsi A–E setara dan pembahasan lengkap.',
+                          questions: uas35HardNormalized,
+                        })
+                      }
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF
+                    </button>
+                  </div>
+                </div>
+              </article>
+
               {/* Kartu 1: 100 Soal UAS KDK */}
               <article className="uas-subj-card uas-subj-card--featured">
                 <div className="uas-subj-top">

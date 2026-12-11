@@ -5,6 +5,7 @@ import {
   getApproachingUrgentTarget,
   getCountdownParts,
   getNextExamForSession,
+  sortUasSubjectsByExamState,
 } from './uasSchedule.js';
 
 const wib = (isoLocal) => new Date(`${isoLocal}+07:00`).getTime();
@@ -70,3 +71,18 @@ test('getApproachingUrgentTarget accounts for Sesi 2 when Sesi 1 has finished', 
   const doneAll = getApproachingUrgentTarget(UAS_SUBJECTS, '1', {}, wib('2026-12-17T15:05:00'));
   assert.equal(doneAll.allDone, true);
 });
+
+test('sortUasSubjectsByExamState moves upcoming exams to top and completed exams to bottom', () => {
+  // Dec 11 08:35 Sesi 1: Komdas & KesGlob are done, FTK/Bahasa Inggris/KDK/IBD are upcoming, MKU are unset
+  const res = getNextExamForSession(UAS_SUBJECTS, '1', {}, wib('2026-12-11T08:35:00'));
+  const ordered = sortUasSubjectsByExamState(res.allSubjects);
+  const slugs = ordered.map((s) => s.slug);
+
+  // Upcoming scheduled exams come first, nearest first
+  assert.deepEqual(slugs.slice(0, 4), ['ftk', 'bahasainggris', 'kdk', 'ibd']);
+  // Completed exams drop to the very bottom
+  assert.deepEqual(slugs.slice(-2), ['komdas', 'kesglob']);
+  assert.equal(ordered[ordered.length - 1].countdown.state, 'done');
+  assert.equal(ordered[ordered.length - 2].countdown.state, 'done');
+});
+

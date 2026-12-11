@@ -12,9 +12,12 @@ import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
+import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KOMDAS_CHAPTERS } from '../../data/quiziz/komdas/manifest';
 import { soalPerTM } from '../../data/quiziz/komdas/soalPerTm';
+import { KOMDAS_QUICK_RECALL, komdasUas35Hard } from '../../data/quiziz/komdas/recallAndUas35';
 import { questionsUAS60 } from '../../data/quiziz/komdas/uas60Kisi';
 import { questionsUAS150 } from '../../data/quiziz/komdas/uas150';
 import { questionsUAS50 } from '../../data/quiziz/komdas/uas50';
@@ -41,6 +44,8 @@ const normalizeQ = (q, idx) => ({
   id: q.id ?? idx + 1,
   text: q.text ?? q.question,
   correct: q.correct ?? q.correctIndex,
+  materiTag: q.materiTag || (q.tm ? `TM ${q.tm} · Komdas` : ''),
+  materiSub: q.materiSub || q.topic || '',
 });
 
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
@@ -55,6 +60,7 @@ export default function QuizUasKomdas() {
   const [choiceModal, setChoiceModal] = useState(null);
 
   const [session, setSession] = useState(getSavedUasSession);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
   const handleSelectSession = (id) => setSession(saveUasSession(id));
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -121,6 +127,19 @@ export default function QuizUasKomdas() {
       initialTab,
       types: [
         {
+          key: 'uas35',
+          icon: '🎯',
+          label: '35 Soal UAS Sulit Ringkas Komdas (HOTS)',
+          soalCount: komdasUas35Hard.length,
+          hardModeMinutes: 40,
+          desc: '35 soal HOTS pilihan (5 soal × 7 kisi-kisi UAS TM 9–14) dengan panjang opsi A–E sama rata & label Bagian Materi di tiap soal.',
+          typeClass: 'qz-type-practice',
+          badgeBg: 'color-mix(in srgb, var(--accent) 14%, transparent)',
+          badgeBorder: 'color-mix(in srgb, var(--accent) 44%, transparent)',
+          badgeColor: 'var(--accent-text)',
+          badgeLabel: 'HOTS RINGKAS · 35 SOAL',
+        },
+        {
           key: 'uas60',
           icon: '🔥',
           label: 'Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS)',
@@ -158,6 +177,7 @@ export default function QuizUasKomdas() {
         },
       ],
       getQuestions: (_, type) => {
+        if (type === 'uas35') return komdasUas35Hard.map(normalizeQ);
         if (type === 'uas60') return questionsUAS60.map(normalizeQ);
         if (type === 'uas150') return questionsUAS150.map(normalizeQ);
         return questionsUAS50.map(normalizeQ);
@@ -240,6 +260,11 @@ export default function QuizUasKomdas() {
   /* ── Prompt Online vs Offline Print ── */
   const buildUasChoiceModal = (type, directPrint = false) => {
     const metaByType = {
+      uas35: {
+        qs: komdasUas35Hard,
+        title: '35 Soal UAS Sulit Ringkas Komdas (HOTS · 7 Kisi-Kisi)',
+        subtitle: 'Komunikasi Dasar Keperawatan · 5 Soal × 7 Kisi-Kisi UAS (TM 9–14) · Opsi A–E Setara + Label Bagian Materi',
+      },
       uas60: {
         qs: questionsUAS60,
         title: 'Paket Kisi-Kisi Resmi UAS Komdas (60 Soal HOTS Tambahan)',
@@ -273,12 +298,13 @@ export default function QuizUasKomdas() {
   };
 
   useEffect(() => {
-    if (autoPack === 'uas60') {
+    if (autoPack === 'uas60' || autoPack === 'uas35') {
+      const targetPack = autoPack;
       const id = setTimeout(() => {
         const next = new URLSearchParams(params);
         next.delete('auto');
         setParams(next, { replace: true });
-        setChoiceModal(buildUasChoiceModal('uas60', false));
+        setChoiceModal(buildUasChoiceModal(targetPack, false));
       }, 0);
       return () => clearTimeout(id);
     }
@@ -348,17 +374,19 @@ export default function QuizUasKomdas() {
         />
 
         {/* ── Hero Komdas UAS + Live Countdown ── */}
-        <section className="uas-hero-grid">
+        <section className={`uas-hero-grid${showCountdown ? '' : ' uas-hero-grid--single'}`}>
           <div className="uas-hero-card">
             <div>
               <span className="uas-hero-kicker">
                 <i className="fa-solid fa-comments" aria-hidden="true" /> Komunikasi Dasar Keperawatan · UAS
               </span>
-              <h1 className="uas-hero-title">Komdas Lengkap (850 Soal)</h1>
+              <h1 className="uas-hero-title">Komdas Lengkap (885 Soal)</h1>
               <CollapsibleDesc label="Lihat rincian bank soal" closeLabel="Tutup rincian">
                 <p className="uas-hero-lead" style={{ margin: 0 }}>
                   Update lengkap berbasis Kisi-Kisi Resmi, RPS &amp; PPT FKEP UNEJ:{' '}
-                  <strong>60 soal HOTS Kisi-Kisi Resmi UAS (7 Topik)</strong>,{' '}
+                  <strong>Bacaan Mengingat Sebelum Ujian (7 Kisi-Kisi)</strong>,{' '}
+                  <strong>35 Soal UAS Sulit Ringkas (HOTS)</strong>,{' '}
+                  <strong>60 soal HOTS Kisi-Kisi Resmi UAS</strong>,{' '}
                   <strong>200 soal UAS TM 9–14 (150 Belajar + 50 Tryout)</strong>,{' '}
                   <strong>390 soal Per-TM (13 TM × 30 soal)</strong>, dan <strong>200 soal Arsip UTS (TM 1–7)</strong>.
                   Tiap paket punya <strong>ranking terpisah</strong>, pengulangan <strong>2×</strong> soal salah, plus opsi A–E diacak otomatis!
@@ -369,9 +397,16 @@ export default function QuizUasKomdas() {
               <button
                 type="button"
                 className="qz-btn qz-btn-primary"
-                onClick={() => promptKomdasUas('uas60', false)}
+                onClick={() => promptKomdasUas('uas35', false)}
               >
-                <i className="fa-solid fa-bolt" aria-hidden="true" /> Kerjakan 60 Soal Kisi-Kisi Resmi →
+                <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 35 Soal Sulit →
+              </button>
+              <button
+                type="button"
+                className="qz-row-link"
+                onClick={() => setTab('ringkas')}
+              >
+                <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Materi)
               </button>
               <Link to={PATHS.uas} className="qz-row-link">← Kembali ke Pusat UAS</Link>
               <Link to="/quiziz/komdas/materi" className="qz-row-link">
@@ -380,9 +415,11 @@ export default function QuizUasKomdas() {
               <Link to={PATHS.osce} className="qz-row-link">
                 <i className="fa-solid fa-user-nurse" aria-hidden="true" /> Simulasi OSCE
               </Link>
+              <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
             </div>
           </div>
 
+          {showCountdown && (
           <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
             <div>
               <span className="uas-hero-kicker">
@@ -440,6 +477,7 @@ export default function QuizUasKomdas() {
               ))}
             </div>
           </div>
+          )}
         </section>
 
         {/* ── Tabs Mode Komdas ── */}
@@ -448,10 +486,19 @@ export default function QuizUasKomdas() {
             type="button"
             role="tab"
             className="uas-tab-btn"
+            aria-selected={tab === 'ringkas'}
+            onClick={() => setTab('ringkas')}
+          >
+            <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Kisi-Kisi)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="uas-tab-btn"
             aria-selected={tab === 'uas'}
             onClick={() => setTab('uas')}
           >
-            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (260 Soal · +60 Kisi-Kisi Resmi)
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (35 Sulit + 60 + 150 + 50)
           </button>
           <button
             type="button"
@@ -473,9 +520,55 @@ export default function QuizUasKomdas() {
           </button>
         </div>
 
+        {/* ── TAB 0: BACAAN MENGINGAT SEBELUM UJIAN (7 KISI-KISI KOMDAS) ── */}
+        {tab === 'ringkas' && (
+          <QuickRecallPanel
+            data={KOMDAS_QUICK_RECALL}
+            onStartUas35={() => promptKomdasUas('uas35', false)}
+            onPrintUas35={() => promptKomdasUas('uas35', true)}
+            uas35Label="Latihan 35 Soal UAS Sulit"
+          />
+        )}
+
         {/* ── TAB 1: UAS KISI-KISI (TM 9–14) ── */}
         {tab === 'uas' && (
           <section className="uas-pack-grid" aria-label="Paket UAS Komdas TM 9 sampai 14">
+            <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  <span className="uas-pill uas-pill--accent">RINGKAS &amp; SULIT · 35 SOAL HOTS</span>
+                  <span className="uas-pill uas-pill--ok">Panjang Opsi A–E Setara + Label Materi</span>
+                </div>
+                <h3>35 Soal UAS Sulit Ringkas Komdas (5 Soal × 7 Kisi-Kisi TM 9–14)</h3>
+                <CollapsibleDesc label="Lihat cakupan 35 soal sulit" closeLabel="Tutup deskripsi">
+                  <p style={{ margin: 0 }}>
+                    Paket padat <strong>35 soal HOTS C4–C5</strong> yang pas dikerjakan menjelang ujian: setiap soal menampilkan{' '}
+                    <strong>label Bagian Materi</strong> (TM 9 Yankes, TM 10 Agronursing, TM 11 Klien, TM 12 Keluarga, TM 13 Kelompok, TM 14a Antarperawat, TM 14b Nakes/SBAR–TBAK) dan seluruh opsi A–E dibuat sama panjang agar tidak mudah ditebak.
+                  </p>
+                </CollapsibleDesc>
+              </div>
+              <div className="uas-pack-meta">
+                <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 35 Soal HOTS</span>
+                <span><i className="fa-solid fa-scale-balanced" aria-hidden="true" /> Opsi Sama Panjang</span>
+                <span><i className="fa-solid fa-tag" aria-hidden="true" /> Label Bagian Materi</span>
+                <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Khusus 35</span>
+              </div>
+              <div className="uas-pack-actions">
+                <button type="button" className="qz-btn qz-btn-primary" onClick={() => promptKomdasUas('uas35', false)}>
+                  Mulai 35 Soal Sulit Komdas →
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => setTab('ringkas')}>
+                  <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => promptKomdasUas('uas35', true)}>
+                  <i className="fa-solid fa-print" aria-hidden="true" /> Print 35 Soal
+                </button>
+                <button type="button" className="qz-row-link" onClick={() => startKomdasUas('uas35', 'ranking')}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                </button>
+              </div>
+            </article>
+
             <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>

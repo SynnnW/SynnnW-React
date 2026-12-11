@@ -10,6 +10,7 @@ import useQuizAuth, { ADMIN_EMAIL, quizDb } from '../../components/quiz/useQuizA
 import QuizShell from '../../components/quiz/QuizShell';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import Ico from '../../components/Ico';
 import {
   UAS_SCHEDULE_DOC,
@@ -23,6 +24,7 @@ import {
   isoToLocalInput,
   localInputToWibIso,
   saveUasSession,
+  sortUasSubjectsByExamState,
 } from '../../data/quiziz/uasSchedule';
 import { PATHS } from '../../data/quiziz/routes';
 import {
@@ -58,6 +60,7 @@ export default function QuizizUAS() {
 
   // Sesi pilihan mahasiswa: '1' = Kelas A & B, '2' = Kelas C & D
   const [session, setSession] = useState(getSavedUasSession);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
   const handleSelectSession = (id) => {
     setSession(saveUasSession(id));
   };
@@ -255,6 +258,10 @@ export default function QuizizUAS() {
     [overrides, session, nowMs]
   );
   const subjectsWithSchedule = nextExamResult.allSubjects;
+  const orderedSubjects = useMemo(
+    () => sortUasSubjectsByExamState(subjectsWithSchedule),
+    [subjectsWithSchedule]
+  );
 
   const hasActiveCountdown = useMemo(
     () => subjectsWithSchedule.some((s) => s.countdown.state === 'upcoming' || s.countdown.state === 'ongoing'),
@@ -263,12 +270,13 @@ export default function QuizizUAS() {
 
   useEffect(() => {
     if (!hasActiveCountdown || shareModalSlug) return undefined;
+    const intervalMs = showCountdown ? 1000 : 30000;
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setNowMs(Date.now());
-    }, 1000);
+    }, intervalMs);
     return () => clearInterval(id);
-  }, [hasActiveCountdown, shareModalSlug]);
+  }, [showCountdown, hasActiveCountdown, shareModalSlug]);
 
   // Urutkan agar ujian terdekat yang belum selesai muncul sebagai highlight di Hero
   const nextExam = nextExamResult.entry;
@@ -313,7 +321,7 @@ export default function QuizizUAS() {
         <KomdasUasUrgentBanner />
 
         {/* ── Hero + Countdown Ujian Terdekat ── */}
-        <section className="uas-hero-grid" aria-label="Ringkasan UAS">
+        <section className={`uas-hero-grid${showCountdown ? '' : ' uas-hero-grid--single'}`} aria-label="Ringkasan UAS">
           <div className="uas-hero-card">
             <div>
               <span className="uas-hero-kicker">
@@ -345,9 +353,20 @@ export default function QuizizUAS() {
               >
                 <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Pamer Nilai UAS (IG Story) ↓
               </button>
+              <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
+              {isAdmin && !showCountdown && (
+                <button
+                  type="button"
+                  className="qz-row-link"
+                  onClick={openEditor}
+                >
+                  <i className="fa-solid fa-calendar-pen" aria-hidden="true" /> {editOpen ? 'Tutup Jadwal' : 'Atur Jadwal'}
+                </button>
+              )}
             </div>
           </div>
 
+          {showCountdown && (
           <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
             <div>
               <span className="uas-hero-kicker">
@@ -436,6 +455,7 @@ export default function QuizizUAS() {
               )}
             </div>
           </div>
+          )}
         </section>
 
         {/* ── Panel Admin: Atur Tanggal & Jam Jadwal UAS Live ── */}
@@ -479,33 +499,47 @@ export default function QuizizUAS() {
               </p>
             </div>
 
-            <div className="uas-session-switch" role="group" aria-label="Pilih sesi ujian UAS">
-              {UAS_SESSION_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  className="uas-session-btn"
-                  aria-pressed={session === opt.id}
-                  onClick={() => handleSelectSession(opt.id)}
-                >
-                  <span>{opt.label}</span>
-                  <small>({opt.classes})</small>
-                </button>
-              ))}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
+              {showCountdown && (
+                <div className="uas-session-switch" role="group" aria-label="Pilih sesi ujian UAS">
+                  {UAS_SESSION_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className="uas-session-btn"
+                      aria-pressed={session === opt.id}
+                      onClick={() => handleSelectSession(opt.id)}
+                    >
+                      <span>{opt.label}</span>
+                      <small>({opt.classes})</small>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
           <div className="uas-subj-grid">
-            {subjectsWithSchedule.map((s) => {
+            {orderedSubjects.map((s) => {
+              const isOngoing = s.countdown.state === 'ongoing';
+              const isExamDone = s.countdown.state === 'done';
+              const isUnset = s.countdown.state === 'unset';
               const urgent = s.countdown.state === 'upcoming' && s.countdown.days <= 3;
-              const done = s.countdown.state === 'done' || s.countdown.state === 'unset';
-              const isFeatured = s.slug === 'ftk' || s.slug === 'komdas' || s.slug === 'kesglob';
               const savedSubjScore = scoreVault[s.slug];
+
+              const statusText = isExamDone
+                ? 'Ujian Selesai'
+                : isOngoing
+                  ? 'Sedang Ujian'
+                  : isUnset
+                    ? 'Jadwal Menyusul'
+                    : s.statusLabel;
 
               return (
                 <article
                   key={s.slug}
-                  className={`uas-subj-card${isFeatured ? ' uas-subj-card--featured' : ''}`}
+                  className={`uas-subj-card ${isExamDone ? 'uas-subj-card--done' : 'uas-subj-card--upcoming'}`}
                 >
                   <div className="uas-subj-top">
                     <div className="uas-subj-id">
@@ -517,36 +551,40 @@ export default function QuizizUAS() {
                         </CollapsibleDesc>
                       </div>
                     </div>
-                    <span className={`uas-pill${s.statusReady ? ' uas-pill--accent' : ''}`}>
-                      {s.statusLabel}
+                    <span className={`uas-pill${isExamDone ? ' uas-pill--done' : s.statusReady ? ' uas-pill--accent' : ''}`}>
+                      {statusText}
                     </span>
                   </div>
 
-                  {/* Jadwal + Countdown Realtime */}
-                  <div className="uas-sched-bar">
-                    <span className="uas-sched-date">
-                      <i className="fa-solid fa-calendar-day" aria-hidden="true" />
-                      {s.dateIso ? formatExamDate(s.dateIso) : s.dayLabel}
-                    </span>
-                    <span
-                      className={`uas-sched-timer${urgent ? ' uas-sched-timer--urgent' : done ? ' uas-sched-timer--done' : ''}`}
-                    >
-                      {formatMiniTimer(s.countdown)}
-                    </span>
-                  </div>
+                  {/* Jadwal + Countdown Realtime (tampil hanya saat toggle aktif) */}
+                  {showCountdown && (
+                    <>
+                      <div className="uas-sched-bar">
+                        <span className="uas-sched-date">
+                          <i className="fa-solid fa-calendar-day" aria-hidden="true" />
+                          {s.dateIso ? formatExamDate(s.dateIso) : s.dayLabel}
+                        </span>
+                        <span
+                          className={`uas-sched-timer${urgent ? ' uas-sched-timer--urgent' : (isExamDone || isUnset) ? ' uas-sched-timer--done' : ''}`}
+                        >
+                          {formatMiniTimer(s.countdown)}
+                        </span>
+                      </div>
 
-                  {/* Info Sesi 1 (Kelas A & B) dan Sesi 2 (Kelas C & D) tanpa nomor absen */}
-                  {s.sesi1Time && s.sesi2Time && (
-                    <div className="uas-session-strip" aria-label={`Jam sesi ${s.name}`}>
-                      <div className={`uas-session-chip${session === '1' ? ' is-active' : ''}`}>
-                        <strong>Sesi 1 · Kelas A &amp; B</strong>
-                        <span>{s.sesi1Time}</span>
-                      </div>
-                      <div className={`uas-session-chip${session === '2' ? ' is-active' : ''}`}>
-                        <strong>Sesi 2 · Kelas C &amp; D</strong>
-                        <span>{s.sesi2Time}</span>
-                      </div>
-                    </div>
+                      {/* Info Sesi 1 (Kelas A & B) dan Sesi 2 (Kelas C & D) tanpa nomor absen */}
+                      {s.sesi1Time && s.sesi2Time && (
+                        <div className="uas-session-strip" aria-label={`Jam sesi ${s.name}`}>
+                          <div className={`uas-session-chip${session === '1' ? ' is-active' : ''}`}>
+                            <strong>Sesi 1 · Kelas A &amp; B</strong>
+                            <span>{s.sesi1Time}</span>
+                          </div>
+                          <div className={`uas-session-chip${session === '2' ? ' is-active' : ''}`}>
+                            <strong>Sesi 2 · Kelas C &amp; D</strong>
+                            <span>{s.sesi2Time}</span>
+                          </div>
+                        </div>
+                      )}
+                    </>
                   )}
 
                   {/* Aksi cepat per matkul + Tombol Turun ke Brankas Nilai & Pamer IG Story di Bawah */}

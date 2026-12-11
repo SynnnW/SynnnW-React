@@ -158,21 +158,24 @@ export default function QuizKomdas() {
           <div className="uas-home-banner">
             <div className="uas-home-banner-copy">
               <span className="uas-home-kicker">
-                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Bank Soal Komdas Lengkap (850 Soal)
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Bank Soal Komdas Lengkap (885 Soal)
               </span>
-              <h2>Mau langsung ke paket UAS TM 9–14 (260 Soal) atau Simulasi OSCE?</h2>
+              <h2>Mau langsung ke Bacaan Mengingat, 35 Soal Sulit, atau Paket UAS (295 Soal)?</h2>
               <CollapsibleDesc label="Lihat rincian paket" closeLabel="Tutup rincian">
                 <p style={{ margin: 0 }}>
-                  Paket Kisi-Kisi Resmi 60 Soal HOTS + UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE sudah siap dengan ranking terpisah per paket.
+                  Tersedia Bacaan Mengingat Sebelum Ujian (7 Kisi-Kisi), 35 Soal UAS Sulit Ringkas, 60 Soal Kisi-Kisi Resmi, UAS Komdas (150 belajar + 50 tryout TM 9–14), Arsip UTS TM 1–7 (150 + 50 soal), dan Simulasi OSCE dengan ranking terpisah per paket.
                 </p>
               </CollapsibleDesc>
             </div>
             <div className="uas-home-actions">
-              <Link to={PATHS.uasKomdas} className="qz-btn qz-btn-primary">
-                Buka UAS Komdas (260 Soal) →
+              <Link to={`${PATHS.uasKomdas}?tab=ringkas`} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat
               </Link>
-              <Link to={`${PATHS.uasKomdas}?tab=uts`} className="qz-row-link">
-                Arsip UTS TM 1–7
+              <Link to={`${PATHS.uasKomdas}?auto=uas35`} className="qz-row-link">
+                35 Soal Sulit UAS →
+              </Link>
+              <Link to={PATHS.uasKomdas} className="qz-row-link">
+                Buka UAS Komdas
               </Link>
               <Link to={PATHS.osce} className="qz-row-link">
                 Simulasi OSCE

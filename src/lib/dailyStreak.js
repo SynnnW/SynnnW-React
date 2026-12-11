@@ -381,3 +381,118 @@ export function getWeekCalendar(evaluated) {
     return { date: key, label, dayNum: d.getDate(), isToday, isFuture, status };
   });
 }
+
+/** Tanggal mentok akhir rangkaian UAS (18 Desember 2026) yang juga menyalakan Api Warna-Warni. */
+export const UAS_RAINBOW_DATE_KEY = '2026-12-18';
+export const BORDER_STREAK_7_DAYS = 7;
+export const BORDER_STREAK_10_DAYS = 10;
+
+/**
+ * Menentukan tingkatan warna api streak:
+ * - 10+ hari ATAU aktif mencapai/melewati tanggal 18 Desember -> Api Warna-Warni (rainbow)
+ * - 7–9 hari -> Api Ungu (purple)
+ * - 3–6 hari -> Api Biru (blue)
+ * - 1–2 hari -> Api Oranye (orange)
+ * - status freeze_ready -> Mode Freeze (frozen)
+ * - 0 hari -> Belum Menyala (unlit)
+ */
+export function getStreakFlameTier(streak) {
+  const count = Math.max(0, Number(streak?.effectiveStreak) || 0);
+  const longest = Math.max(count, Number(streak?.longestStreak) || 0);
+  const todayActive = Boolean(streak?.todayActive);
+  const status = streak?.status || 'new';
+  const todayKey = streak?.todayKey || getLocalDateKey();
+  const isDec18Reached = todayKey >= UAS_RAINBOW_DATE_KEY && count >= 1 && todayActive;
+
+  if (count >= BORDER_STREAK_10_DAYS || isDec18Reached) {
+    return {
+      id: 'rainbow',
+      label: 'Api Warna-Warni',
+      shortLabel: 'Pelangi',
+      accentColor: '#ec4899',
+      isLit: todayActive,
+      count,
+      longest,
+      reachedDec18: isDec18Reached,
+      nextTarget: null,
+      nextHint: 'Level api tertinggi aktif — Border 10 Hari sudah terbuka di Profil!',
+    };
+  }
+
+  if (count >= BORDER_STREAK_7_DAYS) {
+    const rem = Math.max(1, BORDER_STREAK_10_DAYS - count);
+    return {
+      id: 'purple',
+      label: 'Api Ungu',
+      shortLabel: 'Ungu',
+      accentColor: '#9333ea',
+      isLit: todayActive,
+      count,
+      longest,
+      reachedDec18: false,
+      nextTarget: BORDER_STREAK_10_DAYS,
+      nextHint: `${rem} hari lagi (atau mentok 18 Des) menuju Api Warna-Warni & Border 10 Hari`,
+    };
+  }
+
+  if (count >= 3) {
+    const rem = Math.max(1, BORDER_STREAK_7_DAYS - count);
+    return {
+      id: 'blue',
+      label: 'Api Biru',
+      shortLabel: 'Biru',
+      accentColor: '#2563eb',
+      isLit: todayActive,
+      count,
+      longest,
+      reachedDec18: false,
+      nextTarget: BORDER_STREAK_7_DAYS,
+      nextHint: `${rem} hari lagi menuju Api Ungu & Border 7 Hari`,
+    };
+  }
+
+  if (status === 'freeze_ready') {
+    return {
+      id: 'frozen',
+      label: 'Mode Freeze',
+      shortLabel: 'Freeze',
+      accentColor: '#38bdf8',
+      isLit: false,
+      count,
+      longest,
+      reachedDec18: false,
+      nextTarget: Math.max(3, count + 1),
+      nextHint: 'Mulai belajar hari ini agar Freeze menyelamatkan streak-mu',
+    };
+  }
+
+  if (count >= 1) {
+    const rem = Math.max(1, 3 - count);
+    return {
+      id: 'orange',
+      label: 'Api Oranye',
+      shortLabel: 'Oranye',
+      accentColor: '#ff6b00',
+      isLit: todayActive,
+      count,
+      longest,
+      reachedDec18: false,
+      nextTarget: 3,
+      nextHint: `${rem} hari lagi menuju Api Biru`,
+    };
+  }
+
+  return {
+    id: 'unlit',
+    label: 'Belum Menyala',
+    shortLabel: 'Padam',
+    accentColor: '#94a3b8',
+    isLit: false,
+    count: 0,
+    longest,
+    reachedDec18: false,
+    nextTarget: 3,
+    nextHint: '3 hari Api Biru · 7 hari Api Ungu + Border · 10 hari / 18 Des Api Warna-Warni + Border',
+  };
+}
+

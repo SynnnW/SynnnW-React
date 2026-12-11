@@ -1,0 +1,338 @@
+/* src/styles/avatarBorders.css — Bingkai Foto Profil Google & Koleksi Border Terkunci */
+
+.avb-frame {
+  --avb-size: 68px;
+  --avb-pad: 3px;
+  position: relative;
+  width: var(--avb-size);
+  height: var(--avb-size);
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.avb-frame--xs { --avb-size: 26px; --avb-pad: 2px; }
+.avb-frame--sm { --avb-size: 38px; --avb-pad: 2.5px; }
+.avb-frame--md { --avb-size: 58px; --avb-pad: 3.5px; }
+.avb-frame--lg { --avb-size: 80px; --avb-pad: 4px; }
+
+.avb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.avb-inner {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - var(--avb-pad) * 2);
+  height: calc(100% - var(--avb-pad) * 2);
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--accent, #22c55e);
+  color: var(--on-accent, #ffffff);
+  font-weight: 700;
+  font-size: calc(var(--avb-size) * 0.34);
+  line-height: 1;
+  box-shadow: inset 0 0 0 1.5px var(--nm-bg, #14171c);
+}
+
+.avb-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Border 0: Polos ── */
+.avb-frame--none .avb-ring {
+  background: color-mix(in srgb, var(--accent, #22c55e) 45%, var(--nm-edge, rgba(148,163,184,.35)));
+}
+
+/* ── Border 1: Api Ungu (7 Hari Streak) ── */
+.avb-frame--streak_7 .avb-ring {
+  background: conic-gradient(
+    from 0deg,
+    #6d28d9,
+    #a855f7,
+    #f0abfc,
+    #c026d3,
+    #7c3aed,
+    #6d28d9
+  );
+  box-shadow:
+    0 0 12px rgba(168, 85, 247, 0.55),
+    0 0 22px rgba(147, 51, 234, 0.25);
+  animation: avbSpin 4.5s linear infinite;
+}
+
+/* ── Border 2: Pelangi Finisher (10 Hari Streak) ── */
+.avb-frame--streak_10 .avb-ring {
+  background: conic-gradient(
+    from 0deg,
+    #ff3b30,
+    #ff9500,
+    #ffd60a,
+    #22c55e,
+    #06b6d4,
+    #3b82f6,
+    #a855f7,
+    #ec4899,
+    #ff3b30
+  );
+  box-shadow:
+    0 0 14px rgba(236, 72, 153, 0.45),
+    0 0 24px rgba(59, 130, 246, 0.28);
+  animation: avbSpin 3.6s linear infinite;
+}
+
+/* ── Border 3: Eksklusif Admin (Sovereign Gold-Emerald) ── */
+.avb-frame--admin_exclusive .avb-ring {
+  background: conic-gradient(
+    from 0deg,
+    #f59e0b,
+    #fef08a,
+    #10b981,
+    #047857,
+    #fbbf24,
+    #fde68a,
+    #f59e0b
+  );
+  box-shadow:
+    0 0 14px rgba(245, 158, 11, 0.6),
+    0 0 24px rgba(16, 185, 129, 0.32);
+  animation: avbSpin 5.2s linear infinite;
+}
+
+@keyframes avbSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Badge pojok kecil di avatar (Mahkota Admin / Gembok Google) */
+.avb-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .66rem;
+  border: 2px solid var(--nm-bg, #14171c);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.avb-frame--md .avb-badge {
+  width: 20px;
+  height: 20px;
+  font-size: .58rem;
+}
+
+.avb-badge--lock {
+  background: var(--nm-bg, #1e293b);
+  color: var(--qzg-text-dim, #94a3b8);
+}
+
+.avb-badge--admin {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #17160f;
+}
+
+.avb-badge--purple {
+  background: linear-gradient(135deg, #7c3aed, #c026d3);
+  color: #ffffff;
+}
+
+.avb-badge--rainbow {
+  background: linear-gradient(135deg, #ff3b30, #ffd60a, #22c55e, #3b82f6, #a855f7);
+  color: #17160f;
+}
+
+/* ── Galeri Pilihan Border di Halaman Profil (/quiziz/profil) ── */
+[data-area='quiziz'] .qzp-border-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(18px, 2.5vw, 24px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .qzp-border-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[data-area='quiziz'] .qzp-border-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+[data-area='quiziz'] .qzp-border-head p {
+  margin: 4px 0 0;
+  font-size: .82rem;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .qzp-border-summary {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .qzp-border-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-area='quiziz'] .qzp-border-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 16px 12px 14px;
+  border-radius: var(--r-s);
+  border: 1.5px solid var(--nm-edge);
+  background: var(--nm-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .qzp-border-item:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--nm-edge));
+}
+
+[data-area='quiziz'] .qzp-border-item.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--nm-bg));
+}
+
+[data-area='quiziz'] .qzp-border-item.is-locked {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+[data-area='quiziz'] .qzp-border-item.is-locked .avb-inner {
+  filter: grayscale(0.45) brightness(0.85);
+}
+
+[data-area='quiziz'] .qzp-border-lock-veil {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .68rem;
+  background: color-mix(in srgb, var(--nm-bg) 88%, #000);
+  border: 1px solid var(--nm-edge);
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .qzp-border-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .7rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-area='quiziz'] .qzp-border-name {
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+[data-area='quiziz'] .qzp-border-sub {
+  font-size: .74rem;
+  color: var(--qzg-text-dim);
+  line-height: 1.38;
+}
+
+[data-area='quiziz'] .qzp-border-req {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .qzp-border-req.is-unlocked {
+  color: var(--accent-text);
+}
+
+[data-area='quiziz'] .qzp-border-req.is-admin {
+  color: #f59e0b;
+}
+
+[data-area='quiziz'] .qzp-border-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nm-edge) 75%, transparent);
+  overflow: hidden;
+}
+
+[data-area='quiziz'] .qzp-border-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+}
+
+/* Mini avatar di TopBar QuizShell */
+.qz-top-profile-av {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  [data-area='quiziz'] .qzp-border-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  [data-area='quiziz'] .qzp-border-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avb-frame--streak_7 .avb-ring,
+  .avb-frame--streak_10 .avb-ring,
+  .avb-frame--admin_exclusive .avb-ring {
+    animation: none !important;
+  }
+}

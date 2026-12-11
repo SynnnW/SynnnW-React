@@ -14,6 +14,9 @@ import { SEARCH_EVENT, shortcutLabel } from './paletteBus';
 import { NAV_ITEMS, PATHS, activeNav } from '../../data/quiziz/routes';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
+import { STREAK_EVENT, readDailyStreak } from '@/lib/dailyStreak';
+import { extractBorderProgress, resolveEquippedAvatarBorder } from '@/lib/avatarBorders';
+import AvatarWithBorder from './AvatarWithBorder';
 import { StreakNavPill } from './DailyStreakWidget';
 import { useAppMode } from '../app/AppModeContext';
 import { useQuizSession } from './quizOnboarding';
@@ -39,13 +42,26 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
   useEffect(() => {
     const onUpdate = () => setProfileTick((n) => n + 1);
     window.addEventListener(QUIZ_PROFILE_EVENT, onUpdate);
-    return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onUpdate);
+    window.addEventListener(STREAK_EVENT, onUpdate);
+    return () => {
+      window.removeEventListener(QUIZ_PROFILE_EVENT, onUpdate);
+      window.removeEventListener(STREAK_EVENT, onUpdate);
+    };
   }, []);
 
   const isSignedIn = isGoogleQuizUser(user);
   const isAdmin = isSignedIn && user.email === ADMIN_EMAIL;
   const loginHref = buildLoginUrl({ next: `${pathname}${search}`, from: 'quiziz' });
   const profile = isSignedIn ? readQuizProfile(user) : null;
+  const streak = isSignedIn ? readDailyStreak(user) : null;
+  const borderProgress = streak ? extractBorderProgress(streak) : { maxStreak: 0, reachedDec18: false };
+  const equippedBorder = isSignedIn
+    ? resolveEquippedAvatarBorder(profile?.avatarBorder, {
+        maxStreak: borderProgress.maxStreak,
+        reachedDec18: borderProgress.reachedDec18,
+        isAdmin,
+      })
+    : 'none';
   const firstName = isSignedIn
     ? (profile?.displayName || user.displayName || user.email || 'Profil').split(/\s|@/)[0].slice(0, 12)
     : '';
@@ -87,7 +103,14 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
               aria-label="Profil Quiziz"
               title={`Profil Quiziz · ${profile?.displayName || user.email}`}
             >
-              <i className="fa-solid fa-user-pen" aria-hidden="true" />
+              <span className="qz-top-profile-av">
+                <AvatarWithBorder
+                  photoURL={user.photoURL}
+                  name={profile?.displayName || firstName}
+                  borderId={equippedBorder}
+                  size="xs"
+                />
+              </span>
               <span className="qz-top-profile-name">{firstName}</span>
             </Link>
             {isAdmin && (

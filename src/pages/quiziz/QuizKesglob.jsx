@@ -13,6 +13,7 @@ import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CourseWorkspace from '../../components/quiz/CourseWorkspace';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
 import QuickRecallPanel from '../../components/quiz/QuickRecallPanel';
+import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { chapters as KESGLOB_CHAPTERS } from '../../data/quiziz/kesglob/manifest';
@@ -82,6 +83,7 @@ export default function QuizKesglob() {
   const [choiceModal, setChoiceModal] = useState(null);
 
   const [session, setSession] = useState(getSavedUasSession);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
   const handleSelectSession = (id) => setSession(saveUasSession(id));
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -342,7 +344,7 @@ export default function QuizKesglob() {
           <AiDisclaimer />
 
           {/* ── Hero KesGlob UAS & Per-TM + Live Countdown ── */}
-          <section className="uas-hero-grid">
+          <section className={`uas-hero-grid${showCountdown ? '' : ' uas-hero-grid--single'}`}>
             <div className="uas-hero-card">
               <div>
                 <span className="uas-hero-kicker">
@@ -377,10 +379,12 @@ export default function QuizKesglob() {
                 <Link to="/quiziz/kesglob/materi" className="qz-row-link">
                   <i className="fa-solid fa-diagram-project" aria-hidden="true" /> Materi PPT Dosen (14 TM)
                 </Link>
+                <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
                 <Link to={PATHS.uas} className="qz-row-link">← Pusat UAS</Link>
               </div>
             </div>
 
+            {showCountdown && (
             <div className="uas-hero-card uas-hero-card--accent" aria-live="polite">
               <div>
                 <span className="uas-hero-kicker">
@@ -438,6 +442,7 @@ export default function QuizKesglob() {
                 ))}
               </div>
             </div>
+            )}
           </section>
 
           {/* ── Tabs Mode KesGlob ── */}

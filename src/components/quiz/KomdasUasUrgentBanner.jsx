@@ -17,6 +17,7 @@ import {
 } from '../../data/quiziz/uasSchedule';
 import { PATHS } from '../../data/quiziz/routes';
 import { isBannerDismissed, persistBannerDismissed } from '@/lib/quizAuth';
+import { useUasCountdownVisible } from './useUasCountdownVisible';
 
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 
@@ -98,6 +99,7 @@ export default function KomdasUasUrgentBanner({
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [session, setSession] = useState(getSavedUasSession);
   const [dismissedSlug, setDismissedSlug] = useState(null);
+  const [showCountdown, toggleCountdown] = useUasCountdownVisible();
 
   const overrides = useMemo(() => {
     try { return JSON.parse(localStorage.getItem(UAS_SCHEDULE_LS_KEY) || '{}'); }
@@ -124,13 +126,13 @@ export default function KomdasUasUrgentBanner({
   const isDismissed = !activeEntry || dismissedSlug === activeSlug || isSubjectBannerDismissed(activeSlug);
 
   useEffect(() => {
-    if (isDismissed || !target.hasAnyActiveCountdown) return undefined;
+    if (isDismissed || !showCountdown || !target.hasAnyActiveCountdown) return undefined;
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(id);
-  }, [isDismissed, target.hasAnyActiveCountdown]);
+  }, [isDismissed, showCountdown, target.hasAnyActiveCountdown]);
 
   if (target.allDone || !activeEntry || isDismissed) return null;
 
@@ -174,27 +176,41 @@ export default function KomdasUasUrgentBanner({
             <i className="fa-solid fa-bell" aria-hidden="true" />
             {cd.state === 'ongoing' ? `UAS Berlangsung · ${activeEntry.short}` : `Next UAS · ${activeEntry.short}`}
           </span>
-          <span className="uas-urgent-timer" aria-live="polite">
-            <i className="fa-solid fa-stopwatch" aria-hidden="true" /> {countdownText}
-          </span>
-          <span className="uas-urgent-sched">
-            {activeEntry.dateIso ? formatExamDate(activeEntry.dateIso) : activeEntry.dayLabel}
-            {activeEntry.activeTime ? ` (${activeSessionMeta.label} · ${activeSessionMeta.classes})` : ''}
-          </span>
-          <span className="uas-urgent-sess-switch" role="group" aria-label="Pilih sesi kelas">
-            {UAS_SESSION_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`uas-urgent-sess-btn${session === opt.id ? ' is-active' : ''}`}
-                aria-pressed={session === opt.id}
-                onClick={() => handleToggleSession(opt.id)}
-                title={`${opt.label} (${opt.classes})`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </span>
+          {showCountdown && (
+            <>
+              <span className="uas-urgent-timer" aria-live="polite">
+                <i className="fa-solid fa-stopwatch" aria-hidden="true" /> {countdownText}
+              </span>
+              <span className="uas-urgent-sched">
+                {activeEntry.dateIso ? formatExamDate(activeEntry.dateIso) : activeEntry.dayLabel}
+                {activeEntry.activeTime ? ` (${activeSessionMeta.label} · ${activeSessionMeta.classes})` : ''}
+              </span>
+              <span className="uas-urgent-sess-switch" role="group" aria-label="Pilih sesi kelas">
+                {UAS_SESSION_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`uas-urgent-sess-btn${session === opt.id ? ' is-active' : ''}`}
+                    aria-pressed={session === opt.id}
+                    onClick={() => handleToggleSession(opt.id)}
+                    title={`${opt.label} (${opt.classes})`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </span>
+            </>
+          )}
+          <button
+            type="button"
+            className="uas-urgent-sess-btn"
+            aria-expanded={showCountdown}
+            onClick={toggleCountdown}
+            title={showCountdown ? 'Sembunyikan waktu & sesi ujian' : 'Tampilkan waktu & sesi ujian'}
+          >
+            <i className={`fa-solid ${showCountdown ? 'fa-eye-slash' : 'fa-clock'}`} aria-hidden="true" />{' '}
+            {showCountdown ? 'Sembunyikan Waktu' : 'Tampilkan Waktu & Sesi'}
+          </button>
         </div>
 
         <button

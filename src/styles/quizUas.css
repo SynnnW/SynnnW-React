@@ -65,6 +65,13 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(14px, 2vw, 22px);
 }
+[data-area='quiziz'] .uas-hero-grid.uas-hero-grid--single {
+  grid-template-columns: 1fr;
+}
+[data-area='quiziz'] .uas-cd-toggle-btn.is-open {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--nm-edge));
+  color: var(--accent-text);
+}
 [data-area='quiziz'] .uas-hero-card {
   display: flex;
   flex-direction: column;
@@ -190,6 +197,8 @@
   gap: clamp(12px, 1.8vw, 18px);
 }
 [data-area='quiziz'] .uas-subj-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -199,7 +208,7 @@
   border: 1px solid var(--nm-edge);
   border-radius: var(--r-m);
   box-shadow: var(--nm-raise-sm);
-  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
 }
 [data-area='quiziz'] .uas-subj-card:hover {
   transform: translateY(-2px);
@@ -208,6 +217,46 @@
 [data-area='quiziz'] .uas-subj-card--featured {
   border-color: color-mix(in srgb, var(--accent) 60%, var(--nm-edge));
   background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 10%, var(--nm-bg)), var(--nm-bg));
+}
+/* ── Indikator Bar Samping Kartu UAS: Belum Ujian (Hijau · Naik) vs Selesai (Abu-abu · Turun, Tetap Bisa Diklik) ── */
+[data-area='quiziz'] .uas-subj-card--upcoming,
+[data-area='quiziz'] .uas-subj-card--done {
+  padding-left: 24px;
+}
+[data-area='quiziz'] .uas-subj-card--upcoming::before,
+[data-area='quiziz'] .uas-subj-card--done::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  pointer-events: none;
+}
+[data-area='quiziz'] .uas-subj-card--upcoming::before {
+  background: #22c55e;
+}
+[data-area='quiziz'] .uas-subj-card--done::before {
+  background: #94a3b8;
+}
+[data-area='quiziz'] .uas-subj-card--done {
+  opacity: 0.76;
+}
+[data-area='quiziz'] .uas-subj-card--done:hover {
+  opacity: 1;
+  border-color: color-mix(in srgb, #94a3b8 60%, var(--nm-edge));
+}
+[data-area='quiziz'] .uas-subj-card--done .uas-subj-ico {
+  color: #64748b;
+  filter: grayscale(0.9);
+}
+[data-area='quiziz'] .uas-subj-card--done .uas-subj-name {
+  color: var(--qzg-text-dim);
+}
+[data-area='quiziz'] .uas-pill--done {
+  background: color-mix(in srgb, #64748b 15%, transparent);
+  border-color: color-mix(in srgb, #94a3b8 40%, transparent);
+  color: var(--qzg-text-dim);
 }
 [data-area='quiziz'] .uas-subj-top {
   display: flex;

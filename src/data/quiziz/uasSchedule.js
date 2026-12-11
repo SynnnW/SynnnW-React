@@ -298,6 +298,37 @@ export function getNextExamForSession(
 }
 
 /**
+ * Mengurutkan daftar matkul UAS:
+ * 1. Sedang berlangsung ('ongoing') — paling atas
+ * 2. Akan ujian ('upcoming') — naik ke atas, paling dekat lebih dulu
+ * 3. Jadwal menyusul ('unset', belum ujian) — di bawah yang sudah terjadwal, di atas yang selesai
+ * 4. Ujian selesai ('done') — turun ke bawah (tetap bisa diklik)
+ */
+export function sortUasSubjectsByExamState(subjectsWithSchedule = []) {
+  const rankOf = (state) => {
+    if (state === 'ongoing') return 0;
+    if (state === 'upcoming') return 1;
+    if (state === 'unset') return 2;
+    return 3; // 'done'
+  };
+
+  return subjectsWithSchedule
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const ra = rankOf(a.item?.countdown?.state);
+      const rb = rankOf(b.item?.countdown?.state);
+      if (ra !== rb) return ra - rb;
+      if (ra === 1) {
+        const da = Number(a.item?.countdown?.diffMs ?? Infinity);
+        const db = Number(b.item?.countdown?.diffMs ?? Infinity);
+        if (da !== db) return da - db;
+      }
+      return a.idx - b.idx;
+    })
+    .map((wrap) => wrap.item);
+}
+
+/**
  * Menentukan target peringatan header UAS yang otomatis maju begitu countdown selesai,
  * memperhitungkan Sesi 1 (Kelas A & B) dan Sesi 2 (Kelas C & D) sekaligus.
  * Jika sesi pilihan user sudah selesai semua tetapi sesi lain masih aktif/mendekati, otomatis beralih ke sesi aktif tersebut.
@@ -334,3 +365,30 @@ export function getApproachingUrgentTarget(
     hasAnyActiveCountdown: allSlots.length > 0,
   };
 }
+
+/** Preferensi tampil/sembunyikan blok Countdown & Sesi UAS (default: tersembunyi agar tampilan lebih tenang). */
+export const UAS_CD_VISIBLE_LS_KEY = 'qz_uas_cd_visible_v1';
+export const UAS_CD_VISIBILITY_EVENT = 'qz:uas-cd-visibility-change';
+
+export function getUasCountdownVisible() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(UAS_CD_VISIBLE_LS_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function saveUasCountdownVisible(visible) {
+  const next = Boolean(visible);
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(UAS_CD_VISIBLE_LS_KEY, next ? '1' : '0');
+    } catch { /* ignore */ }
+    try {
+      window.dispatchEvent(new CustomEvent(UAS_CD_VISIBILITY_EVENT, { detail: { visible: next } }));
+    } catch { /* ignore */ }
+  }
+  return next;
+}
+

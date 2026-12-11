@@ -6,6 +6,7 @@ import { supabase } from '@/supabaseClient';
 import { doc, setDoc } from '@/lib/firestoreCompat';
 import { quizDb } from '@/components/quiz/useQuizAuth';
 import { saveUasSession } from '@/data/quiziz/uasSchedule';
+import { VALID_AVATAR_BORDER_IDS } from '@/lib/avatarBorders';
 
 export const QUIZ_PROFILE_EVENT = 'qz:profile-updated';
 export const QUIZ_KELAS_OPTIONS = ['A', 'B', 'C', 'D', 'Lainnya'];
@@ -19,6 +20,11 @@ function lsKey(uid) {
 export function isReservedQuizName(raw) {
   const s = String(raw || '').trim().replace(/\s+/g, ' ');
   return RESERVED_RE.test(s);
+}
+
+function sanitizeBorderId(raw) {
+  const s = String(raw || 'none').trim();
+  return VALID_AVATAR_BORDER_IDS.has(s) ? s : 'none';
 }
 
 /** Membaca profil Quiziz gabungan dari Supabase user_metadata + cache localStorage (tanpa mengubah foto profil). */
@@ -48,11 +54,12 @@ export function readQuizProfile(user) {
     nim: String(remote.nim ?? local.nim ?? '').trim().slice(0, 24),
     prodi: String(remote.prodi ?? local.prodi ?? 'Ilmu Keperawatan · 2026').trim().slice(0, 48),
     bio: String(remote.bio ?? local.bio ?? '').trim().slice(0, 140),
+    avatarBorder: sanitizeBorderId(local.avatarBorder ?? remote.avatarBorder ?? 'none'),
   };
 }
 
 /**
- * Menyimpan perubahan profil Quiziz (Nama, Kelas, NIM, Prodi, Bio).
+ * Menyimpan perubahan profil Quiziz (Nama, Kelas, NIM, Prodi, Bio, Border Avatar).
  * TIDAK pernah menyentuh avatar_url / picture / photo_url maupun email/role admin.
  */
 export async function saveQuizProfile(user, draft) {
@@ -60,7 +67,8 @@ export async function saveQuizProfile(user, draft) {
     throw new Error('Silakan masuk dengan akun Google atau Email terlebih dahulu untuk menyimpan profil.');
   }
 
-  const displayName = String(draft?.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+  const existing = readQuizProfile(user);
+  const displayName = String(draft?.displayName ?? existing.displayName ?? '').trim().replace(/\s+/g, ' ').slice(0, 24);
   if (displayName.length < 2) {
     throw new Error('Nama tampilan minimal 2 karakter.');
   }
@@ -68,14 +76,24 @@ export async function saveQuizProfile(user, draft) {
     throw new Error('Nama tersebut sudah dicadangkan. Silakan pilih nama lain.');
   }
 
-  const kelas = String(draft?.kelas || '').trim().slice(0, 16);
-  const nim = String(draft?.nim || '').trim().replace(/[^a-zA-Z0-9._\-\s]/g, '').slice(0, 24);
-  const prodi = String(draft?.prodi || '').trim().slice(0, 48);
-  const bio = String(draft?.bio || '').trim().slice(0, 140);
+  const kelas = String(draft?.kelas ?? existing.kelas ?? '').trim().slice(0, 16);
+  const nim = String(draft?.nim ?? existing.nim ?? '').trim().replace(/[^a-zA-Z0-9._\-\s]/g, '').slice(0, 24);
+  const prodi = String(draft?.prodi ?? existing.prodi ?? '').trim().slice(0, 48);
+  const bio = String(draft?.bio ?? existing.bio ?? '').trim().slice(0, 140);
+  const avatarBorder = sanitizeBorderId(draft?.avatarBorder ?? existing.avatarBorder ?? 'none');
 
-  const quizProfile = { displayName, kelas, nim, prodi, bio };
+  const quizProfile = { displayName, kelas, nim, prodi, bio, avatarBorder };
 
-  // 1. Simpan ke Supabase Auth user_metadata (hanya full_name + quiz_profile — foto profil tetap terkunci)
+  // 1. Simpan cache lokal instan agar TopBar & halaman lain langsung berubah
+  try {
+    localStorage.setItem(lsKey(user.uid), JSON.stringify(quizProfile));
+  } catch { /* ignore */ }
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(QUIZ_PROFILE_EVENT, { detail: quizProfile }));
+  }
+
+  // 2. Simpan ke Supabase Auth user_metadata (hanya full_name + quiz_profile — foto profil tetap terkunci)
   const { error } = await supabase.auth.updateUser({
     data: {
       full_name: displayName,
@@ -83,11 +101,6 @@ export async function saveQuizProfile(user, draft) {
     },
   });
   if (error) throw error;
-
-  // 2. Simpan cache lokal untuk akses sinkron instan di QuizEngine & QuizShell
-  try {
-    localStorage.setItem(lsKey(user.uid), JSON.stringify(quizProfile));
-  } catch { /* ignore */ }
 
   // 3. Jika memilih Kelas A/B atau C/D, selaraskan sesi countdown UAS otomatis
   if (kelas === 'A' || kelas === 'B') saveUasSession('1');
@@ -102,9 +115,12 @@ export async function saveQuizProfile(user, draft) {
     );
   } catch { /* abaikan bila RLS membatasi */ }
 
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(QUIZ_PROFILE_EVENT, { detail: quizProfile }));
-  }
-
   return quizProfile;
 }
+
+/** Simpan pilihan border profil secara langsung (1 klik). */
+export async function saveAvatarBorder(user, borderId) {
+  const existing = readQuizProfile(user);
+  return saveQuizProfile(user, { ...existing, avatarBorder: sanitizeBorderId(borderId) });
+}
+
