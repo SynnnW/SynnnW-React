@@ -99,6 +99,7 @@ const OsceRoom            = lazy(() => import('./pages/quiziz/osce/OsceRoom'));
 const QuizMasuk           = lazy(() => import('./pages/quiziz/QuizMasuk'));
 const QuizKuesioner       = lazy(() => import('./pages/quiziz/QuizKuesioner'));
 const QuizProfil          = lazy(() => import('./pages/quiziz/QuizProfil'));
+const QuizRiwayat         = lazy(() => import('./pages/quiziz/QuizRiwayat'));
 const QuizAnfisProdiLain  = lazy(() => import('./pages/quiziz/QuizAnfisProdiLain'));
 const QuizGiziKlinikHub   = lazy(() => import('./pages/quiziz/QuizGiziKlinikHub'));
 const QuizIlmuGizi        = lazy(() => import('./pages/quiziz/QuizIlmuGizi'));
@@ -369,6 +370,7 @@ function Layout({ user, loadingAuth }) {
                 <Route element={<QuizOnboardingGate />}>
                   <Route path="/quiziz"                      element={<Quiziz />} />
                   <Route path="/quiziz/profil"               element={<QuizProfil />} />
+                  <Route path="/quiziz/riwayat"              element={<QuizRiwayat />} />
                   <Route path="/quizizuas"                    element={<QuizizUAS />} />
                   <Route path="/quizizuas/ftk"                element={<QuizUasFTK />} />
                   <Route path="/quizizuas/komdas"             element={<QuizUasKomdas />} />

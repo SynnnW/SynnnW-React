@@ -345,6 +345,9 @@ export default function QuizizUAS() {
               <Link to={PATHS.uasFtk} className="qz-row-link">
                 <i className="fa-solid fa-stethoscope" aria-hidden="true" /> UAS FTK (Kisi-Kisi)
               </Link>
+              <Link to={PATHS.riwayat} className="qz-row-link">
+                <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" /> Riwayat &amp; Refleksi
+              </Link>
               <button
                 type="button"
                 className="qz-row-link"

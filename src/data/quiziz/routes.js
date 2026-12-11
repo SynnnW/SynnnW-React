@@ -20,6 +20,7 @@ export const PATHS = {
   masuk: '/quiziz/masuk',
   kuesioner: '/quiziz/kuesioner',
   profil: '/quiziz/profil',
+  riwayat: '/quiziz/riwayat',
   osce: '/quizizuas/osce',
   osceSolo: '/quizizuas/osce/solo/:caseId',
   osceRoom: '/quizizuas/osce/room/:code',

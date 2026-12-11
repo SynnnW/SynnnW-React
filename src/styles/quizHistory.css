@@ -1,0 +1,630 @@
+/* src/styles/quizHistory.css — Gaya khusus panel Riwayat & Refleksi Soal Salah */
+
+.qzh-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qzh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qzh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text, var(--accent));
+  margin-bottom: 4px;
+}
+
+.qzh-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.qzh-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  max-width: 64ch;
+}
+
+/* ── Strip statistik ringkas ── */
+.qzh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qzh-stat-card {
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.qzh-stat-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.qzh-stat-val--bad {
+  color: var(--bad, #ef4444);
+}
+
+.qzh-stat-val--ok {
+  color: var(--ok, #16a34a);
+}
+
+.qzh-stat-lbl {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* ── Spotlight topik paling sering salah ── */
+.qzh-topics-box {
+  background: color-mix(in srgb, var(--warn, #f59e0b) 6%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--warn, #f59e0b) 28%, var(--border));
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qzh-topics-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qzh-topics-label i {
+  color: var(--warn, #f59e0b);
+}
+
+.qzh-topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qzh-topic-btn {
+  appearance: none;
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qzh-topic-btn:hover {
+  border-color: var(--accent);
+}
+
+.qzh-topic-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #0a0d08);
+}
+
+.qzh-topic-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* ── Bar filter & pencarian ── */
+.qzh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.qzh-scope-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--nm-bg);
+}
+
+.qzh-scope-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.qzh-scope-btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent, #0a0d08);
+}
+
+.qzh-select,
+.qzh-search {
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.8rem;
+  padding: 7px 11px;
+  min-height: 36px;
+}
+
+.qzh-search {
+  flex: 1 1 180px;
+  min-width: 150px;
+}
+
+.qzh-chip-toggle {
+  appearance: none;
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 11px;
+  min-height: 36px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qzh-chip-toggle[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--bad, #ef4444) 55%, var(--border));
+  background: color-mix(in srgb, var(--bad, #ef4444) 10%, var(--nm-bg));
+  color: var(--bad, #ef4444);
+}
+
+/* ── Daftar kartu riwayat ── */
+.qzh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.qzh-card {
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 11px;
+  overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+
+.qzh-card--good {
+  border-left-color: var(--ok, #16a34a);
+}
+
+.qzh-card--mid {
+  border-left-color: var(--warn, #f59e0b);
+}
+
+.qzh-card--low {
+  border-left-color: var(--bad, #ef4444);
+}
+
+.qzh-card-head {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 13px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.qzh-card-head:hover {
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+
+.qzh-card-main {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.qzh-card-subject {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.qzh-card-pack {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.qzh-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.qzh-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qzh-card-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qzh-score-box {
+  text-align: right;
+  min-width: 72px;
+}
+
+.qzh-score-pct {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.qzh-score-pct--good { color: var(--ok, #16a34a); }
+.qzh-score-pct--mid { color: var(--warn, #f59e0b); }
+.qzh-score-pct--low { color: var(--bad, #ef4444); }
+
+.qzh-score-raw {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.qzh-wrong-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.qzh-wrong-badge--has {
+  background: color-mix(in srgb, var(--bad, #ef4444) 12%, transparent);
+  color: var(--bad, #ef4444);
+  border: 1px solid color-mix(in srgb, var(--bad, #ef4444) 32%, transparent);
+}
+
+.qzh-wrong-badge--perfect {
+  background: color-mix(in srgb, var(--ok, #16a34a) 12%, transparent);
+  color: var(--ok, #16a34a);
+  border: 1px solid color-mix(in srgb, var(--ok, #16a34a) 32%, transparent);
+}
+
+.qzh-chevron {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  transition: transform 0.16s ease;
+}
+
+.qzh-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* ── Panel detail refleksi soal salah ── */
+.qzh-detail {
+  border-top: 1px solid var(--border);
+  padding: 14px 15px 15px;
+  background: color-mix(in srgb, var(--text) 2%, var(--nm-bg));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qzh-detail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qzh-detail-summary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.qzh-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.qzh-wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qzh-wrong-item {
+  background: var(--nm-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.qzh-wrong-item.is-reviewed {
+  border-color: color-mix(in srgb, var(--ok, #16a34a) 38%, var(--border));
+  background: color-mix(in srgb, var(--ok, #16a34a) 4%, var(--nm-bg));
+}
+
+.qzh-wrong-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qzh-wrong-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.qzh-qnum {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.qzh-materi-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text, var(--accent));
+}
+
+.qzh-review-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.qzh-review-btn:hover {
+  border-color: var(--ok, #16a34a);
+  color: var(--ok, #16a34a);
+}
+
+.qzh-review-btn.is-checked {
+  background: color-mix(in srgb, var(--ok, #16a34a) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ok, #16a34a) 45%, transparent);
+  color: var(--ok, #16a34a);
+}
+
+.qzh-qtext {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.qzh-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qzh-ans-box {
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.qzh-ans-box--user {
+  background: color-mix(in srgb, var(--bad, #ef4444) 8%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--bad, #ef4444) 30%, var(--border));
+}
+
+.qzh-ans-box--correct {
+  background: color-mix(in srgb, var(--ok, #16a34a) 8%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--ok, #16a34a) 32%, var(--border));
+}
+
+.qzh-ans-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qzh-ans-box--user .qzh-ans-lbl { color: var(--bad, #ef4444); }
+.qzh-ans-box--correct .qzh-ans-lbl { color: var(--ok, #16a34a); }
+
+.qzh-ans-val {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.qzh-exp {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+}
+
+.qzh-exp strong {
+  color: var(--text);
+}
+
+.qzh-note {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+  background: var(--nm-bg);
+  line-height: 1.5;
+}
+
+.qzh-empty {
+  background: var(--nm-bg);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.qzh-empty i {
+  font-size: 1.6rem;
+  color: var(--accent-text, var(--accent));
+}
+
+.qzh-empty h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.qzh-empty p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  max-width: 48ch;
+  line-height: 1.55;
+}
+
+.qzh-del-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.qzh-del-btn:hover {
+  border-color: var(--bad, #ef4444);
+  color: var(--bad, #ef4444);
+}
+
+.qzh-del-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--bad, #ef4444);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .qzh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qzh-answers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .qzh-card-head {
+    padding: 12px;
+  }
+  .qzh-detail {
+    padding: 12px;
+  }
+  .qzh-card-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .qzh-score-box {
+    text-align: left;
+  }
+}

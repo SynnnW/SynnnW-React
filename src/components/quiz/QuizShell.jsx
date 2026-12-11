@@ -66,6 +66,7 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
     ? (profile?.displayName || user.displayName || user.email || 'Profil').split(/\s|@/)[0].slice(0, 12)
     : '';
   const isProfilActive = pathname === PATHS.profil;
+  const isRiwayatActive = pathname === PATHS.riwayat;
 
   return (
     <header className="qz-top">
@@ -91,6 +92,18 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <span className="qz-top-search-text">Cari</span>
             <kbd className="qz-top-kbd" aria-hidden="true">{shortcutLabel()}</kbd>
           </button>
+        )}
+        {variant === 'full' && (
+          <Link
+            to={PATHS.riwayat}
+            className="qz-top-main"
+            aria-current={isRiwayatActive ? 'page' : undefined}
+            aria-label="Riwayat & Refleksi Latsol"
+            title="Riwayat pengerjaan & refleksi soal salah"
+          >
+            <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />
+            <span>Riwayat</span>
+          </Link>
         )}
         {variant === 'full' && <StreakNavPill user={user} />}
         {isSignedIn ? (

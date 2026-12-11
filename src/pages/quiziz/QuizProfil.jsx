@@ -7,6 +7,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import AvatarWithBorder from '../../components/quiz/AvatarWithBorder';
 import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
+import QuizHistoryPanel from '../../components/quiz/QuizHistoryPanel';
 import { ADMIN_EMAIL } from '../../components/quiz/useQuizAuth';
 import { useQuizSession } from '../../components/quiz/quizOnboarding';
 import { signOut } from '@/lib/authCompat';
@@ -188,6 +189,9 @@ function QuizProfilForm({ user, isAdmin }) {
               </p>
             </div>
             <div className="uas-hero-actions">
+              <Link to={PATHS.riwayat} className="qz-row-link">
+                <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" /> Riwayat &amp; Refleksi
+              </Link>
               <Link to={PATHS.uas} className="qz-row-link">← Pusat UAS</Link>
               {isAdmin && (
                 <Link to="/admin-dashboard" className="qz-btn qz-btn-primary">
@@ -460,6 +464,17 @@ function QuizProfilForm({ user, isAdmin }) {
               <Link to={PATHS.beranda} className="qz-row-link">Kembali ke Quiziz</Link>
             </div>
           </form>
+        </div>
+
+        {/* ── Riwayat Pengerjaan & Refleksi Soal Salah ── */}
+        <div className="qzp-card">
+          <QuizHistoryPanel
+            user={user}
+            compactLimit={6}
+            showFullPageLink
+            heading="Riwayat Latsol & Refleksi Soal Salah"
+            subtitle="Daftar paket soal yang sudah kamu kerjakan. Klik salah satu sesi untuk memeriksa soal yang masih salah dan pembahasannya."
+          />
         </div>
       </div>
     </QuizShell>

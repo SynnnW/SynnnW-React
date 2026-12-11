@@ -32,6 +32,8 @@ import CloudeeBubble, { TemperMascot2D } from '../CloudeeBubble';
 import Ico from '../Ico';
 import CollapsibleDesc from './CollapsibleDesc';
 import { recordDailyActivity } from '../../lib/dailyStreak';
+import { recordQuizAttemptHistory } from '../../lib/quizAttemptHistory';
+import QuizHistoryPanel from './QuizHistoryPanel';
 
 const QuizizRoom = lazy(() => import('./QuizizRoom'));
 const PrintStudioModal = lazy(() => import('./PrintStudioModal'));
@@ -985,7 +987,9 @@ export default function QuizEngine({
   };
 
   /* ── Quiz & Font Scale ── */
-  const [tab, setTab]               = useState(() => (initialTab === 'ranking' ? 'ranking' : 'mulai'));
+  const [tab, setTab]               = useState(() => (
+    initialTab === 'ranking' ? 'ranking' : initialTab === 'riwayat' ? 'riwayat' : 'mulai'
+  ));
   const [mode, setMode]             = useState('unlimited');
   const [quizStarted, setQuizStarted] = useState(false);
   const [answers, setAnswers]         = useState({});
@@ -1075,6 +1079,7 @@ export default function QuizEngine({
   const [printModal, setPrintModal] = useState(null); // { showChoiceFirst, typeKey, title, subtitle, questions }
   const [saveStatus, setSaveStatus] = useState('');
   const [finalStat, setFinalStat]   = useState(null);
+  const [lastAttemptId, setLastAttemptId] = useState('');
   const [isNewBest, setIsNewBest]   = useState(false);
   const [personalBest, setPersonalBest] = useState(null);
 
@@ -1224,7 +1229,7 @@ export default function QuizEngine({
   // Auto-resume otomatis ke soal terakhir begitu progres tersimpan ditemukan & user diizinkan mulai
   useEffect(() => {
     if (screen !== 'quiz' || !selectedSubject || !selectedType) return;
-    if (quizStarted || showResult || tab === 'ranking') return;
+    if (quizStarted || showResult || tab === 'ranking' || tab === 'riwayat') return;
     if (!canStartQuiz || !hasMeaningfulProgress(savedProgress)) return;
 
     const key = lsProgKey(pfx, selectedSubject, selectedType);
@@ -1741,6 +1746,28 @@ export default function QuizEngine({
     ]).finally(() => {
       fetchCommunityStats();
     });
+    // Catat riwayat pengerjaan lengkap + daftar soal salah untuk refleksi belajar
+    const attemptId = `${Date.now()}_${lbCollection || `${selectedSubject}_${selectedType}` || 'quiz'}`;
+    setLastAttemptId(attemptId);
+    recordQuizAttemptHistory(quizUser, {
+      id: attemptId,
+      activeQuestions,
+      answers,
+      lbCollection,
+      subjectKey: selectedSubject,
+      subjectName: subjectInfo?.name || selectedSubject,
+      subjectAbbr: subjectInfo?.abbr || '',
+      typeKey: selectedType,
+      typeLabel: typeInfo?.label || selectedType,
+      score,
+      maxScore: MAX_SCORE,
+      correct: finalCorrect,
+      total: TOTAL,
+      durationSec,
+      mode,
+      refleksiPenalty,
+      isTimeout,
+    }).catch(() => {});
     saveToLeaderboard(stat);
     recordDailyActivity(quizUser, 'latsol');
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2283,7 +2310,7 @@ export default function QuizEngine({
 
         {/* Tabs */}
         <div className="qz-tabs" role="tablist">
-          {[['mulai', 'Mulai'], ['quiz', 'Quiz'], ['ranking', 'Ranking']].map(([id, label]) => (
+          {[['mulai', 'Mulai'], ['quiz', 'Quiz'], ['riwayat', 'Riwayat'], ['ranking', 'Ranking']].map(([id, label]) => (
             <button
               key={id}
               role="tab"
@@ -2919,6 +2946,21 @@ export default function QuizEngine({
           </div>
         )}
 
+        {/* ══ TAB: RIWAYAT & REFLEKSI SOAL SALAH ══ */}
+        {tab === 'riwayat' && (
+          <div role="tabpanel" aria-label="Tab Riwayat dan Refleksi" style={{ animation: 'qz-fade-up 0.4s ease' }}>
+            <QuizHistoryPanel
+              user={quizUser}
+              scopedLbKey={lbCollection || ''}
+              scopedSubjectKey={selectedSubject || ''}
+              defaultExpandedId={lastAttemptId}
+              showFullPageLink
+              heading="Riwayat & Refleksi Soal Salah"
+              subtitle="Periksa ulang soal yang masih salah beserta pembahasan lengkapnya agar tidak keliru lagi saat ujian."
+            />
+          </div>
+        )}
+
         {/* ══ TAB: RANKING ══ */}
         {tab === 'ranking' && (
           <div role="tabpanel" aria-label="Tab Ranking" style={{ animation: 'qz-fade-up 0.4s ease' }}>
@@ -3379,10 +3421,16 @@ export default function QuizEngine({
             })()}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
+              <button className="qz-btn qz-btn-primary" onClick={() => { setShowResult(false); setTab('riwayat'); }}>
+                <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />{' '}
+                {Math.max(0, TOTAL - finalStat.correct) > 0
+                  ? `Refleksi Soal Salah (${Math.max(0, TOTAL - finalStat.correct)} Soal)`
+                  : 'Lihat Riwayat & Refleksi'}
+              </button>
               <button className="qz-btn qz-btn-secondary" onClick={() => { setShowResult(false); setTab('ranking'); }}>
                 <i className="fa-solid fa-trophy" aria-hidden="true" /> Lihat Ranking
               </button>
-              <button className="qz-btn qz-btn-primary" onClick={restartQuiz}>
+              <button className="qz-btn qz-btn-secondary" onClick={restartQuiz}>
                 <i className="fa-solid fa-rotate" aria-hidden="true" /> Coba Lagi
               </button>
               <button className="qz-btn qz-btn-secondary" onClick={backToMenu}>
