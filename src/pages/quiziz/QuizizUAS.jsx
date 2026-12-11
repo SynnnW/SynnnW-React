@@ -331,7 +331,7 @@ export default function QuizizUAS() {
               <CollapsibleDesc label="Lihat ringkasan UAS" closeLabel="Tutup ringkasan">
                 <p className="uas-hero-lead" style={{ margin: 0 }}>
                   Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                  <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (805 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, <strong>FTK (760 soal + Potret Tokoh)</strong>, <strong>IBD (1.150 soal + 3D/2D)</strong>, dan <strong>KDK (570 soal: 100 UAS + 50 HOTS + 14 TM)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
+                  <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (805 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, <strong>FTK (810 soal + Potret Tokoh)</strong>, <strong>IBD (1.150 soal + 3D/2D)</strong>, dan <strong>KDK (570 soal: 100 UAS + 50 HOTS + 14 TM)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
                 </p>
               </CollapsibleDesc>
             </div>

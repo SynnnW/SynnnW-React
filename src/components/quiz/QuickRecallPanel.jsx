@@ -313,6 +313,7 @@ export default function QuickRecallPanel({
   onStartUas35,
   onPrintUas35,
   uas35Label = 'Mulai 35 Soal UAS Sulit (HOTS)',
+  printLabel = 'Print 35 Soal',
 }) {
   ensureRecallStyles();
   const items = data?.items || [];
@@ -357,7 +358,7 @@ export default function QuickRecallPanel({
           </button>
           {onPrintUas35 && (
             <button type="button" className="qz-row-link" onClick={onPrintUas35}>
-              <i className="fa-solid fa-print" aria-hidden="true" /> Print 35 Soal
+              <i className="fa-solid fa-print" aria-hidden="true" /> {printLabel}
             </button>
           )}
           {onStartUas35 && (
