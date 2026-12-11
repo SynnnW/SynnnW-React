@@ -10,9 +10,9 @@ export const questionsUAS50 = [
     "text": "Pada sesi A, perawat menyiapkan ruang privat untuk menyampaikan secara bertahap bahwa kemoterapi tidak lagi merespons. Pada sesi B seminggu kemudian setelah pasien wafat, perawat hadir tenang menemani keluarga yang menangis tanpa basa-basi berlebihan. Kedua situasi khusus TM 12 tersebut adalah...",
     "options": [
       "Menyampaikan berita buruk pada sesi A dan mendampingi keluarga berduka pada sesi B",
-      "Pilar kolaborasi evaluasi pada sesi A dan teknik pertanyaan terbuka pada sesi B di lingkungan pelayanan kesehatan",
+      "Pilar kolaborasi evaluasi pada sesi A dan teknik pertanyaan terbuka pada sesi B",
       "Keluarga dalam krisis IGD pada sesi A dan perbedaan budaya-bahasa pada sesi B",
-      "Hambatan keterbatasan waktu pada sesi A dan hambatan persepsi bahasa pada sesi B secara menyeluruh dan berkelanjutan",
+      "Hambatan keterbatasan waktu pada sesi A dan hambatan persepsi bahasa pada sesi B",
       "Tahap persiapan data klinis pada sesi A dan tahap terminasi akhir pada sesi B"
     ],
     "correct": 0,
@@ -77,8 +77,8 @@ export const questionsUAS50 = [
     "topic": "Ekstra UAS Latihan: Kesehatan Mental & Perubahan Iklim",
     "text": "Kekeringan panjang akibat perubahan iklim membuat panen jagung warga gagal total sehingga angka kecemasan dan keluhan psikosomatis pada kepala keluarga petani meningkat tajam. Dua tren Agronursing 2026 (TM 10) yang paling erat berkaitan pada fenomena ini adalah...",
     "options": [
-      "Pelaporan SBAR interprofesional serta penerapan serah terima pasien model I-PASS dalam kegiatan pelayanan sehari-hari",
-      "Penggunaan prinsip 7C keluarga serta teknik diam terapeutik pada keluarga berduka selama proses interaksi berlangsung",
+      "Pelaporan SBAR interprofesional serta penerapan serah terima pasien model I-PASS",
+      "Penggunaan prinsip 7C keluarga serta teknik diam terapeutik pada keluarga berduka",
       "Etika pembuatan konten media sosial serta pengawasan privasi data pada mesin AI",
       "Perubahan iklim-kesehatan lingkungan serta fokus kesehatan mental masyarakat agrikultur",
       "Klasifikasi kelompok primer-sekunder serta gaya penyelesaian konflik kompetitif"
@@ -111,10 +111,10 @@ export const questionsUAS50 = [
     "topic": "Peran Komunikasi: Meningkatkan Kepatuhan Terapi",
     "text": "Seorang klien hipertensi sebelumnya sering lupa dan malas minum obat karena merasa tidak ada gejala. Setelah perawat mendengarkan keluhannya, menjelaskan manfaat obat dengan analogi sederhana, dan menyepakati pengingat jadwal harian, klien menjadi rutin minum obat setiap hari. Peran komunikasi TM 11 yang terbukti adalah...",
     "options": [
-      "Menggantikan peran dokter spesialis jantung dalam menentukan kombinasi dosis obat pada tatanan pelayanan keperawatan",
+      "Menggantikan peran dokter spesialis jantung dalam menentukan kombinasi dosis obat",
       "Meningkatkan kepatuhan klien terhadap rencana terapi dan pengobatan jangka panjang",
       "Memperpendek durasi wawancara pengkajian awal saat klien baru masuk poliklinik",
-      "Menghilangkan seluruh efek samping obat antihipertensi hanya melalui percakapan secara menyeluruh dan berkelanjutan",
+      "Menghilangkan seluruh efek samping obat antihipertensi hanya melalui percakapan",
       "Membatasi keterlibatan klien dalam memilih waktu paling nyaman untuk minum obat"
     ],
     "correct": 1,
@@ -128,8 +128,8 @@ export const questionsUAS50 = [
     "topic": "Ekstra UAS Latihan: Kombinasi Two-Challenge Rule & CUS",
     "text": "Seorang perawat baru melihat rekan senior hendak memberikan obat LASA yang keliru labelnya. Ia sudah mengingatkan dua kali namun belum direspons, lalu segera menegaskan 'Ini masalah Safety, mohon hentikan dulu obatnya!' Alat TeamSTEPPS TM 14 yang diterapkan secara berurutan adalah...",
     "options": [
-      "Closed-loop communication diikuti teknik diam terapeutik agar suasana tetap tenang dalam kegiatan pelayanan sehari-hari",
-      "Handover I-PASS antarunit diikuti pencatatan alloanamnesis pada lembar CPPT-SOAP pada tatanan pelayanan keperawatan",
+      "Closed-loop communication diikuti teknik diam terapeutik agar suasana tetap tenang",
+      "Handover I-PASS antarunit diikuti pencatatan alloanamnesis pada lembar CPPT-SOAP",
       "Gaya pasif-agresif diikuti pelaporan rahasia tanpa memberi tahu rekan di lokasi",
       "Two-Challenge Rule diikuti eskalasi kata kunci keselamatan CUS untuk stop tindakan",
       "Skrip DESC bulanan diikuti rapat evaluasi manajemen konflik bergaya menghindar"
@@ -148,8 +148,8 @@ export const questionsUAS50 = [
       "Menghapus kewajiban pelaporan insiden keselamatan agar suasana ruangan selalu tenang",
       "Membiarkan budaya teguran keras agar perawat baru menjadi lebih tangguh dan patuh",
       "Menerapkan kebijakan tanpa toleransi perilaku disruptif, jalur lapor jelas, dan just culture",
-      "Memisahkan jadwal dinas perawat baru dan senior agar mereka tidak pernah berinteraksi di lingkungan pelayanan kesehatan",
-      "Memberikan sanksi pemotongan gaji bagi setiap perawat baru yang berani melapor kesalahan secara menyeluruh dan berkelanjutan"
+      "Menyelesaikan setiap keluhan antarstaf secara informal di bangsal tanpa sistem pelaporan baku",
+      "Memberikan sanksi pemotongan gaji bagi setiap perawat baru yang berani melapor kesalahan"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -232,8 +232,8 @@ export const questionsUAS50 = [
     "options": [
       "Konformitas kelompok yang memaksa seluruh anggota menyetujui pendapat ketua tim",
       "Keamanan psikologis (psychological safety) yang melindungi keterbukaan dan keselamatan",
-      "Komunikasi pasif-agresif yang menyembunyikan kekhawatiran demi suasana tampak tenang sesuai situasi klinis yang dihadapi",
-      "Gradien otoritas kaku yang memisahkan kewenangan berbicara antara senior dan junior selama proses interaksi berlangsung",
+      "Komunikasi pasif-agresif yang menyembunyikan kekhawatiran demi suasana tampak tenang",
+      "Gradien otoritas kaku yang memisahkan kewenangan berbicara antara senior dan junior",
       "Kekerasan horizontal (lateral violence) yang menekan keberanian staf baru ruangan"
     ],
     "correct": 1,
@@ -264,9 +264,9 @@ export const questionsUAS50 = [
     "topic": "Ekstra UAS Latihan: Mengukur Efektivitas Edukasi Klien",
     "text": "Setelah mengedukasi klien tuberkulosis tentang etika batuk dan jadwal minum obat selama enam bulan, indikator evaluasi paling objektif bahwa komunikasi interpersonal perawat telah berhasil efektif adalah...",
     "options": [
-      "Sesi edukasi selesai dalam waktu kurang dari tiga menit tanpa ada satu pun pertanyaan di lingkungan pelayanan kesehatan",
+      "Sesi edukasi selesai dalam waktu kurang dari tiga menit tanpa ada satu pun pertanyaan",
       "Klien mampu mendemonstrasikan etika batuk benar dan menjelaskan ulang jadwal obat dengan tepat",
-      "Perawat telah membacakan seluruh isi brosur tuberkulosis dari awal hingga akhir tanpa salah secara menyeluruh dan berkelanjutan",
+      "Perawat telah membacakan seluruh isi brosur tuberkulosis dari awal hingga akhir tanpa salah",
       "Keluarga klien langsung menerima lembar brosur dan menyimpannya rapi di dalam tas",
       "Klien tersenyum ramah, mengangguk cepat, dan mengucapkan terima kasih kepada perawat"
     ],
@@ -384,10 +384,10 @@ export const questionsUAS50 = [
     "text": "Seorang pasien mengirim foto luka operasinya ke akun WhatsApp pribadi perawat di luar jam kerja untuk meminta resep antibiotik baru. Sesuai tanggung jawab etika pada perspektif teknologi & digital (TM 9), sikap yang paling tepat dilakukan perawat adalah...",
     "options": [
       "Memblokir nomor pasien tanpa memberi informasi mengenai jadwal kontrol di poliklinik resmi",
-      "Langsung menuliskan resep antibiotik lewat pesan pribadi demi membantu pasien lebih cepat",
-      "Meminta pasien mengirimkan foto KTP dan seluruh hasil lab ke aplikasi AI umum di ponsel",
+      "Menjawab keluhan gejala pasien secara lengkap lewat pesan pribadi tanpa mencatatnya di rekam medis",
+      "Menyarankan pasien menunda konsultasi medis resmi hingga keluhan lukanya dirasa benar-benar berat",
       "Menjaga batas profesional tegas dan mengarahkan pasien memakai kanal resmi layanan kesehatan",
-      "Mengunggah foto luka pasien ke grup media sosial publik untuk meminta pendapat rekan lain"
+      "Meneruskan riwayat pesan pasien ke grup obrolan tak resmi ruangan tanpa persetujuan tertulis klien"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -419,9 +419,9 @@ export const questionsUAS50 = [
     "options": [
       "Hambatan konflik yang tidak terselesaikan dan stres kerja berkepanjangan",
       "Hambatan kekerasan horizontal akibat kebiasaan bergosip di ruang perawat",
-      "Hambatan hierarki dan perbedaan jenjang pengalaman antara senior dan junior secara konsisten dan terencana",
+      "Hambatan hierarki dan perbedaan jenjang pengalaman antara senior dan junior",
       "Hambatan bahasa, istilah ambigu, dan penggunaan singkatan tidak baku di catatan",
-      "Hambatan perbedaan generasi dan latar belakang budaya daerah asal perawat sesuai situasi klinis yang dihadapi"
+      "Hambatan perbedaan generasi dan latar belakang budaya daerah asal perawat"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -451,10 +451,10 @@ export const questionsUAS50 = [
     "topic": "Esensi Komunikasi Efektif Kelompok (Penutup TM 13)",
     "text": "Seorang fasilitator kelompok edukasi mampu membuat peserta merasa dihargai, didengar, dan benar-benar mengerti materi yang dibahas—bukan sekadar memamerkan kemampuan bicaranya sendiri. Hal ini selaras dengan prinsip penutup TM 13 bahwa komunikasi yang baik adalah...",
     "options": [
-      "Menghindari perbedaan pendapat dengan cara melarang peserta menyampaikan kritik secara konsisten dan terencana",
+      "Menghindari perbedaan pendapat dengan cara melarang peserta menyampaikan kritik",
       "Memastikan seluruh peserta menyetujui pendapat fasilitator tanpa proses diskusi",
       "Bukan sekadar berbicara, melainkan membuat orang lain merasa didengar dan dimengerti",
-      "Berbicara sebanyak mungkin agar seluruh waktu pertemuan terisi penuh tanpa jeda dalam praktik asuhan keperawatan",
+      "Berbicara sebanyak mungkin agar seluruh waktu pertemuan terisi penuh tanpa jeda",
       "Mengutamakan penggunaan istilah ilmiah tinggi agar fasilitator tampak berwibawa"
     ],
     "correct": 2,
@@ -469,9 +469,9 @@ export const questionsUAS50 = [
     "text": "Dalam pelatihan kader kesehatan: Peserta A bersemangat latihan karena melihat teman-temannya giat; Peserta B ikut menyetujui saran mayoritas padahal awalnya ragu; dan seluruh kelompok akhirnya memutuskan usulan yang jauh lebih ekstrem dari gagasan awal. Ketiga dampak TM 13 tersebut berturut-turut adalah...",
     "options": [
       "Fasilitas sosial, konformitas, dan polarisasi dalam dinamika komunikasi kelompok",
-      "Polarisasi, fasilitas sosial, dan konformitas dalam dinamika komunikasi kelompok secara konsisten dan terencana",
+      "Polarisasi, fasilitas sosial, dan konformitas dalam dinamika komunikasi kelompok",
       "Kohesi kelompok, rivalitas konflik, dan kepemimpinan demokratis dalam diskusi",
-      "Konformitas, polarisasi, dan fasilitas sosial dalam dinamika komunikasi kelompok dalam praktik asuhan keperawatan",
+      "Konformitas, polarisasi, dan fasilitas sosial dalam dinamika komunikasi kelompok",
       "Kelompok primer, kelompok sekunder, dan kelompok rujukan dalam masyarakat"
     ],
     "correct": 0,
@@ -486,9 +486,9 @@ export const questionsUAS50 = [
     "text": "Dalam diskusi kasus pasien yang ingin menghentikan obat rutin karena unggahan media sosial (TM 9), setelah perawat mendengarkan empatik dan memberikan edukasi berbasis bukti, langkah tindak lanjut paling aman agar pasien tidak berhenti mendadak adalah...",
     "options": [
       "Menyarankan tidak menghentikan obat sepihak dan menjadwalkan konsultasi evaluasi bersama dokter",
-      "Mengganti sendiri jenis obat rutin pasien dengan vitamin bebas tanpa melapor kepada dokter dalam kegiatan pelayanan sehari-hari",
-      "Meminta pasien menghentikan obat selama seminggu dulu untuk melihat apakah keluhan muncul lagi selama proses interaksi berlangsung",
-      "Mewajibkan pasien menghapus seluruh aplikasi media sosial di ponselnya di hadapan perawat",
+      "Menyarankan pasien menurunkan dosis obat rutin menjadi setengahnya sambil memantau gejala sendiri",
+      "Meminta pasien menghentikan obat selama seminggu dulu untuk melihat apakah keluhan muncul lagi",
+      "Meminta pasien hanya membaca brosur cetak klinik tanpa membahas sumber informasi daring yang dibacanya",
       "Menutup pembicaraan tanpa kontrak tindak lanjut karena edukasi sudah selesai disampaikan"
     ],
     "correct": 0,
@@ -504,9 +504,9 @@ export const questionsUAS50 = [
     "options": [
       "Langsung menjelaskan langkah ganti perban agar klien segera melupakan kesedihannya",
       "Mengalihkan pembicaraan ke menu makanan rumah sakit supaya suasana kembali ceria",
-      "Meninggalkan ruangan sementara dan menyuruh suami klien saja yang menenangkan istrinya pada tatanan pelayanan keperawatan",
+      "Mengalihkan fokus sesi ke penjelasan jadwal kontrol poli bedah agar emosi klien segera mereda",
       "Hadir empatik, memvalidasi perasaan kehilangan klien, dan memberi ruang bercerita tanpa menyela",
-      "Mengatakan bahwa bentuk tubuh tidak penting selama penyakit kankernya sudah diangkat secara menyeluruh dan berkelanjutan"
+      "Mengatakan bahwa bentuk tubuh tidak penting selama penyakit kankernya sudah diangkat"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -554,9 +554,9 @@ export const questionsUAS50 = [
     "text": "Untuk mengubah pandangan petani yang menganggap nyeri sendi dan pusing setelah menyemprot pestisida sebagai 'risiko wajar orang tani', strategi komunikasi persuasif dan empatik yang paling sesuai prinsip agronursing (TM 10) adalah...",
     "options": [
       "Menghargai kerja keras petani lalu mengaitkan kesehatan tubuh sebagai modal utama agar tetap produktif",
-      "Menakut-nakuti petani dengan foto komplikasi parah tanpa menawarkan langkah pencegahan praktis sesuai situasi klinis yang dihadapi",
-      "Membiarkan pandangan tersebut karena merupakan hak mutlak petani untuk tidak memeriksakan diri selama proses interaksi berlangsung",
-      "Menegur keras petani karena dianggap meremehkan nyawanya sendiri demi mengejar hasil panen",
+      "Menakut-nakuti petani dengan foto komplikasi parah tanpa menawarkan langkah pencegahan praktis",
+      "Membiarkan pandangan tersebut karena merupakan hak mutlak petani untuk tidak memeriksakan diri",
+      "Mengulang ceramah daftar bahaya kimia pestisida dengan bahasa medis baku tanpa menggali persepsi petani",
       "Membagikan artikel jurnal medis berbahasa asing agar petani menyadari bahaya zat kimia"
     ],
     "correct": 0,
@@ -570,8 +570,8 @@ export const questionsUAS50 = [
     "topic": "Cakupan Komunikasi Interpersonal Antarperawat",
     "text": "Seorang mahasiswa mengira komunikasi interpersonal antarperawat hanya terjadi antara dua perawat satu ruangan yang sederajat. Berdasarkan konsep TM 14 (Arnold & Boggs, 2020; Potter et al., 2021), cakupan komunikasi antarperawat sesungguhnya jauh lebih luas, yaitu meliputi...",
     "options": [
-      "Hanya percakapan informal antarperawat satu angkatan di luar jam dinas rumah sakit pada tatanan pelayanan keperawatan",
-      "Hanya pelaporan lisan dari perawat pelaksana kepada dokter spesialis penanggung jawab dalam kegiatan pelayanan sehari-hari",
+      "Hanya percakapan informal antarperawat satu angkatan di luar jam dinas rumah sakit",
+      "Hanya pelaporan lisan dari perawat pelaksana kepada dokter spesialis penanggung jawab",
       "Hanya edukasi kelompok yang diberikan perawat kepada pasien dan keluarga di aula",
       "Hanya komunikasi tertulis pada lembar CPPT antara kepala ruangan dan direktur RS",
       "Sejawat sederajat, senior-junior, antarshift, antarunit, dan preceptor-mahasiswa praktik"
@@ -604,9 +604,9 @@ export const questionsUAS50 = [
     "topic": "Keluarga sebagai Sistem Saling Memengaruhi",
     "text": "Ketika seorang kepala keluarga didiagnosis stroke dan harus dirawat lama, istrinya mengalami kelelahan emosional, anaknya kesulitan membagi waktu sekolah, dan kondisi finansial rumah tangga ikut terguncang. Dalam keperawatan keluarga (Salamung dkk., 2021 di TM 12), hal ini membuktikan bahwa...",
     "options": [
-      "Masalah emosional dan peran keluarga sepenuhnya terpisah dari keberhasilan pemulihan pasien dalam kegiatan pelayanan sehari-hari",
+      "Masalah emosional dan peran keluarga sepenuhnya terpisah dari keberhasilan pemulihan pasien",
       "Komunikasi efektif hanya dibutuhkan antara perawat dan pasien secara individual di kamar",
-      "Anggota keluarga lain sebaiknya dijauhkan dari informasi penyakit agar tidak ikut terbebani selama proses interaksi berlangsung",
+      "Anggota keluarga lain sebaiknya dijauhkan dari informasi penyakit agar tidak ikut terbebani",
       "Perawat hanya perlu fokus pada organ tubuh pasien tanpa memperhatikan dampak bagi keluarga",
       "Keluarga adalah sistem sosial terkecil di mana sakit satu anggota memengaruhi seluruh sistem"
     ],
@@ -640,8 +640,8 @@ export const questionsUAS50 = [
     "options": [
       "Kondisi sosial ekonomi, pemanfaatan media belum optimal, dan jarak fasilitas kesehatan",
       "Ketergantungan mesin AI, dokumentasi CPPT tidak lengkap, dan kekerasan horizontal",
-      "Polarisasi kelompok kerja, asimetri kekuasaan di ICU, dan kurangnya ruang konseling sesuai situasi klinis yang dihadapi",
-      "Hambatan hierarki tim, kesalahan obat LASA, dan kebocoran data pasien di media sosial secara konsisten dan terencana",
+      "Polarisasi kelompok kerja, asimetri kekuasaan di ICU, dan kurangnya ruang konseling",
+      "Hambatan hierarki tim, kesalahan obat LASA, dan kebocoran data pasien di media sosial",
       "Kesehatan mental petani, perubahan iklim ekstrem, dan integrasi nilai budaya lokal"
     ],
     "correct": 0,
@@ -656,8 +656,8 @@ export const questionsUAS50 = [
     "text": "Saat dokter menyampaikan perubahan dosis antibiotik lewat telepon, perawat menulis lengkap instruksi di rekam medis, membacakan ulang seluruh angka dan nama obat (termasuk ejaan obat LASA), meminta konfirmasi dokter, serta mengecek nama dan tanggal lahir pasien. Prosedur keselamatan pasien (Permenkes 11/2017 di TM 14) ini adalah...",
     "options": [
       "Metode FCC (Family Centered Care) disertai prinsip 7C komunikasi efektif keluarga",
-      "Metode DESC (Describe, Express, Specify, Consequences) disertai gaya komunikasi asertif pada tatanan pelayanan keperawatan",
-      "Metode Selective Retention disertai komunikasi satu arah tanpa kesempatan bertanya secara menyeluruh dan berkelanjutan",
+      "Metode DESC (Describe, Express, Specify, Consequences) disertai gaya komunikasi asertif",
+      "Metode Selective Retention disertai komunikasi satu arah tanpa kesempatan bertanya",
       "Metode TBaK (Tulis, Baca kembali, Konfirmasi) disertai verifikasi minimal dua identitas",
       "Metode Cognitive Rehearsal disertai pelatihan keamanan psikologis bagi staf baru"
     ],
@@ -673,10 +673,10 @@ export const questionsUAS50 = [
     "text": "Seorang petani hortikultura mengalami mual dan pusing setelah menyemprot insektisida tanpa sarung tangan, tetapi ia menunda berobat karena puskesmas berjarak 18 km dan ia takut kehilangan penghasilan hari itu. Intervensi komunikasi agronursing jangka panjang yang paling tepat untuk mencegah kejadian berulang adalah...",
     "options": [
       "Menunggu petani datang sendiri ke rumah sakit kota apabila gejala keracunan sudah berat",
-      "Mengirimkan pesan teguran formal kepada kepala desa atas kelalaian pribadi petani tersebut sesuai situasi klinis yang dihadapi",
-      "Membagikan buku panduan toksikologi berbahasa ilmiah di loket pendaftaran puskesmas saja selama proses interaksi berlangsung",
+      "Mengirimkan pesan teguran formal kepada kepala desa atas kelalaian pribadi petani tersebut",
+      "Membagikan buku panduan toksikologi berbahasa ilmiah di loket pendaftaran puskesmas saja",
       "Edukasi K3 pestisida berbasis kelompok tani lokal dengan media visual dan kader kesehatan desa",
-      "Melarang petani menggunakan seluruh sarana pertanian tanpa memberi alternatif aman"
+      "Meminta petani menghentikan seluruh aktivitas penyemprotan tanpa menyesuaikan jadwal kerja kebun lokal"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -723,11 +723,11 @@ export const questionsUAS50 = [
     "topic": "Komunikasi Lintas Budaya di Perkebunan",
     "text": "Seorang perawat ditempatkan di perkebunan sawit yang pekerjanya berasal dari berbagai daerah dengan kebiasaan makan dan bahasa berbeda. Untuk mencegah miskomunikasi saat penyuluhan pencegahan malaria, tindakan pertama yang paling tepat adalah...",
     "options": [
-      "Menyampaikan materi memakai istilah parasitologi lengkap agar terdengar ilmiah dan meyakinkan dalam praktik asuhan keperawatan",
-      "Memilih hanya satu bahasa daerah mayoritas dan mengabaikan kelompok pekerja pendatang lainnya di lingkungan pelayanan kesehatan",
+      "Menyampaikan materi memakai istilah parasitologi lengkap agar terdengar ilmiah dan meyakinkan",
+      "Menyampaikan seluruh penyuluhan secara seragam dalam bahasa teknis medis agar standar informasi sama",
       "Mengenali keragaman budaya dan bahasa pekerja lalu menyesuaikan gaya komunikasi secara inklusif",
       "Menyebarkan surat edaran tertulis tanpa mengecek apakah seluruh pekerja mampu membacanya",
-      "Menyalahkan kebiasaan pekerja pendatang sebagai penyebab utama penyebaran nyamuk malaria"
+      "Menyerahkan penyesuaian bahasa materi penyuluhan sepenuhnya kepada masing-masing pekerja secara mandiri"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -743,8 +743,8 @@ export const questionsUAS50 = [
       "Closed-loop communication dari alat TeamSTEPPS untuk mencegah kesalahan instruksi",
       "Two-Challenge Rule untuk menyampaikan peringatan keselamatan sebanyak dua kali",
       "CUS untuk menghentikan tindakan yang mengancam nyawa secara mendadak di ruangan",
-      "Skrip DESC untuk mendiskusikan kebiasaan buruk rekan yang sering terlambat dinas dalam kegiatan pelayanan sehari-hari",
-      "Cognitive rehearsal untuk melatih jawaban sopan saat menghadapi rekan yang kasar selama proses interaksi berlangsung"
+      "Skrip DESC untuk mendiskusikan kebiasaan buruk rekan yang sering terlambat dinas",
+      "Cognitive rehearsal untuk melatih jawaban sopan saat menghadapi rekan yang kasar"
     ],
     "correct": 0,
     "correctIndex": 0,

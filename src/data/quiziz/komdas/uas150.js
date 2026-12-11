@@ -9,8 +9,8 @@ export const questionsUAS150 = [
     "topic": "Kasus PPT TM 9: Misinformasi Obat di Media Sosial",
     "text": "Seorang pasien hipertensi berkata, 'Saya baru saja membaca unggahan di media sosial bahwa obat rutin ini berbahaya. Badan saya juga sudah terasa enak, jadi saya mau berhenti minum hari ini.' Respons komunikasi awal terbaik yang harus dilakukan perawat adalah...",
     "options": [
-      "Menyerahkan daftar jurnal kedokteran berbahasa Inggris agar pasien membuktikan sendiri kebenarannya secara menyeluruh dan berkelanjutan",
-      "Mengalihkan pembicaraan ke topik lain karena informasi di media sosial bukan tanggung jawab perawat pada tatanan pelayanan keperawatan",
+      "Menyerahkan daftar jurnal kedokteran berbahasa Inggris agar pasien membuktikan sendiri kebenarannya",
+      "Mengalihkan pembicaraan ke topik lain karena informasi di media sosial bukan tanggung jawab perawat",
       "Memvalidasi kekhawatiran pasien dengan empati, menggali sumber infonya, lalu memberi penjelasan berbasis bukti",
       "Langsung menegur pasien karena mudah percaya hoaks di media sosial tanpa menanyakan alasannya",
       "Menyetujui keputusan pasien berhenti minum obat sementara waktu selama badannya masih terasa sehat"
@@ -28,9 +28,9 @@ export const questionsUAS150 = [
     "options": [
       "Kenali (kaji baseline) untuk mencari tahu informasi awal sebelum edukasi dimulai",
       "Sesuaikan (adaptasi pesan) dengan mengganti seluruh penjelasan lisan menjadi media sosial",
-      "Evaluasi diagnostik untuk menilai apakah keluarga mampu menggantikan peran dokter di rumah selama proses interaksi berlangsung",
+      "Evaluasi diagnostik untuk menilai apakah keluarga mampu menggantikan peran dokter di rumah",
       "Periksa (validasi pemahaman) dengan meminta pasien atau keluarga menjelaskan ulang dengan kata sendiri",
-      "Terminasi sepihak karena perawat menguji hafalan keluarga sebelum mengizinkan pasien pulang sesuai situasi klinis yang dihadapi"
+      "Terminasi sepihak karena perawat menguji hafalan keluarga sebelum mengizinkan pasien pulang"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -61,8 +61,8 @@ export const questionsUAS150 = [
     "text": "Seorang perawat menyampaikan masukan kepada rekannya: 'Tadi dua kali laporan pasien diberikan tanpa data TTV. Saya jadi cemas ada perubahan kondisi yang terlewat. Bisa kita sepakati TTV selalu dibacakan lebih dulu? Dengan begitu handover lebih cepat dan aman.' Struktur resolusi konflik yang digunakan perawat tersebut adalah...",
     "options": [
       "Aturan CUS (Concerned, Uncomfortable, Safety) untuk menghentikan tindakan bedah darurat",
-      "Format SBAR (Situation, Background, Assessment, Recommendation) untuk eskalasi ke dokter pada tatanan pelayanan keperawatan",
-      "Metode TBaK (Tulis, Baca kembali, Konfirmasi) untuk memverifikasi instruksi lewat telepon dalam kegiatan pelayanan sehari-hari",
+      "Format SBAR (Situation, Background, Assessment, Recommendation) untuk eskalasi ke dokter",
+      "Metode TBaK (Tulis, Baca kembali, Konfirmasi) untuk memverifikasi instruksi lewat telepon",
       "Skrip DESC (Describe, Express, Specify, Consequences) untuk mengelola konflik secara objektif",
       "Format I-PASS untuk merangkum kondisi pasien pascaoperasi kepada shift berikutnya"
     ],
@@ -77,9 +77,9 @@ export const questionsUAS150 = [
     "topic": "Simulasi 1 SBAR (Eskalasi ke Dokter)",
     "text": "Perawat Rina menelepon dokter: 'Nadi 98, pasien lemas dan pusing, akral hangat, urine masih keluar. Saya khawatir ini efek obat amlodipin.' Kemudian ia berkata, 'Mohon dokter periksa pasien dan putuskan dosis obat; perlu pemantauan TD tiap 15 menit?' Dalam Simulasi 1 SBAR (TM 14), kedua bagian tersebut berturut-turut adalah...",
     "options": [
-      "Describe (gambaran perilaku objektif) dan Consequences (hasil positif keselamatan) dalam kegiatan pelayanan sehari-hari",
+      "Describe (gambaran perilaku objektif) dan Consequences (hasil positif keselamatan)",
       "Background (riwayat obat pagi ini) dan Assessment (penilaian tanda vital pasien)",
-      "Situation (masalah terkini pasien) dan Background (riwayat hipertensi dan terapi) pada tatanan pelayanan keperawatan",
+      "Situation (masalah terkini pasien) dan Background (riwayat hipertensi dan terapi)",
       "Assessment (penilaian klinis perawat) dan Recommendation (usulan tindak lanjut jelas)",
       "Identify (penyebutan identitas ruang Dahlia) dan Read-back (konfirmasi instruksi)"
     ],
@@ -230,10 +230,10 @@ export const questionsUAS150 = [
     "topic": "Peran Komunikasi: Mencegah Kesalahan Keselamatan Pasien",
     "text": "Sebelum memberikan obat antikoagulan, perawat menjelaskan nama serta fungsi obat dengan bahasa sederhana kepada klien. Klien segera menyela, 'Lho Sus, kemarin saya alergi obat pengencer darah jenis itu.' Berkat komunikasi dua arah tersebut, insiden alergi fatal berhasil dicegah. Hal ini membuktikan peran komunikasi untuk...",
     "options": [
-      "Mengalihkan tanggung jawab pengecekan alergi obat dari tim medis kepada klien secara konsisten dan terencana",
+      "Mengalihkan tanggung jawab pengecekan alergi obat dari tim medis kepada klien",
       "Mengurangi beban dokumentasi keperawatan pada catatan perkembangan pasien",
       "Mencegah kesalahan komunikasi yang berdampak langsung pada keselamatan pasien",
-      "Mempercepat durasi pembagian obat pagi tanpa perlu memeriksa gelang identitas dalam praktik asuhan keperawatan",
+      "Mempercepat durasi pembagian obat pagi tanpa perlu memeriksa gelang identitas",
       "Membangun hubungan sosial informal antara perawat dan klien di luar terapi"
     ],
     "correct": 2,
@@ -266,8 +266,8 @@ export const questionsUAS150 = [
     "options": [
       "Menghindari diskusi mengenai kebiasaan tradisional agar tidak memicu perbedaan pandangan",
       "Mengirimkan selebaran teknis berisi istilah medis lengkap tanpa pendampingan langsung",
-      "Mewajibkan seluruh pekerja menggunakan satu bahasa formal standar tanpa penyesuaian lokal sesuai situasi klinis yang dihadapi",
-      "Memberikan materi edukasi hanya kepada pekerja yang berasal dari suku mayoritas setempat selama proses interaksi berlangsung",
+      "Mewajibkan seluruh pekerja menggunakan satu bahasa formal standar tanpa penyesuaian lokal",
+      "Memberikan materi edukasi hanya kepada pekerja yang berasal dari suku mayoritas setempat",
       "Memetakan latar budaya pekerja, melibatkan tokoh lokal, dan menyampaikan pesan dengan bahasa mudah dipahami"
     ],
     "correct": 4,
@@ -299,9 +299,9 @@ export const questionsUAS150 = [
     "text": "Seorang mahasiswa mengira agronursing hanya berlaku untuk petani padi di sawah. Ketika diminta merancang edukasi keselamatan kerja bagi nelayan penyelam tradisional dan peternak sapi perah, ia ragu apakah itu masuk agronursing. Berdasarkan Rahmawati et al. (2024) di TM 10, pernyataan yang benar adalah...",
     "options": [
       "Termasuk agronursing karena ruang lingkupnya meliputi perikanan, peternakan, kebun, dan tani",
-      "Hanya berlaku apabila nelayan dan peternak tersebut dirawat inap di rumah sakit universitas selama proses interaksi berlangsung",
+      "Hanya berlaku apabila nelayan dan peternak tersebut dirawat inap di rumah sakit universitas",
       "Keduanya tidak termasuk karena agronursing khusus meneliti penyakit di pabrik agroindustri",
-      "Hanya peternak sapi yang masuk agronursing sedangkan nelayan masuk keperawatan gawat darurat sesuai situasi klinis yang dihadapi",
+      "Hanya peternak sapi yang masuk agronursing sedangkan nelayan masuk keperawatan gawat darurat",
       "Tidak termasuk agronursing karena nelayan bekerja di laut bukan di lahan pertanian darat"
     ],
     "correct": 0,
@@ -366,9 +366,9 @@ export const questionsUAS150 = [
     "topic": "Verifikasi Pemahaman (Kasus Edukasi Obat)",
     "text": "Seorang perawat baru selesai menjelaskan cara menyuntik insulin ke klien diabetes. Klien tersenyum dan berkata, 'Gampang kok Sus, saya paham.' Agar tidak mengulangi kesalahan seperti pada contoh soal resmi TM 11, langkah wajib perawat selanjutnya adalah...",
     "options": [
-      "Memberikan tambahan lima lembar brosur teks medis agar klien membacanya sendiri di rumah di lingkungan pelayanan kesehatan",
+      "Memberikan tambahan lima lembar brosur teks medis agar klien membacanya sendiri di rumah",
       "Menanyakan sekali lagi 'Bapak benar-benar sudah mengerti kan?' lalu meninggalkan kamar",
-      "Langsung menutup pertemuan dan mencatat di rekam medis bahwa klien sudah paham seratus persen secara menyeluruh dan berkelanjutan",
+      "Langsung menutup pertemuan dan mencatat di rekam medis bahwa klien sudah paham seratus persen",
       "Menyerahkan pena insulin kepada keluarga tanpa menguji kemampuan klien menyuntik mandiri",
       "Meminta klien mempraktikkan atau menjelaskan ulang langkah dan dosis penyuntikan secara objektif"
     ],
@@ -401,10 +401,10 @@ export const questionsUAS150 = [
     "text": "Seorang klien yang baru saja kehilangan kakinya akibat kecelakaan menolak berbicara, menunduk, dan marah setiap kali perawat mencoba menjelaskan jadwal rehabilitasi. Hambatan komunikasi dengan klien (TM 11) yang paling dominan pada situasi ini adalah...",
     "options": [
       "Hambatan perawat berupa kurangnya penggunaan alat bantu brosur bergambar kaki",
-      "Hambatan lingkungan berupa kurangnya pencahayaan dan kebisingan di ruang rawat di lingkungan pelayanan kesehatan",
+      "Hambatan lingkungan berupa kurangnya pencahayaan dan kebisingan di ruang rawat",
       "Hambatan fisik berupa kelainan organ bicara atau gangguan fungsi pendengaran",
       "Hambatan emosional berupa kondisi marah, cemas, atau depresi yang dialami klien",
-      "Hambatan bahasa berupa perbedaan dialek daerah antara klien dan perawat ruangan secara menyeluruh dan berkelanjutan"
+      "Hambatan bahasa berupa perbedaan dialek daerah antara klien dan perawat ruangan"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -418,9 +418,9 @@ export const questionsUAS150 = [
     "text": "Seorang perawat di wilayah sentra perkebunan memberikan edukasi standar perkotaan tanpa mengkaji paparan bahan kimia pertanian, pola kerja musiman, maupun bahasa lokal petani sehingga intervensi tidak berjalan efektif. Isu agronursing yang tergambar dari sisi pemberi layanan adalah...",
     "options": [
       "Kegagalan sistem pencatatan obat LASA pada instalasi farmasi rumah sakit swasta",
-      "Tingginya beban kerja perawat ICU akibat lonjakan pasien pascakecelakaan lalu lintas dalam praktik asuhan keperawatan",
+      "Tingginya beban kerja perawat ICU akibat lonjakan pasien pascakecelakaan lalu lintas",
       "Pengetahuan dan penerapan asuhan keperawatan yang belum sesuai dengan konsep agronursing",
-      "Keterbatasan jarak geografis dari rumah sakit rujukan nasional di ibu kota provinsi secara konsisten dan terencana",
+      "Keterbatasan jarak geografis dari rumah sakit rujukan nasional di ibu kota provinsi",
       "Munculnya polarisasi ekstrem dalam rapat koordinasi pimpinan dinas kesehatan"
     ],
     "correct": 2,
@@ -451,11 +451,11 @@ export const questionsUAS150 = [
     "topic": "Kasus Ny. Siti: Diagnosis Keperawatan",
     "text": "Berdasarkan pengkajian Ny. Siti Rahayu (TM 11) yang takut kakinya diamputasi, merasa terbebani biaya, serta belum memahami tujuan debridement dan cara merawat luka diabetes, dua diagnosis keperawatan utama yang diangkat pada kasus tersebut adalah...",
     "options": [
-      "Isolasi sosial permanen dan ketidakmampuan keluarga mengambil keputusan medis selama proses interaksi berlangsung",
+      "Isolasi sosial permanen dan ketidakmampuan keluarga mengambil keputusan medis",
       "Risiko keracunan pestisida akibat kerja dan gangguan pola tidur kronis",
       "Kecemasan (ansietas) dan kurangnya pengetahuan (defisit pengetahuan) perawatan DM",
       "Gangguan komunikasi verbal akibat afasia dan penurunan kesadaran pascastroke",
-      "Gangguan pertukaran gas akut dan risiko jatuh berulang di ruang perawatan bedah sesuai situasi klinis yang dihadapi"
+      "Gangguan pertukaran gas akut dan risiko jatuh berulang di ruang perawatan bedah"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -485,11 +485,11 @@ export const questionsUAS150 = [
     "topic": "Pemanfaatan AI: Alur 3 Tahap",
     "text": "Seorang pasien bertanya tentang interaksi obat setelah membaca jawaban dari chatbot AI. Perawat memeriksa kondisi spesifik pasien, memvalidasi kebenaran medis jawaban AI tersebut, menjelaskan batasannya, lalu memberikan rencana tindak lanjut klinis yang aman. Dalam alur pemanfaatan AI TM 9, peran perawat adalah...",
     "options": [
-      "Penerima pasif yang langsung menyalin jawaban AI tanpa verifikasi manual terlebih dahulu di lingkungan pelayanan kesehatan",
+      "Penerima pasif yang langsung menyalin jawaban AI tanpa verifikasi manual terlebih dahulu",
       "Katalis kritis (human-in-the-loop) yang menyaring, memvalidasi, dan menjaga keamanan klinis",
       "Pengambil keputusan otomatis yang menyerahkan diagnosis akhir kepada perangkat lunak",
       "Administrator sistem yang bertugas memasukkan data identitas pasien ke mesin AI publik",
-      "Pengganti mesin yang wajib melarang pasien menggunakan seluruh teknologi informasi digital secara menyeluruh dan berkelanjutan"
+      "Pengganti mesin yang wajib melarang pasien menggunakan seluruh teknologi informasi digital"
     ],
     "correct": 1,
     "correctIndex": 1,
@@ -503,10 +503,10 @@ export const questionsUAS150 = [
     "text": "Saat sesi edukasi kelompok pasien pascaoperasi, beberapa peserta tampak sulit berkonsentrasi karena masih merasakan nyeri luka, lelah, serta cemas terhadap biaya rawat. Menurut klasifikasi faktor yang memengaruhi komunikasi efektif kelompok (TM 13), seluruh kendala tersebut termasuk...",
     "options": [
       "Faktor internal berupa kondisi fisik (nyeri/kelelahan) dan kondisi emosi peserta",
-      "Faktor administratif berupa ketiadaan daftar hadir dan notulensi rapat kelompok selama proses interaksi berlangsung",
+      "Faktor administratif berupa ketiadaan daftar hadir dan notulensi rapat kelompok",
       "Faktor struktural berupa jumlah anggota yang melebihi batas kelompok kecil",
       "Faktor teknologi berupa gangguan proyektor saat menayangkan video demonstrasi",
-      "Faktor eksternal berupa kebisingan ruangan, pencahayaan, dan media yang dipakai sesuai situasi klinis yang dihadapi"
+      "Faktor eksternal berupa kebisingan ruangan, pencahayaan, dan media yang dipakai"
     ],
     "correct": 0,
     "correctIndex": 0,
@@ -537,8 +537,8 @@ export const questionsUAS150 = [
     "text": "Dalam rapat tim, seorang anggota memiliki usulan yang sebenarnya penting, tetapi demi menjaga perasaan rekan lain dan menghindari perdebatan, ia memilih mengalah sepenuhnya dan memenuhi seluruh keinginan rekannya. Gaya manajemen konflik (TM 13) ini disebut...",
     "options": [
       "Kompromis karena kedua pihak berbagi keuntungan dan pengorbanan secara seimbang",
-      "Kolaboratif karena kedua pihak sama-sama tegas dan bekerja sama mencari solusi baru di lingkungan pelayanan kesehatan",
-      "Kompetitif karena ketegasan diri sangat tinggi namun kesediaan bekerja sama sangat rendah secara menyeluruh dan berkelanjutan",
+      "Kolaboratif karena kedua pihak sama-sama tegas dan bekerja sama mencari solusi baru",
+      "Kompetitif karena ketegasan diri sangat tinggi namun kesediaan bekerja sama sangat rendah",
       "Akomodatif karena ketegasan diri rendah namun kesediaan memenuhi keprihatinan orang tinggi",
       "Menghindar karena anggota tersebut meninggalkan ruang rapat tanpa mengambil sikap"
     ],
@@ -553,8 +553,8 @@ export const questionsUAS150 = [
     "topic": "Kasus PPT TM 12: Ny. R Istri Pasien ICU",
     "text": "Ny. R, istri dari Tn. A yang dirawat di ICU pascakecelakaan, datang setiap hari dan sering bertanya berulang tentang kondisi suaminya meski sudah pernah dijelaskan. Ia terlihat lelah, gelisah, dan sesekali menangis di lorong ruang rawat. Analisis kebutuhan komunikasi dan tindakan perawat yang paling tepat adalah...",
     "options": [
-      "Ny. R tidak mempercayai dokter sehingga perawat harus memintanya menandatangani surat pernyataan baru pada tatanan pelayanan keperawatan",
-      "Ny. R mengganggu jam sibuk perawat sehingga jadwal kunjungannya perlu dibatasi tanpa penjelasan lanjut dalam kegiatan pelayanan sehari-hari",
+      "Ny. R tidak mempercayai dokter sehingga perawat harus memintanya menandatangani surat pernyataan baru",
+      "Ny. R mengganggu jam sibuk perawat sehingga jadwal kunjungannya perlu dibatasi tanpa penjelasan lanjut",
       "Ny. R hanya membutuhkan brosur medis lengkap tanpa perlu diajak berdiskusi secara langsung",
       "Ny. R mengalami kecemasan tinggi sehingga perlu ruang privat, validasi emosi, refleksi, dan penjelasan ulang sederhana",
       "Ny. R mengalami gangguan daya ingat sehingga perawat cukup memintanya membaca papan informasi ICU"
@@ -570,8 +570,8 @@ export const questionsUAS150 = [
     "topic": "Isu Penerapan Asuhan Agronursing (Perbaikan)",
     "text": "Hasil evaluasi puskesmas menunjukkan banyak perawat baru belum memahami konsep agronursing sehingga edukasi yang diberikan tidak menyentuh risiko pestisida maupun kebiasaan lokal warga. Langkah strategis untuk mengatasi isu tersebut sesuai TM 10 adalah...",
     "options": [
-      "Mengganti seluruh perawat baru dengan tenaga administrasi yang berasal dari desa tersebut selama proses interaksi berlangsung",
-      "Membagikan buku teks berbahasa asing kepada petani agar mereka belajar kesehatan mandiri dalam kegiatan pelayanan sehari-hari",
+      "Mengganti seluruh perawat baru dengan tenaga administrasi yang berasal dari desa tersebut",
+      "Membagikan buku teks berbahasa asing kepada petani agar mereka belajar kesehatan mandiri",
       "Menyamakan seluruh SOP edukasi desa dengan rumah sakit swasta di pusat perkotaan besar",
       "Menghapus program kunjungan lapangan dan hanya melayani pasien yang datang ke puskesmas",
       "Meningkatkan pelatihan konsep agronursing dan komunikasi lintas budaya bagi tenaga perawat"
@@ -588,7 +588,7 @@ export const questionsUAS150 = [
     "text": "Dalam mendampingi pekerja pabrik pengolahan tembakau dan agroindustri, perawat bekerja sama dengan pengelola pabrik untuk memperbaiki ventilasi ruang kerja, mengadakan pemeriksaan paru berkala, serta memfasilitasi pemulihan pekerja yang mengalami gangguan pernapasan. Tujuan akhir fokus agronursing tersebut adalah...",
     "options": [
       "Memfokuskan layanan kesehatan hanya pada pengobatan kuratif ketika pekerja sudah sakit berat",
-      "Menghapus seluruh aktivitas agroindustri yang berpotensi menimbulkan debu organik",
+      "Memusatkan intervensi semata pada pengobatan gejala sesak di poli tanpa edukasi alat pelindung kerja",
       "Membatasi komunikasi antara pekerja pabrik dan keluarga selama jam kerja berlangsung",
       "Mewujudkan lingkungan kerja yang kondusif, sehat, dan aman bagi pelaku agroindustri",
       "Menggantikan seluruh fungsi pengawasan dinas tenaga kerja oleh perawat puskesmas"
@@ -604,11 +604,11 @@ export const questionsUAS150 = [
     "topic": "Tren Kesehatan Mental Petani (Pencegahan & Komunikasi)",
     "text": "Perawat mendapati banyak petani tembakau merasa malu membicarakan rasa tertekan dan putus asa akibat utang modal tanam karena menganggap keluhan mental sebagai tanda kelemahan. Cara komunikasi paling tepat untuk mendukung tren kesehatan mental petani (TM 10) adalah...",
     "options": [
-      "Memberikan formulir psikologi berbahasa Inggris panjang untuk diisi sendiri oleh para petani di lingkungan pelayanan kesehatan",
+      "Memberikan formulir psikologi berbahasa Inggris panjang untuk diisi sendiri oleh para petani",
       "Membuka ruang dialog empatik non-judgmental yang terintegrasi dengan pertemuan kelompok tani",
       "Menyatakan bahwa masalah ekonomi dan stres gagal panen bukan bagian dari tugas keperawatan",
       "Mengumumkan nama-nama petani yang mengalami stres berat di forum desa agar segera dibantu",
-      "Memfokuskan penyuluhan hanya pada teknik pemupukan tanpa menyentuh kondisi emosional petani dalam praktik asuhan keperawatan"
+      "Memfokuskan penyuluhan hanya pada teknik pemupukan tanpa menyentuh kondisi emosional petani"
     ],
     "correct": 1,
     "correctIndex": 1,
@@ -621,10 +621,10 @@ export const questionsUAS150 = [
     "topic": "Strategi Mengatasi Hambatan Komunikasi Keluarga",
     "text": "Di ruang rawat inap yang sangat sibuk, perawat sering kesulitan berdiskusi mendalam dengan keluarga pasien sehingga komunikasi menjadi terburu-buru dan menimbulkan salah paham. Strategi paling tepat untuk mengatasi hambatan keterbatasan waktu dan lingkungan kurang privat tersebut adalah...",
     "options": [
-      "Menyingkat seluruh penjelasan kondisi pasien menjadi kurang dari satu menit saat tindakan berlangsung pada tatanan pelayanan keperawatan",
+      "Menyingkat seluruh penjelasan kondisi pasien menjadi kurang dari satu menit saat tindakan berlangsung",
       "Menjadwalkan waktu khusus berdiskusi di luar jam sibuk perawatan dan menyediakan ruang konseling privat",
       "Melarang keluarga mengajukan pertanyaan di luar jam visite dokter spesialis setiap pagi",
-      "Menyerahkan seluruh tugas komunikasi dengan keluarga kepada petugas keamanan di depan ruangan secara menyeluruh dan berkelanjutan",
+      "Menyerahkan seluruh tugas komunikasi dengan keluarga kepada petugas keamanan di depan ruangan",
       "Menghapus sesi edukasi tatap muka dan menggantinya dengan pengumuman melalui pengeras suara"
     ],
     "correct": 1,
@@ -640,8 +640,8 @@ export const questionsUAS150 = [
     "options": [
       "Mengubah kelompok kecil menjadi kelompok besar satu arah tanpa sesi tanya jawab",
       "Menggunakan alat bantu visual (poster, video, demonstrasi) untuk meningkatkan pemahaman",
-      "Membiarkan peserta dominan mengambil alih seluruh sesi peragaan dari awal hingga akhir selama proses interaksi berlangsung",
-      "Menghindari penyesuaian pesan agar materi tetap sesuai bahasa akademik buku teks dalam kegiatan pelayanan sehari-hari",
+      "Membiarkan peserta dominan mengambil alih seluruh sesi peragaan dari awal hingga akhir",
+      "Menghindari penyesuaian pesan agar materi tetap sesuai bahasa akademik buku teks",
       "Menerapkan gaya konflik kompetitif agar peserta tidak berani menyela penjelasan"
     ],
     "correct": 1,
@@ -655,9 +655,9 @@ export const questionsUAS150 = [
     "topic": "Cognitive Rehearsal (Griffin, 2004)",
     "text": "Sebelum turun praktik klinik, mahasiswa keperawatan mengikuti pelatihan berlatih menyiapkan kalimat respons yang tenang dan profesional apabila suatu saat menghadapi perlakuan tidak sopan atau komentar merendahkan dari rekan kerja. Metode perlindungan terhadap kekerasan horizontal yang dicetuskan Griffin (2004) ini disebut...",
     "options": [
-      "Closed-loop communication karena mengulang instruksi medis yang diberikan melalui telepon secara menyeluruh dan berkelanjutan",
+      "Closed-loop communication karena mengulang instruksi medis yang diberikan melalui telepon",
       "Selective perception karena melatih mahasiswa menafsirkan sindiran sebagai pujian",
-      "Two-Challenge Rule karena menyampaikan teguran keselamatan sebanyak dua kali berturut-turut pada tatanan pelayanan keperawatan",
+      "Two-Challenge Rule karena menyampaikan teguran keselamatan sebanyak dua kali berturut-turut",
       "Cognitive rehearsal karena melatih respons terstruktur sebelum perilaku tidak sopan terjadi",
       "Bedside handover karena melibatkan pasien secara langsung saat pergantian shift perawat"
     ],
@@ -673,8 +673,8 @@ export const questionsUAS150 = [
     "text": "Di sebuah kampung nelayan, perawat menggunakan peribahasa laut setempat dan forum pengajian ibu-ibu nelayan untuk menjelaskan pentingnya gizi seimbang ikan segar guna mencegah anemia ibu hamil. Keunggulan pendekatan komunikasi agronursing ini adalah...",
     "options": [
       "Pesan kesehatan menyatu dengan nilai lokal sehingga mudah dipahami dan diterima masyarakat",
-      "Biaya pelayanan puskesmas otomatis menjadi nol karena seluruh tugas diserahkan ke warga secara menyeluruh dan berkelanjutan",
-      "Tradisi lokal secara bertahap dapat digantikan sepenuhnya oleh gaya hidup masyarakat kota pada tatanan pelayanan keperawatan",
+      "Biaya pelayanan puskesmas otomatis menjadi nol karena seluruh tugas diserahkan ke warga",
+      "Tradisi lokal secara bertahap dapat digantikan sepenuhnya oleh gaya hidup masyarakat kota",
       "Pesan dapat disampaikan satu arah tanpa memberi kesempatan ibu nelayan untuk bertanya",
       "Perawat tidak perlu lagi memverifikasi pemahaman ibu hamil mengenai bahaya anemia"
     ],
@@ -689,9 +689,9 @@ export const questionsUAS150 = [
     "topic": "Strategi Meningkatkan Komunikasi (Huddle & Bedside Handover)",
     "text": "Untuk mencegah kesalahan informasi yang berujung kesalahan tindakan, manajemen keperawatan mewajibkan briefing dan debriefing rutin tiap shift (huddle), format baku handover, bedside handover melibatkan pasien, serta pelatihan TeamSTEPPS (AHRQ). Program komprehensif ini bertujuan...",
     "options": [
-      "Memperpanjang durasi rapat administratif agar perawat jarang berada di dekat pasien secara konsisten dan terencana",
+      "Memperpanjang durasi rapat administratif agar perawat jarang berada di dekat pasien",
       "Mengurangi keterlibatan pasien saat serah terima agar rahasia medis tidak terdengar",
-      "Menggantikan seluruh dokumentasi tertulis dengan diskusi lisan cepat di ruang istirahat dalam praktik asuhan keperawatan",
+      "Menggantikan seluruh dokumentasi tertulis dengan diskusi lisan cepat di ruang istirahat",
       "Mencegah salah informasi, membangun lingkungan suportif, dan menjamin keselamatan pasien",
       "Menghapus program mentoring senior-junior karena semua dianggap sudah berpengalaman"
     ],
@@ -706,11 +706,11 @@ export const questionsUAS150 = [
     "topic": "4 Faktor Pencetus Konflik Kelompok",
     "text": "Dalam sebuah komite keperawatan muncul perselisihan tajam karena dua divisi memperebutkan alokasi anggaran pelatihan yang terbatas serta jadwal penggunaan ruang simulasi yang sempit. Berdasarkan 4 faktor pencetus konflik (TM 13), pemicu utama konflik tersebut adalah...",
     "options": [
-      "Terlalu tingginya kohesi kelompok sehingga seluruh anggota selalu berpendapat sama dalam kegiatan pelayanan sehari-hari",
+      "Terlalu tingginya kohesi kelompok sehingga seluruh anggota selalu berpendapat sama",
       "Penggunaan alat bantu visual berupa poster dan video selama rapat koordinasi tim",
       "Keterbatasan sumber tertentu seperti kekuasaan, kedudukan, waktu, popularitas, atau uang",
       "Penerapan kepemimpinan demokratis yang memberi ruang suara bagi seluruh anggota",
-      "Adanya kesamaan nilai, tujuan, dan norma kerja yang disepakati bersama sejak awal pada tatanan pelayanan keperawatan"
+      "Adanya kesamaan nilai, tujuan, dan norma kerja yang disepakati bersama sejak awal"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -724,9 +724,9 @@ export const questionsUAS150 = [
     "text": "Ketika menjelaskan jadwal obat pulang, perawat melihat pasien terdiam bingung, lalu meminta pasien menceritakan kembali jadwal tersebut dan ternyata pasien keliru menangkap jam minum obat malam. Perawat pun segera mengulang bagian obat malam dengan lebih jelas. Langkah terakhir perawat tersebut merupakan unsur...",
     "options": [
       "Penyesuaian berupa klarifikasi ulang berdasarkan respons dan umpan balik pasien",
-      "Pesan awal berupa isi materi jadwal obat yang pertama kali disusun oleh perawat pada tatanan pelayanan keperawatan",
+      "Pesan awal berupa isi materi jadwal obat yang pertama kali disusun oleh perawat",
       "Konteks berupa latar budaya dan tingkat kebisingan lingkungan di ruang rawat",
-      "Respons berupa ekspresi terdiam dan kerutan dahi yang ditunjukkan oleh pasien secara menyeluruh dan berkelanjutan",
+      "Respons berupa ekspresi terdiam dan kerutan dahi yang ditunjukkan oleh pasien",
       "Hambatan hierarki berupa keengganan pasien mengoreksi penjelasan tenaga medis"
     ],
     "correct": 0,
@@ -792,9 +792,9 @@ export const questionsUAS150 = [
     "text": "Sebelum mulai menjelaskan cara menyuntik insulin mandiri, perawat bertanya terlebih dahulu, 'Selama ini apa yang sudah Bapak ketahui tentang insulin dan bagian mana yang paling ingin Bapak tanyakan?' Dalam alur pemberdayaan literasi kesehatan TM 9, langkah awal ini disebut...",
     "options": [
       "Periksa (validasi pemahaman) untuk meminta pasien mengulang langkah penyuntikan",
-      "Penyesuaian real-time untuk mengoreksi kesalahan pasien setelah menyuntik sendiri sesuai situasi klinis yang dihadapi",
+      "Penyesuaian real-time untuk mengoreksi kesalahan pasien setelah menyuntik sendiri",
       "Kenali (kaji baseline) untuk mengetahui pemahaman awal dan kebutuhan spesifik pasien",
-      "Sesuaikan (adaptasi pesan) untuk memilih media brosur sesuai latar budaya pasien selama proses interaksi berlangsung",
+      "Sesuaikan (adaptasi pesan) untuk memilih media brosur sesuai latar budaya pasien",
       "Terminasi akhir untuk menutup seluruh rangkaian sesi edukasi perawatan di rumah"
     ],
     "correct": 2,
@@ -842,10 +842,10 @@ export const questionsUAS150 = [
     "topic": "Prinsip Handover Berkualitas (Riesenberg et al., 2009)",
     "text": "Pergantian shift perawat yang dilakukan tergesa-gesa di koridor ramai hanya dengan mengandalkan ingatan tanpa dokumen pendukung sangat rawan kehilangan informasi. Berdasarkan prinsip handover (Riesenberg et al., 2009 di TM 14), syarat handover yang aman adalah...",
     "options": [
-      "Dilakukan di ruang tunggu keluarga yang ramai agar pengunjung ikut mendengarkan secara menyeluruh dan berkelanjutan",
+      "Dilakukan di ruang tunggu keluarga yang ramai agar pengunjung ikut mendengarkan",
       "Memakai format standar, interaktif boleh bertanya, ada dokumen, dan minim gangguan",
       "Mengandalkan hafalan perawat senior tanpa perlu membuka berkas catatan pasien",
-      "Menghindari sesi tanya jawab agar perawat shift sebelumnya dapat segera pulang di lingkungan pelayanan kesehatan",
+      "Menghindari sesi tanya jawab agar perawat shift sebelumnya dapat segera pulang",
       "Dilakukan sangat cepat secara satu arah sambil berjalan memeriksa pasien lain"
     ],
     "correct": 1,
@@ -911,9 +911,9 @@ export const questionsUAS150 = [
     "text": "Saat mewawancarai pasien baru yang terlihat tegang, perawat duduk sejajar dengan postur terbuka, tersenyum hangat, menjaga jarak personal yang nyaman, lalu mengonfirmasi ulang dengan berkata, 'Apakah yang Ibu maksud rasa pusingnya muncul setiap bangun tidur?' Strategi yang dipadukan perawat adalah...",
     "options": [
       "Bahasa tubuh positif (postur terbuka, jarak sesuai) serta teknik konfirmasi dan klarifikasi",
-      "Penghindaran kontak fisik secara ekstrem dan pengalihan percakapan ke topik yang ringan dalam kegiatan pelayanan sehari-hari",
+      "Penghindaran kontak fisik secara ekstrem dan pengalihan percakapan ke topik yang ringan",
       "Komunikasi agresif melalui kontak mata tajam dan pertanyaan tertutup yang memojokkan",
-      "Penggunaan jargon medis untuk meningkatkan kredibilitas dan percepatan waktu wawancara pada tatanan pelayanan keperawatan",
+      "Penggunaan jargon medis untuk meningkatkan kredibilitas dan percepatan waktu wawancara",
       "Komunikasi kelompok kecil dengan melibatkan pasien lain di kamar untuk ikut menjawab"
     ],
     "correct": 0,
@@ -1029,10 +1029,10 @@ export const questionsUAS150 = [
     "topic": "4 Langkah Proses Penyelesaian Masalah Kelompok",
     "text": "Sebuah kelompok kerja perawat ruangan mengalami masalah keterlambatan serah terima shift pagi. Ketua tim memimpin diskusi dengan urutan: merumuskan akar penyebab keterlambatan, mengumpulkan berbagai usulan ide dari anggota, menyaring ide yang paling realistis, lalu menyepakati SOP baru. Urutan proses penyelesaian masalah tersebut adalah...",
     "options": [
-      "Mengumpulkan sanksi → menunjuk pihak bersalah → menetapkan jadwal baru → membubarkan tim secara konsisten dan terencana",
-      "Menghindari konflik → memilih gagasan mayoritas → memaksakan aturan → menutup rapat tim",
+      "Mengumpulkan sanksi → menunjuk pihak bersalah → menetapkan jadwal baru → membubarkan tim",
+      "Menghindari diskusi terbuka → memilih usulan tercepat → menerapkan serentak → menutup evaluasi rapat",
       "Menumbuhkan gagasan → membandingkan status anggota → menunda keputusan → mengulang rapat",
-      "Membuat keputusan cepat → menumbuhkan gagasan → mengenali masalah → mengevaluasi individu dalam praktik asuhan keperawatan",
+      "Membuat keputusan cepat → menumbuhkan gagasan → mengenali masalah → mengevaluasi individu",
       "Kenali dan jelaskan masalah → menumbuhkan gagasan → memilih gagasan bermanfaat → membuat keputusan"
     ],
     "correct": 4,
@@ -1046,9 +1046,9 @@ export const questionsUAS150 = [
     "topic": "Penerapan Kelompok: Kelompok Kerja & FGD",
     "text": "Tim dokter, perawat, dan ahli gizi mengadakan rapat koordinasi rutin untuk meningkatkan kolaborasi ruang rawat (kegiatan 1), sementara tim peneliti keperawatan mengadakan diskusi terarah dengan delapan ibu hamil untuk mengkaji persepsi tentang tablet tambah darah (kegiatan 2). Menurut tabel TM 13, keduanya adalah...",
     "options": [
-      "Kelompok sosial rekreasi dan kelompok terapeutik dukungan lansia sesuai situasi klinis yang dihadapi",
+      "Kelompok sosial rekreasi dan kelompok terapeutik dukungan lansia",
       "Kelompok kerja (tim kesehatan) dan diskusi kelompok terfokus (FGD)",
-      "Kelompok edukasi massal dan kelompok besar kuliah akbar satu arah secara konsisten dan terencana",
+      "Kelompok edukasi massal dan kelompok besar kuliah akbar satu arah",
       "Kelompok deskriptif alamiah dan kelompok outgroup lintas profesi",
       "Kelompok primer keluarga inti dan kelompok rujukan standar etika"
     ],
@@ -1083,8 +1083,8 @@ export const questionsUAS150 = [
       "Hambatan lingkungan akibat suara bising pengunjung di ruang perawatan umum",
       "Hambatan perawat akibat terburu-buru, tidak mendengarkan aktif, dan sikap otoriter",
       "Hambatan bahasa akibat klien tidak memahami istilah medis berbahasa asing",
-      "Hambatan emosional akibat klien sedang mengalami depresi berat sebelum masuk RS pada tatanan pelayanan keperawatan",
-      "Hambatan fisik akibat gangguan pendengaran dan penurunan kesadaran pada klien secara menyeluruh dan berkelanjutan"
+      "Hambatan emosional akibat klien sedang mengalami depresi berat sebelum masuk RS",
+      "Hambatan fisik akibat gangguan pendengaran dan penurunan kesadaran pada klien"
     ],
     "correct": 1,
     "correctIndex": 1,
@@ -1097,11 +1097,11 @@ export const questionsUAS150 = [
     "topic": "Dampak Kelompok: Fasilitas Sosial",
     "text": "Seorang lansia biasanya merasa malas dan cepat lelah saat melakukan senam hipertensi sendirian di rumah. Namun ketika bergabung dalam kelompok senam lansia di puskesmas, kehadiran teman-teman sebaya membuatnya jauh lebih bersemangat dan mampu menyelesaikan seluruh gerakan dengan lancar. Fenomena ini merupakan dampak...",
     "options": [
-      "Konformitas karena lansia terpaksa melakukan gerakan senam akibat ancaman dari ketua kelompok selama proses interaksi berlangsung",
+      "Konformitas karena lansia terpaksa melakukan gerakan senam akibat ancaman dari ketua kelompok",
       "Polarisasi karena kelompok lansia mengambil keputusan ekstrem yang membahayakan kesehatan",
       "Outgroup bias karena lansia menolak kehadiran peserta baru dari desa tetangga",
       "Fasilitas sosial karena kehadiran orang lain meningkatkan kelancaran kerja dan membangkitkan energi",
-      "Rivalitas konflik karena lansia bersaing memperebutkan kekuasaan dan popularitas di puskesmas dalam kegiatan pelayanan sehari-hari"
+      "Rivalitas konflik karena lansia bersaing memperebutkan kekuasaan dan popularitas di puskesmas"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -1183,7 +1183,7 @@ export const questionsUAS150 = [
     "text": "Setiap pagi setelah visite dokter, perawat meluangkan waktu menyampaikan perkembangan kondisi pasien, hasil pemeriksaan terbaru, dan rencana tindakan hari itu secara terbuka, tepat waktu, lengkap, dan akurat kepada keluarga. Pilar FCC (TM 12) yang dijalankan adalah...",
     "options": [
       "Pembatasan informasi agar keluarga tidak merasa cemas mengetahui hasil pemeriksaan",
-      "Partisipasi yang memaksa keluarga melakukan tindakan invasif tanpa pendampingan",
+      "Partisipasi penuh yang mengalihkan seluruh pemantauan klinis harian kepada keluarga secara mandiri",
       "Diam terapeutik yang menunda penyampaian kabar medis hingga keluarga berhenti menangis",
       "Berbagi informasi melalui komunikasi terbuka, tepat waktu, lengkap, dan akurat",
       "Martabat dan respek yang semata-mata fokus pada penyediaan tempat ibadah keluarga"
@@ -1267,9 +1267,9 @@ export const questionsUAS150 = [
     "topic": "Komunikasi Terstruktur: SBAR vs I-SBARR vs I-PASS",
     "text": "Saat pergantian shift pagi ke sore di ruang rawat inap bedah, perawat ingin menyampaikan tingkat keparahan pasien, ringkasan riwayat, daftar tindakan terjadwal, rencana kontinjensi bila muncul demam atau nyeri berat, lalu meminta perawat sore merangkum ulang. Format handover yang paling sesuai dengan komponen tersebut adalah...",
     "options": [
-      "SBAR standar tanpa komponen rencana kontinjensi maupun daftar tindakan terperinci antarshift dalam praktik asuhan keperawatan",
+      "SBAR standar tanpa komponen rencana kontinjensi maupun daftar tindakan terperinci antarshift",
       "DESC karena hanya berfokus pada penyelesaian konflik pribadi antarkaryawan ruang rawat",
-      "Komunikasi informal lisan tanpa catatan tertulis agar pergantian shift selesai lebih cepat secara konsisten dan terencana",
+      "Komunikasi informal lisan tanpa catatan tertulis agar pergantian shift selesai lebih cepat",
       "Prinsip 7C karena ditujukan khusus untuk menyusun surat pengumuman resmi rumah sakit",
       "I-PASS (Illness severity, Patient summary, Action list, Situation awareness & contingency, Synthesis)"
     ],
@@ -1318,9 +1318,9 @@ export const questionsUAS150 = [
     "topic": "Dampak Komunikasi Efektif terhadap Outcome Asuhan",
     "text": "Berdasarkan hasil penelitian yang dirujuk dalam materi TM 12 (Ginting dkk., 2022; Hasjum dkk., 2024; Jurnal Keperawatan RSUD Tarempa), penerapan komunikasi efektif dan sikap caring perawat kepada keluarga terbukti secara signifikan berdampak pada...",
     "options": [
-      "Hilangnya kebutuhan dokumentasi keperawatan karena semua informasi sudah disampaikan secara lisan secara menyeluruh dan berkelanjutan",
+      "Hilangnya kebutuhan dokumentasi keperawatan karena semua informasi sudah disampaikan secara lisan",
       "Berkurangnya tanggung jawab tenaga medis dalam memberikan edukasi perawatan lanjutan",
-      "Meningkatnya lama hari rawat inap karena keluarga terlalu sering berdiskusi dengan perawat di lingkungan pelayanan kesehatan",
+      "Meningkatnya lama hari rawat inap karena keluarga terlalu sering berdiskusi dengan perawat",
       "Menurunnya keterlibatan keluarga dalam pengambilan keputusan klinis selama pasien dirawat",
       "Meningkatnya kepuasan pelayanan, kepatuhan keluarga mencegah infeksi, dan menurunnya kecemasan keluarga"
     ],
@@ -1369,11 +1369,11 @@ export const questionsUAS150 = [
     "topic": "Peran Perawat sebagai Fasilitator Kelompok",
     "text": "Saat memfasilitasi diskusi kelompok edukasi hipertensi, terdapat satu peserta yang terus berbicara panjang lebar mendominasi forum sehingga peserta lain yang pendiam tidak mendapat kesempatan berpendapat. Sesuai prinsip dan strategi komunikasi kelompok (TM 13), tindakan perawat sebagai fasilitator yang paling tepat adalah...",
     "options": [
-      "Hanya menanggapi pertanyaan peserta dominan karena dianggap paling memahami materi hipertensi secara menyeluruh dan berkelanjutan",
-      "Meminta peserta dominan meninggalkan ruangan karena dianggap mengganggu jalannya penyuluhan",
+      "Hanya menanggapi pertanyaan peserta dominan karena dianggap paling memahami materi hipertensi",
+      "Membiarkan peserta dominan memimpin seluruh jalannya diskusi agar suasana pertemuan tetap tenang",
       "Mengelola peserta dominan secara sopan dan mendorong partisipasi aktif seluruh anggota secara demokratis",
       "Menghentikan sesi diskusi kelompok dan menggantinya dengan ceramah satu arah hingga selesai",
-      "Membiarkan peserta dominan terus berbicara sampai selesai agar tidak menyinggung perasaannya di lingkungan pelayanan kesehatan"
+      "Membiarkan peserta dominan terus berbicara sampai selesai agar tidak menyinggung perasaannya"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -1386,8 +1386,8 @@ export const questionsUAS150 = [
     "topic": "Tren Perubahan Iklim & Adaptasi Komunikasi",
     "text": "Akibat perubahan iklim, musim kemarau semakin panjang dan suhu siang hari di ladang meningkat ekstrem, memicu lonjakan kasus heat exhaustion pada buruh tani. Pesan komunikasi kesehatan paling relevan dengan tren perubahan iklim TM 10 adalah...",
     "options": [
-      "Pembatasan informasi mengenai cuaca ekstrem agar para petani tidak merasa cemas bekerja secara konsisten dan terencana",
-      "Anjuran agar seluruh petani berhenti bekerja di sawah secara permanen dan pindah ke kota dalam praktik asuhan keperawatan",
+      "Pembatasan informasi mengenai cuaca ekstrem agar para petani tidak merasa cemas bekerja",
+      "Anjuran agar seluruh petani berhenti bekerja di sawah secara permanen dan pindah ke kota",
       "Edukasi penyesuaian jam kerja, jeda berteduh, hidrasi cukup, dan kenali gejala heatstroke",
       "Penekanan semata-mata pada obat pereda nyeri tanpa mengubah pola kerja di bawah terik",
       "Penyuluhan standar tentang tata cara pengisian catatan CPPT-SOAP bagi tenaga medis RS"
@@ -1423,8 +1423,8 @@ export const questionsUAS150 = [
       "Menghormati nilai keluarga, memakai penerjemah bila perlu, dan menghindari asumsi budaya",
       "Menyampaikan informasi medis secara tertulis dalam bahasa ilmiah tanpa pendampingan",
       "Mewajibkan seluruh anggota keluarga mengikuti aturan budaya rumah sakit tanpa kompromi",
-      "Mengurangi intensitas pertemuan dengan keluarga agar terhindar dari perbedaan pandangan di lingkungan pelayanan kesehatan",
-      "Menyimpulkan sendiri kebutuhan keluarga berdasarkan pengalaman dengan pasien suku lain dalam praktik asuhan keperawatan"
+      "Mengurangi intensitas pertemuan dengan keluarga agar terhindar dari perbedaan pandangan",
+      "Menyimpulkan sendiri kebutuhan keluarga berdasarkan pengalaman dengan pasien suku lain"
     ],
     "correct": 0,
     "correctIndex": 0,
@@ -1456,9 +1456,9 @@ export const questionsUAS150 = [
     "options": [
       "Terjadi hambatan teknologi sehingga rumah sakit cukup mengganti perangkat komputer ruang rawat",
       "Terjadi akulturasi tim sehingga perilaku sarkasme merupakan bagian wajar dari budaya organisasi",
-      "Terjadi fasilitas sosial karena tekanan senior akan otomatis meningkatkan kecepatan kerja junior dalam kegiatan pelayanan sehari-hari",
+      "Terjadi fasilitas sosial karena tekanan senior akan otomatis meningkatkan kecepatan kerja junior",
       "Terjadi kekerasan horizontal/perilaku disruptif sehingga perlu membangun keamanan psikologis dan just culture",
-      "Terjadi komunikasi asertif sehat sehingga perawat baru harus beradaptasi tanpa melapor ke manajemen selama proses interaksi berlangsung"
+      "Terjadi komunikasi asertif sehat sehingga perawat baru harus beradaptasi tanpa melapor ke manajemen"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -1471,8 +1471,8 @@ export const questionsUAS150 = [
     "topic": "Evaluasi Keberhasilan Komunikasi (Kasus Ny. Siti)",
     "text": "Setelah menjalani komunikasi terapeutik dari fase orientasi hingga terminasi, Ny. Siti mulai tenang, mau makan penuh, menyetujui prosedur debridement setelah berdiskusi dengan keluarga, dan mampu menjelaskan ulang cara merawat kaki diabetesnya. Perubahan tersebut membuktikan peran komunikasi efektif dalam...",
     "options": [
-      "Menghilangkan seluruh rasa takut pasien secara instan tanpa memerlukan dukungan keluarga selama proses interaksi berlangsung",
-      "Menggantikan sepenuhnya kebutuhan tindakan medis debridement hanya melalui percakapan dalam kegiatan pelayanan sehari-hari",
+      "Menghilangkan seluruh rasa takut pasien secara instan tanpa memerlukan dukungan keluarga",
+      "Menggantikan sepenuhnya kebutuhan tindakan medis debridement hanya melalui percakapan",
       "Memperpendek waktu interaksi perawat sehingga tidak perlu melakukan fase terminasi",
       "Memberikan dukungan emosional, meningkatkan kepatuhan terapi, dan keberhasilan edukasi kesehatan",
       "Mewajibkan pasien mengikuti keputusan perawat tanpa perlu memahami alasan tindakannya"
@@ -1539,9 +1539,9 @@ export const questionsUAS150 = [
     "topic": "Prinsip Responsif & Terbuka (Openness)",
     "text": "Saat pasien mengeluhkan rasa nyeri pascaoperasi di malam hari, perawat segera datang memeriksa, mendengarkan tanpa menghakimi, memberi tanggapan cepat terhadap keluhan, serta menciptakan suasana aman agar pasien berani bercerita jujur. Dua prinsip komunikasi efektif yang tercermin adalah...",
     "options": [
-      "Otoriter dalam mengatur jadwal istirahat pasien dan pasif dalam menanggapi keluhan fisik sesuai situasi klinis yang dihadapi",
+      "Otoriter dalam mengatur jadwal istirahat pasien dan pasif dalam menanggapi keluhan fisik",
       "Simpati berlebihan dalam merespons nyeri dan penghindaran terhadap evaluasi klinis",
-      "Asimetri kekuasaan dalam ruang rawat dan pembatasan pertanyaan pasien di malam hari selama proses interaksi berlangsung",
+      "Asimetri kekuasaan dalam ruang rawat dan pembatasan pertanyaan pasien di malam hari",
       "Responsif dalam memberi umpan balik tepat waktu dan terbuka (openness) menciptakan ruang aman",
       "Komunikasi satu arah dalam instruksi obat dan pemisahan peran keluarga dari asuhan"
     ],
@@ -1624,9 +1624,9 @@ export const questionsUAS150 = [
     "topic": "Tren Literasi Kesehatan",
     "text": "Banyak pasien kini aktif mencari informasi kesehatan di internet sebelum berobat, namun sering kesulitan menilai mana informasi ilmiah dan mana yang keliru sehingga terjadi kesenjangan pemahaman. Menurut tabel Tren & Isu TM 9, respons paling tepat yang harus dilakukan perawat adalah...",
     "options": [
-      "Menyerahkan penilaian kebenaran artikel internet sepenuhnya kepada keluarga pasien sesuai situasi klinis yang dihadapi",
+      "Menyerahkan penilaian kebenaran artikel internet sepenuhnya kepada keluarga pasien",
       "Memakai bahasa jelas tanpa jargon serta proaktif memeriksa pemahaman dan sumber pasien",
-      "Mengabaikan pertanyaan pasien tentang informasi daring agar sesi periksa lebih singkat secara konsisten dan terencana",
+      "Menunda pembahasan sumber informasi daring pasien dan langsung menyerahkan lembar resep standar",
       "Menggunakan istilah kedokteran lengkap agar pasien sadar ilmunya masih kurang",
       "Melarang keras seluruh pasien membaca informasi kesehatan apa pun dari internet"
     ],
@@ -1658,10 +1658,10 @@ export const questionsUAS150 = [
     "topic": "Komponen I-PASS: Situation Awareness & Contingency",
     "text": "Saat melakukan handover pasien hari pertama pasca-apendektomi dengan model I-PASS, perawat shift pagi berpesan, 'Jika muncul nyeri berat, demam tinggi, atau cairan drain menjadi keruh, segera lapor dokter jaga dan evaluasi ulang pasien.' Pesan antisipatif tersebut masuk pada komponen I-PASS...",
     "options": [
-      "Illness severity (penilaian tingkat keparahan kondisi stabil, waspada, atau kritis) secara konsisten dan terencana",
+      "Illness severity (penilaian tingkat keparahan kondisi stabil, waspada, atau kritis)",
       "Situation awareness & contingency (apa yang mungkin terjadi dan rencana bila terjadi)",
       "Action list (daftar tindakan rutin terjadwal beserta siapa dan kapan melakukannya)",
-      "Patient summary (ringkasan kejadian, riwayat penyakit, dan tata laksana sebelumnya) sesuai situasi klinis yang dihadapi",
+      "Patient summary (ringkasan kejadian, riwayat penyakit, dan tata laksana sebelumnya)",
       "Synthesis by receiver (perangkuman ulang dan kesempatan bertanya oleh penerima)"
     ],
     "correct": 1,
@@ -1709,9 +1709,9 @@ export const questionsUAS150 = [
     "topic": "Perbedaan SBAR vs I-SBARR",
     "text": "Dibandingkan format SBAR standar yang terdiri atas 4 komponen, format I-SBARR sangat dianjurkan saat handover antarshift maupun pelaporan lewat telepon karena menambahkan dua pengaman penting di awal dan akhir, yaitu...",
     "options": [
-      "Interpersonal (kedekatan pribadi tim) dan Respect (pujian kepada perawat penerima) secara menyeluruh dan berkelanjutan",
+      "Interpersonal (kedekatan pribadi tim) dan Respect (pujian kepada perawat penerima)",
       "Identify (identifikasi jelas di awal) dan Read-back (konfirmasi baca ulang di akhir)",
-      "Illness severity (tingkat keparahan awal) dan Synthesis (rangkuman rencana pulang) pada tatanan pelayanan keperawatan",
+      "Illness severity (tingkat keparahan awal) dan Synthesis (rangkuman rencana pulang)",
       "Information (brosur pasien lengkap) dan Recording (rekaman suara otomatis ruangan)",
       "Integration (gabungan catatan gizi) dan Reflection (validasi perasaan rekan kerja)"
     ],
@@ -1745,8 +1745,8 @@ export const questionsUAS150 = [
     "options": [
       "Kesenjangan akses karena masyarakat desa tidak dapat membuka kolom komentar TikTok",
       "Batas profesional (etika) karena gaya interaksi tidak mencerminkan wibawa tenaga kesehatan",
-      "Keamanan data AI karena perawat mengetikkan identitas pasien pada aplikasi otomatis pada tatanan pelayanan keperawatan",
-      "Privasi (kerahasiaan) karena perawat menampilkan nomor rekam medis lengkap di layar dalam kegiatan pelayanan sehari-hari",
+      "Keamanan data AI karena perawat mengetikkan identitas pasien pada aplikasi otomatis",
+      "Privasi (kerahasiaan) karena perawat menampilkan nomor rekam medis lengkap di layar",
       "Sumber (akurasi) karena materi medisnya tidak mengutip buku teks terbaru tahun ini"
     ],
     "correct": 1,
@@ -1830,9 +1830,9 @@ export const questionsUAS150 = [
     "options": [
       "Perspektif teknologi digital berupa gangguan koneksi internet pada portal pasien",
       "Situational contextual inputs berupa distracting stimuli, interpersonal space, dan timing",
-      "Channels of communication berupa saluran vokal, visual, kinesik, rasa, dan penciuman pada tatanan pelayanan keperawatan",
+      "Channels of communication berupa saluran vokal, visual, kinesik, rasa, dan penciuman",
       "Feedback loops berupa tanggapan lisan pasien setelah memahami jadwal kemoterapi",
-      "Interpersonal personal contextual concepts berupa pengalaman kerja dan masukan keluarga dalam kegiatan pelayanan sehari-hari"
+      "Interpersonal personal contextual concepts berupa pengalaman kerja dan masukan keluarga"
     ],
     "correct": 1,
     "correctIndex": 1,
@@ -1845,7 +1845,7 @@ export const questionsUAS150 = [
     "topic": "Fokus Agronursing: Pencegahan Penyakit Akibat Kerja",
     "text": "Perawat agronursing menemukan tingginya angka dermatitis kontak dan gangguan pernapasan pada pekerja kebun teh serta peternak unggas. Ia merancang edukasi cuci tangan dengan sabun pascakerja, pemakaian APD, dan pemisahan pakaian kerja dari rumah. Fokus agronursing yang dijalankan adalah...",
     "options": [
-      "Pemanfaatan media sosial untuk mempromosikan hasil panen perkebunan ke pasar global",
+      "Pemasaran produk layanan klinik swasta guna meningkatkan jumlah kunjungan rawat jalan perkebunan",
       "Keperawatan K3, promosi, dan pencegahan penyakit akibat kerja di sektor agraris",
       "Evaluasi administrasi kepegawaian bagi seluruh dokter spesialis di tingkat kabupaten",
       "Tindakan pembedahan lanjutan untuk menangani komplikasi kulit di rumah sakit pusat",
@@ -1865,8 +1865,8 @@ export const questionsUAS150 = [
       "Asertif karena disampaikan jelas, jujur, menghargai pihak lain, dan meningkatkan keselamatan pasien",
       "Pasif karena perawat junior memendam pendapatnya demi menghindari konflik dengan senior",
       "Agresif karena perawat junior menyalahkan dan merendahkan kewibawaan perawat senior",
-      "Pasif-agresif karena perawat junior menggunakan sindiran halus untuk menahan informasi penting sesuai situasi klinis yang dihadapi",
-      "Disruptif karena perawat junior berani mempertanyakan tindakan yang dilakukan oleh senior selama proses interaksi berlangsung"
+      "Pasif-agresif karena perawat junior menggunakan sindiran halus untuk menahan informasi penting",
+      "Disruptif karena perawat junior berani mempertanyakan tindakan yang dilakukan oleh senior"
     ],
     "correct": 0,
     "correctIndex": 0,
@@ -1896,7 +1896,7 @@ export const questionsUAS150 = [
     "topic": "Isu Agronursing (Pemanfaatan Media Belum Optimal)",
     "text": "Puskesmas sebenarnya sudah memiliki banyak materi edukasi pencegahan penyakit leptospirosis bagi petani sawah, namun informasinya hanya ditempel di papan pengumuman gedung puskesmas yang jarang dikunjungi petani sehingga pesan tidak sampai. Isu komunikasi agronursing pada situasi ini adalah...",
     "options": [
-      "Tingginya biaya internet yang memaksa puskesmas menghentikan seluruh program penyuluhan",
+      "Keterbatasan jumlah brosur cetak berwarna yang membuat penyuluhan hanya dilakukan satu kali setahun",
       "Hambatan biologis petani yang tidak mampu memahami informasi kesehatan secara lisan",
       "Ketidakmampuan perawat menerapkan teknik diam terapeutik saat menghadapi keluarga berduka",
       "Pemanfaatan media komunikasi yang belum optimal untuk menjangkau masyarakat agraris",
@@ -1915,9 +1915,9 @@ export const questionsUAS150 = [
     "options": [
       "Sumber (akurasi) karena materi hipertensi yang disampaikan tidak berasal dari jurnal ilmiah",
       "Privasi (kerahasiaan) karena unggahan berpotensi mengidentifikasi pasien dan membuka data medis",
-      "Aksesibilitas layanan karena video tidak dilengkapi dengan fitur konsultasi telehealth berbayar dalam kegiatan pelayanan sehari-hari",
+      "Aksesibilitas layanan karena video tidak dilengkapi dengan fitur konsultasi telehealth berbayar",
       "Kesesuaian budaya karena topik hipertensi dianggap tabu dibahas melalui media sosial publik",
-      "Literasi digital karena masyarakat belum memiliki perangkat ponsel untuk menonton video edukasi selama proses interaksi berlangsung"
+      "Literasi digital karena masyarakat belum memiliki perangkat ponsel untuk menonton video edukasi"
     ],
     "correct": 1,
     "correctIndex": 1,
@@ -1931,9 +1931,9 @@ export const questionsUAS150 = [
     "text": "Seorang perawat yang bertugas lembur selama dua shift berturut-turut mengalami kelelahan berat dan stres tinggi sehingga nada bicaranya menjadi ketus dan kurang empatik saat melayani pertanyaan pasien. Isu utama komunikasi pelayanan kesehatan yang tampak pada kondisi ini adalah...",
     "options": [
       "Bahasa dan budaya karena terdapat perbedaan nilai kepercayaan antara perawat dan pasien",
-      "Literasi dan akses karena pasien tidak mampu menjangkau fasilitas layanan kesehatan digital sesuai situasi klinis yang dihadapi",
+      "Literasi dan akses karena pasien tidak mampu menjangkau fasilitas layanan kesehatan digital",
       "Beban emosional karena tekanan kerja dan kelelahan klinisi langsung memengaruhi kualitas empati",
-      "Privasi dan etika karena perawat membuka informasi rekam medis pasien melalui media sosial dalam praktik asuhan keperawatan",
+      "Privasi dan etika karena perawat membuka informasi rekam medis pasien melalui media sosial",
       "Kesenjangan teknologi karena ruang rawat belum menggunakan rekam kesehatan elektronik"
     ],
     "correct": 2,
@@ -1947,9 +1947,9 @@ export const questionsUAS150 = [
     "topic": "Isu Risiko Pekerjaan di Agroindustri",
     "text": "Pekerja di pabrik penggilingan padi dan pengolahan kopi sering terpapar debu organik pekat dan kebisingan mesin selama delapan jam sehari tanpa memakai masker maupun penutup telinga. Dalam analisis isu TM 10, akar masalah yang perlu menjadi fokus edukasi perawat adalah...",
     "options": [
-      "Jarak pabrik yang terlalu dekat dengan fasilitas pelayanan kesehatan tingkat pertama dalam kegiatan pelayanan sehari-hari",
+      "Jarak pabrik yang terlalu dekat dengan fasilitas pelayanan kesehatan tingkat pertama",
       "Perubahan iklim global yang menyebabkan mesin penggilingan bekerja lebih bising",
-      "Tingginya literasi kesehatan pekerja sehingga mereka menolak seluruh arahan perawat pada tatanan pelayanan keperawatan",
+      "Tingginya literasi kesehatan pekerja sehingga mereka menolak seluruh arahan perawat",
       "Risiko kesehatan yang berasal dari pekerjaan di lingkungan kerja sektor agroindustri",
       "Kegagalan komunikasi tertulis dalam catatan medis dokter spesialis paru rumah sakit"
     ],
@@ -2015,9 +2015,9 @@ export const questionsUAS150 = [
     "topic": "Solusi Isu Jarak dari Fasilitas Kesehatan",
     "text": "Warga dusun perkebunan di lereng gunung berjarak dua jam perjalanan dari puskesmas kecamatan sehingga ibu hamil dan lansia hipertensi sering melewatkan kontrol. Strategi komunikasi dan layanan agronursing paling tepat untuk mengatasi isu jarak fasilitas kesehatan tersebut adalah...",
     "options": [
-      "Menghentikan program edukasi kesehatan di dusun tersebut karena biaya transportasi tinggi secara menyeluruh dan berkelanjutan",
-      "Menyerahkan seluruh pemantauan ibu hamil kepada informasi bebas di media sosial saja",
-      "Menunda pemeriksaan kesehatan warga hingga muncul kondisi darurat yang mengancam nyawa sesuai situasi klinis yang dihadapi",
+      "Menghentikan program edukasi kesehatan di dusun tersebut karena biaya transportasi tinggi",
+      "Meminta ibu hamil dari dusun lereng gunung melakukan pemantauan kehamilan secara mandiri tanpa kader",
+      "Menunda pemeriksaan kesehatan warga hingga muncul kondisi darurat yang mengancam nyawa",
       "Mewajibkan seluruh warga dusun tetap datang sendiri ke puskesmas kota setiap minggu",
       "Mengoptimalkan posyandu/puskesmas keliling, kader tani terlatih, dan pemantauan jarak jauh"
     ],
@@ -2033,8 +2033,8 @@ export const questionsUAS150 = [
     "text": "Ny. Siti (62 tahun) dengan ulkus diabetikum tampak cemas dan berkata takut kakinya akan diamputasi seperti tetangganya. Pada fase orientasi, perawat memvalidasi rasa takutnya lalu menjelaskan bahwa tindakan yang direncanakan adalah debridement kecil untuk membersihkan jaringan mati, bukan amputasi. Strategi komunikasi terapeutik yang dilakukan perawat tersebut adalah...",
     "options": [
       "Mengalihkan pembicaraan ke masalah biaya perawatan agar klien melupakan rasa takutnya",
-      "Menghakimi ketakutan klien karena terlalu mudah percaya pada cerita pengalaman tetangganya secara menyeluruh dan berkelanjutan",
-      "Menggunakan komunikasi pasif dengan membiarkan klien menebak sendiri tujuan prosedur medis di lingkungan pelayanan kesehatan",
+      "Menghakimi ketakutan klien karena terlalu mudah percaya pada cerita pengalaman tetangganya",
+      "Menggunakan komunikasi pasif dengan membiarkan klien menebak sendiri tujuan prosedur medis",
       "Memvalidasi perasaan klien, memberikan informasi jelas, dan mengklarifikasi konsep yang salah",
       "Melakukan terminasi dini agar klien tidak semakin cemas membicarakan kondisi lukanya"
     ],
@@ -2134,11 +2134,11 @@ export const questionsUAS150 = [
     "topic": "5 Tahap Praktik Klinis Perawat–Keluarga",
     "text": "Sebelum bertemu keluarga pasien ICU, perawat mengumpulkan data klinis dan memilih ruang konseling tenang; saat bertemu ia memberi salam dan menjelaskan tujuan; lalu menyampaikan isi ringkas dan cek pemahaman; memberi ruang bertanya sambil memvalidasi perasaan; serta menutup dengan kesepakatan dan kontak lanjut. Urutan 5 tahap praktik klinis TM 12 tersebut adalah...",
     "options": [
-      "Pra-interaksi, pengkajian objektif, diagnosis medis, tindakan bedah, dan pemulangan pasien sesuai situasi klinis yang dihadapi",
+      "Pra-interaksi, pengkajian objektif, diagnosis medis, tindakan bedah, dan pemulangan pasien",
       "Situation, background, assessment, recommendation, dan konfirmasi read-back perawat",
       "Persiapan, membuka interaksi, menyampaikan isi, menggali respons, dan menutup-tindak lanjut",
       "Identify, illness severity, patient summary, action list, dan synthesis by receiver",
-      "Kenali baseline, sesuaikan pesan, periksa ulang, dokumentasi CPPT, dan evaluasi akhir selama proses interaksi berlangsung"
+      "Kenali baseline, sesuaikan pesan, periksa ulang, dokumentasi CPPT, dan evaluasi akhir"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -2288,9 +2288,9 @@ export const questionsUAS150 = [
     "text": "Pada masa transisi pasien pascaoperasi dari ruang pemulihan ke ruang rawat inap, sering muncul risiko informasi klinis terlewat dan peran antarprofesi menjadi kabur. Berdasarkan tabel Tren Komunikasi PPT TM 9, respons perawat yang paling tepat menghadapi isu ini adalah...",
     "options": [
       "Menggunakan komunikasi terstruktur seperti SBAR dan memastikan tanggung jawab dipahami tuntas",
-      "Meminta keluarga pasien menyampaikan sendiri seluruh pesan dokter bedah ke perawat ruangan secara konsisten dan terencana",
+      "Meminta keluarga pasien menyampaikan sendiri seluruh pesan dokter bedah ke perawat ruangan",
       "Menyerahkan seluruh tindak lanjut klinis hanya kepada satu profesi tanpa koordinasi tim",
-      "Menyebarkan laporan perkembangan pasien melalui media sosial agar seluruh tim membacanya sesuai situasi klinis yang dihadapi",
+      "Menyampaikan laporan perkembangan pascaoperasi secara lisan singkat tanpa format tertulis terstruktur",
       "Mengandalkan ingatan lisan singkat tanpa format baku agar pemindahan pasien lebih cepat"
     ],
     "correct": 0,
@@ -2341,8 +2341,8 @@ export const questionsUAS150 = [
       "Hambatan hierarki antara dokter spesialis dan perawat baru di ruang intensif",
       "Ketidaksesuaian format handover I-PASS antarshift perawat di ruang bedah",
       "Jarak dari fasilitas kesehatan yang jauh serta kondisi sosial dan ekonomi masyarakat",
-      "Perubahan iklim ekstrem dan tingginya literasi kesehatan di kalangan pekerja kebun pada tatanan pelayanan keperawatan",
-      "Ketergantungan berlebihan pada aplikasi AI dan penyebaran hoaks di media sosial secara menyeluruh dan berkelanjutan"
+      "Perubahan iklim ekstrem dan tingginya literasi kesehatan di kalangan pekerja kebun",
+      "Ketergantungan berlebihan pada aplikasi AI dan penyebaran hoaks di media sosial"
     ],
     "correct": 2,
     "correctIndex": 2,
@@ -2356,10 +2356,10 @@ export const questionsUAS150 = [
     "text": "Saat akan pulang dari rumah sakit, seorang klien yang merasa sangat terbantu meminta nomor WhatsApp pribadi perawat dan mengajaknya bertemu di kafe akhir pekan untuk mengobrol. Respons paling tepat sesuai prinsip batas profesional TM 11 adalah...",
     "options": [
       "Menolak dengan nada ketus dan mengatakan bahwa hubungan mereka telah berakhir selamanya",
-      "Menyetujui ajakan bertemu sekali saja di luar jam kerja agar klien tetap patuh minum obat di lingkungan pelayanan kesehatan",
+      "Menyetujui ajakan bertemu sekali saja di luar jam kerja agar klien tetap patuh minum obat",
       "Memberikan nomor pribadi demi menjaga perasaan klien agar tidak kecewa saat pulang",
       "Menghargai rasa terima kasih klien secara empatik, namun menolak sopan dan arahkan ke layanan resmi",
-      "Mengabaikan permintaan klien dan segera keluar ruangan tanpa berpamitan di fase terminasi dalam praktik asuhan keperawatan"
+      "Memberikan kontak akun pribadi sementara dengan batas satu minggu agar fase terminasi terasa lebih hangat"
     ],
     "correct": 3,
     "correctIndex": 3,
@@ -2372,10 +2372,10 @@ export const questionsUAS150 = [
     "topic": "Pemanfaatan AI: Menjelaskan Batasan AI",
     "text": "Seorang pasien membawa hasil diagnosis mandiri dari aplikasi AI dan meminta perawat langsung memberikan obat sesuai saran aplikasi tersebut. Respons edukatif yang paling tepat sesuai pedoman pemanfaatan AI pada materi TM 9 adalah...",
     "options": [
-      "Mengabaikan keluhan pasien karena ia sudah terlebih dahulu berkonsultasi pada aplikasi AI di lingkungan pelayanan kesehatan",
-      "Memarahi pasien karena berani mencari informasi awal kesehatan melalui perangkat digital",
+      "Langsung menyetujui hasil analisis aplikasi AI pasien sebagai dasar penetapan rencana terapi klinis",
+      "Menyarankan pasien membandingkan ulang hasil aplikasi AI pertama dengan aplikasi kesehatan daring lainnya",
       "Memasukkan seluruh rekam medis pasien ke AI lain untuk membandingkan hasil resepnya",
-      "Langsung menyetujui permintaan obat karena teknologi AI dianggap lebih cepat dari dokter dalam praktik asuhan keperawatan",
+      "Langsung menyetujui permintaan obat karena teknologi AI dianggap lebih cepat dari dokter",
       "Menjelaskan batasan AI, memverifikasi keluhan pasien, dan memastikan diskusi dengan nakes"
     ],
     "correct": 4,
@@ -2390,9 +2390,9 @@ export const questionsUAS150 = [
     "text": "Sebuah tim panitia akreditasi rumah sakit dibentuk secara resmi dengan pembagian peran, jadwal rapat, dan langkah prosedur terstruktur demi mencapai target lulus akreditasi paripurna. Berdasarkan proses pembentukannya, kelompok tersebut termasuk jenis...",
     "options": [
       "Kelompok sosial rekreasi karena tujuannya semata-mata untuk hiburan di luar jam kerja",
-      "Kelompok primer karena seluruh anggotanya diikat oleh hubungan kekerabatan dan emosi erat sesuai situasi klinis yang dihadapi",
+      "Kelompok primer karena seluruh anggotanya diikat oleh hubungan kekerabatan dan emosi erat",
       "Kelompok besar satu arah karena anggotanya tidak melakukan interaksi timbal balik",
-      "Kelompok deskriptif karena terbentuk secara alamiah tanpa aturan maupun prosedur yang disepakati secara konsisten dan terencana",
+      "Kelompok deskriptif karena terbentuk secara alamiah tanpa aturan maupun prosedur yang disepakati",
       "Kelompok preskriptif karena dibentuk berdasarkan langkah atau prosedur untuk mencapai tujuan tertentu"
     ],
     "correct": 4,
@@ -2458,9 +2458,9 @@ export const questionsUAS150 = [
     "text": "Seorang petani mengalami cedera punggung bawah akibat bertahun-tahun mengangkut karung hasil panen dengan posisi membungkuk. Setelah fase nyeri akut teratasi, perawat mendampingi latihan pemulihan fungsi gerak dan adaptasi cara kerja aman agar ia dapat kembali produktif. Aspek fokus agronursing ini adalah...",
     "options": [
       "Pengawasan akreditasi rumah sakit terhadap kelengkapan pengisian lembar CPPT-SOAP",
-      "Komunikasi krisis keluarga saat menerima berita buruk di ruang perawatan intensif sesuai situasi klinis yang dihadapi",
+      "Komunikasi krisis keluarga saat menerima berita buruk di ruang perawatan intensif",
       "Rehabilitasi bagi pelaku agrikultur agar kembali produktif di lingkungan kerja kondusif",
-      "Promosi kesehatan primer bagi remaja desa yang belum pernah bekerja di lahan pertanian secara konsisten dan terencana",
+      "Promosi kesehatan primer bagi remaja desa yang belum pernah bekerja di lahan pertanian",
       "Penanganan konflik horizontal antarperawat senior dan junior di ruang rawat bedah"
     ],
     "correct": 2,

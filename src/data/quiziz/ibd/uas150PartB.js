@@ -12,10 +12,10 @@ export const IBD_UAS150_PART_B = [
     text: 'Seorang pasien PPOK mengalami hiperinflasi paru akibat udara terjebak saat ekspirasi sehingga Residual Volume (RV) meningkat. Pemeriksaan fungsi paru paling sensitif yang mampu mengukur volume sisa (RV) dan Total Lung Capacity (TLC) yang tidak dapat diukur spirometer biasa adalah…',
     options: [
       'Oksimetri nadi perifer (SpO₂)',
-      'Body plethysmography',
-      'Auscultation peak flow sederhana',
-      'Tes widal serologis',
-      'Urinalisis dipstick berat jenis',
+      'Body plethysmography (pletismografi tubuh)',
+      'Peak expiratory flow meter (PEFM)',
+      'Analisis gas darah arteri (AGDA)',
+      'Spirometri paksa standar (FVC/FEV1)'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nSpirometri standar hanya mengukur udara yang keluar/masuk selama pernapasan (TV, IRV, ERV, VC, FEV1), sehingga tidak bisa mengukur Residual Volume (RV) yang tertinggal di paru. Body plethysmography (menggunakan hukum Boyle dalam bilik tertutup) merupakan metode paling sensitif yang dapat mengukur RV, FRC (TGV), dan TLC.',
@@ -27,11 +27,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Tiga Tahap Respirasi: Ventilasi, Difusi, Perfusi',
     text: 'Pada pasien emboli paru, alveoli tetap terisi udara segar secara normal namun pembuluh kapiler di sekitar alveoli tersumbat bekuan darah sehingga oksigen tidak dapat terangkut ke sirkulasi sistemik. Dari tiga tahapan besar respirasi, komponen yang terutama terganggu pada emboli paru adalah…',
     options: [
-      'Ventilasi saluran atas',
-      'Perfusi kapiler paru',
-      'Sekresi mukus bronkiolus terminalis',
-      'Produksi bikarbonat pankreas',
-      'Filtrasi pleura parietalis',
+      'Ventilasi saluran napas atas',
+      'Perfusi kapiler pulmonal',
+      'Difusi membran kapiler sistemik',
+      'Transpor oksigen intraseluler',
+      'Regulasi kemoreseptor sentral'
     ],
     correct: 1,
     visual: {
@@ -53,10 +53,10 @@ export const IBD_UAS150_PART_B = [
     text: 'Di membran respirasi alveolus, oksigen berdifusi dari udara alveolus (PO₂ ≈ 104 mmHg) masuk ke darah kapiler pulmonal (PO₂ ≈ 40 mmHg), sedangkan CO₂ berdifusi berlawanan arah dari darah (PCO₂ ≈ 45 mmHg) ke alveolus (PCO₂ ≈ 40 mmHg). Hal ini terjadi secara pasif karena…',
     options: [
       'Pompa Na⁺/K⁺ ATPase mengangkut O₂ aktif melawan gradien tekanan',
-      'Perbedaan tekanan parsial gas (berpindah dari tekanan parsial tinggi ke rendah)',
-      'Hemoglobin memecah CO₂ menjadi albumin bebas',
-      'Katup bikuspid memaksa oksigen keluar lewat bronkus',
-      'Epiglotis mendorong gas masuk selama ekspirasi pasif',
+      'Gradien tekanan parsial gas yang mendorong difusi tinggi ke rendah',
+      'Tekanan osmotik koloid plasma yang menarik oksigen ke dalam eritrosit',
+      'Kontraksi otot polos bronkiolus yang menekan gas ke kapiler pulmonal',
+      'Perbedaan gradien muatan listrik antara alveolus dan membran kapiler'
     ],
     correct: 1,
     visual: {
@@ -77,11 +77,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Pusat Kontrol Pernapasan (Medula & Pons)',
     text: 'Pasien mengalami cedera batang otak tepat di area medula oblongata dan langsung berhenti bernapas spontan meskipun korteks motorik sadar masih utuh. Peran khusus medula oblongata dan pons dalam mengatur ritme pernapasan adalah…',
     options: [
-      'Medula menghasilkan ritme dasar inspirasi-ekspirasi (pacemaker napas), sedangkan pons (pneumotaksik/apneustik) menghaluskan transisi ritme',
-      'Pons memproduksi surfaktan dan medula menyekresi eritropoietin',
-      'Medula hanya bekerja saat tidur REM dan pons menggerakkan otot diafragma langsung tanpa saraf frenikus',
-      'Korteks serebri merupakan satu-satunya pengatur ritme napas otomatis sepanjang hidup',
-      'Serebelum menggantikan fungsi medula selama olahraga berat',
+      'Medula menghasilkan ritme dasar napas, sedangkan pons menghaluskan transisi inspirasi-ekspirasi',
+      'Pons menghasilkan ritme dasar inspirasi, sedangkan medula hanya mengatur ekspirasi aktif paksa',
+      'Medula mengatur otot bantu napas sadar, sedangkan pons mengendalikan refleks batuk dan bersin',
+      'Korteks motorik mempertahankan ritme otomatis, sedangkan medula hanya meneruskan impuls sensorik',
+      'Serebelum mengoordinasi pusat pneumotaksik, sedangkan pons memicu refleks inflasi Hering-Breuer'
     ],
     correct: 0,
     visual: {
@@ -102,11 +102,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Stimulus Kimiawi Terkuat Respirasi (CO₂ & pH)',
     text: 'Seorang perenang mencoba menahan napas selama mungkin di dalam air, namun refleks kemauan sadar akhirnya kalah dan ia terpaksa muncul bernapas. Stimulus kimiawi paling dominan yang merangsang kemoreseptor sentral medula untuk memicu dorongan bernapas adalah…',
     options: [
-      'Penurunan tipis PaO₂ dari 100 menjadi 90 mmHg saja',
-      'Kenaikan PaCO₂ darah yang menaikkan ion H⁺ (penurunan pH cairan serebrospinal)',
-      'Penurunan kadar nitrogen terlarut di vena cava superior',
-      'Peningkatan glukosa darah pasca-makan',
-      'Sekresi hormon kalsitonin oleh sel parafolikular',
+      'Penurunan ringan PaO₂ arteri dari 100 menjadi 90 mmHg di paru',
+      'Peningkatan PaCO₂ darah yang menaikkan H⁺ dan menurunkan pH LCS',
+      'Penurunan tekanan parsial nitrogen terlarut di sirkulasi vena sentral',
+      'Peningkatan kadar oksihemoglobin jenuh pada kemoreseptor arkus aorta',
+      'Penurunan gradien bikarbonat plasma di pembuluh kapiler pulmonalis'
     ],
     correct: 1,
     visual: {
@@ -128,8 +128,8 @@ export const IBD_UAS150_PART_B = [
       'Apnea',
       'Bradipnea',
       'Eupnea',
-      'Hiperpnea obstruktif',
-      'Takipnea hiperkapnik',
+      'Hiperpnea',
+      'Takipnea'
     ],
     correct: 2,
     explanation: 'PEMBAHASAN:\nEupnea adalah pernapasan normal yang tenang, ritmis, dan tidak memerlukan usaha otot aksesori (dalam referensi materi dosen ±12–15×/menit atau rentang dewasa 12–20×/menit). Apnea = henti napas; bradipnea = napas terlalu lambat; takipnea = napas cepat dangkal.',
@@ -141,11 +141,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Rongga Pleura & Pneumotoraks',
     text: 'Pasien mengalami luka tusuk tajam menembus dinding dada kanan sehingga udara luar masuk ke ruang potensial di antara pleura viseralis (menempel paru) dan pleura parietalis (menempel dinding dada). Hilangnya tekanan negatif intrapleura menyebabkan paru kanan…',
     options: [
-      'Mengembang dua kali lipat ukuran normal',
-      'Kolaps (mengempis / pneumotoraks) karena rekoil elastik paru menarik jaringan ke dalam',
-      'Memproduksi surfaktan sepuluh kali lebih banyak',
-      'Menyatu dengan bronkus kiri melewati karina',
-      'Mengalami peningkatan perfusi kapiler sistemik mendadak',
+      'Mengembang berlebih (hiperinflasi) karena tekanan udara luar menarik dinding alveolus',
+      'Kolaps (pneumotoraks) karena gaya rekoil elastik paru menarik jaringan paru ke dalam',
+      'Meningkatkan sekresi surfaktan pneumosit tipe II untuk menahan pengembangan paru',
+      'Mengalami edema interstisial akut akibat tekanan hidrostatik kapiler paru melonjak',
+      'Menahan volume residu lebih besar karena bronkiolus terminalis menyempit mendadak'
     ],
     correct: 1,
     visual: {
@@ -167,8 +167,8 @@ export const IBD_UAS150_PART_B = [
       'Tidal Volume (TV) + Inspiratory Reserve Volume (IRV)',
       'Expiratory Reserve Volume (ERV) + Residual Volume (RV)',
       'Inspiratory Reserve Volume (IRV) + Residual Volume (RV)',
-      'Tidal Volume (TV) saja',
-      'Dead space faring + rongga mulut',
+      'Tidal Volume (TV) + Expiratory Reserve Volume (ERV)',
+      'Anatomical Dead Space + Inspiratory Capacity (IC)'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nVolume yang tersisa di akhir ekspirasi tenang adalah Functional Residual Capacity (FRC = ERV + RV). Volume udara yang masih dapat dihembuskan paksa sesudah ekspirasi normal disebut ERV, dan yang selalu tertinggal di paru walau ekspirasi maksimal disebut RV.',
@@ -180,11 +180,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Transpor Oksigen & Karbon Dioksida dalam Darah',
     text: 'Sebagian besar oksigen (≈98,5%) diangkut menuju jaringan dengan berikatan reversibel pada atom besi Fe²⁺ gugus heme dalam hemoglobin. Sementara itu, mekanisme utama pengangkutan mayoritas gas karbon dioksida (≈70%) dari jaringan kembali menuju paru dalam darah adalah dalam bentuk…',
     options: [
-      'Terikat langsung pada trombosit dan fibrinogen',
-      'Ion bikarbonat (HCO₃⁻) di plasma setelah dikatalisis enzim karbonat anhidrase',
-      'Gelembung gas bebas 95% larut dalam plasma darah',
-      'Terikat permanen di atom kalsium plasma',
-      'Diubah menjadi bilirubin di dalam alveolus',
+      'Terikat pada gugus amina globin sebagai karbaminohemoglobin di plasma',
+      'Ion bikarbonat (HCO₃⁻) di plasma setelah dikatalisis karbonat anhidrase',
+      'Gas karbon dioksida bebas yang larut langsung di dalam cairan plasma',
+      'Terikat pada atom besi Fe²⁺ gugus heme menggantikan posisi oksigen',
+      'Kompleks asam karbonat stabil yang menempel pada membran trombosit'
     ],
     correct: 1,
     visual: {
@@ -203,11 +203,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Anatomi Faring Tiga Segmen',
     text: 'Dokter THT memeriksa tenggorokan pasien dan menemukan pembesaran adenoid (tonsil faringeal) di bagian teratas saluran belakang rongga hidung serta tonsil palatina di belakang rongga mulut. Dua segmen faring secara berurutan dari atas ke tengah tempat struktur tersebut berada adalah…',
     options: [
-      'Laringofaring lalu Nasofaring',
-      'Nasofaring (belakang hidung, khusus udara + muara tuba Eustachius) lalu Orofaring (belakang mulut, jalan udara & makanan)',
-      'Trakeofaring lalu Bronkofaring',
-      'Orofaring khusus udara saja lalu Nasofaring jalan makanan',
-      'Laringofaring lalu Konka nasalis',
+      'Laringofaring (khusus jalur udara) lalu Nasofaring (jalur udara dan makanan)',
+      'Nasofaring (khusus udara, muara tuba Eustachius) lalu Orofaring (udara & makanan)',
+      'Orofaring (khusus jalur makanan) lalu Laringofaring (khusus jalur udara)',
+      'Nasofaring (jalur udara dan makanan) lalu Laringofaring (khusus jalur udara)',
+      'Orofaring (muara tuba Eustachius) lalu Nasofaring (jalur makanan & udara)'
     ],
     correct: 1,
     visual: {
@@ -228,11 +228,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Otot Ekspirasi Paksa & Pernapasan Tenang',
     text: 'Seorang atlet lari cepat bernapas terengah-engah seusai bertanding dan mengontraksikan otot perut serta otot di antara tulang rusuk untuk mendorong diafragma naik cepat guna mengeluarkan udara sebanyak mungkin. Kelompok otot utama ekspirasi aktif/paksa tersebut adalah…',
     options: [
-      'Diafragma dan sternokleidomastoideus',
-      'Otot interkostalis internus dan otot dinding abdomen (mis. rektus abdominis)',
-      'Otot skalenus dan pektoralis minor',
-      'Otot siliaris dan orbikularis okuli',
-      'Otot detrusor vesika urinaria',
+      'Otot diafragma dan otot sternokleidomastoideus',
+      'Otot interkostalis internus dan otot dinding abdomen',
+      'Otot skalenus anterior dan otot pektoralis minor',
+      'Otot interkostalis eksternus dan otot serratus anterior',
+      'Otot levator skapula dan otot trapezius superior'
     ],
     correct: 1,
     visual: {
@@ -251,11 +251,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Perbedaan Lobus Paru Kanan vs Kiri',
     text: 'Saat mempresentasikan anatomi paru pada model toraks, mahasiswa memperhatikan bahwa paru sisi kanan memiliki dua fisura (horizontal dan oblik) sedangkan paru sisi kiri hanya memiliki satu fisura oblik serta cekungan khas di tepi medialnya untuk apeks jantung. Jumlah lobus paru kanan dan kiri beserta nama cekungan tersebut adalah…',
     options: [
-      'Kanan 2 lobus, kiri 3 lobus; hilus tiroid',
-      'Kanan 3 lobus (superior, medius, inferior) dan kiri 2 lobus (superior, inferior) dengan insisura kardiaka (cardiac notch)',
-      'Keduanya memiliki 4 lobus simetris tanpa cekungan',
-      'Kanan 1 lobus, kiri 3 lobus; trigonum vesicae',
-      'Kanan 3 lobus, kiri 3 lobus dipisahkan karina',
+      'Kanan 2 lobus, kiri 3 lobus dengan fisura horizontalis dan insisura torakalis',
+      'Kanan 3 lobus, kiri 2 lobus dengan cekungan insisura kardiaka (cardiac notch)',
+      'Kanan 3 lobus, kiri 3 lobus dengan cekungan sulkus aortikus di tepi medial',
+      'Kanan 2 lobus, kiri 2 lobus dengan batas cekungan hilus pulmonalis anterior',
+      'Kanan 4 lobus, kiri 3 lobus dengan lekukan karina trakea pada tepi medial'
     ],
     correct: 1,
     visual: {
@@ -276,11 +276,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Rasio FEV1/FVC pada Penyakit Obstruktif vs Restriktif',
     text: 'Dua pasien menjalani tes spirometri. Pasien A mengalami penyempitan jalan napas kronis (asma/PPOK) sehingga sulit menghembuskan udara keluar dengan cepat pada detik pertama, sedangkan Pasien B mengalami fibrosis paru yang membatasi pengembangan volume paru total. Perubahan khas spirometri Pasien A (pola obstruktif) adalah…',
     options: [
-      'FVC dan FEV1 naik drastis dengan rasio FEV1/FVC > 95%',
-      'Penurunan mencolok pada FEV1 sehingga rasio FEV1/FVC menurun (< 70%)',
-      'Residual Volume turun mendekati 0 mL',
-      'Tidal volume meningkat 5 kali lipat secara spontan',
-      'Kapasitas Vital selalu normal sempurna di atas 120% prediksi',
+      'FVC dan FEV1 meningkat bersamaan dengan rasio FEV1/FVC di atas 85%',
+      'Penurunan tajam pada FEV1 sehingga rasio FEV1/FVC menurun di bawah 70%',
+      'Penurunan seimbang pada FVC dan FEV1 sehingga rasio FEV1/FVC tetap normal',
+      'Penurunan Residual Volume hingga di bawah 50% dengan TLC yang menyusut',
+      'Peningkatan Peak Expiratory Flow disertai penurunan kapasitas inspirasi'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nPada gangguan obstruktif (asma, PPOK/bronkitis kronis/emfisema), hambatan aliran ekspirasi menurunkan volume ekspirasi paksa detik pertama (FEV1) jauh lebih tajam daripada FVC sehingga rasio FEV1/FVC turun (<70%). Pada kelainan restriktif (fibrosis paru), FVC maupun FEV1 turun seimbang sehingga rasio FEV1/FVC normal atau bahkan meningkat.',
@@ -292,11 +292,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Mukosiliar Eskalator Saluran Napas',
     text: 'Pasien perokok berat mengalami kelumpuhan silia pada epitel bertingkat semu bersilia (pseudostratified ciliated columnar epithelium) sepanjang trakea dan bronkus sehingga mengalami batuk berdahak kronis setiap pagi. Fungsi fisiologis normal epitel bersilia bersama sel goblet tersebut adalah…',
     options: [
-      'Menghasilkan surfaktan untuk menurunkan tegangan permukaan pleura',
-      'Menangkap debu/mikroba pada lapisan mukus lalu menyapunya ke arah faring (eskalator mukosiliar) untuk ditelan atau dibatukkan',
-      'Melakukan difusi primer oksigen ke dalam arteri bronkialis',
-      'Memecah CO₂ menjadi glukosa secara anaerob',
-      'Menutup rima glotis saat inspirasi paksa',
+      'Menghasilkan surfaktan lipoprotein untuk menurunkan tegangan permukaan alveolus',
+      'Menangkap partikel/mikroba di mukus lalu menyapunya ke faring (eskalator mukosiliar)',
+      'Melakukan pertukaran gas oksigen primer secara difusi menuju kapiler bronkialis',
+      'Mendeteksi perubahan tekanan parsial CO₂ untuk memicu refleks bronkokonstriksi',
+      'Mengatur tekanan negatif kavum pleura selama fase inspirasi tenang maupun paksa'
     ],
     correct: 1,
     visual: {
@@ -315,11 +315,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Dead Space Anatomis vs Ventilasi Alveolar',
     text: 'Ketika seseorang bernapas sangat dangkal (misal Tidal Volume hanya 180 mL), hampir seluruh udara yang dihirup hanya mengisi rongga hidung, faring, laring, trakea, dan bronkus tanpa mencapai alveolus (±150 mL). Zona penghantar tempat tidak terjadi pertukaran gas tersebut disebut…',
     options: [
-      'Zona respiratorik',
-      'Ruang rugi anatomis (anatomical dead space)',
+      'Zona respiratorik terminal',
+      'Ruang rugi anatomis (dead space)',
       'Kapasitas residu fungsional',
-      'Pleura viseralis',
-      'Kapasitas inspirasi bersih',
+      'Volume cadangan ekspirasi',
+      'Kapasitas inspirasi efektif'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nSaluran napas penghantar (hidung sampai bronkiolus terminalis, volume ±150 mL pada dewasa) tidak memiliki alveoli sehingga tidak melakukan pertukaran gas → disebut anatomical dead space. Napas dangkal dan cepat menurunkan efisiensi ventilasi alveolar karena porsi udara di dead space tetap konstan.',
@@ -331,11 +331,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Kerja Otot Laring & Pita Suara (Fonasi)',
     text: 'Seorang penyanyi menghasilkan nada tinggi yang jernih dengan mengatur aliran udara ekspirasi melewati pita suara sejati (plika vokalis) di dalam laring. Perubahan mekanis pada pita suara yang menghasilkan nada (pitch) suara lebih tinggi adalah…',
     options: [
-      'Pita suara menebal dan mengendur total akibat relaksasi kartilago krikoid',
-      'Pita suara menegang dan memanjang akibat kerja otot intrinsik laring sehingga bergetar pada frekuensi lebih tinggi',
-      'Epiglotis menutup sempurna celah glotis selama ekspirasi berlangsung',
-      'Trakea memendek karena kontraksi otot diafragma ke atas',
-      'Konka nasalis inferior bergetar menutup nasofaring',
+      'Pita suara menebal dan memendek akibat relaksasi otot krikotiroid laring',
+      'Pita suara menegang dan memanjang sehingga bergetar pada frekuensi lebih tinggi',
+      'Pita suara menipis dan melebar akibat abduksi penuh kartilago aritenoid',
+      'Celah rima glotis terbuka maksimal sehingga aliran udara tidak menimbulkan getaran',
+      'Kartilago epiglotis menekan pita suara palsu agar resonansi trakea meningkat'
     ],
     correct: 1,
     visual: {
@@ -354,11 +354,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Efek Suhu & Asam pada Kurva Disosiasi Oksihemoglobin',
     text: 'Di dalam jaringan otot yang sedang aktif berkontraksi, suhu meningkat, PCO₂ naik, dan pH sedikit turun menjadi lebih asam (Efek Bohr). Kondisi fisiologis jaringan aktif tersebut berdampak pada ikatan oksigen-hemoglobin berupa…',
     options: [
-      'Hemoglobin mengikat oksigen jauh lebih erat sehingga tidak melepaskannya ke sel otot',
-      'Pergeseran kurva ke kanan — menurunkan afinitas Hb terhadap O₂ sehingga pelepasan oksigen ke jaringan aktif meningkat',
-      'Hb berikatan permanen dengan nitrogen atmosfer',
-      'Sel darah merah berubah menjadi makrofag alveolar',
-      'Kadar oksihemoglobin di vena meningkat mendekati 100%',
+      'Pergeseran kurva ke kiri — meningkatkan afinitas Hb sehingga O₂ tertahan di darah',
+      'Pergeseran kurva ke kanan — menurunkan afinitas Hb sehingga pelepasan O₂ meningkat',
+      'Pergeseran kurva ke atas — menaikkan kapasitas ikat maksimal O₂ melampaui 100%',
+      'Kurva menjadi linier — melepaskan O₂ secara konstan tanpa dipengaruhi tekanan parsial',
+      'Pergeseran kurva ke kiri — menurunkan disosiasi oksihemoglobin di kapiler otot aktif'
     ],
     correct: 1,
     visual: {
@@ -382,10 +382,10 @@ export const IBD_UAS150_PART_B = [
     text: 'Spermatozoa dibentuk di tubulus seminiferus testis, namun masih belum mampu berenang progresif dan belum matur hingga mengalami pematangan motilitas lalu keluar saat ejakulasi. Urutan jalur saluran yang dilewati sperma secara tepat mulai dari testis hingga keluar uretra adalah…',
     options: [
       'Testis → Duktus ejakulatorius → Epididimis → Vas deferens → Uretra',
-      'Testis → Epididimis → Vas deferens (duktus deferens) → Duktus ejakulatorius → Uretra',
-      'Testis → Prostat → Vesikula seminalis → Epididimis → Uretra',
-      'Epididimis → Tubulus seminiferus → Vesikula seminalis → Uretra',
-      'Kelenjar Cowper → Vas deferens → Testis → Uretra',
+      'Testis → Epididimis → Vas deferens → Duktus ejakulatorius → Uretra',
+      'Testis → Vas deferens → Epididimis → Duktus ejakulatorius → Uretra',
+      'Testis → Rete testis → Duktus ejakulatorius → Epididimis → Uretra',
+      'Testis → Epididimis → Duktus ejakulatorius → Vas deferens → Uretra'
     ],
     correct: 1,
     visual: {
@@ -406,11 +406,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Fungsi Tiga Kelenjar Aksesori Semen Pria',
     text: 'Analisis cairan semen menunjukkan volume normal (2–5 mL) namun motilitas sperma lemah karena kadar gula nutrisi utama sperma sangat rendah dan pH semen terlalu asam. Kelenjar aksesori penghasil fruktosa terbanyak (±60–70% volume semen) serta kelenjar penghasil cairan alkali penyeimbang asam vagina secara berurutan adalah…',
     options: [
-      'Kelenjar Cowper dan Epididimis',
-      'Vesikula seminalis (fruktosa) dan Kelenjar prostat (cairan susu alkali + asam sitrat/PSA)',
-      'Kelenjar prostat (fruktosa) dan Sel Sertoli (cairan alkali)',
-      'Kelenjar Bartholin dan Sel Leydig',
-      'Testis bagian rete dan Kelenjar adrenal',
+      'Kelenjar bulbouretralis (Cowper) dan Epididimis',
+      'Vesikula seminalis (fruktosa) dan Kelenjar prostat (cairan alkali)',
+      'Kelenjar prostat (fruktosa) dan Vesikula seminalis (cairan alkali)',
+      'Epididimis (fruktosa) dan Kelenjar bulbouretralis (cairan alkali)',
+      'Sel Sertoli (fruktosa) dan Kelenjar bulbouretralis (cairan alkali)'
     ],
     correct: 1,
     visual: {
@@ -431,11 +431,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Regulasi Hormonal Testis (Sel Leydig vs Sel Sertoli)',
     text: 'Seorang pria dewasa mengalami gangguan spermatogenesis akibat kelainan spesifik reseptor hormon gonadotropin di dalam tubulus seminiferus testis, sementara kadar testosteron serum tetap normal. Pasangan hormon dan sel target spesifik di testis yang tepat adalah…',
     options: [
-      'LH merangsang sel Sertoli hasilkan testosteron; FSH merangsang sel Leydig hasilkan sperma',
-      'LH merangsang sel Leydig interstisial memproduksi testosteron; FSH merangsang sel Sertoli mendukung spermatogenesis & menghasilkan inhibin',
-      'Oksitosin merangsang sel Leydig; Prolaktin merangsang sel Sertoli',
-      'GnRH langsung bekerja pada sel sperma matang tanpa lewat hipofisis',
-      'Estrogen dari prostat menekan langsung epididimis',
+      'LH merangsang sel Sertoli memproduksi testosteron; FSH merangsang sel Leydig membentuk sperma',
+      'LH merangsang sel Leydig memproduksi testosteron; FSH merangsang sel Sertoli dukung spermatogenesis',
+      'LH merangsang sel granulosa menghasilkan inhibin; FSH merangsang vesikula seminalis sekresi fruktosa',
+      'GnRH merangsang langsung sel Leydig menghasilkan sperma; LH menekan aktivitas sel Sertoli',
+      'FSH merangsang sel Leydig menghasilkan androgen; LH menghambat pematangan sperma di epididimis'
     ],
     correct: 1,
     visual: {
@@ -456,9 +456,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Spermatosit primer → Spermatogonium → Spermatid → Spermatosit sekunder → Spermatozoa',
       'Spermatogonium → Spermatosit primer → Spermatosit sekunder → Spermatid → Spermatozoa',
-      'Spermatid → Spermatogonium → Spermatosit sekunder → Spermatozoa',
-      'Oogonium → Spermatosit primer → Badan polar → Spermatozoa',
-      'Spermatogonium → Spermatozoa langsung tanpa tahap spermatosit',
+      'Spermatogonium → Spermatosit sekunder → Spermatosit primer → Spermatid → Spermatozoa',
+      'Spermatosit primer → Spermatosit sekunder → Spermatogonium → Spermatid → Spermatozoa',
+      'Spermatogonium → Spermatid → Spermatosit primer → Spermatosit sekunder → Spermatozoa'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nTahap spermatogenesis: Spermatogonium (2n, mitosis) → Spermatosit primer (2n, memasuki meiosis I) → 2 Spermatosit sekunder (n, meiosis II) → 4 Spermatid (n, bulat) → spermiogenesis (pematangan morfologi tanpa pembelahan) → 4 Spermatozoa (n, berflagel).',
@@ -470,11 +470,11 @@ export const IBD_UAS150_PART_B = [
     topic: '5 Tahap Aktivitas Seksual Pria (Parasimpatis vs Simpatis)',
     text: 'Pasien mengalami cedera saraf otonom pelvis sehingga masih dapat melakukan refleks ejakulasi, namun gagal mencapai ereksi penis awal karena vasodilatasi pembuluh darah korpus kavernosum tidak terjadi. Tahapan aktivitas seksual pria beserta kendali otonomnya yang paling tepat adalah…',
     options: [
-      'Ereksi oleh simpatis; Emisi & Ejakulasi oleh parasimpatis murni',
-      'Ereksi oleh parasimpatis (vasodilatasi nitrat oksida); Emisi & Ejakulasi oleh simpatis serta refleks somatik otot bulbospongiosus',
-      'Semua lima tahap dikendalikan penuh hormon progesteron saja',
-      'Lubrikasi oleh saraf somatik N. XI; Resolusi oleh parasimpatis akut',
-      'Ereksi terjadi akibat vasokonstriksi arteri pudenda interna',
+      'Ereksi dikendalikan simpatis; emisi dan ejakulasi dikendalikan parasimpatis murni',
+      'Ereksi oleh parasimpatis (vasodilatasi NO); emisi & ejakulasi oleh simpatis dan somatik',
+      'Ereksi oleh saraf somatik pudendus; emisi dan ejakulasi sepenuhnya oleh refleks parasimpatis',
+      'Ereksi akibat vasokonstriksi simpatis korpus kavernosum; ejakulasi akibat relaksasi otot polos',
+      'Ereksi dan emisi oleh parasimpatis sakral; ejakulasi hanya dikendalikan hormon testosteron'
     ],
     correct: 1,
     visual: {
@@ -497,9 +497,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Pars interstisialis (intramural)',
       'Ampula tuba fallopi',
-      'Serviks uteri kanalis eksternus',
-      'Forniks posterior vagina',
-      'Korpus albikans ovarium',
+      'Istmus tuba fallopi',
+      'Infundibulum fimbria',
+      'Kanalis servikalis uteri'
     ],
     correct: 1,
     visual: {
@@ -520,9 +520,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Perimetrium → Miometrium → Endometrium',
       'Endometrium → Miometrium → Perimetrium',
-      'Epidermis → Dermis → Miometrium',
-      'Tunica vaginalis → Stratum basale → Endokardium',
-      'Miometrium → Endometrium → Peritoneum parietal',
+      'Endometrium → Perimetrium → Miometrium',
+      'Miometrium → Endometrium → Perimetrium',
+      'Perimetrium → Endometrium → Miometrium'
     ],
     correct: 1,
     visual: {
@@ -541,11 +541,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Oogenesis & Cadangan Folikel Ovarium',
     text: 'Berbeda dengan spermatogenesis yang terus membentuk sel induk baru sejak pubertas, jumlah oosit primer wanita telah terbentuk sejak kehidupan janin dan menyusut drastis seiring waktu. Perkiraan jumlah oosit saat lahir, saat pubertas, dan jumlah total yang benar-benar berovulasi sepanjang masa reproduktif adalah…',
     options: [
-      'Lahir 200 → Pubertas 40 → Ovulasi 4',
-      'Lahir ±2 juta → Pubertas ±400.000 → Ovulasi seumur hidup hanya ±400',
-      'Lahir 0 → Pubertas 100 juta → Ovulasi 10 juta',
-      'Lahir 400.000 → Pubertas 2 juta → Ovulasi 100.000',
-      'Jumlah oosit terus bertambah konstan hingga usia 70 tahun',
+      'Lahir ±400.000 → Pubertas ±2 juta → Ovulasi seumur hidup ±4.000',
+      'Lahir ±2 juta → Pubertas ±400.000 → Ovulasi seumur hidup ±400',
+      'Lahir ±7 juta → Pubertas ±2 juta → Ovulasi seumur hidup ±40.000',
+      'Lahir ±200.000 → Pubertas ±40.000 → Ovulasi seumur hidup ±40',
+      'Lahir ±400.000 → Pubertas ±40.000 → Ovulasi seumur hidup ±1.200'
     ],
     correct: 1,
     visual: {
@@ -568,9 +568,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Fase sekretori uterus & fase luteal ovarium',
       'Fase proliferatif uterus & fase folikular ovarium',
-      'Fase menstruasi uterus & fase ovulasi',
-      'Fase iskemik & fase menopause prematur',
-      'Fase implantasi & fase korpus albikans',
+      'Fase menstruasi uterus & fase ovulasi ovarium',
+      'Fase proliferatif uterus & fase luteal ovarium',
+      'Fase sekretori uterus & fase folikular ovarium'
     ],
     correct: 1,
     visual: {
@@ -591,11 +591,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Umpan Balik Positif & LH Surge Ovulasi',
     text: 'Pada akhir fase folikular siklus 28 hari, folikel dominan (de Graaf) menghasilkan kadar estrogen tinggi secara persisten selama >36 jam. Berbeda dari mayoritas sistem hormon lain, estrogen yang sangat tinggi menjelang hari ke-14 ini justru memicu mekanisme unik berupa…',
     options: [
-      'Umpan balik negatif total yang menghentikan seluruh sekresi GnRH',
-      'Umpan balik positif ke hipotalamus-hipofisis yang memicu lonjakan tajam LH (LH surge) dan mendorong ovulasi',
-      'Lonjakan progesteron mendadak sebelum folikel pecah',
-      'Sekresi oksitosin dari ovarium untuk merobek serviks',
-      'Penghentian FSH sehingga korpus albikans berubah menjadi blastokista',
+      'Umpan balik negatif kuat yang menekan sekresi GnRH dan LH hingga mendekati nol',
+      'Umpan balik positif ke hipotalamus-hipofisis yang memicu lonjakan LH (LH surge)',
+      'Lonjakan progesteron mendadak dari korpus luteum sebelum pelepasan oosit sekunder',
+      'Penghambatan total sekresi FSH oleh inhibin A sehingga folikel dominan mengalami atresia',
+      'Aktivasi sekresi prolaktin hipofisis anterior untuk merangsang pecahnya dinding folikel'
     ],
     correct: 1,
     visual: {
@@ -616,11 +616,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Korpus Luteum, Progesteron & Fase Sekretori',
     text: 'Setelah ovulasi pada hari ke-14, sisa dinding folikel yang pecah di bawah pengaruh LH berubah menjadi struktur kelenjar kuning sementara penghasil hormon utama penyiapan "sarang" endometrium fase sekretori. Jika tidak terjadi pembuahan, setelah ±10–14 hari struktur ini mengalami degenerasi menjadi jaringan parut putih bernama korpus albikans. Struktur kuning sementara tersebut adalah…',
     options: [
-      'Folikel primordial',
-      'Korpus luteum (penghasil dominan progesteron & sebagian estrogen)',
-      'Trofoblas sinsitial',
-      'Kelenjar Bartholin',
-      'Zona pelusida',
+      'Folikel de Graaf (penghasil dominan estrogen)',
+      'Korpus luteum (penghasil dominan progesteron)',
+      'Trofoblas sinsitial (penghasil utama hCG)',
+      'Korpus hemoragikum (penghasil dominan FSH)',
+      'Sel teka interna (penghasil dominan androgen)'
     ],
     correct: 1,
     visual: {
@@ -641,11 +641,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Implantasi Blastokista & Hormon hCG',
     text: 'Jika fertilisasi berhasil di ampula tuba, zigot membelah sambil berjalan ke kavum uteri hingga menanamkan diri di endometrium pada hari ke-5 sampai ke-7 pasca-ovulasi dalam stadium blastokista. Hormon yang segera disekresikan lapisan trofoblas agar korpus luteum tetap hidup dan terdeteksi pada tes kehamilan urin adalah…',
     options: [
-      'Prolaktin plasenta',
+      'Human Placental Lactogen (hPL)',
       'Human Chorionic Gonadotropin (hCG)',
       'Follicle-Stimulating Hormone (FSH)',
-      'Inhibin B',
-      'Aldosteron korionik',
+      'Gonadotropin-Releasing Hormone (GnRH)',
+      'Luteinizing Hormone (LH)'
     ],
     correct: 1,
     visual: {
@@ -664,11 +664,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Penentu Jenis Kelamin Genetik Janin',
     text: 'Sepasang suami istri berdiskusi mengenai faktor biologis penentu jenis kelamin anak secara kromosomal saat fertilisasi. Pernyataan genetika manusia yang paling akurat menjelaskan hal tersebut adalah…',
     options: [
-      'Ovum menentukan jenis kelamin karena selalu membawa kromosom X atau Y bergantian',
-      'Spermatozoa menentukan jenis kelamin karena ovum normal selalu membawa 22A+X, sedangkan sperma membawa 22A+X (anak perempuan XX) atau 22A+Y (anak laki-laki XY)',
-      'Jenis kelamin ditentukan seluruhnya oleh pH vagina saat fase luteal',
-      'Kelenjar prostat menghasilkan kromosom XX dan vesikula seminalis menghasilkan XY',
-      'Jenis kelamin embrio ditentukan oleh kadar hCG pada minggu ke-20 kehamilan',
+      'Ovum membawa 22A+X atau 22A+Y secara acak, sedangkan sperma selalu membawa 22A+X',
+      'Sperma menentukan jenis kelamin (22A+X menghasilkan XX atau 22A+Y menghasilkan XY)',
+      'Kombinasi kromosom autosom ibu menentukan ekspresi gen SRY pada embrio minggu awal',
+      'Rasio kadar estrogen dan progesteron tuba fallopi mengubah kromosom X menjadi Y',
+      'Kedua gamet membawa pasangan kromosom XY yang salah satunya gugur saat pembelahan'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nSemua sel ovum normal hasil oogenesis membawa kromosom seks X (homogametik 22+X). Spermatozoa hasil meiosis dapat membawa X (22+X) atau Y (22+Y) (heterogametik). Fertilisasi ovum X dengan sperma X menghasilkan zigot perempuan (46,XX); dengan sperma Y menghasilkan zigot laki-laki (46,XY).',
@@ -680,11 +680,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Fisiologi Menopause & Profil Hormon',
     text: 'Seorang perempuan berusia 52 tahun tidak lagi mengalami menstruasi selama 14 bulan berturut-turut, sering merasa semburan panas (hot flashes), dan hasil lab menunjukkan perubahan hormon reproduksi khas menopause. Profil hormonal yang secara fisiologis terjadi saat menopause adalah…',
     options: [
-      'Estrogen dan progesteron meningkat sangat tinggi, sedangkan FSH dan LH turun mendekati nol',
-      'Cadangan folikel ovarium habis → Estrogen dan progesteron turun drastis → hilangnya umpan balik negatif membuat FSH dan LH hipofisis naik tinggi',
-      'FSH turun tajam dan testosteron meningkat 10 kali lipat',
-      'hCG meningkat permanen akibat tidak adanya korpus albikans',
-      'Progesteron tinggi terus memicu fase proliferatif abadi',
+      'Estrogen dan progesteron meningkat sangat tinggi, sedangkan FSH dan LH turun tajam',
+      'Folikel habis sehingga estrogen-progesteron turun drastis, memicu FSH dan LH naik tinggi',
+      'Estrogen turun tajam disertai penurunan FSH dan LH akibat kegagalan hipofisis anterior',
+      'Progesteron meningkat persisten sementara estrogen, FSH, dan LH berada pada kadar rendah',
+      'Kadar inhibin B dan estrogen tetap stabil, sedangkan LH melonjak tinggi tanpa perubahan FSH'
     ],
     correct: 1,
     visual: {
@@ -703,11 +703,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Kontrol Suhu Testis & Skrotum',
     text: 'Seorang bayi laki-laki mengalami kelainan testis belum turun ke skrotum (kriptorkismus) yang bila tidak dikoreksi dapat merusak spermatogenesis di kemudian hari. Alasan fisiologis testis harus berada di luar rongga abdomen di dalam skrotum adalah…',
     options: [
-      'Agar testis langsung terpapar sinar matahari untuk sintesis testosteron',
-      'Proses spermatogenesis optimal membutuhkan suhu 2–3 °C lebih rendah dari suhu inti tubuh (±34–35 °C), diatur otot dartos dan kremaster',
-      'Testis membutuhkan tekanan atmosfer yang lebih tinggi untuk memproduksi fruktosa',
-      'Untuk menjauhkan sel Leydig dari aliran darah aorta abdominalis',
-      'Agar duktus deferens memendek menjadi 2 cm',
+      'Mencegah penekanan organ abdomen yang dapat menyumbat aliran vena testikularis',
+      'Spermatogenesis optimal butuh suhu 2–3 °C lebih rendah dari suhu inti (±34–35 °C)',
+      'Mempertahankan suhu 2–3 °C lebih tinggi dari suhu inti agar pembelahan meiosis cepat',
+      'Mengurangi paparan hormon kortisol sistemik yang merusak sel Leydig interstisial',
+      'Mempercepat aliran cairan semen dari vesikula seminalis menuju duktus ejakulatorius'
     ],
     correct: 1,
     visual: {
@@ -726,11 +726,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Peran Oksitosin & Prolaktin pada Laktasi & Persalinan',
     text: 'Seorang ibu pasca-persalinan mulai menyusui bayinya; hisapan bayi pada puting merangsang refleks neuroendokrin ganda di hipofisis. Perbedaan peran spesifik hormon prolaktin dan oksitosin saat menyusui yang benar adalah…',
     options: [
-      'Prolaktin memeras ASI keluar (let-down reflex); oksitosin memproduksi sel sperma',
-      'Prolaktin (hipofisis anterior) merangsang sintesis/produksi ASI oleh alveoli payudara; Oksitosin (hipofisis posterior) memicu kontraksi sel mioepitel mengeluarkan ASI (let-down reflex) serta involusi uterus',
-      'Keduanya dihasilkan oleh sel granulosa ovarium',
-      'Oksitosin menghambat kontraksi miometrium saat kala II persalinan',
-      'Prolaktin hanya bekerja pada saat ovulasi hari ke-14',
+      'Prolaktin memicu pengeluaran ASI (let-down reflex); oksitosin merangsang sintesis ASI alveoli',
+      'Prolaktin merangsang sintesis ASI alveoli; oksitosin memicu ejeksi ASI & involusi uterus',
+      'Keduanya disekresikan hipofisis anterior untuk merangsang sintesis ASI dan menahan ovulasi',
+      'Oksitosin merangsang pertumbuhan duktus payudara; prolaktin memicu kontraksi sel mioepitel',
+      'Prolaktin bekerja hanya pada trimester ketiga; oksitosin menggantikan produksi ASI pascapersalinan'
     ],
     correct: 1,
     visual: {
@@ -749,11 +749,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Ligamen Penopang Uterus & Perubahan Mukus Serviks',
     text: 'Sepanjang siklus haid wanita, konsistensi lendir serviks berubah akibat fluktuasi hormon ovarium. Menjelang ovulasi saat estrogen mendominasi, lendir serviks menjadi jernih, encer, dan sangat elastis bila direntangkan (spinnbarkeit positif) dengan tujuan fisiologis…',
     options: [
-      'Membentuk sumbat kental kedap sperma agar tidak terjadi pembuahan',
-      'Mempermudah penetrasi dan kelangsungan hidup spermatozoa menuju rongga uterus',
-      'Meluruhkan lapisan miometrium rahim',
-      'Menghambat aktivitas silia fimbria tuba fallopi',
-      'Mengubah pH rongga abdomen menjadi sangat asam (pH 2)',
+      'Membentuk sumbat kental kedap sperma guna melindungi kavum uteri dari mikroorganisme',
+      'Mempermudah penetrasi, transportasi, dan kelangsungan hidup spermatozoa menuju uterus',
+      'Meningkatkan keasaman kanalis servikalis agar sperma abnormal terseleksi sebelum masuk',
+      'Memicu peluruhan lapisan stratum fungsionalis endometrium menjelang fase luteal',
+      'Menghambat pergerakan silia tuba fallopi agar ovum tidak segera masuk ke kavum uteri'
     ],
     correct: 1,
     visual: {
@@ -772,11 +772,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Vagina, pH Asam & Forniks Posterior',
     text: 'Secara fisiologis mukosa vagina wanita usia subur mempertahankan pH asam sekitar 3,8–4,5 guna melindungi saluran reproduksi internal dari patogen luar. Mekanisme normal yang menciptakan suasana asam pelindung tersebut adalah…',
     options: [
-      'Sekresi asam klorida langsung oleh kelenjar prostat wanita',
-      'Fermentasi glikogen sel epitel vagina oleh flora normal Lactobacillus (Döderlein) menghasilkan asam laktat',
-      'Rempesan asam urat dari sfingter uretra internus',
-      'Ekskresi bilirubin oleh sel sertoli klitoris',
-      'Penumpukan urea dari perimetrium setiap hari',
+      'Sekresi bikarbonat dan asam klorida langsung oleh kelenjar vestibularis mayor serviks',
+      'Fermentasi glikogen epitel vagina oleh Lactobacillus (Döderlein) menjadi asam laktat',
+      'Difusi pasif asam sitrat dari cairan endometrium yang mengalir turun setiap hari',
+      'Oksidasi asam lemak oleh kelenjar sebasea vulva menjadi asam butirat pelindung',
+      'Ekskresi ion hidrogen secara aktif oleh sel epitel skuamosa di bawah pengaruh FSH'
     ],
     correct: 1,
     visual: {
@@ -795,11 +795,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Pubertas & Umpan Balik Negatif Testosteron',
     text: 'Seorang binaragawan menyalahgunakan injeksi testosteron eksogen dosis tinggi terus-menerus, namun beberapa bulan kemudian mengalami penyusutan ukuran testis dan penurunan jumlah sperma (oligospermia). Penjelasan mekanisme umpan balik endokrin yang terjadi adalah…',
     options: [
-      'Testosteron eksogen menstimulasi sel Sertoli menghasilkan lebih banyak sperma',
-      'Kadar testosteron tinggi menekan hipotalamus (GnRH) & hipofisis anterior (LH & FSH) lewat umpan balik negatif sehingga sel Leydig & spermatogenesis ikut terhenti',
-      'Prostat menyekresikan hCG untuk melarutkan tubulus seminiferus',
-      'Kelenjar Cowper berubah menjadi korpus albikans',
-      'FSH meningkat lima kali lipat dan membekukan epididimis',
+      'Testosteron eksogen memicu hipertrofi sel Sertoli sehingga pematangan sperma terganggu',
+      'Testosteron tinggi menekan GnRH, LH, dan FSH lewat umpan balik negatif hingga testis mengecil',
+      'Kadar testosteron tinggi merangsang sekresi inhibin berlebih yang menaikkan LH secara toksik',
+      'Testosteron eksogen menghambat konversi estrogen sehingga vaskularisasi epididimis tersumbat',
+      'Kelebihan androgen meningkatkan suhu skrotum mendadak hingga menghentikan kerja otot kremaster'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nKelebihan androgen eksogen memberi umpan balik negatif kuat pada hipotalamus (menekan GnRH) dan hipofisis anterior (menekan sekresi LH dan FSH). Akibatnya stimulasi alami testis terhenti, produksi testosteron endogen turun, epitel tubulus seminiferus mengalami atrofi, dan produksi sperma anjlok.',
@@ -811,11 +811,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Kapasitasi Sperma & Reaksi Akrosom',
     text: 'Spermatozoa yang baru saja diejakulasikan sebenarnya belum langsung mampu menembus lapisan korona radiata dan zona pelusida ovum sebelum berada beberapa jam dalam saluran reproduksi wanita dan melepaskan enzim hidrolitik ujung kepalanya. Dua proses krusial sebelum fusi inti sperma-ovum tersebut secara berurutan adalah…',
     options: [
-      'Oogenesis dan luteolisis',
-      'Kapasitasi (di saluran reproduksi wanita) dilanjutkan reaksi akrosom (pelepasan enzim hialuronidase/akrosin)',
-      'Spermisida dan amenore sekunder',
-      'Menarke dan implantasi morula',
-      'Vasokonstriksi korpus spongiosum dan resolusi',
+      'Oogenesis primer dilanjutkan reaksi kortikal pelepasan granula zona pelusida',
+      'Kapasitasi di saluran wanita dilanjutkan reaksi akrosom (pelepasan enzim hidrolitik)',
+      'Spermiogenesis lanjutan di serviks diikuti fusi membran mitokondria ekor sperma',
+      'Aktivasi motilitas di epididimis diikuti pembentukan sumbat fibrin pada korona radiata',
+      'Luteinisasi folikel sekunder dilanjutkan penetrasi pasif tanpa keterlibatan enzim akrosin'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nKapasitasi terjadi di dalam saluran reproduksi wanita (membran akrosom sperma menjadi lebih permeabel terhadap Ca²⁺ dan gerak flagel hiperaktif). Saat mencapai zona pelusida ovum, kepala sperma mengalami reaksi akrosom — melepaskan enzim proteolitik/hialuronidase untuk menembus selubung ovum hingga terjadi fertilisasi.',
@@ -827,11 +827,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Vaskularisasi Endometrium & Peluruhan Menstruasi',
     text: 'Pada akhir fase luteal tanpa kehamilan, kadar progesteron dan estrogen turun drastis. Perubahan vaskular pada lapisan stratum fungsionalis endometrium yang memicu iskemia lalu peluruhan darah menstruasi adalah…',
     options: [
-      'Vasodilatasi permanen vena cava inferior',
-      'Vasospasme (konstriksi berkepanjangan) arteri spiralis endometrium yang memicu nekrosis iskemik lalu pecahnya pembuluh darah',
-      'Peningkatan drastis hCG yang mengaktifkan plasmin di tuba',
-      'Pembentukan sumbat trombosit permanen di ostium serviks',
-      'Kontraksi otot diafragma menjepit arteri uterina',
+      'Vasodilatasi menetap vena uterina yang menyebabkan stasis darah dan edema endometrium',
+      'Vasospasme berkepanjangan arteri spiralis endometrium yang memicu iskemia lalu luruh',
+      'Hiperplasia mendadak kelenjar endometrium akibat lonjakan kembali kadar estrogen darah',
+      'Pembentukan mikrotrombus masif di arteri arkuata miometrium yang menghentikan oksigenasi',
+      'Kontraksi otot polos tuba fallopi yang menarik lapisan stratum basale terlepas dari dinding'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nTurunnya progesteron dan estrogen di akhir siklus memicu pelepasan prostaglandin lokal yang menyebabkan vasokonstriksi/spasme arteri spiralis pada stratum fungsionalis endometrium → iskemia jaringan → luruh bersama darah menstruasi, sementara stratum basalis tetap utuh sebagai dasar regenerasi siklus berikutnya.',
@@ -843,11 +843,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Kelenjar Bartholin & Fungsi Vulva Wanita',
     text: 'Pada pemeriksaan anatomi genitalia eksterna wanita, terdapat sepasang kelenjar kecil yang bermuara di kanan dan kiri introitus vagina bagian posterior-lateral dan homolog dengan kelenjar Cowper pada pria untuk menghasilkan lendir pelumas saat rangsangan seksual. Kelenjar tersebut adalah…',
     options: [
-      'Kelenjar Skene parauretral saja',
+      'Kelenjar Skene (parauretralis)',
       'Kelenjar Bartholin (vestibularis mayor)',
-      'Kelenjar Montgomery areola',
-      'Kelenjar parotis inferior',
-      'Kelenjar tiroid isthmus',
+      'Kelenjar Montgomery (areolaris)',
+      'Kelenjar Cowper (bulbouretralis)',
+      'Kelenjar Littre (uretralis minor)'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nKelenjar vestibularis mayor (Bartholin) terletak di kanan-kiri orifisium vagina dan menyekresikan mukus pelumas saat terangsang (homolog dengan kelenjar bulbourethral/Cowper pada pria).',
@@ -927,11 +927,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Kelenjar Keringat Ekrin vs Apokrin & Sebasea',
     text: 'Seorang mahasiswa remaja berkeringat di seluruh tubuh saat olahraga siang hari (tidak berbau menyengat), namun merasa area ketiaknya berbau khas bila tidak mandi. Perbedaan fisiologis yang benar antara kelenjar ekrin dan kelenjar apokrin di dermis kulit adalah…',
     options: [
-      'Ekrin hanya di ketiak dan aktif saat pubertas; apokrin tersebar di seluruh tubuh sejak lahir untuk penguapan suhu',
-      'Ekrin tersebar luas di hampir seluruh kulit untuk termoregulasi (cairan encer pH 4–6); apokrin di aksila/genital bermuara ke folikel rambut dan kaya lipid-protein yang diurai bakteri',
-      'Kelenjar sebasea menghasilkan keringat jernih ke permukaan kulit tanpa lemak',
-      'Keduanya berada di luar epidermis tepatnya di atas stratum korneum',
-      'Apokrin tidak dipengaruhi hormon dan berhenti bekerja setelah usia 15 tahun',
+      'Ekrin hanya di aksila/genital aktif saat pubertas; apokrin tersebar luas untuk termoregulasi',
+      'Ekrin tersebar luas untuk termoregulasi (encer); apokrin di aksila/genital kaya lipid-protein',
+      'Ekrin bermuara ke folikel rambut hasilkan sebum; apokrin bermuara langsung ke pori epidermis',
+      'Keduanya aktif sejak lahir dengan komposisi elektrolit identik tanpa dipengaruhi hormon seks',
+      'Apokrin menghasilkan keringat encer pH 4–6; ekrin menghasilkan sekret pekat berbau khas'
     ],
     correct: 1,
     visual: {
@@ -952,11 +952,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Fungsi Kulit dalam Sintesis Vitamin D',
     text: 'Seorang lansia jarang keluar rumah sehingga mengalami defisiensi vitamin D dan kerapuhan tulang. Paparan sinar matahari UVB pada kulit secara normal memicu aktivasi awal vitamin D melalui tahapan berurutan organ…',
     options: [
-      'Dermis (UVB) → Kelenjar tiroid → Limpa menjadi kalsitonin aktif',
-      'Kulit (7-dehidrokolesterol oleh UVB menjadi kolekalsiferol/D₃) → Hati (kalsidiol) → Ginjal (kalsitriol aktif)',
-      'Hipodermis → Lambung → Pankreas menjadi insulin',
-      'Stratum korneum → Paru-paru → Usus besar menjadi pepsin',
-      'Kelenjar apokrin → Medula adrenal → Tulang langsung',
+      'Kulit (UVB menjadi kalsidiol) → Ginjal (kolekalsiferol) → Hati (kalsitriol aktif)',
+      'Kulit (UVB menjadi kolekalsiferol/D₃) → Hati (kalsidiol) → Ginjal (kalsitriol aktif)',
+      'Hati (7-dehidrokolesterol oleh UVB) → Kulit (kalsitriol) → Ginjal (kalsidiol aktif)',
+      'Kulit (UVB menjadi parathormon) → Tiroid (kalsitonin) → Tulang (kalsitriol aktif)',
+      'Ginjal (aktivasi UVB) → Hati (kolekalsiferol/D₃) → Usus halus (kalsidiol aktif)'
     ],
     correct: 1,
     visual: {
@@ -975,11 +975,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Hipodermis (Subkutis) & Distribusi Ketebalan',
     text: 'Seorang pasien kurus dengan malnutrisi berat tampak cekung pada area kelopak mata dan mudah kedinginan. Lapisan terdalam di bawah dermis yang tersusun atas jaringan ikat longgar dan adiposa berfungsi sebagai cadangan energi, bantalan mekanis, serta isolator panas adalah…',
     options: [
-      'Stratum granulosum',
-      'Stratum papilare',
-      'Hipodermis (jaringan subkutan), paling tebal di gluteal/abdomen dan paling tipis di periorbital (kelopak mata)',
-      'Kelenjar sebasea retikularis',
-      'Lempeng kuku (nail plate)',
+      'Stratum granulosum (kaya granula keratohialin dan lipid kedap air)',
+      'Dermis pars papilare (kaya pleksus kapiler dan korpuskel Meissner)',
+      'Hipodermis/subkutan (tebal di gluteal/abdomen, tipis di periorbital)',
+      'Dermis pars retikularis (anyaman padat serat kolagen dan elastin)',
+      'Stratum spinosum (kaya ikatan desmosom antarsel keratinosit epidermis)'
     ],
     correct: 2,
     visual: {
@@ -998,11 +998,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Reseptor Sensorik Kulit (Meissner, Pacini, Ruffini, Krause, Merkel, Bebas)',
     text: 'Saat seorang tunanetra membaca huruf Braille dengan ujung jari, ia mengandalkan reseptor sentuhan halus dan getaran frekuensi rendah di dermis papilaris, sedangkan saat telapak kakinya menginjak batu tajam atau mendapat tekanan dalam, reseptor dermis dalam berespons cepat. Pasangan reseptor untuk sentuhan ringan dan tekanan dalam/getaran cepat tersebut adalah…',
     options: [
-      'Badan Krause (sentuhan halus) dan Diskus Merkel (dingin)',
-      'Korpuskel Meissner (sentuhan ringan/tekstur halus) dan Korpuskel Pacini (tekanan dalam & getaran cepat)',
-      'Ujung saraf bebas (tekanan dalam) dan Korpus Ruffini (nyeri tusuk)',
-      'Melanosit (sentuhan ringan) dan Sel Langerhans (panas)',
-      'Korpuskel Pacini (sentuhan sangat halus) dan Korpuskel Meissner (suhu beku)',
+      'Korpuskel Ruffini (sentuhan ringan) dan Diskus Merkel (tekanan dalam & getaran cepat)',
+      'Korpuskel Meissner (sentuhan ringan) dan Korpuskel Pacini (tekanan dalam & getaran cepat)',
+      'Korpuskel Pacini (sentuhan ringan/tekstur) dan Korpuskel Meissner (tekanan dalam)',
+      'Ujung saraf bebas (sentuhan halus) dan Badan Krause (tekanan dalam & regangan kulit)',
+      'Diskus Merkel (getaran frekuensi tinggi) dan Korpuskel Ruffini (sentuhan ringan halus)'
     ],
     correct: 1,
     visual: {
@@ -1023,11 +1023,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Empat Mekanisme Perpindahan Panas Tubuh',
     text: 'Seorang pasien demam 39 °C dikompres dengan waslap air hangat dan diletakkan di ruangan dengan kipas angin berputar pelan agar suhu turun. Dari 4 mekanisme perpindahan panas (radiasi, konduksi, konveksi, evaporasi), perpindahan panas melalui aliran udara bergerak di sekitar kulit dan penguapan air dari permukaan kulit secara berurutan adalah…',
     options: [
-      'Konduksi dan Radiasi',
+      'Konduksi (aliran udara bergerak) dan Radiasi (penguapan cairan/keringat)',
       'Konveksi (aliran udara/cairan bergerak) dan Evaporasi (penguapan cairan/keringat)',
-      'Evaporasi dan Konduksi',
-      'Radiasi dan Difusi pasif',
-      'Osifikasi dan Konveksi',
+      'Evaporasi (aliran udara bergerak) dan Konduksi (penguapan cairan/keringat)',
+      'Radiasi (aliran udara bergerak) dan Konveksi (penguapan cairan/keringat)',
+      'Konduksi (kontak udara bergerak) dan Evaporasi (pemancaran gelombang inframerah)'
     ],
     correct: 1,
     visual: {
@@ -1046,11 +1046,11 @@ export const IBD_UAS150_PART_B = [
     topic: '6 Fungsi Utama Kulit (Absorpsi Transdermal & Proteksi)',
     text: 'Seorang pasien angina pektoris mendapatkan terapi koyo nitrogliserin yang ditempel di kulit dada karena sifat lipofilik obat mampu menembus lapisan kulit secara terbatas menuju kapiler dermis. Hal ini memanfaatkan salah satu dari enam fungsi dasar kulit, yaitu…',
     options: [
-      'Ekskresi mekanik stratum lusidum',
+      'Ekskresi selektif metabolit melalui stratum lusidum',
       'Absorpsi terbatas dan selektif (dasar obat transdermal)',
-      'Hematopoiesis sel darah merah di hipodermis',
-      'Sekresi insulin melalui kelenjar sebasea',
-      'Ventilasi O₂ langsung melewati keratinosit mati',
+      'Termoregulasi vaskular melalui pleksus vena subpapilaris',
+      'Proteksi mekanis terhadap radiasi ultraviolet dan gesekan',
+      'Sintesis prekursor hormon steroid di kelenjar sebasea'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nEnam fungsi utama kulit: (1) Pelindung fisik-kimia-biologis-UV, (2) Peraba/indra, (3) Pengatur suhu (termoregulasi), (4) Penyimpanan lemak & air, (5) Absorpsi terbatas/selektif (zat larut lemak, dasar sediaan topikal/transdermal), (6) Ekskresi keringat + regenerasi sel dan sintesis vitamin D.',
@@ -1065,8 +1065,8 @@ export const IBD_UAS150_PART_B = [
       'Stratum korneum',
       'Stratum spinosum',
       'Stratum lusidum',
-      'Hipodermis retikularis',
-      'Matriks kuku proksimal',
+      'Stratum granulosum',
+      'Stratum basale'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nStratum spinosum (lapisan sel berduri, 8–10 lapis sel) memiliki banyak jembatan antarsel (desmosom) yang mengikat kuat antar-keratinosit memberi daya tahan mekanis terhadap gesekan serta menampung sel Langerhans imunologis.',
@@ -1078,11 +1078,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Dermis: Kolagen, Elastin & Striae',
     text: 'Ibu hamil trimester ketiga sering mengalami peregangan cepat kulit perut sehingga muncul garis keputihan/keunguan (striae gravidarum) akibat robekan sebagian anyaman serat penyokong kulit pada lapisan tengah yang terletak tepat di bawah epidermis. Lapisan kulit beserta dua protein serabut utamanya yang memberi kekuatan tarik dan kelenturan adalah…',
     options: [
-      'Epidermis; keratin dan melanin',
+      'Epidermis (stratum korneum & basale); keratin dan melanin',
       'Dermis (pars papilaris & retikularis); kolagen dan elastin',
-      'Hipodermis; fosfolipid dan glikogen',
-      'Stratum lusidum; aktin dan miosin',
-      'Kuku; kalsium hidroksiapatit',
+      'Hipodermis (lapisan subkutan); jaringan adiposa dan glikogen',
+      'Epidermis (stratum spinosum & lusidum); filagrin dan desmosom',
+      'Fasia superfisialis (lapisan fibrosa); aktin dan tropomiosin'
     ],
     correct: 1,
     visual: {
@@ -1101,11 +1101,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Pembuluh Darah Kulit & Termoregulasi',
     text: 'Ketika seseorang berada di lingkungan bersuhu −5 °C tanpa jaket tebal, ujung jari dan bibir tampak kebiruan/pucat serta teraba dingin. Respons vaskular di pleksus pembuluh darah dermis yang dipicu pusat termoregulasi hipotalamus tersebut bertujuan untuk…',
     options: [
-      'Vasodilatasi maksimal agar lebih banyak panas keluar ke udara',
-      'Vasokonstriksi arteriol kulit untuk meminimalkan aliran darah dekat permukaan sehingga kehilangan panas berkurang (menghemat panas inti)',
-      'Peningkatan drastis sekresi kelenjar ekrin di seluruh tubuh',
-      'Menghentikan aliran darah koroner jantung',
-      'Memicu pelepasan histamin sistemik oleh basofil',
+      'Vasodilatasi arteriol kulit untuk mempercepat pelepasan panas ke lingkungan sekitar',
+      'Vasokonstriksi arteriol kulit untuk meminimalkan aliran permukaan dan hemat panas inti',
+      'Peningkatan sekresi kelenjar keringat ekrin guna mempertahankan kelembapan permukaan',
+      'Pembukaan anastomosis arteriovena superfisial agar saturasi oksigen perifer meningkat',
+      'Penurunan tonus simpatis kapiler dermis sehingga perfusi kulit tetap tinggi saat dingin'
     ],
     correct: 1,
     visual: {
@@ -1124,11 +1124,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Siklus Regenerasi Epidermis (Turnover Sel)',
     text: 'Sel-sel baru yang terus bermitosis di stratum basale akan terdorong ke atas, memproduksi keratin, lalu mati dan terkelupas sebagai sisik tanduk dari stratum korneum. Durasi rata-rata pembaruan penuh sel epidermis manusia sehat dari stratum basale hingga mengelupas adalah…',
     options: [
-      '2–4 jam',
+      '3–7 hari (kurang dari satu minggu)',
       '28–45 hari (sekitar 4–6 minggu)',
-      '1–2 tahun',
-      '120 hari persis seperti eritrosit',
-      'Tidak pernah mengalami regenerasi setelah lahir',
+      '90–120 hari (seperti umur eritrosit)',
+      '6–12 bulan (bergantung paparan UV)',
+      '10–14 hari (sekitar dua minggu)'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nSiklus turnover epidermis normal manusia dewasa memerlukan waktu sekitar 28–45 hari (rata-rata ±4 minggu untuk migrasi sel basale hingga menjadi sel tanduk terkelupas di korneum).',
@@ -1142,9 +1142,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Ujung bebas kuku (free edge)',
       'Matriks kuku (nail matrix)',
-      'Korpuskel Pacini palmaris',
-      'Stratum lusidum',
-      'Kelenjar apokrin',
+      'Dasar kuku (nail bed)',
+      'Eponikium (kutikula kuku)',
+      'Hiponikium (lipatan distal)'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nMatriks kuku terletak di bawah lipatan kuku proksimal (bagian proksimalnya tampak sebagai lunula pucat); di sinilah sel epitel terus membelah dan mengalami keratinisasi keras membentuk lempeng kuku (nail plate). Kerusakan matriks menyebabkan distrofi atau tidak tumbuhnya kuku baru.',
@@ -1156,11 +1156,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Sebum, pH Kulit & Mantles Pelindung',
     text: 'Selain melumasi batang rambut dan mencegah kulit pecah-pecah, campuran sebum dari kelenjar sebasea dan keringat asam dari kelenjar ekrin membentuk lapisan tipis di permukaan kulit ("acid mantle") dengan pH sekitar 4,5–6,0 yang berperan penting sebagai…',
     options: [
-      'Media subur pertumbuhan bakteri patogen di dermis',
+      'Lapisan nutrisi organik bagi pertumbuhan flora anaerob obligat di dermis',
       'Sawar kimiawi antimikroba yang menghambat kolonisasi bakteri/jamur patogen',
-      'Penghantar utama gelombang suara ke telinga tengah',
-      'Penyebab utama edema anasarka',
-      'Pengubah sel basale menjadi sel trombosit',
+      'Penyangga pH basa yang menetralkan paparan radiasi ultraviolet B setiap hari',
+      'Pelapis kedap oksigen agar epidermis tidak mengalami deskuamasi berlebih',
+      'Medium konduksi panas utama yang menggantikan kerja kelenjar keringat ekrin'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nKombinasi lipid sebum dan asam laktat/asam amino keringat ekrin membentuk mantel asam (acid mantle) pH ±4,5–6 yang mempertahankan kelembapan epidermis sekaligus menghambat pertumbuhan mikroorganisme patogen.',
@@ -1174,9 +1174,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Musculus orbicularis oris',
       'Musculus arrector pili',
-      'Musculus detrusor',
-      'Musculus sternocleidomastoideus',
-      'Musculus sartorius',
+      'Musculus platysma colli',
+      'Musculus dartos dermis',
+      'Musculus buccinator'
     ],
     correct: 1,
     image: '/assets/ibd/kulit-lkp-diagram.png',
@@ -1192,9 +1192,9 @@ export const IBD_UAS150_PART_B = [
     options: [
       'Stratum basale',
       'Stratum granulosum',
-      'Hipodermis adiposa',
-      'Endotel kapiler dermis',
-      'Fasia otot rangka',
+      'Stratum spinosum',
+      'Stratum papilare',
+      'Stratum retikulare'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nStratum granulosum (3–5 lapis sel pipih) kaya granula keratohialin (pembentuk matriks keratin) serta badan/granula lamelar yang menyekresikan glikolipid ke celah ekstraseluler untuk membentuk sawar kedap air mencegah kehilangan air tubuh maupun masuknya cairan luar.',
@@ -1206,11 +1206,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Vaskularisasi Kulit sebagai Indikator Sirkulasi Klinis',
     text: 'Pada penilaian gawat darurat, perawat mengamati warna kulit, suhu rabaan kulit, dan waktu pengisian kembali kapiler kuku (capillary refill time / CRT). Kemampuan kulit mencerminkan status oksigenasi dan perfusi sistemik dimungkinkan karena…',
     options: [
-      'Epidermis lapisan korneum dipenuhi jutaan arteri besar',
-      'Pleksus vaskular ekstensif di lapisan dermis menampung cadangan darah dan merespons langsung perubahan vasomotor simpatis & kadar oksihemoglobin',
-      'Melanosit memompa darah balik ke vena cava',
-      'Stratum lusidum mengandung hemoglobin aktif',
-      'Kelenjar apokrin menyaring urea menjadi darah segar',
+      'Lapisan epidermis korneum mengandung anyaman kapiler padat yang langsung terpapar udara',
+      'Pleksus vaskular ekstensif di dermis merespons langsung tonus simpatis & kadar oksihemoglobin',
+      'Hipodermis mengalirkan darah arteri bertekanan tinggi menembus stratum lusidum ke permukaan',
+      'Kelenjar ekrin menyekresikan plasma darah segar saat perfusi jaringan perifer menurun',
+      'Sel melanosit di stratum basale mengubah pigmen melanin menjadi gelap saat kadar O₂ turun'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nEpidermis bersifat avaskular (mendapat difusi nutrisi dari kapiler papila dermis), sedangkan dermis sangat kaya pleksus pembuluh darah (papilaris & kutaneus). Vasokonstriksi membuat kulit pucat-dingin; penurunan oksigenasi darah tampak sebagai sianosis kebiruan di bantalan kuku dan bibir.',
@@ -1224,11 +1224,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 1: Integrasi Aktivitas Fisik (Lari Pagi 15 Menit)',
     text: 'Seorang mahasiswa keperawatan berlari pagi selama 15 menit tanpa pemanasan. Otot rangka berkontraksi intensif sehingga kebutuhan ATP, konsumsi O₂, serta produksi CO₂ dan panas naik tajam. Urutan integrasi respons cepat sistem respirasi dan kardiovaskular yang paling tepat adalah…',
     options: [
-      'Kemoreseptor terangsang CO₂/H⁺ → medula meningkatkan ventilasi; saraf simpatis meningkatkan Heart Rate dan Stroke Volume sehingga Curah Jantung (CO) & aliran darah otot naik',
-      'Parasimpatis mendominasi menurunkan frekuensi napas & nadi agar otot menghemat glikogen',
-      'Pembuluh darah ke saluran cerna mengalami vasodilatasi masif menyerap seluruh darah otot',
-      'Eritrosit berhenti membawa oksigen agar energi disimpan di limpa',
-      'Ginjal menghentikan filtrasi total lalu mengaktivasi pusat haus di serebelum',
+      'Kemoreseptor terangsang CO₂/H⁺ menaikkan ventilasi; simpatis tingkatkan HR, SV & aliran otot',
+      'Parasimpatis mendominasi menurunkan frekuensi napas & nadi agar otot rangka menghemat glikogen',
+      'Baroreseptor menekan curah jantung sementara pembuluh saluran cerna vasodilatasi maksimal',
+      'Kemoreseptor menekan pusat napas medula agar CO₂ tertahan dan vasokonstriksi arteriol otot',
+      'Simpatis menurunkan isi sekuncup jantung sembari mengalihkan 80% curah jantung ke ginjal'
     ],
     correct: 0,
     visual: {
@@ -1247,11 +1247,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 1: Sumber ATP & Adaptasi Aliran Darah Otot',
     text: 'Selama 15 menit berlari cepat, otot rangka mengalami peningkatan suhu dan asam laktat sementara aliran darah ke kulit serta otot yang aktif bertambah, sedangkan aliran darah visera menurun. Mekanisme lokal di otot yang aktif membuat arteriol otot langsung melebar (vasodilatasi lokal) guna mengimbangi kerja keras adalah…',
     options: [
-      'Akumulasi metabolit lokal (CO₂, H⁺/asam laktat, adenosin, K⁺) dan penurunan O₂ lokal menyebabkan hiperemia aktif',
-      'Peningkatan mendadak sekresi empedu di dalam sarkomer',
-      'Stimulasi saraf parasimpatis vagus langsung ke tendon Achilles',
-      'Deposisi fibrin pada kapiler otot rangka',
-      'Pelepasan kalsitonin dari osteoklas femur',
+      'Akumulasi metabolit lokal (CO₂, H⁺/laktat, adenosin, K⁺) dan turunnya O₂ memicu hiperemia aktif',
+      'Peningkatan tonus vasokonstriktor simpatis alfa-1 di arteriol otot rangka selama kontraksi',
+      'Penurunan tekanan hidrostatik kapiler akibat aktivasi sistem renin-angiotensin-aldosteron',
+      'Stimulasi saraf parasimpatis kolinergik yang mempersempit sfingter prekapiler otot rangka',
+      'Pelepasan tromboksan A2 dan endotelin lokal yang menurunkan aliran darah selama kerja otot'
     ],
     correct: 0,
     visual: {
@@ -1270,11 +1270,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 2: Termoregulasi Panas (Integumen–Saraf–Vaskular)',
     text: 'Seorang petani bekerja di ladang terik pukul 12.00 WIB hingga wajah memerah dan tubuh berkeringat deras. Pusat integrasi termoregulasi di otak serta pasangan mekanisme efektor kulit yang membuang panas lewat evaporasi dan radiasi secara berurutan adalah…',
     options: [
-      'Serebelum; vasokonstriksi kapiler kulit & piloereksi',
-      'Hipotalamus anterior; sekresi kelenjar keringat ekrin (evaporasi) & vasodilatasi pembuluh darah dermis (radiasi/konveksi)',
-      'Medula oblongata; kontraksi menggigil otot rangka (shivering)',
-      'Korteks oksipital; stimulasi kelenjar apokrin & penebalan hipodermis',
-      'Hipofisis posterior; peningkatan langsung hormon tiroid T4',
+      'Hipotalamus posterior; vasokonstriksi kapiler dermis dan aktivasi refleks menggigil otot',
+      'Hipotalamus anterior; sekresi keringat ekrin (evaporasi) & vasodilatasi dermis (radiasi)',
+      'Medula oblongata; peningkatan metabolisme basal melalui pelepasan hormon tiroid T3/T4',
+      'Hipotalamus anterior; kontraksi otot arrector pili dan penurunan aliran darah permukaan',
+      'Korteks somatosensorik; stimulasi kelenjar apokrin dan penebalan sawar lipid hipodermis'
     ],
     correct: 1,
     visual: {
@@ -1295,11 +1295,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 2: Konservasi Cairan Pasca-Berkeringat Banyak',
     text: 'Petani yang berkeringat deras tanpa segera minum mengalami kehilangan air murni lebih banyak dari natrium sehingga osmolaritas plasma meningkat dan volume darah sedikit turun. Integrasi hormon endokrin dan ginjal yang menyelamatkan air serta mencegah dehidrasi berat adalah…',
     options: [
-      'ANP meningkat drastis untuk memperbanyak produksi urin',
-      'ADH dilepaskan dari hipofisis posterior (reabsorpsi air di tubulus kolektivus) dan sistem RAAS–aldosteron aktif (menahan Na⁺ & air) bersama stimulasi rasa haus',
-      'Parathormon berhenti total sehingga kalsium keluar dari tulang',
-      'Insulin menahan air di lambung dengan menghentikan peristaltik',
-      'Kelenjar timus melepaskan limfosit T ke duktus kolektivus',
+      'ANP meningkat tajam menghambat reabsorpsi natrium dan memperbanyak volume ekskresi urin',
+      'ADH (reabsorpsi air tubulus kolektivus) & RAAS-aldosteron (tahan Na⁺/air) aktif bersama haus',
+      'PTH meningkat drastis menahan air di lengkung Henle sambil menurunkan osmolaritas plasma',
+      'Hipofisis posterior menekan sekresi ADH agar tekanan darah turun dan filtrasi glomerulus naik',
+      'Aldosteron ditekan total sehingga tubulus distal membuang natrium bersama kelebihan cairan'
     ],
     correct: 1,
     visual: {
@@ -1318,11 +1318,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 3: Absorpsi Karbohidrat & Homeostasis Glukosa Normal',
     text: 'Setelah mahasiswa makan nasi putih dan minuman manis, pati dicerna amilase-maltase menjadi glukosa lalu diserap usus halus ke sirkulasi portal sehingga glukosa darah naik menjadi 145 mg/dL. Pada orang sehat, mekanisme transpor usus dan respons umpan balik negatif endokrin yang menormalkan kadar glukosa kembali adalah…',
     options: [
-      'Masuk enterosit lewat SGLT-1 & keluar lewat GLUT-2 → sel beta pankreas sekresikan insulin → translokasi GLUT-4 di otot/adiposa & glikogenesis hati',
-      'Masuk enterosit lewat GLUT-4 → sel alfa pankreas sekresikan glukagon → glikogenolisis otot',
-      'Masuk kolon lewat filtrasi glomerulus → kelenjar adrenal sekresikan kortisol',
-      'Glukosa langsung diekskresikan seluruhnya oleh kelenjar keringat ekrin',
-      'Sel beta pankreas menghambat GLUT-4 sehingga glukosa tertahan di pembuluh darah',
+      'Masuk enterosit via SGLT-1, keluar via GLUT-2 → insulin picu GLUT-4 otot/adiposa & glikogenesis',
+      'Masuk enterosit via GLUT-4, keluar via SGLT-1 → glukagon picu glikogenolisis otot & lipolisis',
+      'Masuk enterosit secara difusi pasif → insulin hambat GLUT-4 otot dan picu glukoneogenesis hati',
+      'Masuk kolon via kotranspor Na⁺ → kortisol simpan glukosa sebagai glikogen di sel beta pankreas',
+      'Masuk enterosit via GLUT-2 → somatostatin aktifkan GLUT-4 otot rangka untuk membuang glukosa'
     ],
     correct: 0,
     visual: {
@@ -1341,11 +1341,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 3: Patofisiologi Integratif DM Tipe 2 (Poliuria–Polidipsia–Polifagia)',
     text: 'Pasien DM tipe 2 memiliki kadar glukosa darah puasa 265 mg/dL, mengeluh sering buang air kecil malam hari (poliuria), terus merasa haus (polidipsia), namun tetap lemas dan cepat lapar (polifagia). Keterkaitan mekanisme antar-sistem yang menjelaskan trias klasik tersebut adalah…',
     options: [
-      'Resistensi insulin membuat sel kekurangan glukosa intrasel (lemas/polifagia); glukosa darah melampaui ambang reabsorpsi TKP ginjal memicu diuresis osmotik (poliuria) sehingga dehidrasi memicu pusat haus (polidipsia)',
-      'Kelebihan insulin memaksa otak memproduksi urin berlebih dari kelenjar hipofisis',
-      'SGLT-1 usus berhenti menyerap air sehingga usus besar membengkak',
-      'Sel beta pankreas memproduksi ADH terlalu banyak sehingga penderita minum berlebih',
-      'Glikogenesis di limpa berlangsung terlalu cepat menghabiskan cairan ekstrasel',
+      'Resistensi insulin buat sel lapar (polifagia); glukosa lewat ambang ginjal picu poliuria & polidipsia',
+      'Kelebihan insulin memicu hipoglikemia berat sehingga ginjal membuang kelebihan air (poliuria)',
+      'Defisiensi ADH sentral menghambat reabsorpsi air di tubulus kolektivus tanpa menyebabkan glukosuria',
+      'Kegagalan SGLT-1 usus menyerap glukosa membuat lumen usus menarik air hingga terjadi dehidrasi',
+      'Peningkatan reabsorpsi glukosa di tubulus distal menurunkan tekanan osmotik filtrat dan rasa haus'
     ],
     correct: 0,
     visual: {
@@ -1364,11 +1364,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 4: Berdiri Mendadak & Barorefleks Normal',
     text: 'Saat seseorang bangkit berdiri cepat dari posisi tidur terlentang, gaya gravitasi menahan sebagian darah sementara di vena tungkai bawah sehingga venous return, preload, dan Stroke Volume turun sesaat. Sensor regangan serta pusat saraf yang segera mengembalikan tekanan darah dalam hitungan detik adalah…',
     options: [
-      'Kemoreseptor ginjal → melebarkan seluruh pembuluh darah kaki',
-      'Penurunan regangan baroreseptor sinus karotikus & arkus aorta → sinyal lewat N. IX & N. X ke medula oblongata → meningkatkan tonus simpatis (HR, kontraktilitas & vasokonstriksi) dan menurunkan vagal',
-      'Osmoreseptor mata → meningkatkan sekresi melatonin secara langsung',
-      'Baroreseptor kulit telapak kaki → merelaksasi diafragma total',
-      'Reseptor Pacini lumbal → menghentikan aliran koroner selama 1 menit',
+      'Kemoreseptor ginjal → sinyal lewat N. vagus ke pons → vasodilatasi perifer & penurunan denyut nadi',
+      'Baroreseptor karotis/aorta → N. IX/X ke medula → simpatis naik (HR/vasokonstriksi) & vagal turun',
+      'Osmoreseptor hipotalamus → sinyal lewat N. frenikus ke medula → parasimpatis naik menekan HR',
+      'Baroreseptor atrium kanan → pelepasan ANP mendadak → vasodilatasi arteriol dan diuresis cepat',
+      'Kemoreseptor perifer → aktivasi korteks motorik → penurunan tonus simpatis dan kontraktilitas'
     ],
     correct: 1,
     visual: {
@@ -1389,11 +1389,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 4: Hipotensi Ortostatik pada Hipertensi Kronis',
     text: 'Mengacu kasus klinis penderita hipertensi kronis dalam LKM TM 15, pasien mengeluh pusing berkunang-kunang (hipotensi ortostatik) tiap bangun mendadak dari kursi. Faktor fisiologis yang melemahkan respons kompensasi barorefleks cepat pada pasien hipertensi adalah…',
     options: [
-      'Elastisitas dinding arteri meningkat berlebihan hingga baroreseptor terlalu sensitif',
-      'Kekakuan dinding arteri (arteriosklerosis), desensitisasi/reset baroreseptor, serta efek vasodilator/diuretik obat antihipertensi yang menumpulkan refleks kompensasi cepat',
-      'Peningkatan mendadak sel beta pankreas di sinus karotikus',
-      'Terbentuknya katup vena tambahan di arkus aorta',
-      'Kadar hemoglobin melonjak menjadi 25 g/dL saat pasien duduk',
+      'Elastisitas dinding arteri meningkat berlebihan hingga baroreseptor terlalu peka terhadap regangan',
+      'Kekakuan arteri (arteriosklerosis), reset baroreseptor, serta efek vasodilator/diuretik obat',
+      'Peningkatan tonus simpatis spontan yang berlebihan hingga menyebabkan hipertensi akut saat berdiri',
+      'Penurunan kekakuan katup vena tungkai bawah yang mempercepat aliran balik vena ke atrium kanan',
+      'Lonjakan curah jantung mendadak akibat pelepasan katekolamin berlebih setiap perubahan posisi'
     ],
     correct: 1,
     explanation: 'PEMBAHASAN:\nPada hipertensi kronis (Wijayanti dalam LKM TM 15), dinding arteri karotis dan aorta menjadi lebih kaku sehingga peregangan baroreseptor melemah dan sensitivitas barorefleks menurun (reset ke set-point tinggi), diperberat obat antihipertensi (diuretik yang menurunkan volume atau vasodilator/penyekat alfa-beta) sehingga tekanan darah turun >20/10 mmHg saat berdiri.',
@@ -1405,11 +1405,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 5: Adaptasi Dataran Tinggi (Hipoksia & Hiperventilasi)',
     text: 'Pendaki gunung tiba cepat di pos ketinggian 2.800 mdpl tempat tekanan parsial O₂ udara menurun (hipoksia hipobarik). Untuk mempertahankan oksigenasi jaringan, kemoreseptor perifer merangsang hiperventilasi yang secara akut langsung menyebabkan gangguan asam-basa sementara berupa…',
     options: [
-      'Asidosis respiratorik karena CO₂ tertahan',
-      'Alkalosis respiratorik akut (pH ↑, PaCO₂ ↓) akibat banyak CO₂ ikut terhembus keluar selama hiperventilasi',
-      'Asidosis metabolik berat akibat konsumsi HCO₃⁻ oleh paru',
-      'Alkalosis metabolik primer akibat penguapan lambung',
-      'Tidak terjadi perubahan gas darah sama sekali',
+      'Asidosis respiratorik akut (pH ↓, PaCO₂ ↑) akibat penumpukan CO₂ saat napas cepat',
+      'Alkalosis respiratorik akut (pH ↑, PaCO₂ ↓) akibat banyak CO₂ terhembus keluar',
+      'Asidosis metabolik terkompensasi (pH ↓, HCO₃⁻ ↓) akibat konsumsi bikarbonat paru',
+      'Alkalosis metabolik primer (pH ↑, HCO₃⁻ ↑) akibat peningkatan reabsorpsi ginjal',
+      'Keseimbangan asam-basa tetap normal karena paru langsung menahan seluruh ion H⁺'
     ],
     correct: 1,
     visual: {
@@ -1428,11 +1428,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 5: Kompensasi Ginjal & Eritropoietin (Aklimatisasi)',
     text: 'Setelah bertahan 5–7 hari di dataran tinggi 2.800 mdpl, pendaki mengalami aklimatisasi: pH darah berangsur kembali normal dan kemampuan darah mengikat oksigen meningkat. Peran ganda sistem perkemihan dan hematologi pada fase aklimatisasi tersebut adalah…',
     options: [
-      'Ginjal menahan seluruh bikarbonat dan menghentikan produksi sel darah merah',
-      'Ginjal mengekskresikan lebih banyak bikarbonat (HCO₃⁻) untuk menormalkan pH sekaligus menyekresikan eritropoietin (EPO) merangsang sumsum tulang memproduksi lebih banyak eritrosit',
-      'Paru-paru membentuk nefron baru di pleura parietalis',
-      'Limpa melepas insulin agar hemoglobin berubah menjadi albumin',
-      'Ginjal menyekresikan surfaktan ke vena renalis',
+      'Ginjal menahan bikarbonat (HCO₃⁻) untuk menaikkan pH dan menekan sekresi eritropoietin (EPO)',
+      'Ginjal mengekskresi lebih banyak HCO₃⁻ normalkan pH & sekresi EPO tingkatkan produksi eritrosit',
+      'Ginjal meningkatkan ekskresi ion H⁺ sambil menurunkan kadar hemoglobin agar viskositas rendah',
+      'Paru menurunkan ventilasi semenit drastis sementara limpa menghentikan pelepasan sel darah merah',
+      'Hati menyekresikan aldosteron untuk menahan bikarbonat dan mempercepat penghancuran eritrosit'
     ],
     correct: 1,
     visual: {
@@ -1451,11 +1451,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'LKM Kasus 6: Pertahanan Suhu Dingin (Konservasi & Termogenesis)',
     text: 'Seorang relawan kemah di pegunungan bersuhu 8 °C mulai menggigil hebat, kulit pucat, dan merinding. Integrasi tiga mekanisme efektor utama untuk mempertahankan suhu inti tubuh saat paparan dingin adalah…',
     options: [
-      'Vasodilatasi kulit, keringat ekrin berlebih, dan relaksasi otot rangka',
-      'Vasokonstriksi pembuluh darah kulit (hemat panas dibantu isolator hipodermis), kontraksi menggigil/shivering otot rangka (menghidrolisis ATP jadi panas), serta peningkatan hormon tiroid T3/T4 dan epinefrin',
-      'Sekresi ANP dan pelepasan biliverdin ke kapiler kulit',
-      'Penurunan metabolisme basal dan penghambatan kelenjar adrenal',
-      'Hiperventilasi membuang panas lewat urinasi osmotik',
+      'Vasodilatasi pembuluh kulit, aktivasi keringat ekrin, dan penurunan tonus metabolisme otot rangka',
+      'Vasokonstriksi kulit (hemat panas), menggigil (shivering) otot rangka, & kenaikan T3/T4-epinefrin',
+      'Penurunan sekresi tiroid T3/T4 disertai vasodilatasi perifer agar aliran darah ujung jari naik',
+      'Aktivasi parasimpatis menyeluruh untuk menurunkan curah jantung dan menghemat cadangan ATP sel',
+      'Peningkatan evaporasi permukaan kulit dan penekanan pelepasan katekolamin dari medula adrenal'
     ],
     correct: 1,
     visual: {
@@ -1474,11 +1474,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Prinsip Umpan Balik Negatif vs Positif Homeostasis',
     text: 'Dari berbagai mekanisme kontrol tubuh manusia, mayoritas variabel fisiologis seperti suhu tubuh, tekanan darah, glukosa darah, dan osmolaritas dijaga oleh umpan balik negatif (negative feedback). Mekanisme fisiologis berikut yang merupakan contoh khas umpan balik POSITIF (positive feedback) normal dalam tubuh adalah…',
     options: [
-      'Penurunan glukosa darah oleh insulin setelah makan',
-      'Peningkatan reabsorpsi air oleh ADH saat dehidrasi',
-      'Lonjakan LH (LH surge) menjelang ovulasi serta refleks oksitosin yang makin menguat saat proses persalinan hingga bayi lahir',
-      'Penurunan laju napas saat PCO₂ terlalu rendah',
-      'Vasokonstriksi arteriol kulit saat suhu tubuh turun',
+      'Penurunan glukosa darah oleh sekresi insulin setelah makan karbohidrat',
+      'Peningkatan reabsorpsi air di ginjal oleh sekresi ADH saat dehidrasi',
+      'Lonjakan LH (LH surge) menjelang ovulasi & refleks oksitosin saat persalinan',
+      'Penurunan laju ventilasi paru saat tekanan parsial CO₂ darah terlalu rendah',
+      'Vasokonstriksi arteriol dermis saat suhu inti tubuh menurun di bawah set-point'
     ],
     correct: 2,
     visual: {
@@ -1497,11 +1497,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Integrasi Saraf vs Endokrin dalam Homeostasis',
     text: 'Saat melihat anjing galak mengejar, jantung berdebar dan tekanan darah melonjak dalam sepersekian detik melalui sinyal saraf simpatis, lalu diikuti efek bertahan lebih lama melalui pelepasan hormon medula dan korteks adrenal. Perbandingan karakteristik kerja sistem saraf dan sistem endokrin dalam menjaga homeostasis adalah…',
     options: [
-      'Saraf bekerja lambat melalui aliran darah dan efek panjang; endokrin bekerja cepat melalui akson dalam milidetik',
-      'Saraf menghantarkan impuls listrik-sinaps cepat dengan target spesifik dan durasi singkat; endokrin mengirim hormon lewat darah secara lebih lambat tetapi berefek luas dan lebih tahan lama',
-      'Saraf hanya mengatur otot polos usus sedangkan endokrin hanya mengatur otot lurik bisep',
-      'Keduanya sama-sama menggunakan sel darah merah sebagai penghantar impuls listrik',
-      'Sistem endokrin tidak memiliki reseptor target pada sel tubuh',
+      'Saraf bekerja lambat via darah dengan efek luas; endokrin bekerja cepat via akson lokal singkat',
+      'Saraf hantar impuls cepat target spesifik durasi singkat; endokrin via darah lambat & tahan lama',
+      'Keduanya menghantarkan pesan hanya melalui aliran darah vena dengan durasi kerja identik',
+      'Saraf hanya mengatur otot polos viseral, sedangkan endokrin khusus mengendalikan otot rangka',
+      'Endokrin bekerja tanpa reseptor sel target, sedangkan saraf selalu membutuhkan kelenjar duktus'
     ],
     correct: 1,
     visual: {
@@ -1522,11 +1522,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Integrasi Sistem Pencernaan, Hati & Kardiovaskular',
     text: 'Zat gizi hasil pencernaan (glukosa dan asam amino) yang telah diserap oleh enterosit usus halus tidak langsung dialirkan ke arteri karotis, melainkan dikumpulkan ke vena porta hepatika menuju hati terlebih dahulu sebelum masuk vena cava inferior ke jantung. Manfaat integrasi sistem porta hepatika ini bagi homeostasis adalah…',
     options: [
-      'Agar nutrisi disaring, disimpan (glikogen), dimetabolisme, serta racun/obat yang tertelan didetoksifikasi oleh hati sebelum menyebar ke sirkulasi sistemik',
-      'Untuk langsung membuang seluruh asam amino ke dalam urin melalui ureter',
-      'Agar lipid ukuran besar menyumbat glomerulus secara aman',
-      'Untuk mendinginkan suhu darah hingga 20 °C sebelum masuk atrium kanan',
-      'Agar enzim amilase pankreas dapat dicerna di limpa',
+      'Nutrisi diproses/disimpan (glikogen) & racun/obat didetoksifikasi hati sebelum sirkulasi sistemik',
+      'Seluruh asam amino dan glukosa langsung dialirkan ke ginjal tanpa metabolisme awal di hati',
+      'Lipid rantai panjang yang diserap lakteal langsung dipecah di vena porta menjadi empedu aktif',
+      'Suhu darah vena dari saluran cerna diturunkan terlebih dahulu agar tidak merusak atrium kanan',
+      'Enzim pencernaan pankreas yang terserap usus diaktifkan kembali di sinusoid hepatika'
     ],
     correct: 0,
     visual: {
@@ -1545,11 +1545,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Integrasi Rangka, Endokrin & Ginjal dalam Homeostasis Kalsium',
     text: 'Kadar kalsium ion plasma sangat krusial bagi kontraksi jantung, otot rangka, dan transmisi saraf. Ketika kadar Ca²⁺ darah turun di bawah normal, integrasi tiga organ (kelenjar paratiroid, tulang, dan ginjal) memulihkan homeostasis kalsium melalui aksi…',
     options: [
-      'Kalsitonin tiroid meningkatkan ekskresi kalsium lewat urin',
-      'Parathormon (PTH) mengaktifkan osteoklas tulang melepaskan Ca²⁺, meningkatkan reabsorpsi Ca²⁺ di ginjal, dan memicu sintesis kalsitriol ginjal untuk menyerap Ca²⁺ usus',
-      'Insulin memerintahkan osteoblas mengunci seluruh kalsium ke dalam sumsum kuning',
-      'Kelenjar apokrin kulit menyintesis kalsium dari keringat',
-      'Aldosteron mengubah natrium menjadi fosfat di tubulus proksimal',
+      'Kalsitonin tiroid mengaktifkan osteoklas melepas Ca²⁺ tulang dan meningkatkan reabsorpsi ginjal',
+      'Parathormon (PTH) aktifkan osteoklas, tingkatkan reabsorpsi Ca²⁺ ginjal & sintesis kalsitriol',
+      'Aldosteron adrenal merangsang penyerapan Ca²⁺ di usus halus sambil menekan ekskresi fosfat',
+      'Kalsitonin paratiroid menghambat kerja osteoblas sehingga kadar Ca²⁺ serum naik dengan cepat',
+      'Parathormon (PTH) menstimulasi osteoblas menyimpan Ca²⁺ ke tulang dan buang Ca²⁺ lewat urin'
     ],
     correct: 1,
     visual: {
@@ -1568,11 +1568,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Integrasi Penginderaan, Otot & Saraf (Refleks Menarik Tangan dari Panas)',
     text: 'Saat jari seseorang tanpa sengaja menyentuh panci panas, tangannya sudah tertarik menjauh sebelum ia sempat berpikir tentang rasa sakit tersebut. Urutan jalannya lengkung refleks somatik lintas sistem (integumen–saraf–muskuloskeletal) yang tepat adalah…',
     options: [
-      'Efektor otot → korteks motorik → reseptor nyeri → medula spinalis',
-      'Nosiseptor kulit → neuron sensorik (akar dorsal/posterior) → interneuron substansia grisea medula spinalis → neuron motorik (akar ventral/anterior) → kontraksi otot fleksor menarik lengan',
-      'Kelenjar adrenal → hormon kortisol → pembuluh darah kulit → otot ekstensor',
-      'Bulbus olfaktorius → talamus → akar posterior → relaksasi otot',
-      'N. VIII koklearis → serebelum → diafragma → menarik jari',
+      'Efektor otot → neuron motorik ventral → interneuron medula → neuron sensorik dorsal → nosiseptor',
+      'Nosiseptor kulit → neuron sensorik dorsal → interneuron medula → motorik ventral → otot fleksor',
+      'Nosiseptor kulit → korteks motorik primer → medula oblongata → neuron sensorik → otot ekstensor',
+      'Reseptor regang otot → akar ventral medula → talamus → akar dorsal → relaksasi otot fleksor',
+      'Nosiseptor kulit → neuron motorik dorsal → serebelum → neuron sensorik ventral → kontraksi otot'
     ],
     correct: 1,
     visual: {
@@ -1591,11 +1591,11 @@ export const IBD_UAS150_PART_B = [
     topic: 'Integrasi Muskuloskeletal, Kardiovaskular & Hematologi (Hematopoiesis)',
     text: 'Selain berfungsi sebagai alat gerak pasif bersama otot rangka, bagian interior tulang tertentu (epifisis tulang panjang, sternum, krista iliaka pelvis, tulang rusuk) memelihara kelangsungan hidup jangka panjang darah dan imunitas karena mengandung jaringan pembentuk seluruh sel darah (hematopoiesis) berupa…',
     options: [
-      'Sumsum tulang kuning kaya lemak di kanalis sentralis Havers',
-      'Sumsum tulang merah (red bone marrow) yang mengandung sel punca hematopoietik',
-      'Cairan sinovial intraartikular sendi lutut',
-      'Fibrokartilago diskus intervertebralis',
-      'Periosteum fibrosa superfisial',
+      'Sumsum tulang kuning kaya adiposa di rongga diafisis tulang panjang',
+      'Sumsum tulang merah (red bone marrow) kaya sel punca hematopoietik',
+      'Kartilago hialin artikularis yang melapisi permukaan ujung epifisis',
+      'Jaringan tulang kompakta padat yang menyusun sistem Havers osteon',
+      'Lapisan periosteum fibrosa vaskular di permukaan luar korteks tulang'
     ],
     correct: 1,
     visual: {
@@ -1617,10 +1617,10 @@ export const IBD_UAS150_PART_B = [
     text: 'Setelah mencerna makanan berlemak (nasi goreng bersantan), kilomikron lemak yang terlalu besar untuk langsung masuk kapiler darah usus diserap melalui pembuluh limfe khusus di vili usus halus, melewati Peyer’s patches serta nodus limfe mesenterika, lalu masuk sirkulasi darah melalui duktus torasikus. Pembuluh limfe khusus penyerap lemak di vili usus adalah…',
     options: [
       'Arteri mesenterika superior',
-      'Lakteal (kapiler limfe sentral vili usus halus)',
-      'Tubulus kolektivus',
+      'Lakteal (kapiler limfe vili usus)',
       'Vena porta hepatika cabang kanan',
-      'Kanalikuli empedu',
+      'Kapiler darah venosa lamina propria',
+      'Duktus pankreatikus aksesorius'
     ],
     correct: 1,
     visual: {

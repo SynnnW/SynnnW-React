@@ -3,6 +3,7 @@
 // Menampilkan penjelasan sederhana 1 kalimat per tokoh/materi, poin wajib ingat (bisa buka-tutup agar tidak pusing),
 // tabel pembeda cepat antarmateri, dan tombol langsung ke paket 35 Soal UAS Sulit (HOTS).
 import { useState } from 'react';
+import { RECALL_PARAGRAPHS_BY_ID } from '../../data/quiziz/recallParagraphs';
 
 const RECALL_CSS = `
 .qr-wrap {
@@ -170,6 +171,34 @@ const RECALL_CSS = `
   border-radius: 5px;
   background: color-mix(in srgb, var(--accent) 7%, var(--nm-bg));
   border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+}
+
+.qr-story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 3%, var(--nm-bg));
+  border: 1px solid var(--border);
+}
+
+.qr-story-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text, var(--accent));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qr-story p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.66;
+  color: var(--text);
 }
 
 .qr-toggle-btn {
@@ -399,6 +428,9 @@ export default function QuickRecallPanel({
       <div className="qr-grid">
         {visibleItems.map((item) => {
           const isOpen = !!openIds[item.id];
+          const paragraphs = Array.isArray(item.paragraphs) && item.paragraphs.length > 0
+            ? item.paragraphs
+            : (RECALL_PARAGRAPHS_BY_ID[item.id] || []);
           return (
             <article key={item.id} className="qr-card">
               <div className="qr-card-head">
@@ -420,6 +452,18 @@ export default function QuickRecallPanel({
               <p className="qr-oneliner">
                 <strong>Inti cepat:</strong> {item.oneLiner}
               </p>
+
+              {paragraphs.length > 0 && (
+                <div className="qr-story">
+                  <span className="qr-story-label">
+                    <i className="fa-solid fa-book-open-reader" aria-hidden="true" />
+                    Penjelasan Mengingat (Biar Benar-Benar Paham)
+                  </span>
+                  {paragraphs.map((para, pIdx) => (
+                    <p key={pIdx}>{para}</p>
+                  ))}
+                </div>
+              )}
 
               <button
                 type="button"
