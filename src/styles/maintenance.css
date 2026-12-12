@@ -1,0 +1,471 @@
+/* src/styles/maintenance.css — Halaman Maintenance Global + Game Pico Runner (Chrome Dino style)
+   Mengikuti token tema global (dark charcoal & light krem hangat) secara otomatis. */
+
+.mt-page {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+}
+
+.mt-topbar {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 4vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mt-brand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mt-brand span {
+  color: var(--accent-text);
+}
+
+.mt-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-edge);
+  background: var(--nm-bg);
+  color: var(--text);
+  box-shadow: var(--nm-raise-sm);
+  font: 600 0.8rem var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.mt-icon-btn:hover {
+  color: var(--accent-text);
+}
+
+.mt-icon-btn:active {
+  box-shadow: var(--nm-inset-sm);
+  transform: translateY(1px);
+}
+
+.mt-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 6px clamp(16px, 4vw, 28px) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+
+/* ── Hero Pengumuman Perbaikan ── */
+.mt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise);
+}
+
+.mt-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mt-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.mt-meta-sep {
+  color: var(--text-faint);
+}
+
+.mt-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.mt-desc {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.3vw, 1.02rem);
+  line-height: 1.65;
+  color: var(--text-dim);
+  max-width: 64ch;
+}
+
+.mt-desc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mt-note {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
+/* ── Countdown Panel (unboxed inner rhythm, tabular numerals) ── */
+.mt-timer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.mt-mascot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mt-mascot-caption {
+  text-align: right;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+.mt-mascot-caption strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.mt-countdown-label {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.mt-countdown-grid {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  box-shadow: var(--nm-inset-sm);
+}
+
+.mt-time-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-text);
+}
+
+.mt-time-lbl {
+  margin-top: 4px;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+}
+
+.mt-time-colon {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-faint);
+  align-self: center;
+  padding-bottom: 12px;
+}
+
+/* ── Game Arena: Pico Lompat Rintangan ── */
+.mt-game-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2.5vw, 24px);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise);
+}
+
+.mt-game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mt-game-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mt-game-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mt-game-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.mt-scores {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+}
+
+.mt-score-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.mt-score-item strong {
+  font-size: 1.06rem;
+  color: var(--text);
+}
+
+.mt-score-item.is-hi strong {
+  color: var(--accent-text);
+}
+
+.mt-canvas-shell {
+  position: relative;
+  width: 100%;
+  border-radius: var(--r-s);
+  border: 1px solid var(--border2);
+  background: var(--bg);
+  box-shadow: var(--nm-inset-sm);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.mt-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 30vw, 276px);
+}
+
+/* Overlay pesan mulai / game over yang ringan & tidak menghalangi karakter */
+.mt-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 56%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.mt-overlay-title {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.4vw, 1.32rem);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.mt-overlay-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  max-width: 44ch;
+}
+
+.mt-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, #000);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 0.86rem var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--nm-raise-sm);
+  transition: transform var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.mt-play-btn:hover {
+  background: color-mix(in srgb, var(--accent) 90%, #fff);
+}
+
+.mt-play-btn:active {
+  transform: translateY(1px);
+}
+
+.mt-game-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mt-pico-quip {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+}
+
+.mt-pico-quip strong {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.mt-touch-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mt-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--nm-edge);
+  background: var(--nm-bg);
+  color: var(--text);
+  box-shadow: var(--nm-raise-sm);
+  font: 700 0.82rem var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mt-ctrl-btn.is-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: color-mix(in srgb, var(--accent) 60%, #000);
+}
+
+.mt-ctrl-btn:active {
+  box-shadow: var(--nm-inset-sm);
+  transform: translateY(1px);
+}
+
+.mt-footer {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 28px) 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 820px) {
+  .mt-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .mt-timer-col {
+    align-items: flex-start;
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .mt-mascot-row {
+    flex-direction: row-reverse;
+  }
+  .mt-mascot-caption {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .mt-touch-controls {
+    width: 100%;
+  }
+  .mt-ctrl-btn {
+    flex: 1;
+  }
+  .mt-canvas {
+    height: 210px;
+  }
+}

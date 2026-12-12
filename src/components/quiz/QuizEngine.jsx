@@ -73,7 +73,13 @@ const hardModeMinutesFor = (total, customMinutes) =>
   (typeof customMinutes === 'number' && customMinutes > 0)
     ? customMinutes
     : (HARD_MODE_MINUTES_BY_TOTAL[total] ?? Math.max(20, Math.round((total || 50) * 1.1)));
-const PINNED_TOP        = { name: 'Mr Leo', score: 10000 };
+const PINNED_TOP_NS     = { name: 'Ns Leo', avatar: 'NS', score: 10000 };
+const PINNED_TOP_MR     = { name: 'Mr Leo', avatar: 'MR', score: 10000 };
+const isEnglishSubject  = (subjectKey, subjectName, prefix) =>
+  /^eng(?:$|_)/i.test(String(subjectKey || '')) ||
+  /bahasainggris/i.test(String(subjectKey || '')) ||
+  /^qz_bi_/i.test(String(prefix || '')) ||
+  /bahasa\s*inggris|english/i.test(String(subjectName || ''));
 
 // ── Konfigurasi Mata Pelajaran ──
 const SUBJECTS = [
@@ -166,7 +172,7 @@ const formatDuration = (sec) => {
 const calcScore = (correct, total) =>
   total ? Math.round((correct / total) * MAX_SCORE) : 0;
 
-const isNsLeo = (name) => /ns\W*leo/i.test(name);
+const isNsLeo = (name) => /(?:ns|mr)\W*leo/i.test(name);
 
 const checkIsAdmin = (user) =>
   !!(user && !user.isAnonymous && user.email === ADMIN_EMAIL);
@@ -1109,6 +1115,10 @@ export default function QuizEngine({
   const TOTAL         = activeQuestions.length;
   const lbCollection  = useMemo(() => getLbKey(selectedSubject, selectedType), [selectedSubject, selectedType]);
   const subjectInfo   = useMemo(() => subjects.find(s => s.key === selectedSubject), [subjects, selectedSubject]);
+  const pinnedTop     = useMemo(
+    () => (isEnglishSubject(selectedSubject, subjectInfo?.name, pfx) ? PINNED_TOP_MR : PINNED_TOP_NS),
+    [selectedSubject, subjectInfo?.name, pfx]
+  );
   const typeInfo      = useMemo(() => quizTypes.find(t => t.key === selectedType), [quizTypes, selectedType]);
 
   /* ─────── EFFECTS ─────── */
@@ -3023,12 +3033,12 @@ export default function QuizEngine({
               {/* Pinned #1 */}
               <div className="qz-lb-row">
                 <div className="qz-lb-rank qz-gold"><i className="fa-solid fa-crown" aria-hidden="true" /></div>
-                <div className="qz-lb-avatar" style={{ background: 'linear-gradient(135deg,#fde68a,var(--warn))' }}>NS</div>
+                <div className="qz-lb-avatar" style={{ background: 'linear-gradient(135deg,#fde68a,var(--warn))' }}>{pinnedTop.avatar}</div>
                 <div style={{ flex: 1 }}>
-                  <div className="qz-lb-name">{PINNED_TOP.name}</div>
+                  <div className="qz-lb-name">{pinnedTop.name}</div>
                   <div className="qz-lb-meta">Skor Sempurna <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /></div>
                 </div>
-                <div className="qz-lb-score">{PINNED_TOP.score}</div>
+                <div className="qz-lb-score">{pinnedTop.score}</div>
               </div>
 
               {lbLoading && <div className="qz-loading">Memuat ranking...</div>}

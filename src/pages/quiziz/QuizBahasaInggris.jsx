@@ -350,7 +350,7 @@ export default function QuizBahasaInggris() {
             <i className="fa-solid fa-book-open" aria-hidden="true" /> Materi Grammar Combos
           </button>
         </div>
-        <AiDisclaimer />
+        <AiDisclaimer tutorName="Mr Leo" />
         <QuizEngine
           key={`${meta.key}_${activeAgroPack.initialTab}`}
           subjects={[{
@@ -408,7 +408,7 @@ export default function QuizBahasaInggris() {
     return (
       <QuizShell>
         <CourseWorkspace slug="bahasainggris" active="latsol">
-          <AiDisclaimer />
+          <AiDisclaimer tutorName="Mr Leo" />
 
           {/* Tab Switcher Bahasa Inggris */}
           <div className="uas-tabs" role="tablist" aria-label="Pilih mode latihan Bahasa Inggris" style={{ marginBottom: '1.15rem' }}>
@@ -747,7 +747,7 @@ export default function QuizBahasaInggris() {
           <i className="fa-solid fa-book-open" aria-hidden="true" /> Pelajari Materi {isTm2 ? 'Combo SVG' : isTm3 ? 'Reading & RTM' : ''}
         </button>
       </div>
-      <AiDisclaimer />
+      <AiDisclaimer tutorName="Mr Leo" />
       {isTm2 ? (
         <QuizEngine
           key="bi-tm02"

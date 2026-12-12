@@ -17,6 +17,8 @@ import { syncAllGuestLearningToCloud } from '@/lib/learningProgressSync';
 import { PicoAIProvider } from './components/quiz/PicoAIContext';
 import PicoLoaderOverlay, { PicoSuspenseFallback } from './components/PicoLoader';
 import Home from './pages/Home';
+import MaintenancePage from './pages/MaintenancePage';
+import { MAINTENANCE_CONFIG } from './config/maintenance';
 
 const PicoAIDock    = lazy(() => import('./components/quiz/PicoAIDock'));
 const Quiziz        = lazy(() => import('./pages/quiziz/Quiziz'));
@@ -186,13 +188,15 @@ function ScrollToTop() {
    LAYOUT — theme, lang, navbar, footer, routes
 ══════════════════════════════════════════════════════ */
 function Layout({ user, loadingAuth }) {
-  useTheme();
+  const { theme, toggleTheme } = useTheme();
   const { lang, t, toggleLang } = useLang();
   const location = useLocation();
   const { pathname, search } = location;
 
   useEffect(() => {
-    recordVisitedPage(pathname, search);
+    if (!MAINTENANCE_CONFIG.enabled) {
+      recordVisitedPage(pathname, search);
+    }
   }, [pathname, search]);
 
   const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
@@ -231,6 +235,11 @@ function Layout({ user, loadingAuth }) {
   /* ── Halaman app/quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
   const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || isAnatomyLab;
   const [routeSuspended, setRouteSuspended] = useState(false);
+
+  // Mode maintenance global: menimpa seluruh rute website tanpa terkecuali
+  if (MAINTENANCE_CONFIG.enabled) {
+    return <MaintenancePage theme={theme} toggleTheme={toggleTheme} />;
+  }
 
   return (
     <PicoAIProvider user={user}>

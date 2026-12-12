@@ -3,7 +3,7 @@
 // Dipisahkan dari QuizBahasaInggris.jsx agar import AiDisclaimer tidak menarik seluruh bank soal Bahasa Inggris.
 import { useState } from 'react';
 
-export function AiDisclaimer() {
+export function AiDisclaimer({ tutorName = 'Ns Leo' } = {}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="qz-disclaimer">
@@ -12,7 +12,7 @@ export function AiDisclaimer() {
         <h4 style={{ display: 'inline', marginRight: 4 }}>Disclaimer AI:</h4>
         <span>
           Semua soal, penjelasan, dan penyusunan materi di sini
-          dibuat dengan bantuan AI, sesuai PPT Kelas D &amp; Jadwal Kelas D/Ns Leo.{' '}
+          dibuat dengan bantuan AI, sesuai PPT Kelas D &amp; Jadwal Kelas D/{tutorName}.{' '}
         </span>
         <button type="button" onClick={() => setOpen((o) => !o)}>
           {open ? 'Tutup ▲' : 'Baca selengkapnya ▼'}

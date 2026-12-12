@@ -77,11 +77,16 @@ export default function TMPicker({
     catch { /* biarkan onSnapshot koreksi state kalau gagal */ }
   };
 
+  const tutorLabel =
+    subjectSlug === 'bahasainggris' || /bahasa\s*inggris|english/i.test(String(subjectName || ''))
+      ? 'Mr Leo'
+      : 'Ns Leo';
+
   return (
     <div className="tmp-root">
       <div className="tmp-head">
         <h1 className="tmp-title">{subjectName}</h1>
-        <p className="tmp-source">Materi sesuai PPT Kelas D &amp; Jadwal Kelas D/Ns Leo</p>
+        <p className="tmp-source">Materi sesuai PPT Kelas D &amp; Jadwal Kelas D/{tutorLabel}</p>
       </div>
 
       {isAdmin && (
