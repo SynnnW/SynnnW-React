@@ -8,6 +8,7 @@ import {
   collection, doc, onSnapshot, orderBy, query, where,
   setDoc, addDoc, updateDoc, getDoc, serverTimestamp, limit,
 } from '@/lib/firestoreCompat';
+import { getUnifiedUserIdentity } from '@/lib/quizProfile';
 
 // ─────────────────────────────────────────────
 // CSS
@@ -1311,7 +1312,10 @@ export default function ClientDashboard() {
     );
   }
 
-  const displayName = userData?.name || user?.displayName || 'Pengguna';
+  const unified = getUnifiedUserIdentity(user);
+  const displayName = unified.displayName && unified.displayName !== 'Tamu'
+    ? unified.displayName
+    : (userData?.name || user?.displayName || 'Pengguna');
 
   if (loading) {
     return (

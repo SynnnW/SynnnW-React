@@ -1,9 +1,10 @@
 // src/pages/quiziz/Quiziz.jsx — route: /quiziz
-// Beranda (/quiziz tanpa parameter ?view=) HANYA menampilkan:
-//   1. Hero singkat (1-2 paragraf) yang menjelaskan cara kerja web ruang belajar ini.
-//   2. Grid/card navigasi besar ke 5 pintu utama: Materi, Latsol, UTS, UAS, dan Anatomy Lab.
-// Daftar katalog mata kuliah (Materi & Latsol) ditampilkan saat pengguna membuka halaman Materi (/quiziz?view=materi)
-// atau halaman Latsol (/quiziz?view=quiz) — tidak ada data mata kuliah/soal yang dihapus.
+// 1.1 Gerbang Pilih Jurusan (Ilmu Keperawatan / Gizi Klinik) sebelum pertama kali masuk Beranda.
+// 1.2 Beranda disederhanakan jadi 5 pintu utama: Beranda (hero), MALA (Materi & Latsol), UTS, UAS, dan AI.
+//     Anatomy Lab 3D dipindah jadi sub-pintu di dalam MALA (bagian materi IBD).
+// 1.3 Lapisan Semester 1–7 saat masuk MALA (Semester 1 tembus ke daftar matkul existing; 2–7 tampilkan "Segera hadir").
+//     Template Beranda & MALA dipakai ulang sepenuhnya untuk Keperawatan dan Gizi Klinik — hanya datanya yang berbeda.
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
@@ -12,77 +13,91 @@ import QuizShell from '../../components/quiz/QuizShell';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import { DailyStreakCard } from '../../components/quiz/DailyStreakWidget';
 import { CourseRow, FilterChips, SearchButton, UasRow } from '../../components/quiz/Catalog';
+import JurusanGate from '../../components/quiz/JurusanGate';
+import SemesterPicker from '../../components/quiz/SemesterPicker';
 import { FILTERS, SUBJECTS } from '../../data/quiziz/registry';
 import { FILTER_VIEW, PATHS, filterFromView } from '../../data/quiziz/routes';
 import { openBeginnerTutorial } from '../../components/quiz/tutorialBus';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import {
+  QUIZ_PROFILE_EVENT,
+  readSelectedJurusan,
+} from '@/lib/quizProfile';
 import '../../styles/quizUas.css';
 
-const BERANDA_CARDS = [
+function buildBerandaCards(jurusan) {
+  const isGizi = jurusan === 'gizi-klinik';
+  return [
+    {
+      id: 'mala',
+      title: 'MALA',
+      sublabel: 'Materi dan Latsol',
+      tooltip: 'MALA = Materi dan Latsol (gabungan modul bacaan, praktikum, dan latihan soal)',
+      badge: isGizi ? '2 Matkul · 400 Soal' : '8 Matkul + Anatomy 3D',
+      icon: 'fa-book-open',
+      to: PATHS.mala,
+      desc: isGizi
+        ? 'Satu pintu Materi dan Latsol buat Prodi Gizi Klinik: Ilmu Gizi (200 soal + ilustrasi SVG) dan Anatomi & Fisiologi (200 soal HOTS 3D/2D).'
+        : 'Satu pintu Materi dan Latsol (Materi kuliah, praktikum, latihan soal per-TM, cetak PDF, plus akses Anatomy Lab 3D untuk IBD).',
+      cta: 'Buka MALA',
+      featured: true,
+    },
+    {
+      id: 'uts',
+      title: 'UTS',
+      sublabel: 'Arsip & Latihan UTS',
+      badge: isGizi ? 'Persiapan UTS' : '750 Soal UTS',
+      icon: 'fa-box-archive',
+      to: PATHS.uasUts,
+      desc: isGizi
+        ? 'Kumpulan latihan dan arsip UTS per semester untuk Gizi Klinik — terhubung langsung ke bank soal Ilmu Gizi & ANFIS.'
+        : 'Arsip lengkap persiapan UTS per semester untuk IBD (250 soal), Komdas TM 1–7 (200 soal), KesGlob (150 soal), dan FTK BAB 1–6 (150 soal).',
+      cta: 'Masuk UTS',
+    },
+    {
+      id: 'uas',
+      title: 'UAS',
+      sublabel: 'Pusat Persiapan UAS',
+      badge: isGizi ? 'Bank Soal UAS' : 'Countdown & Kisi-Kisi',
+      icon: 'fa-graduation-cap',
+      to: PATHS.uas,
+      desc: isGizi
+        ? 'Ruang persiapan UAS Gizi Klinik per semester lengkap dengan akses cepat latihan soal Ilmu Gizi & ANFIS.'
+        : 'Pantau jadwal countdown UAS 8 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob), dan simulasi OSCE.',
+      cta: 'Masuk UAS',
+      featured: true,
+    },
+    {
+      id: 'ai',
+      title: 'AI',
+      sublabel: 'Asisten Belajar Pico',
+      badge: '5 Token / 3 Jam',
+      icon: 'fa-sparkles',
+      to: PATHS.ai,
+      desc: 'Tanya apa aja seputar Keperawatan maupun Gizi Klinik (ADIME, dietetik, TKPI/DBMP, ANFIS), bikin tabel ringkasan, sampai cari letak materi otomatis.',
+      cta: 'Buka AI',
+    },
+  ];
+}
+
+const GIZI_MALA_COURSES = [
   {
-    id: 'materi',
-    title: 'Materi Kuliah & Praktikum',
-    badge: '8 Mata Kuliah',
-    icon: 'fa-book-open',
-    to: PATHS.berandaMateri,
-    desc: 'Baca rangkuman modul per pertemuan (TM) dan modul praktikum lengkap dengan navigasi bab, pencarian cepat, serta mode cetak/PDF.',
-    cta: 'Buka Daftar Materi',
-  },
-  {
-    id: 'latsol',
-    title: 'Latihan Soal (Latsol)',
-    badge: 'Per-TM & Paket',
-    icon: 'fa-list-check',
-    to: PATHS.latsolLama,
-    desc: 'Kerjakan latihan soal interaktif per mata kuliah dengan pembahasan langsung, sistem pengulangan 2× untuk soal salah, dan opsi cetak offline.',
-    cta: 'Buka Daftar Latsol',
-  },
-  {
-    id: 'uts',
-    title: 'Bank Soal UTS',
-    badge: '750 Soal',
-    icon: 'fa-box-archive',
-    to: PATHS.uasUts,
-    desc: 'Arsip lengkap persiapan dan latihan UTS untuk IBD (250 soal), Komdas TM 1–7 (200 soal), Kesehatan Global (150 soal), dan FTK BAB 1–6 (150 soal).',
-    cta: 'Masuk Halaman UTS',
-  },
-  {
-    id: 'uas',
-    title: 'Pusat Persiapan UAS',
-    badge: 'Countdown & Kisi-Kisi',
-    icon: 'fa-graduation-cap',
-    to: PATHS.uas,
-    desc: 'Pantau jadwal countdown UAS 8 mata kuliah, kerjakan paket sesuai kisi-kisi (Komdas 60 Soal Kisi-Kisi Resmi + TM 9–14, FTK BAB 8–14 / TM 9–15, IBD, KDK), dan simulasi OSCE.',
-    cta: 'Masuk Pusat UAS',
-    featured: true,
-  },
-  {
-    id: 'anatomy',
-    title: 'Anatomy Lab 3D',
-    badge: '11 Sistem · 3D Per-Organ',
-    icon: 'fa-cube',
-    to: PATHS.anatomyLab,
-    desc: 'Eksplorasi model anatomi 3D per-bagian yang ringan, fisiologi dinamis, biologi sel, kamus istilah Latin, flashcard, dan latihan Tebak Organ 3D.',
-    cta: 'Buka Anatomy Lab',
-    featured: true,
-  },
-  {
-    id: 'gizi-klinik',
-    title: 'Prodi Gizi Klinik',
-    badge: 'Khusus Kode · 2 Matkul',
+    id: 'ilmu-gizi',
+    title: 'Ilmu Gizi',
+    badge: '200 Soal · 5 Materi · Ilustrasi SVG',
+    desc: 'Air & Mineral Mikro, perhitungan TKPI/DKBM/%BDD & 8 Golongan DBMP, PGS, Label Pangan PerBPOM, serta Triple Burden.',
     icon: 'fa-apple-whole',
-    to: PATHS.giziKlinik,
-    desc: 'Ruang khusus bank soal berkode untuk Prodi Gizi Klinik: Ilmu Gizi (200 Soal + Ilustrasi SVG) serta Anatomi & Fisiologi (200 Soal HOTS 3D/2D).',
-    cta: 'Buka Halaman Gizi Klinik',
+    to: PATHS.ilmuGizi,
+    hubTo: PATHS.giziKlinik,
   },
   {
-    id: 'tanya-ai',
-    title: 'Tanya Pico AI',
-    badge: 'Keperawatan · Gizi Klinik',
-    icon: 'fa-robot',
-    to: PATHS.ai,
-    desc: 'Halaman tanya jawab penuh untuk bertanya apa saja tentang Keperawatan maupun Gizi Klinik (ADIME, dietetik, TKPI/DBMP, ANFIS) serta cari lokasi halaman materi otomatis.',
-    cta: 'Buka Halaman Tanya AI',
+    id: 'anfis',
+    title: 'Anatomi & Fisiologi (ANFIS)',
+    badge: '200 Soal HOTS · 3D & 2D',
+    desc: 'Sistem Indera 1 & 2, Reproduksi, Respirasi, Urinaria, Endokrin, serta Praktikum Usus Besar & Histologi.',
+    icon: 'fa-heart-pulse',
+    to: PATHS.anfis,
+    hubTo: PATHS.giziKlinik,
   },
 ];
 
@@ -90,79 +105,127 @@ export default function Quiziz() {
   const user = useQuizAuth();
   const [params, setParams] = useSearchParams();
   const viewParam = params.get('view');
+  const semParam = params.get('sem');
+  const parsedSem = semParam ? Number(semParam) : null;
+  const selectedSemester = Number.isInteger(parsedSem) && parsedSem >= 1 && parsedSem <= 7 ? parsedSem : null;
+
+  const [jurusan, setJurusan] = useState(() => readSelectedJurusan(user));
+
+  useEffect(() => {
+    setJurusan(readSelectedJurusan(user));
+  }, [user]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = () => setJurusan(readSelectedJurusan(user));
+    window.addEventListener(QUIZ_PROFILE_EVENT, onSync);
+    return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onSync);
+  }, [user]);
+
   const isBerandaRoot = !viewParam;
+  const isGizi = jurusan === 'gizi-klinik';
+  const jurusanLabel = isGizi ? 'Gizi Klinik' : 'Ilmu Keperawatan';
 
   const filter = filterFromView(viewParam);
   const activeFilterObj = FILTERS.find((f) => f.id === filter) || FILTERS[0];
   const rows = SUBJECTS.filter(activeFilterObj.test);
 
   const setFilter = (id) => {
-    const mapped = FILTER_VIEW[id];
-    setParams({ view: mapped || 'all' }, { replace: true });
+    const mapped = FILTER_VIEW[id] || 'mala';
+    const nextParams = { view: mapped };
+    if (selectedSemester) nextParams.sem = String(selectedSemester);
+    setParams(nextParams, { replace: true });
   };
 
-  // 1) Tampilan Beranda (/quiziz): Pengumuman UAS Komdas + Hero singkat + Streak Harian Pico + Grid Navigasi Besar ke menu utama
+  const handleSelectSemester = (sem) => {
+    const nextParams = { view: viewParam || 'mala' };
+    if (sem !== null) nextParams.sem = String(sem);
+    setParams(nextParams, { replace: false });
+  };
+
+  // 0) Gerbang Pilih Jurusan (1.1): tampil sebelum user pertama kali mendarat di Beranda Quiziz
+  if (!jurusan) {
+    return (
+      <QuizShell maxWidth={1020}>
+        <JurusanGate user={user} onSelect={(j) => setJurusan(j)} />
+      </QuizShell>
+    );
+  }
+
+  // 1) Tampilan Beranda (/quiziz): Hero singkat (Pintu 1: Beranda) + Streak + 4 Kartu Navigasi (MALA, UTS, UAS, AI)
   if (isBerandaRoot) {
+    const cards = buildBerandaCards(jurusan);
     return (
       <QuizShell maxWidth={1180}>
         <div className="qz-home">
-          <KomdasUasUrgentBanner />
+          {!isGizi && <KomdasUasUrgentBanner />}
 
           <section className="qz-beranda-hero" aria-labelledby="qz-beranda-heading">
-            <span className="qz-beranda-kicker">
-              <i className="fa-solid fa-compass" aria-hidden="true" /> SynnnW Quiziz · Ruang Belajar Terpadu
-            </span>
+            <div className="qz-beranda-toprow">
+              <span className="qz-beranda-kicker">
+                <i className="fa-solid fa-compass" aria-hidden="true" /> SynnnW Quiziz · {jurusanLabel}
+              </span>
+              <Link to={PATHS.profil} className="qz-jurusan-switch-link" title="Ganti jurusan di halaman Profil">
+                <i className="fa-solid fa-repeat" aria-hidden="true" /> Ganti Jurusan
+              </Link>
+            </div>
             <h1 id="qz-beranda-heading" className="qz-beranda-title">
-              Satu pintu untuk baca materi, latihan soal, persiapan UTS/UAS, dan eksplorasi Anatomy Lab 3D.
+              Satu ruang belajar rapi buat baca materi, latsol, UTS/UAS, sampai tanya AI.
             </h1>
             <div className="qz-beranda-copy">
               <p>
-                Website ini dirancang supaya kamu bisa belajar secara bertahap tanpa terdistraksi tumpukan daftar yang berantakan.
-                Mulai dari membaca modul kuliah dan praktikum di halaman <strong>Materi</strong>, menguji pemahaman lewat{' '}
-                <strong>Latsol</strong> interaktif dengan pengulangan otomatis untuk soal yang masih keliru, hingga mencetak
-                paket soal ke PDF lengkap dengan kunci jawaban untuk belajar offline.
+                Website ini dibuat biar kamu bisa belajar pelan-pelan tanpa pusing sama menu yang rame.
+                Semua modul bacaan dan latihan soal sekarang digabung rapi di pintu <strong>MALA</strong>{' '}
+                (<em>Materi dan Latsol</em>) — lengkap dengan pembahasan langsung, pengulangan otomatis 2× buat soal yang masih salah, dan opsi cetak PDF.
               </p>
               <p>
-                Untuk persiapan ujian semester, gunakan halaman khusus <strong>UTS</strong> dan <strong>UAS</strong> yang sudah
-                dikelompokkan sesuai kisi-kisi pertemuan, atau buka <strong>Anatomy Lab</strong> untuk memutar model 3D per-organ,
-                biologi sel, dan fisiologi secara langsung di browser.
+                Kalau mau fokus ngebut jelang ujian, langsung lompat ke pintu <strong>UTS</strong> atau <strong>UAS</strong> yang udah disusun per semester,
+                atau buka <strong>AI</strong> kapan aja buat nanya konsep yang masih bikin bingung.
               </p>
             </div>
             <div className="qz-beranda-actions">
+              <Link to={PATHS.mala} className="qz-btn qz-btn-primary" style={{ textDecoration: 'none' }}>
+                <i className="fa-solid fa-book-open" aria-hidden="true" />
+                Mulai dari MALA
+              </Link>
               <button
                 type="button"
-                className="qz-btn qz-btn-primary"
+                className="qz-btn qz-btn-glass"
                 onClick={() => openBeginnerTutorial(0)}
               >
                 <i className="fa-solid fa-compass" aria-hidden="true" />
-                Tutorial Cara Pakai (Pemula)
+                Panduan Pemula
               </button>
-              <Link to={PATHS.berandaMateri} className="qz-btn qz-btn-glass" style={{ textDecoration: 'none' }}>
-                <i className="fa-solid fa-book-open" aria-hidden="true" />
-                Mulai dari Materi
-              </Link>
             </div>
           </section>
 
           <DailyStreakCard user={user} />
 
-          <section aria-label="Menu utama ruang belajar">
-            <div className="qz-nav-grid">
-              {BERANDA_CARDS.map((card) => (
+          <section aria-label="Pintu utama ruang belajar">
+            <div className="qz-nav-grid qz-nav-grid--4">
+              {cards.map((card) => (
                 <Link
                   key={card.id}
                   to={card.to}
                   data-tour={card.id}
+                  title={card.tooltip || undefined}
                   className={`qz-nav-card${card.featured ? ' qz-nav-card--featured' : ''}`}
                 >
                   <div>
                     <div className="qz-nav-card-top">
                       <span className="qz-nav-card-ico" aria-hidden="true">
-                        <i className={`fa-solid ${card.icon}`} />
+                        {card.id === 'ai' ? (
+                          <span className="qz-ai-monogram">AI</span>
+                        ) : (
+                          <i className={`fa-solid ${card.icon}`} />
+                        )}
                       </span>
                       <span className="qz-nav-card-badge">{card.badge}</span>
                     </div>
                     <h2 className="qz-nav-card-title">{card.title}</h2>
+                    {card.sublabel && (
+                      <p className="qz-nav-card-sublabel">{card.sublabel}</p>
+                    )}
                     <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
                       <p className="qz-nav-card-desc" style={{ margin: 0 }}>{card.desc}</p>
                     </CollapsibleDesc>
@@ -179,45 +242,130 @@ export default function Quiziz() {
     );
   }
 
-  // 2) Tampilan Halaman Materi (/quiziz?view=materi) atau Latsol (/quiziz?view=quiz)
-  const isLatsolView = filter === 'latsol';
-  const catalogHeading = isLatsolView
-    ? 'Daftar Latihan Soal (Latsol)'
-    : filter === 'praktikum'
-      ? 'Daftar Modul Praktikum'
-      : 'Daftar Materi Kuliah & Praktikum';
-  const catalogLead = isLatsolView
-    ? 'Pilih mata kuliah untuk langsung mengerjakan latihan soal per-TM, paket 150/50 soal, atau cetak PDF untuk dikerjakan offline.'
-    : 'Pilih mata kuliah untuk membuka rangkuman materi kuliah, modul praktikum, atau masuk ke Anatomy Lab 3D.';
+  // 2) Tampilan MALA (/quiziz?view=mala|materi|quiz|praktikum):
+  //    Lapisan Semester 1–7 tampil duluan sebelum masuk daftar mata kuliah!
+  const semesterMeta = isGizi
+    ? {
+        1: {
+          badge: '2 Matkul Aktif',
+          desc: 'Ilmu Gizi (200 Soal) & Anatomi Fisiologi / ANFIS (200 Soal HOTS 3D/2D).',
+        },
+      }
+    : {
+        1: {
+          badge: '8 Matkul + Lab 3D',
+          desc: 'Komdas, FTK, IBD (+ Anatomy Lab 3D), KesGlob, KDK, Bahasa Inggris, PAI, dan Pancasila.',
+        },
+      };
 
   return (
     <QuizShell maxWidth={1180}>
       <div className="qz-home">
-        <KomdasUasUrgentBanner compact />
+        {!isGizi && <KomdasUasUrgentBanner compact />}
 
-        <section className="qz-catalog" aria-labelledby="qz-catalog-title">
-          <div className="qz-catalog-head">
-            <div>
-              <h1 id="qz-catalog-title" className="qz-catalog-title">{catalogHeading}</h1>
-              <p className="qz-catalog-lead">{catalogLead}</p>
-            </div>
-            <SearchButton />
-          </div>
-          <FilterChips value={filter} onChange={setFilter} />
-          <p className="qz-aibar">
-            <i className="fa-solid fa-robot" aria-hidden="true" />
-            <span>
-              <b>Disclaimer AI:</b> semua soal, penjelasan, dan penyusunan materi dibuat dengan bantuan AI. Gunakan sebagai bahan latihan mandiri, bukan pengganti materi resmi dari dosen pengampu.
-            </span>
-          </p>
-          <ul className="qz-rows">
-            {rows.map((s) => <CourseRow key={s.slug} subject={s} filter={filter} />)}
-            {filter === 'semua' && <UasRow />}
-          </ul>
-        </section>
+        <SemesterPicker
+          kicker="MALA · Materi dan Latsol"
+          title="MALA (Materi dan Latsol)"
+          subtitle="MALA adalah singkatan dari Materi dan Latsol — satu tempat untuk baca rangkuman bab, praktikum, latihan soal interaktif, dan Anatomy Lab 3D. Pilih semester dulu ya!"
+          jurusanLabel={jurusanLabel}
+          activeSemesters={[1]}
+          semesterMeta={semesterMeta}
+          selectedSemester={selectedSemester}
+          onSelectSemester={handleSelectSemester}
+        >
+          {isGizi ? (
+            // Dataset Gizi Klinik memakai layout katalog yang sama persis
+            <section className="qz-catalog" aria-labelledby="qz-catalog-title">
+              <div className="qz-catalog-head">
+                <div>
+                  <h1 id="qz-catalog-title" className="qz-catalog-title">
+                    MALA Gizi Klinik · Semester 1
+                  </h1>
+                  <p className="qz-catalog-lead">
+                    MALA (Materi dan Latsol) untuk Prodi Gizi Klinik. Buka hub akses kode atau langsung masuk ke bank soal Ilmu Gizi &amp; ANFIS.
+                  </p>
+                </div>
+                <Link to={PATHS.giziKlinik} className="qz-btn qz-btn-primary" style={{ textDecoration: 'none' }}>
+                  <i className="fa-solid fa-key" aria-hidden="true" /> Buka Hub &amp; Kode Akses
+                </Link>
+              </div>
 
-        <div className="qz-section"><SubjectComments subjectKey="quizizLatsol" user={user} /></div>
-        <div className="qz-section"><SaranWebsite user={user} /></div>
+              <ul className="qz-rows">
+                {GIZI_MALA_COURSES.map((course) => (
+                  <li key={course.id} className="qz-row">
+                    <span className="qz-row-ico" aria-hidden="true">
+                      <i className={`fa-solid ${course.icon}`} />
+                    </span>
+                    <div>
+                      <h2 className="qz-row-name">{course.title}</h2>
+                      <p className="qz-catalog-lead" style={{ marginTop: 4, fontSize: '.85rem' }}>{course.desc}</p>
+                      <ul className="qz-row-status">
+                        <li className="qz-chip">{course.badge}</li>
+                      </ul>
+                    </div>
+                    <div className="qz-row-actions">
+                      <Link to={course.to} className="qz-btn qz-btn-primary">
+                        Buka Latsol <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                      </Link>
+                      <Link to={course.hubTo} className="qz-row-link">
+                        Info &amp; Kode
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            // Dataset Ilmu Keperawatan (8 matkul existing + Anatomy Lab 3D sebagai sub-pintu IBD di dalam MALA)
+            <section className="qz-catalog" aria-labelledby="qz-catalog-title">
+              <div className="qz-catalog-head">
+                <div>
+                  <h1 id="qz-catalog-title" className="qz-catalog-title">
+                    MALA Keperawatan · Semester 1
+                  </h1>
+                  <p className="qz-catalog-lead">
+                    <strong>MALA</strong> (<em>Materi dan Latsol</em>) — pilih mata kuliah buat baca modul per pertemuan, praktikum, atau kerjakan latihan soal interaktif.
+                  </p>
+                </div>
+                <SearchButton />
+              </div>
+
+              {/* Sub-pintu Anatomy Lab 3D (bagian dari materi IBD, dipindah ke dalam MALA) */}
+              <Link to={PATHS.anatomyLab} className="qz-mala-subdoor" data-tour="anatomy">
+                <span className="qz-row-ico" aria-hidden="true">
+                  <i className="fa-solid fa-cube" />
+                </span>
+                <div className="qz-mala-subdoor-body">
+                  <span className="qz-nav-card-badge">Bagian Materi IBD · 11 Sistem 3D</span>
+                  <h2>Anatomy Lab 3D</h2>
+                  <p>
+                    Eksplorasi model anatomi 3D per-organ yang ringan, fisiologi dinamis, biologi sel, kamus Latin, flashcard, dan Tebak Organ 3D.
+                  </p>
+                </div>
+                <span className="qz-btn qz-btn-primary">
+                  Buka Lab 3D <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <FilterChips value={filter} onChange={setFilter} />
+
+              <p className="qz-aibar">
+                <i className="fa-solid fa-robot" aria-hidden="true" />
+                <span>
+                  <b>Disclaimer AI:</b> semua soal, penjelasan, dan penyusunan materi dibuat dengan bantuan AI. Gunakan sebagai bahan latihan mandiri, bukan pengganti materi resmi dari dosen pengampu.
+                </span>
+              </p>
+
+              <ul className="qz-rows">
+                {rows.map((s) => <CourseRow key={s.slug} subject={s} filter={filter} />)}
+                {filter === 'semua' && <UasRow />}
+              </ul>
+            </section>
+          )}
+
+          <div className="qz-section"><SubjectComments subjectKey="quizizLatsol" user={user} /></div>
+          <div className="qz-section"><SaranWebsite user={user} /></div>
+        </SemesterPicker>
       </div>
     </QuizShell>
   );

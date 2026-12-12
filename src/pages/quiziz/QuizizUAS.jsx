@@ -2,7 +2,7 @@
 // Pusat UAS Quiziz: jadwal resmi Desember 2026 & live countdown Sesi 1 (Kelas A & B) / Sesi 2 (Kelas C & D),
 // akses langsung ke FTK Kisi-Kisi (BAB 6–14 + Latsol Per-TM 1–14), Bahasa Inggris UAS, Simulasi OSCE Komdas, dan Arsip UTS.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { doc, onSnapshot, setDoc } from '@/lib/firestoreCompat';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
@@ -10,6 +10,8 @@ import useQuizAuth, { ADMIN_EMAIL, quizDb } from '../../components/quiz/useQuizA
 import QuizShell from '../../components/quiz/QuizShell';
 import KomdasUasUrgentBanner from '../../components/quiz/KomdasUasUrgentBanner';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import SemesterPicker from '../../components/quiz/SemesterPicker';
+import { QUIZ_PROFILE_EVENT, readSelectedJurusan } from '@/lib/quizProfile';
 import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/quiz/useUasCountdownVisible';
 import Ico from '../../components/Ico';
 import {
@@ -55,8 +57,32 @@ function formatMiniTimer(cd) {
 
 export default function QuizizUAS() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
   const user = useQuizAuth();
   const isAdmin = !!(user && !user.isAnonymous && user.email === ADMIN_EMAIL);
+
+  const semParam = params.get('sem');
+  const parsedSem = semParam ? Number(semParam) : null;
+  const selectedSemester = Number.isInteger(parsedSem) && parsedSem >= 1 && parsedSem <= 7 ? parsedSem : null;
+
+  const [jurusan, setJurusan] = useState(() => readSelectedJurusan(user) || 'keperawatan');
+  useEffect(() => {
+    setJurusan(readSelectedJurusan(user) || 'keperawatan');
+  }, [user]);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = () => setJurusan(readSelectedJurusan(user) || 'keperawatan');
+    window.addEventListener(QUIZ_PROFILE_EVENT, onSync);
+    return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onSync);
+  }, [user]);
+
+  const isGizi = jurusan === 'gizi-klinik';
+  const jurusanLabel = isGizi ? 'Gizi Klinik' : 'Ilmu Keperawatan';
+
+  const handleSelectSemester = (sem) => {
+    if (sem === null) setParams({}, { replace: false });
+    else setParams({ sem: String(sem) }, { replace: false });
+  };
 
   // Sesi pilihan mahasiswa: '1' = Kelas A & B, '2' = Kelas C & D
   const [session, setSession] = useState(getSavedUasSession);
@@ -317,6 +343,49 @@ export default function QuizizUAS() {
   return (
     <QuizShell maxWidth={1180}>
       <div className="uas-page">
+        <SemesterPicker
+          kicker="UAS · Pusat Persiapan"
+          title="Pusat Persiapan UAS"
+          subtitle={
+            isGizi
+              ? 'Pilih semester buat buka latihan soal dan persiapan UAS Prodi Gizi Klinik.'
+              : 'Pilih semester dulu ya buat masuk ke jadwal countdown UAS, kisi-kisi 8 matkul, dan simulasi OSCE.'
+          }
+          jurusanLabel={jurusanLabel}
+          activeSemesters={[1]}
+          semesterMeta={
+            isGizi
+              ? { 1: { badge: 'Ilmu Gizi & ANFIS', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik (Ilmu Gizi 200 soal & ANFIS 200 soal).' } }
+              : { 1: { badge: '8 Matkul + OSCE', desc: 'Jadwal countdown resmi, bank soal sesuai kisi-kisi Komdas/FTK/IBD/KDK/KesGlob, dan brankas nilai.' } }
+          }
+          selectedSemester={selectedSemester}
+          onSelectSemester={handleSelectSemester}
+        >
+        {isGizi ? (
+          <div className="uas-hero-card">
+            <div>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1
+              </span>
+              <h1 className="uas-hero-title">Persiapan UAS Prodi Gizi Klinik</h1>
+              <p className="uas-hero-lead">
+                Latihan soal HOTS Ilmu Gizi (200 soal) dan Anatomi &amp; Fisiologi / ANFIS (200 soal 3D/2D) sudah siap kamu pakai buat persiapan UAS Semester 1.
+              </p>
+            </div>
+            <div className="uas-hero-actions">
+              <Link to={PATHS.ilmuGizi} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Latihan Ilmu Gizi
+              </Link>
+              <Link to={PATHS.anfis} className="qz-row-link">
+                <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> Latihan ANFIS
+              </Link>
+              <Link to={PATHS.giziKlinik} className="qz-row-link">
+                <i className="fa-solid fa-key" aria-hidden="true" /> Hub Gizi Klinik
+              </Link>
+            </div>
+          </div>
+        ) : (
+        <>
         {/* ── Pengumuman Mendesak UAS Komdas ── */}
         <KomdasUasUrgentBanner />
 
@@ -700,6 +769,9 @@ export default function QuizizUAS() {
 
         <div className="qz-section"><SubjectComments subjectKey="quizizUas" user={user} /></div>
         <div className="qz-section"><SaranWebsite user={user} /></div>
+        </>
+        )}
+        </SemesterPicker>
       </div>
     </QuizShell>
   );

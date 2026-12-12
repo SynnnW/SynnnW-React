@@ -6,6 +6,8 @@ import QuizShell from '../../components/quiz/QuizShell';
 import { TemperMascot2D } from '../../components/CloudeeBubble';
 import { usePicoAI } from '../../components/quiz/picoContextDef';
 import { formatThreadTime } from '../../components/quiz/picoHistoryStore';
+import PicoMarkdown from '../../components/quiz/PicoMarkdown';
+import { AI_QUOTA_LIMIT, formatResetCountdown } from '@/lib/quizAiQuota';
 import { PATHS } from '../../data/quiziz/routes';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import '../../styles/quizUas.css';
@@ -40,48 +42,10 @@ const STARTERS_BY_SCOPE = {
   ],
 };
 
-// Renderer markdown ringkas (paragraf, bullet/nomor, **tebal**, *miring*, `kode`) — aman tanpa HTML mentah
-const INLINE_TOKEN = /(\*\*[^*]+?\*\*|\*[^*\s][^*]*?\*|`[^`]+`)/g;
-function renderInline(text) {
-  return String(text || '')
-    .split(INLINE_TOKEN)
-    .filter(Boolean)
-    .map((p, i) => {
-      if (p.length > 4 && p.startsWith('**') && p.endsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
-      if (p.length > 2 && p.startsWith('`') && p.endsWith('`')) return <code key={i}>{p.slice(1, -1)}</code>;
-      if (p.length > 2 && p.startsWith('*') && p.endsWith('*')) return <em key={i}>{p.slice(1, -1)}</em>;
-      return p;
-    });
-}
-
 function RichMessage({ text }) {
-  const blocks = [];
-  let list = null;
-  String(text || '')
-    .split('\n')
-    .forEach((raw) => {
-      const line = raw.trim();
-      const li = line.match(/^([-*•]|\d+[.)])\s+(.*)$/);
-      if (li) {
-        const ordered = /\d/.test(li[1]);
-        if (!list || list.ordered !== ordered) {
-          list = { ordered, items: [] };
-          blocks.push(list);
-        }
-        list.items.push(li[2]);
-      } else {
-        list = null;
-        if (line) blocks.push({ p: line });
-      }
-    });
-
   return (
     <div className="qzai-rich">
-      {blocks.map((b, i) => {
-        if (!b.items) return <p key={i}>{renderInline(b.p)}</p>;
-        const items = b.items.map((t, j) => <li key={j}>{renderInline(t)}</li>);
-        return b.ordered ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>;
-      })}
+      <PicoMarkdown text={text} />
     </div>
   );
 }
@@ -95,7 +59,7 @@ export default function QuizAI() {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Tanya Pico AI · Keperawatan & Gizi Klinik · SynnnW Quiziz';
+    document.title = 'AI · Keperawatan & Gizi Klinik · SynnnW Quiziz';
   }, []);
 
   const messages = ai?.activeThread?.messages || [];
@@ -106,6 +70,10 @@ export default function QuizAI() {
 
   const busy = Boolean(ai?.busy);
   const cool = Number(ai?.cool || 0);
+  const quota = ai?.quota;
+  const remainingTokens = Number.isFinite(quota?.remaining) ? quota.remaining : AI_QUOTA_LIMIT;
+  const maxTokens = Number.isFinite(quota?.limit) ? quota.limit : AI_QUOTA_LIMIT;
+  const resetHint = quota?.resetAt ? formatResetCountdown(quota.resetAt) : '';
   const threads = ai?.threads || [];
   const activeThread = ai?.activeThread || null;
   const isLoggedIn = Boolean(ai?.isLoggedIn);
@@ -143,11 +111,11 @@ export default function QuizAI() {
               <TemperMascot2D mood={busy ? 'annoyed' : ai?.mood || 'idle'} size={54} />
               <div>
                 <span className="uas-hero-kicker">
-                  <i className="fa-solid fa-robot" aria-hidden="true" /> Ruang Khusus AI · Keperawatan &amp; Gizi Klinik
+                  <i className="fa-solid fa-sparkles" aria-hidden="true" /> Quiziz · AI Asisten Belajar
                 </span>
-                <h1 className="uas-hero-title">Tanya Pico AI Apa Saja</h1>
+                <h1 className="uas-hero-title">AI</h1>
                 <p className="uas-hero-lead" style={{ margin: 0 }}>
-                  Tanyakan materi <strong>Keperawatan</strong> atau <strong>Gizi Klinik</strong> (ADIME, dietetik, TKPI/DBMP, PGS, label pangan, ANFIS) — meski modul bacaan Gizi Klinik belum lengkap, AI mencari referensi &amp; mengarahkan ke halaman terkait secara otomatis.
+                  Tanya apa aja tentang <strong>Keperawatan</strong> atau <strong>Gizi Klinik</strong> (ADIME, dietetik, TKPI/DBMP, PGS, label pangan, ANFIS). Kuota <strong>5 token per 3 jam berjalan</strong>, dan setiap jawaban dikasih lengkap tuntas dalam sekali respons termasuk tabel &amp; blok kode.
                 </p>
               </div>
             </div>
@@ -259,6 +227,25 @@ export default function QuizAI() {
               </div>
 
               <div className="qzai-toolbar-right">
+                <div className="qzai-quota-group" aria-label="Status token AI">
+                  <span
+                    className={`qzai-token-badge${remainingTokens <= 0 ? ' is-empty' : ''}`}
+                    title={resetHint ? `Kuota 5x per 3 jam berjalan · reset ${resetHint}` : 'Kuota 5x pemakaian per 3 jam berjalan'}
+                  >
+                    <i className="fa-solid fa-bolt" aria-hidden="true" />
+                    Token: {remainingTokens}/{maxTokens}
+                  </span>
+                  <button
+                    type="button"
+                    className="qzai-upgrade-btn"
+                    disabled
+                    title="Fitur Upgrade Token sedang disiapkan"
+                  >
+                    <span>Upgrade Token</span>
+                    <span className="qzai-upgrade-pill">Segera Hadir</span>
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   className="qzai-mobile-hist-btn"

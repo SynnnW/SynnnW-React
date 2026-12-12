@@ -29,6 +29,7 @@ import {
   subscribeUserAdminEnforcement,
   syncUserPresenceToFirestore,
 } from '@/lib/userActivityTracker';
+import { QuizTabIcon } from '@/components/Ico';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -182,7 +183,7 @@ function TabBar({ active }) {
     <nav className="qz-tabbar" aria-label="Navigasi bawah Quiziz">
       {NAV_ITEMS.map((n) => (
         <Link key={n.id} to={n.to} className="qz-tab" aria-current={active === n.id ? 'page' : undefined}>
-          <span className="qz-tab-ico"><i className={`fa-solid ${n.icon}`} aria-hidden="true" /></span>
+          <span className="qz-tab-ico"><QuizTabIcon id={n.id} size={20} /></span>
           <span>{n.shortLabel || n.label}</span>
         </Link>
       ))}

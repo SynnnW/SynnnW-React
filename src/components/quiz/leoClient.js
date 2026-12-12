@@ -33,6 +33,7 @@ async function post(body) {
     err.status = res.status;
     err.retryAfter = json.retryAfter;
     err.code = json.code;
+    err.quota = json.quota || null;
     throw err;
   }
   if (!contentType.includes('application/json')) {
@@ -42,6 +43,9 @@ async function post(body) {
   }
   return json;
 }
+
+/** Cek sisa kuota token AI (5x / 3 jam berjalan) dari database Supabase. */
+export const fetchAiQuota = () => post({ mode: 'quota' });
 
 /**
  * Chat bebas Pico AI.

@@ -4,12 +4,15 @@
 //   - Kesehatan Global (KesGlob): 100 soal Belajar + 50 soal Simulasi UTS
 //   - Falsafah & Teori Keperawatan (FTK BAB 1–6): 100 soal Latihan + 50 soal Prediksi Sulit
 // Semua langsung berjalan di QuizEngine dengan sistem pengulangan 2× untuk soal salah.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import QuizShell from '../../components/quiz/QuizShell';
 import QuizEngine from '../../components/quiz/QuizEngine';
 import PrintStudioModal from '../../components/quiz/PrintStudioModal';
 import CollapsibleDesc from '../../components/quiz/CollapsibleDesc';
+import SemesterPicker from '../../components/quiz/SemesterPicker';
+import useQuizAuth from '../../components/quiz/useQuizAuth';
+import { QUIZ_PROFILE_EVENT, readSelectedJurusan } from '@/lib/quizProfile';
 import Ico from '../../components/Ico';
 import { questions as ibd200Raw } from '../../data/quiziz/uts/ibd200';
 import { questions50 as ibd50Raw } from '../../data/quiziz/uts/ibd50';
@@ -159,8 +162,30 @@ const UTS_BANKS = {
 };
 
 export default function QuizUTS() {
+  const user = useQuizAuth();
   const [params, setParams] = useSearchParams();
   const initialTab = params.get('matkul');
+  const semParam = params.get('sem');
+  const parsedSem = semParam ? Number(semParam) : null;
+  // Jika ada deep-link ?matkul=..., otomatis buka Semester 1 supaya link lama tetap langsung kebuka
+  const selectedSemester = Number.isInteger(parsedSem) && parsedSem >= 1 && parsedSem <= 7
+    ? parsedSem
+    : (initialTab && UTS_BANKS[initialTab] ? 1 : null);
+
+  const [jurusan, setJurusan] = useState(() => readSelectedJurusan(user) || 'keperawatan');
+  useEffect(() => {
+    setJurusan(readSelectedJurusan(user) || 'keperawatan');
+  }, [user]);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onSync = () => setJurusan(readSelectedJurusan(user) || 'keperawatan');
+    window.addEventListener(QUIZ_PROFILE_EVENT, onSync);
+    return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onSync);
+  }, [user]);
+
+  const isGizi = jurusan === 'gizi-klinik';
+  const jurusanLabel = isGizi ? 'Gizi Klinik' : 'Ilmu Keperawatan';
+
   const activeTab = UTS_BANKS[initialTab] ? initialTab : 'ibd';
   const [activeSession, setActiveSession] = useState(null);
   const [choiceModal, setChoiceModal] = useState(null);
@@ -168,7 +193,12 @@ export default function QuizUTS() {
   const bank = UTS_BANKS[activeTab];
 
   const setMatkul = (slug) => {
-    setParams({ matkul: slug }, { replace: true });
+    setParams({ sem: String(selectedSemester || 1), matkul: slug }, { replace: true });
+  };
+
+  const handleSelectSemester = (sem) => {
+    if (sem === null) setParams({}, { replace: false });
+    else setParams({ sem: String(sem) }, { replace: false });
   };
 
   const launchBank = (b, packKey, startTab = 'mulai') => {
@@ -245,6 +275,49 @@ export default function QuizUTS() {
   return (
     <QuizShell maxWidth={1120}>
       <div className="uas-page">
+        <SemesterPicker
+          kicker="UTS · Bank Soal & Arsip"
+          title="Bank Soal UTS"
+          subtitle={
+            isGizi
+              ? 'Pilih semester buat buka bank soal & latihan UTS Prodi Gizi Klinik.'
+              : 'Pilih semester dulu ya buat masuk ke arsip bank soal UTS lengkap (Komdas, IBD, KesGlob, FTK).'
+          }
+          jurusanLabel={jurusanLabel}
+          activeSemesters={[1]}
+          semesterMeta={
+            isGizi
+              ? { 1: { badge: 'Ilmu Gizi & ANFIS', desc: 'Akses latihan UTS Prodi Gizi Klinik lewat paket Ilmu Gizi & ANFIS.' } }
+              : { 1: { badge: '750 Soal · 4 Matkul', desc: 'Komdas TM 1–7, IBD 250 soal, Kesehatan Global 150 soal, dan FTK BAB 1–6.' } }
+          }
+          selectedSemester={selectedSemester}
+          onSelectSemester={handleSelectSemester}
+        >
+        {isGizi ? (
+          <div className="uas-hero-card">
+            <div>
+              <span className="uas-hero-kicker">
+                <i className="fa-solid fa-box-archive" aria-hidden="true" /> UTS Gizi Klinik · Semester 1
+              </span>
+              <h1 className="uas-hero-title">Persiapan UTS Prodi Gizi Klinik</h1>
+              <p className="uas-hero-lead">
+                Semua latihan dan bank soal Semester 1 untuk Prodi Gizi Klinik (Ilmu Gizi 200 soal + ANFIS 200 soal HOTS) bisa langsung kamu buka di bawah ini.
+              </p>
+            </div>
+            <div className="uas-hero-actions">
+              <Link to={PATHS.ilmuGizi} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Bank Soal Ilmu Gizi
+              </Link>
+              <Link to={PATHS.anfis} className="qz-row-link">
+                <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> Bank Soal ANFIS
+              </Link>
+              <Link to={PATHS.giziKlinik} className="qz-row-link">
+                <i className="fa-solid fa-key" aria-hidden="true" /> Hub Kode Gizi Klinik
+              </Link>
+            </div>
+          </div>
+        ) : (
+        <>
         <div className="uas-hero-card">
           <div>
             <span className="uas-hero-kicker">
@@ -354,6 +427,9 @@ export default function QuizUTS() {
             ))}
           </div>
         </section>
+        </>
+        )}
+        </SemesterPicker>
       </div>
 
       {choiceModal && (

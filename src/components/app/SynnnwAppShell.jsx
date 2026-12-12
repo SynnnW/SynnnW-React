@@ -15,24 +15,40 @@ import PWAInstallButton from './PWAInstallButton';
 import OfflineIndicator from './OfflineIndicator';
 import BeginnerTutorialModal from '../quiz/BeginnerTutorialModal';
 import { openBeginnerTutorial } from '../quiz/tutorialBus';
+import {
+  TabIconBeranda,
+  TabIconMala,
+  TabIconUts,
+  TabIconUas,
+  TabIconAi,
+} from '@/components/Ico';
 import '../../styles/synnnwApp.css';
 
 const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
 const SPLASH_SESSION_KEY = 'synnnw_app_splash_seen_v1';
 
-function getPageTitle(pathname) {
-  if (pathname.startsWith('/app/quiziz/uas')) return 'Pusat UAS';
-  if (pathname.startsWith('/app/quiziz')) return 'Quiziz';
+function getPageTitle(pathname, search = '') {
+  if (pathname.startsWith('/app/quiziz/uts')) return 'UTS';
+  if (pathname.startsWith('/app/quiziz/uas')) return 'UAS';
+  if (pathname.startsWith('/app/quiziz/ai')) return 'AI';
+  if (pathname.startsWith('/app/quiziz')) {
+    const view = new URLSearchParams(search).get('view');
+    return view ? 'MALA' : 'Quiziz';
+  }
   if (pathname.startsWith('/app/menfess')) return '26Menfess';
   if (pathname.startsWith('/app/anatomy')) return 'Anatomy 3D';
-  return 'Dashboard';
+  return 'Beranda';
 }
 
-function getActiveSection(pathname) {
-  if (pathname.startsWith('/app/quiziz')) return 'quiziz';
-  if (pathname.startsWith('/app/menfess')) return 'menfess';
-  if (pathname.startsWith('/app/anatomy')) return 'anatomy';
-  return 'dashboard';
+function getActiveBottomTab(pathname, search = '') {
+  if (pathname.startsWith('/app/quiziz/uts')) return 'uts';
+  if (pathname.startsWith('/app/quiziz/uas')) return 'uas';
+  if (pathname.startsWith('/app/quiziz/ai')) return 'ai';
+  if (pathname.startsWith('/app/quiziz')) {
+    const view = new URLSearchParams(search).get('view');
+    return view ? 'mala' : 'beranda';
+  }
+  return 'beranda';
 }
 
 export default function SynnnwAppShell({ user }) {
@@ -97,8 +113,8 @@ export default function SynnnwAppShell({ user }) {
     navigate('/app', { replace: true });
   };
 
-  const activeSection = getActiveSection(pathname);
-  const pageTitle = getPageTitle(pathname);
+  const activeBottomTab = getActiveBottomTab(pathname, search);
+  const pageTitle = getPageTitle(pathname, search);
 
   const ctxValue = useMemo(() => ({
     inAppShell: true,
@@ -281,38 +297,45 @@ export default function SynnnwAppShell({ user }) {
 
           <nav className="sw-bottombar" data-tour="app-bottombar" aria-label="Navigasi bawah SynnnW Studio">
             <Link
-              to="/app"
-              className={`sw-btab${activeSection === 'dashboard' ? ' is-active' : ''}`}
-              aria-current={activeSection === 'dashboard' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><i className="fa-solid fa-table-cells-large" aria-hidden="true" /></span>
-              <span>Dashboard</span>
-            </Link>
-            <Link
               to="/app/quiziz"
-              className={`sw-btab${activeSection === 'quiziz' ? ' is-active' : ''}`}
-              aria-current={activeSection === 'quiziz' ? 'page' : undefined}
+              className={`sw-btab${activeBottomTab === 'beranda' ? ' is-active' : ''}`}
+              aria-current={activeBottomTab === 'beranda' ? 'page' : undefined}
             >
-              <span className="sw-btab-ico"><i className="fa-solid fa-graduation-cap" aria-hidden="true" /></span>
-              <span>Quiziz</span>
+              <span className="sw-btab-ico"><TabIconBeranda size={20} /></span>
+              <span>Beranda</span>
             </Link>
             <Link
-              to="/app/menfess"
-              className={`sw-btab${activeSection === 'menfess' ? ' is-active' : ''}`}
-              aria-current={activeSection === 'menfess' ? 'page' : undefined}
+              to="/app/quiziz?view=mala"
+              className={`sw-btab${activeBottomTab === 'mala' ? ' is-active' : ''}`}
+              aria-current={activeBottomTab === 'mala' ? 'page' : undefined}
             >
-              <span className="sw-btab-ico"><i className="fa-solid fa-paper-plane" aria-hidden="true" /></span>
-              <span>Menfess</span>
+              <span className="sw-btab-ico"><TabIconMala size={20} /></span>
+              <span>MALA</span>
             </Link>
-            <button
-              type="button"
-              className={`sw-btab${drawerOpen ? ' is-active' : ''}`}
-              onClick={openDrawer}
-              aria-label="Buka menu dan akun"
+            <Link
+              to="/app/quiziz/uts"
+              className={`sw-btab${activeBottomTab === 'uts' ? ' is-active' : ''}`}
+              aria-current={activeBottomTab === 'uts' ? 'page' : undefined}
             >
-              <span className="sw-btab-ico"><i className="fa-solid fa-bars-staggered" aria-hidden="true" /></span>
-              <span>Menu</span>
-            </button>
+              <span className="sw-btab-ico"><TabIconUts size={20} /></span>
+              <span>UTS</span>
+            </Link>
+            <Link
+              to="/app/quiziz/uas"
+              className={`sw-btab${activeBottomTab === 'uas' ? ' is-active' : ''}`}
+              aria-current={activeBottomTab === 'uas' ? 'page' : undefined}
+            >
+              <span className="sw-btab-ico"><TabIconUas size={20} /></span>
+              <span>UAS</span>
+            </Link>
+            <Link
+              to="/app/quiziz/ai"
+              className={`sw-btab${activeBottomTab === 'ai' ? ' is-active' : ''}`}
+              aria-current={activeBottomTab === 'ai' ? 'page' : undefined}
+            >
+              <span className="sw-btab-ico"><TabIconAi size={22} /></span>
+              <span>AI</span>
+            </Link>
           </nav>
         </div>
 

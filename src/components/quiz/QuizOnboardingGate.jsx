@@ -1,72 +1,97 @@
 // src/components/quiz/QuizOnboardingGate.jsx
-// Route guard untuk semua halaman Quiziz (/quiziz/* dan /quizizuas), dipasang sebagai layout route di App.jsx.
-// Lolos kalau: (1) sudah login DAN (2) sudah pernah menyelesaikan onboarding (login + penjelasan + kuesioner).
-// Selain itu diarahkan ke /quiziz/masuk, dengan ?next= supaya setelah selesai balik ke halaman tujuan.
+// Route guard untuk seluruh area Quiziz (/quiziz/* dan /quizizuas/*):
+// - Bagian Materi, Praktikum, dan katalog/browsing BEBAS tanpa login.
+// - Bagian SOAL (latsol per matkul, paket UAS/UTS, OSCE aktif) & AI WAJIB login Google pas dipencet.
+// - User yang BARU selesai login Google -> diarahkan ke kuis singkat (/quiziz/kuesioner).
+// - User yang SUDAH login dari sebelumnya & belum isi kuis singkat v2 -> diberi pilihan interaktif
+//   (Isi Kuis Singkat Dulu vs Langsung Kerjakan Soal) tanpa redirect paksa.
 import { useEffect, useState } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useQuizSession, fetchOnboardingStatus } from './quizOnboarding';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  useQuizSession,
+  fetchOnboardingStatus,
+  isFreshQuizLogin,
+  clearFreshQuizLogin,
+  isOnboardingPromptDismissed,
+  dismissOnboardingPrompt,
+} from './quizOnboarding';
+import QuizShortSurveyPrompt from './QuizShortSurveyPrompt';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { isGoogleQuizUser } from '@/lib/quizAuth';
-
-//
-// KECUALI: FREE_PATHS di bawah ini boleh dilihat untuk browsing & baca materi dulu,
-// sementara setiap pengerjaan soal/quiz/OSCE tetap dikunci wajib login Google.
-const FREE_EXACT_PATHS = new Set([
-  '/quiziz',
-  '/quiziz/profil',
-  '/quiziz/bahasainggris',
-  '/quiziz/ftk',
-  '/quiziz/pai',
-  '/quiziz/kdk',
-  '/quiziz/pancasila',
-  '/quiziz/kesglob',
-  '/quiziz/ibd',
-  '/quiziz/komdas',
-  '/quiziz/anfis',
-  '/quiziz/gizi-klinik',
-  '/quiziz/gizi-klinik/ilmu-gizi',
-  '/quiziz/gizi-klinik/anfis',
-  '/quizizuas',
-  '/quizizuas/ftk',
-  '/quizizuas/komdas',
-  '/quizizuas/uts',
-  '/quizizuas/osce',
-  '/quiziz/komdas/materi/konsep-dasar',
-]);
-const FREE_PATTERNS = [/^\/quiziz\/[^/]+\/materi(?:\/[^/]+)?$/];
-
-function isFreePath(pathname) {
-  const path = String(pathname).replace(/\/+$/, '') || '/';
-  if (FREE_EXACT_PATHS.has(path)) return true;
-  return FREE_PATTERNS.some((re) => re.test(path));
-}
+import { decideQuizGateAction } from '@/lib/quizAccessRules';
 
 export default function QuizOnboardingGate() {
   const { pathname, search } = useLocation();
+  const navigate = useNavigate();
   const { ready, user } = useQuizSession();
   const [res, setRes] = useState({ uid: null, value: null }); // hasil cek terakhir, dikunci ke uid
+  const [promptSkippedUid, setPromptSkippedUid] = useState(null);
   const isGoogle = isGoogleQuizUser(user);
 
   useEffect(() => {
     if (!ready || !isGoogle || !user?.uid) return undefined;
     let alive = true;
-    fetchOnboardingStatus(user.uid).then((s) => { if (alive) setRes({ uid: user.uid, value: s }); });
+    fetchOnboardingStatus(user.uid).then((s) => {
+      if (alive) setRes({ uid: user.uid, value: s });
+    });
     return () => { alive = false; };
-  }, [ready, isGoogle, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, isGoogle, user?.uid]);
 
-  if (isFreePath(pathname)) return <Outlet />;
+  const onboardingStatus = !isGoogle || !user?.uid
+    ? 'done'
+    : (res.uid === user.uid ? (res.value || 'loading') : 'loading');
 
-  // null = masih memeriksa · 'done' | 'todo' | 'open'
-  if (!ready) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
-  if (!isGoogle) {
+  const freshLogin = isGoogle && isFreshQuizLogin();
+  const promptDismissed = Boolean(
+    user?.uid && (promptSkippedUid === user.uid || isOnboardingPromptDismissed(user.uid))
+  );
+
+  const decision = decideQuizGateAction({
+    pathname,
+    ready,
+    isGoogle,
+    onboardingStatus,
+    freshLogin,
+    promptDismissed,
+  });
+
+  if (decision.action === 'loading') {
+    return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
+  }
+
+  if (decision.action === 'login') {
     return <Navigate to={buildLoginUrl({ next: pathname + search, from: 'quiziz' })} replace />;
   }
 
-  const status = res.uid === user.uid ? res.value : null;
-  if (status === null) return <div className="qg-loading" role="status">Memeriksa sesi…</div>;
-  if (status === 'todo') {
+  if (decision.action === 'redirect_survey') {
+    clearFreshQuizLogin();
     const next = encodeURIComponent(pathname + search);
     return <Navigate to={`/quiziz/kuesioner?next=${next}`} replace />;
   }
-  return <Outlet />; // 'done' atau 'open' (fail-open)
+
+  const handleStartSurvey = () => {
+    const next = encodeURIComponent(pathname + search);
+    navigate(`/quiziz/kuesioner?next=${next}&mode=prompt`);
+  };
+
+  const handleContinueDirect = () => {
+    if (user?.uid) {
+      dismissOnboardingPrompt(user.uid);
+      setPromptSkippedUid(user.uid);
+    }
+  };
+
+  return (
+    <>
+      <Outlet />
+      {decision.action === 'prompt_interactive' && (
+        <QuizShortSurveyPrompt
+          user={user}
+          isQuestionRoute={decision.isQuestionRoute}
+          onStartSurvey={handleStartSurvey}
+          onContinueDirect={handleContinueDirect}
+        />
+      )}
+    </>
+  );
 }

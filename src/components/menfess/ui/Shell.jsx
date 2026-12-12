@@ -10,6 +10,7 @@ import { getSeenStatuses } from '../utils';
 import { cacheGet } from '@/lib/menfess/cache';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { useAppMode } from '@/components/app/AppModeContext';
+import { getUnifiedUserIdentity } from '@/lib/quizProfile';
 
 export const IG = 'https://www.instagram.com/secretmenfess.26/';
 
@@ -64,12 +65,23 @@ function UserMenu({ onLogout, base }) {
     document.addEventListener('mousedown', d); document.addEventListener('keydown', k);
     return () => { document.removeEventListener('mousedown', d); document.removeEventListener('keydown', k); };
   }, [open]);
-  const initial = isAnon ? 'A' : (user?.email?.[0] || 'U').toUpperCase();
+  const identity = isAnon ? null : getUnifiedUserIdentity(user);
+  const initial = isAnon ? 'A' : (identity?.initial || (user?.email?.[0] || 'U').toUpperCase());
+  const avatarPhoto = isAnon ? '' : identity?.photoURL;
   return (
     <div className="mf-menu-wrap" ref={ref}>
-      <button type="button" className="mf-avatar" aria-label="Menu akun" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>{initial}</button>
+      <button type="button" className="mf-avatar" aria-label="Menu akun" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        {avatarPhoto ? (
+          <img src={avatarPhoto} alt={identity?.displayName || 'Profil'} referrerPolicy="no-referrer" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+        ) : initial}
+      </button>
       {open && (
         <div className="mf-menu" role="menu">
+          {!isAnon && identity?.displayName && (
+            <div style={{ padding: '6px 12px 8px', fontSize: '.78rem', fontWeight: 700, opacity: 0.78, borderBottom: '1px solid rgba(0,0,0,.08)' }}>
+              {identity.displayName}
+            </div>
+          )}
           <Link to={`${base}/app?tab=riwayat`} role="menuitem"><Icon name="history" /> Riwayatku</Link>
           <Link to={`${base}/app?tab=akun`} role="menuitem"><Icon name="user" /> Akun &amp; pengaturan</Link>
           {isAdmin && <Link to={`${base}/admin`} role="menuitem"><Icon name="shield" /> Panel admin</Link>}

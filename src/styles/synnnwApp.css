@@ -556,8 +556,8 @@
   inset: auto 0 0 0;
   z-index: 950;
   height: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom));
-  padding: 4px 8px var(--sw-safe-bottom);
-  grid-template-columns: repeat(4, 1fr);
+  padding: 4px 6px var(--sw-safe-bottom);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   background: color-mix(in srgb, var(--sw-surface) 94%, transparent);
   backdrop-filter: blur(14px);

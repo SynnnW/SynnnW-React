@@ -13,6 +13,12 @@ import { doc, setDoc, getDoc } from '@/lib/firestoreCompat';
 import { safeInternalPath, detectLoginArea } from '@/lib/authRedirect';
 import { recordLoginIntent } from '@/lib/lastVisitedPage';
 import { isGoogleQuizUser, shouldAutoRedirectAfterLogin } from '@/lib/quizAuth';
+import {
+  fetchOnboardingStatus,
+  markFreshQuizLogin,
+  clearFreshQuizLogin,
+  isFreshQuizLogin,
+} from '@/components/quiz/quizOnboarding';
 
 const CSS = `
 /* ── Token: mengikuti tema global (dark/light). Hanya alias lokal yang dibutuhkan. ── */
@@ -1012,11 +1018,28 @@ export default function AuthLogin() {
   }, [nextPath, area]);
 
   /* Redirect pasca login:
-     1. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, dll) → langsung kembali ke sana.
-     2. Jika tidak ada ?next= → /Dashboard. */
-  const goAfterLogin = useCallback(() => {
-    navigate(nextPath || '/Dashboard', { replace: true });
-  }, [navigate, nextPath]);
+     1. Khusus area Quiziz (akun Google): jika baru selesai login & belum isi kuis singkat onboarding,
+        arahkan langsung ke /quiziz/kuesioner?next=... supaya kuis singkat muncul tepat setelah login.
+     2. Jika ada ?next= internal yang valid (dari 26Menfess, Quiziz, Admin, dll) → langsung kembali ke sana.
+     3. Jika tidak ada ?next= → /Dashboard. */
+  const goAfterLogin = useCallback(async (loggedInUser = null) => {
+    const activeUser = loggedInUser || auth.currentUser;
+    const dest = nextPath || (area === 'quiziz' ? '/quiziz' : '/Dashboard');
+    if (area === 'quiziz' && isGoogleQuizUser(activeUser) && activeUser?.uid) {
+      try {
+        const status = await fetchOnboardingStatus(activeUser.uid);
+        if (status === 'todo' || (status === 'legacy' && isFreshQuizLogin())) {
+          clearFreshQuizLogin();
+          navigate(`/quiziz/kuesioner?next=${encodeURIComponent(dest)}`, { replace: true });
+          return;
+        }
+      } catch {
+        /* fail-open ke tujuan */
+      }
+      clearFreshQuizLogin();
+    }
+    navigate(dest, { replace: true });
+  }, [navigate, nextPath, area]);
 
   // Mode & loading
   const [mode, setMode] = useState('login');
@@ -1068,7 +1091,7 @@ export default function AuthLogin() {
       if (shouldAutoRedirectAfterLogin(area, user, Boolean(googleUser))) {
         setAnonSession(false);
         setNonGoogleUser(null);
-        goAfterLogin();
+        goAfterLogin(user);
       } else if (user && user.isAnonymous) {
         setAnonSession(true);
         setNonGoogleUser(null);
@@ -1233,6 +1256,9 @@ export default function AuthLogin() {
     setLoading(true);
     setError('');
     try {
+      if (area === 'quiziz') {
+        markFreshQuizLogin();
+      }
       const result = await signInWithPopup(auth, provider, { redirectTo: window.location.href });
       // Supabase OAuth menggunakan redirect flow (result.url), bukan mengembalikan user langsung
       if (!result?.user) return;
@@ -1243,7 +1269,7 @@ export default function AuthLogin() {
 
       if (userDoc.exists()) {
         setSuccess('Akun sudah terdaftar! Redirecting...');
-        setTimeout(() => goAfterLogin(), 800);
+        setTimeout(() => goAfterLogin(user), 800);
       } else {
         setGoogleUser(user);
         setName(user.displayName || '');

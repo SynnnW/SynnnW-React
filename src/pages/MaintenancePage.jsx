@@ -2,8 +2,9 @@
 // Halaman Maintenance Global + Mini-Game Pico Runner (gaya Dinosaurus Google Chrome).
 // Aktif menimpa seluruh rute website ketika MAINTENANCE_CONFIG.enabled === true di src/config/maintenance.js.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { TemperMascot2D } from '../components/CloudeeBubble';
-import { MAINTENANCE_CONFIG, getMaintenanceTargetMs } from '../config/maintenance';
+import { MAINTENANCE_CONFIG, getMaintenanceTargetMs, normalizeMaintenanceConfig } from '../config/maintenance';
 import '../styles/maintenance.css';
 
 const HI_SCORE_KEY = 'pico_maintenance_hi_v1';
@@ -488,7 +489,8 @@ function drawCoffee(ctx, item, nowSec) {
   ctx.restore();
 }
 
-export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
+export default function MaintenancePage({ theme = 'dark', toggleTheme, config = MAINTENANCE_CONFIG }) {
+  const cfg = normalizeMaintenanceConfig(config);
   const canvasRef = useRef(null);
   const sfxRef = useRef(null);
   const soundOnRef = useRef(true);
@@ -502,9 +504,11 @@ export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
   const [isNewRecord, setIsNewRecord] = useState(false);
   const [speedLabel, setSpeedLabel] = useState('1.0×');
 
-  // Target countdown ke jam 01:00 WIB
-  const [targetMs] = useState(() => getMaintenanceTargetMs());
-  const [countdown, setCountdown] = useState(() => formatCountdown(targetMs - Date.now()));
+  // Target countdown dinamis mengikuti pengaturan admin (hitung di initializer/effect agar render tetap pure)
+  const [countdown, setCountdown] = useState(() => {
+    const now = Date.now();
+    return formatCountdown(getMaintenanceTargetMs(now, cfg) - now);
+  });
 
   // State fisika mutable di dalam ref untuk loop 60fps tanpa re-render berlebihan
   const gameRef = useRef({
@@ -543,11 +547,17 @@ export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
   }, []);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setCountdown(formatCountdown(targetMs - Date.now()));
-    }, 1000);
+    const updateCountdown = () => {
+      const now = Date.now();
+      const target = getMaintenanceTargetMs(now, {
+        endIso: cfg.endIso,
+        endTimeText: cfg.endTimeText,
+      });
+      setCountdown(formatCountdown(target - now));
+    };
+    const id = window.setInterval(updateCountdown, 1000);
     return () => window.clearInterval(id);
-  }, [targetMs]);
+  }, [cfg.endIso, cfg.endTimeText]);
 
   useEffect(() => {
     soundOnRef.current = soundOn;
@@ -1017,17 +1027,13 @@ export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
             <div className="mt-meta-line">
               <span>Perbaikan &amp; Pengembangan</span>
               <span className="mt-meta-sep" aria-hidden="true">·</span>
-              <span>{MAINTENANCE_CONFIG.scheduleWindow}</span>
+              <span>{cfg.scheduleWindow}</span>
             </div>
             <h1 id="mt-heading" className="mt-title">
-              {MAINTENANCE_CONFIG.title}
+              {cfg.title}
             </h1>
-            <p className="mt-desc">
-              Maaf, website ini sedang dalam perbaikan dan pengembangan dari pukul{' '}
-              <strong>14.00 siang</strong> sampai pukul <strong>01.00 pagi besok (Malam Minggu)</strong>.{' '}
-              <strong>Ns. Leo</strong>-nya lagi pusing mau rombak website nih — sambil nunggu beres, mainin Pico loncat-loncat dulu di bawah!
-            </p>
-            <p className="mt-note">{MAINTENANCE_CONFIG.note}</p>
+            <p className="mt-desc">{cfg.message}</p>
+            <p className="mt-note">{cfg.note}</p>
           </div>
 
           <div className="mt-timer-col">
@@ -1040,7 +1046,9 @@ export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
             </div>
 
             <div className="mt-countdown-label">
-              {countdown.done ? 'Target selesai telah tercapai · segera dibuka' : 'Estimasi selesai jam 01.00 WIB'}
+              {countdown.done
+                ? 'Target selesai telah tercapai · segera dibuka'
+                : `Estimasi selesai jam ${cfg.endTimeText}`}
             </div>
             <div className="mt-countdown-grid" aria-label="Hitung mundur estimasi selesai perbaikan">
               <div className="mt-time-unit">
@@ -1162,7 +1170,12 @@ export default function MaintenancePage({ theme = 'dark', toggleTheme }) {
 
       <footer className="mt-footer">
         <span>SynnnW · Perbaikan Terjadwal oleh Ns. Leo</span>
-        <span>Kembali normal estimasi pukul 01.00 WIB</span>
+        <span>
+          Kembali normal estimasi pukul {cfg.endTimeText} ·{' '}
+          <Link to="/admin-dashboard" style={{ color: 'inherit', opacity: 0.72, textDecoration: 'underline' }}>
+            Admin
+          </Link>
+        </span>
       </footer>
     </div>
   );

@@ -18,7 +18,8 @@ import { PicoAIProvider } from './components/quiz/PicoAIContext';
 import PicoLoaderOverlay, { PicoSuspenseFallback } from './components/PicoLoader';
 import Home from './pages/Home';
 import MaintenancePage from './pages/MaintenancePage';
-import { MAINTENANCE_CONFIG } from './config/maintenance';
+import { MAINTENANCE_CONFIG, shouldShowMaintenancePage } from './config/maintenance';
+import { subscribeMaintenanceConfig } from './lib/maintenanceStore';
 
 const PicoAIDock    = lazy(() => import('./components/quiz/PicoAIDock'));
 const Quiziz        = lazy(() => import('./pages/quiziz/Quiziz'));
@@ -30,7 +31,9 @@ const QuizKomdas    = lazy(() => import('./pages/quiziz/QuizKomdas'));
 const QuizFTK       = lazy(() => import('./pages/quiziz/QuizFTK'));
 const MateriMatkul  = lazy(() => import('./pages/quiziz/MateriMatkul'));
 
-const Journal       = lazy(() => import('./pages/Journal'));
+const Portfolio             = lazy(() => import('./pages/Portfolio'));
+const JasaEditingComingSoon = lazy(() => import('./pages/JasaEditingComingSoon'));
+const Journal               = lazy(() => import('./pages/Journal'));
 const JournalKarya1 = lazy(() => import('./pages/JournalKarya1'));
 const Contact       = lazy(() => import('./pages/Contact'));
 const Terms         = lazy(() => import('./pages/Terms'));
@@ -193,13 +196,23 @@ function Layout({ user, loadingAuth }) {
   const location = useLocation();
   const { pathname, search } = location;
 
-  useEffect(() => {
-    if (!MAINTENANCE_CONFIG.enabled) {
-      recordVisitedPage(pathname, search);
-    }
-  }, [pathname, search]);
+  const [maintenanceConfig, setMaintenanceConfig] = useState(() => ({ ...MAINTENANCE_CONFIG }));
+
+  useEffect(() => subscribeMaintenanceConfig(setMaintenanceConfig), []);
 
   const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
+  const maintenanceActiveForViewer = shouldShowMaintenancePage({
+    config: maintenanceConfig,
+    pathname,
+    userEmail: user?.email,
+    adminEmail: ADMIN_EMAIL,
+  });
+
+  useEffect(() => {
+    if (!maintenanceActiveForViewer) {
+      recordVisitedPage(pathname, search);
+    }
+  }, [pathname, search, maintenanceActiveForViewer]);
 
   /* ── Cek kelengkapan profil user (phone di Firestore) ── */
   const [userProfileComplete, setUserProfileComplete] = useState(true);
@@ -236,9 +249,10 @@ function Layout({ user, loadingAuth }) {
   const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || isAnatomyLab;
   const [routeSuspended, setRouteSuspended] = useState(false);
 
-  // Mode maintenance global: menimpa seluruh rute website tanpa terkecuali
-  if (MAINTENANCE_CONFIG.enabled) {
-    return <MaintenancePage theme={theme} toggleTheme={toggleTheme} />;
+  // Mode maintenance global: default MATI TOTAL; hanya aktif jika Admin menyalakannya dari Admin Dashboard
+  // (Admin, /login, dan /admin-dashboard selalu bebas akses).
+  if (maintenanceActiveForViewer) {
+    return <MaintenancePage theme={theme} toggleTheme={toggleTheme} config={maintenanceConfig} />;
   }
 
   return (
@@ -261,13 +275,15 @@ function Layout({ user, loadingAuth }) {
       )}
 
       <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : 'var(--nav-h, 64px)', outline: 'none' }}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="sync" initial={false}>
           <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
             <Suspense fallback={<PageLoader onActiveChange={setRouteSuspended} />}>
               <Routes location={location}>
 
                 {/* ── PUBLIC PAGES ── */}
                 <Route path="/"               element={<Home t={t} lang={lang} toggleLang={toggleLang} user={user} />} />
+                <Route path="/portfolio"      element={<Portfolio t={t} lang={lang} toggleLang={toggleLang} user={user} />} />
+                <Route path="/jasa-editing"   element={<JasaEditingComingSoon t={t} lang={lang} />} />
                 <Route path="/about"          element={<About t={t} lang={lang} toggleLang={toggleLang} />} />
                 <Route path="/cv"             element={<CV />} />
                 <Route path="/price-list"     element={<PriceList t={t} lang={lang} toggleLang={toggleLang} />} />
@@ -428,7 +444,9 @@ function Layout({ user, loadingAuth }) {
                 <Route path="/app" element={<SynnnwAppShell user={user} />}>
                   <Route index element={<SynnnwAppDashboard user={user} />} />
                   <Route path="quiziz" element={<Quiziz />} />
+                  <Route path="quiziz/uts" element={<QuizUTS />} />
                   <Route path="quiziz/uas" element={<QuizizUAS />} />
+                  <Route path="quiziz/ai" element={<QuizAI />} />
                   <Route path="anatomy" element={<AnatomyLabHub />} />
                   <Route path="menfess/*" element={<MenfessApp />} />
                   <Route path="*" element={<Navigate to="/app" replace />} />

@@ -3,7 +3,7 @@
 // Dipasang DI LUAR <AnimatePresence> agar pindah halaman tidak pernah memutus obrolan aktif.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { sendChat } from './leoClient';
+import { fetchAiQuota, sendChat } from './leoClient';
 import {
   clearLocalThreads,
   loadRemoteThreads,
@@ -13,6 +13,15 @@ import {
   writeLocalThreads,
 } from './picoHistoryStore';
 import { PicoAIContext, isPicoAreaPath } from './picoContextDef';
+import { AI_QUOTA_LIMIT, AI_WINDOW_HOURS } from '@/lib/quizAiQuota';
+
+const DEFAULT_QUOTA = {
+  remaining: AI_QUOTA_LIMIT,
+  limit: AI_QUOTA_LIMIT,
+  used: 0,
+  windowHours: AI_WINDOW_HOURS,
+  resetAt: null,
+};
 
 const COOLDOWN_SEC = 4;
 
@@ -115,6 +124,7 @@ export function PicoAIProvider({ user, children }) {
   const [busy, setBusy] = useState(false);
   const [cool, setCool] = useState(0);
   const [transientError, setTransientError] = useState(null);
+  const [quota, setQuota] = useState(DEFAULT_QUOTA);
 
   // Konteks halaman aktif yang didaftarkan oleh MateriMatkul / MateriBahasaInggris / QuizEngine
   const [activeMateri, setActiveMateriState] = useState(null);
@@ -141,8 +151,15 @@ export function PicoAIProvider({ user, children }) {
 
       if (!uid) {
         setSyncing(false);
+        setQuota(DEFAULT_QUOTA);
         return;
       }
+
+      fetchAiQuota()
+        .then((res) => {
+          if (alive && res?.quota) setQuota(res.quota);
+        })
+        .catch(() => { /* abaikan saat offline */ });
 
       setSyncing(true);
       try {
@@ -169,6 +186,18 @@ export function PicoAIProvider({ user, children }) {
       clearTimeout(timer);
     };
   }, [uid]);
+
+  const refreshQuota = useCallback(async () => {
+    if (!uidRef.current) return null;
+    try {
+      const res = await fetchAiQuota();
+      if (res?.quota) {
+        setQuota(res.quota);
+        return res.quota;
+      }
+    } catch { /* abaikan */ }
+    return null;
+  }, []);
 
   // Cooldown timer antar kirim pesan
   useEffect(() => {
@@ -345,6 +374,8 @@ export function PicoAIProvider({ user, children }) {
           needTitle: isFirstMessage,
         });
 
+        if (r?.quota) setQuota(r.quota);
+
         const modelMsg = {
           id: makeMsgId(),
           role: 'model',
@@ -374,13 +405,14 @@ export function PicoAIProvider({ user, children }) {
         setMood('smug');
         return { ok: true, threadId: targetId };
       } catch (e) {
+        if (e?.quota) setQuota(e.quota);
         const needLogin = e.status === 401;
         const serverMsg = typeof e?.message === 'string' && !/^HTTP \d+$/.test(e.message) ? e.message : '';
         const errText = needLogin
           ? 'Heh! Kamu belum login pake akun utama (atau sesi habis). Login dulu sana biar aku bisa jawab & nyimpen riwayat chatmu!'
           : serverMsg ||
             (e.status === 429
-              ? `Sabar woi! Aku lagi ramai atau kamu terlalu ngebut. Tunggu ${e.retryAfter || 10} detik.`
+              ? `Token AI kamu lagi habis. Tunggu ${e.retryAfter || 60} detik atau cek waktu reset kuota ya!`
               : 'Duh, otak AI-ku lagi gagal nyambung. Coba kirim ulang lagi ya.');
         setTransientError({ threadId: targetId, text: errText, needLogin });
         setMood('angry');
@@ -414,6 +446,8 @@ export function PicoAIProvider({ user, children }) {
       setMood,
       busy,
       cool,
+      quota,
+      refreshQuota,
       transientError,
       activeMateri,
       latsolBridge,
@@ -440,6 +474,8 @@ export function PicoAIProvider({ user, children }) {
       mood,
       busy,
       cool,
+      quota,
+      refreshQuota,
       transientError,
       activeMateri,
       latsolBridge,

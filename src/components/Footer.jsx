@@ -12,13 +12,14 @@ function WibClock() {
 }
 
 const NAV = [
-  { to: '/', en: 'Home', id: 'Beranda' },
-  { to: '/works', en: 'Works', id: 'Karya' },
-  { to: '/about', en: 'About', id: 'Tentang' },
-  { to: '/journal', en: 'Journal', id: 'Jurnal' },
-  { to: '/price-list', en: 'Pricing', id: 'Harga' },
-  { to: '/terms', en: 'Terms', id: 'Ketentuan' },
-  { to: '/contact', en: 'Contact', id: 'Kontak' },
+  { to: '/',             en: 'Home',         id: 'Beranda' },
+  { to: '/app',          en: 'Dashboard',    id: 'Dashboard' },
+  { to: '/portfolio',    en: 'Portfolio',    id: 'Portofolio' },
+  { to: '/works',        en: 'Works',        id: 'Karya' },
+  { to: '/about',        en: 'About',        id: 'Tentang' },
+  { to: '/journal',      en: 'Journal',      id: 'Jurnal' },
+  { to: '/jasa-editing', en: 'Editing Info', id: 'Jasa Editing' },
+  { to: '/terms',        en: 'Terms',        id: 'Ketentuan' },
 ];
 
 export default function Footer({ lang = 'id' }) {
@@ -77,7 +78,7 @@ export default function Footer({ lang = 'id' }) {
         <div className="ft-col ft-cta">
           <h3>{L('Next project', 'Proyek berikutnya')}</h3>
           <p>{L('Got something to ', 'Punya sesuatu untuk ')}<em>{L('build?', 'dibangun?')}</em></p>
-          <Link to="/contact" className="ft-btn">{L('Write a brief', 'Tulis brief')} <i className="fa-solid fa-arrow-up-right" aria-hidden="true" /></Link>
+          <Link to="/contact" className="ft-btn">{L('Write a brief', 'Tulis brief')} <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
         </div>
       </div>
 

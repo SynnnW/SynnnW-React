@@ -3,6 +3,8 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PengeluaranTab from './Pengeluaran';
 import AdminQuizUsersTab from '@/components/admin/AdminQuizUsersTab';
+import AdminMaintenanceTab from '@/components/admin/AdminMaintenanceTab';
+import { subscribeMaintenanceConfig } from '@/lib/maintenanceStore';
 import { auth, db } from '@/supabaseClient';
 import { signOut, onAuthStateChanged } from '@/lib/authCompat';
 import {
@@ -636,8 +638,9 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(() => {
     const t = new URLSearchParams(window.location.search).get('tab');
-    return ['overview','orders','quizUsers','customers','prices','clientPrices','dashboardEditor','qris','pengeluaran'].includes(t) ? t : 'overview';
+    return ['overview','orders','quizUsers','customers','prices','clientPrices','dashboardEditor','qris','maintenance','pengeluaran'].includes(t) ? t : 'overview';
   });
+  const [maintenanceOn, setMaintenanceOn] = useState(false);
   const [orders, setOrders] = useState([]);
   const [prices, setPrices] = useState([]);
   const [users, setUsers] = useState([]);
@@ -646,6 +649,8 @@ export default function AdminDashboard() {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [newOrderCount, setNewOrderCount] = useState(0);
   const searchRef = useRef(null);
+
+  useEffect(() => subscribeMaintenanceConfig((cfg) => setMaintenanceOn(Boolean(cfg?.enabled))), []);
 
   useEffect(() => {
     const unsubAuth = onAuthStateChanged(auth, async (user) => {
@@ -740,6 +745,7 @@ export default function AdminDashboard() {
     { id: 'clientPrices', icon: 'fa-coins', label: 'Harga Klien' },
     { id: 'dashboardEditor', icon: 'fa-sliders', label: 'Dashboard Editor' },
     { id: 'qris', icon: 'fa-qrcode', label: 'QRIS Settings' },
+    { id: 'maintenance', icon: 'fa-screwdriver-wrench', label: 'Maintenance', badge: maintenanceOn ? 'ON' : undefined, badgeNew: maintenanceOn },
     { id: 'pengeluaran', icon: 'fa-wallet', label: 'Pengeluaran' },
   ];
 
@@ -840,6 +846,7 @@ export default function AdminDashboard() {
           )}
           {activeTab === 'dashboardEditor' && <DashboardEditorTab orders={orders} />}
           {activeTab === 'qris' && <QrisTab />}
+          {activeTab === 'maintenance' && <AdminMaintenanceTab />}
           {activeTab === 'pengeluaran' && <PengeluaranTab />}
         </div>
       </div>

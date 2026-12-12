@@ -29,9 +29,9 @@ try {
     if (got !== n.id) fail(`item nav "${n.id}" (${n.to}) dianggap aktif sebagai "${got}"`);
   });
   SUBJECTS.forEach((s) => {
-    const expect = [[s.paths.latsol, 'latsol'], ...(s.materi ? [[s.materi.path, 'materi']] : []), ...(s.praktikum ? [[s.praktikum.path, 'materi']] : [])];
-    if (s.materi) expect.push([`${s.materi.path}/contoh-bab`, 'materi']);
-    if (s.praktikum) expect.push([`${s.praktikum.path}/contoh-bab`, 'materi']);
+    const expect = [[s.paths.latsol, 'mala'], ...(s.materi ? [[s.materi.path, 'mala']] : []), ...(s.praktikum ? [[s.praktikum.path, 'mala']] : [])];
+    if (s.materi) expect.push([`${s.materi.path}/contoh-bab`, 'mala']);
+    if (s.praktikum) expect.push([`${s.praktikum.path}/contoh-bab`, 'mala']);
     expect.forEach(([p, id]) => { if (activeNav(p) !== id) fail(`${p} seharusnya mengaktifkan "${id}", hasil "${activeNav(p)}"`); });
   });
 

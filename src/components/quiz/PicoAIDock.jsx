@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 import { TemperMascot2D } from '../CloudeeBubble';
 import { usePicoAI } from './picoContextDef';
 import { formatThreadTime } from './picoHistoryStore';
+import PicoMarkdown from './PicoMarkdown';
+import { AI_QUOTA_LIMIT, formatResetCountdown } from '@/lib/quizAiQuota';
 import { buildLoginUrl } from '@/lib/authRedirect';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -100,48 +102,11 @@ const LINES = {
   ],
 };
 
-// Renderer markdown ringkas (paragraf, bullet/nomor, **tebal**, *miring*, `kode`) — aman tanpa HTML mentah
-const TOKEN = /(\*\*[^*]+?\*\*|\*[^*\s][^*]*?\*|`[^`]+`)/g;
-function renderInline(text) {
-  return String(text || '')
-    .split(TOKEN)
-    .filter(Boolean)
-    .map((p, i) => {
-      if (p.length > 4 && p.startsWith('**') && p.endsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
-      if (p.length > 2 && p.startsWith('`') && p.endsWith('`')) return <code key={i}>{p.slice(1, -1)}</code>;
-      if (p.length > 2 && p.startsWith('*') && p.endsWith('*')) return <em key={i}>{p.slice(1, -1)}</em>;
-      return p;
-    });
-}
-
+// Renderer markdown terpadu (paragraf, list, tabel GFM, fenced code block + salin) — aman tanpa HTML mentah
 function PicoRichText({ text }) {
-  const blocks = [];
-  let list = null;
-  String(text || '')
-    .split('\n')
-    .forEach((raw) => {
-      const line = raw.trim();
-      const li = line.match(/^([-*•]|\d+[.)])\s+(.*)$/);
-      if (li) {
-        const ordered = /\d/.test(li[1]);
-        if (!list || list.ordered !== ordered) {
-          list = { ordered, items: [] };
-          blocks.push(list);
-        }
-        list.items.push(li[2]);
-      } else {
-        list = null;
-        if (line) blocks.push({ p: line });
-      }
-    });
-
   return (
     <div className="pk-rich">
-      {blocks.map((b, i) => {
-        if (!b.items) return <p key={i}>{renderInline(b.p)}</p>;
-        const items = b.items.map((t, j) => <li key={j}>{renderInline(t)}</li>);
-        return b.ordered ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>;
-      })}
+      <PicoMarkdown text={text} />
     </div>
   );
 }
@@ -598,17 +563,148 @@ const CSS = `
 }
 .pk-msg.err { color: var(--warn, #f59e0b); }
 
+.pk-rich .pico-p,
 .pk-rich p { margin: 0 0 6px; }
+.pk-rich .pico-p:last-child,
 .pk-rich p:last-child { margin-bottom: 0; }
+.pk-rich .pico-ul, .pk-rich .pico-ol,
 .pk-rich ul, .pk-rich ol { margin: 4px 0 6px; padding-left: 1.15rem; }
 .pk-rich ul:last-child, .pk-rich ol:last-child { margin-bottom: 0; }
 .pk-rich li { margin-bottom: 3px; }
+.pk-rich .pico-h { margin: 6px 0 4px; font-weight: 700; font-size: .84rem; color: var(--text, #fff); }
+.pk-rich .pico-code,
 .pk-rich code {
   font-family: var(--font-mono, monospace);
-  font-size: .76rem;
+  font-size: .75rem;
   padding: 1px 4px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--text, #fff) 10%, transparent);
+}
+.pk-rich .pico-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border, #333);
+}
+.pk-rich .pico-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .74rem;
+  min-width: 240px;
+}
+.pk-rich .pico-table th,
+.pk-rich .pico-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border, #2d2d30);
+  vertical-align: top;
+}
+.pk-rich .pico-table th {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent, #84cc16) 12%, transparent);
+  color: var(--text, #fff);
+  white-space: nowrap;
+}
+.pk-rich .pico-table tr:last-child td { border-bottom: 0; }
+.pk-rich .pico-codeblock {
+  margin: 6px 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border, #333);
+  background: rgba(0, 0, 0, .35);
+}
+.pk-rich .pico-codeblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, .05);
+  border-bottom: 1px solid var(--border, #2d2d30);
+  font-family: var(--font-mono, monospace);
+  font-size: .66rem;
+}
+.pk-rich .pico-codeblock-lang { text-transform: uppercase; opacity: .75; }
+.pk-rich .pico-codeblock-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #3f3f46);
+  background: transparent;
+  color: var(--text, #fff);
+  font: 600 .66rem var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.pk-rich .pico-codeblock-copy:hover {
+  border-color: var(--accent, #84cc16);
+  color: var(--accent-text, #a3e635);
+}
+.pk-rich .pico-codeblock-pre {
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: .74rem;
+  line-height: 1.48;
+  white-space: pre;
+}
+.pk-rich .pico-codeblock-pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+/* Indikator Token x/5 + tombol Upgrade Token (Segera Hadir) di pojok kanan atas panel chat */
+.pk-quota-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border, #27272a);
+  background: color-mix(in srgb, var(--text, #fff) 2%, transparent);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.pk-token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: .68rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent, #84cc16) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, #84cc16) 40%, transparent);
+  color: var(--accent-text, #a3e635);
+}
+.pk-token-pill.is-empty {
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+  color: #fbbf24;
+}
+.pk-upgrade-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--border, #444);
+  background: transparent;
+  color: var(--text-dim, #a1a1aa);
+  font: 600 .66rem var(--font-body, system-ui, sans-serif);
+  cursor: not-allowed;
+  opacity: .88;
+}
+.pk-upgrade-tag {
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--text, #fff) 10%, transparent);
+  color: var(--text, #fff);
 }
 
 /* Badge sumber materi lintas matkul */
@@ -943,12 +1039,17 @@ export default function PicoAIDock() {
     mood,
     busy,
     cool,
+    quota,
     transientError,
     startNewChat,
     selectThread,
     deleteThread,
     sendMessage,
   } = ai;
+
+  const remainingTokens = Number.isFinite(quota?.remaining) ? quota.remaining : AI_QUOTA_LIMIT;
+  const maxTokens = Number.isFinite(quota?.limit) ? quota.limit : AI_QUOTA_LIMIT;
+  const resetHint = quota?.resetAt ? formatResetCountdown(quota.resetAt) : '';
 
   const messages = activeThread?.messages || [];
   const showError = transientError && (!activeThread || transientError.threadId === activeThread.id) ? transientError : null;
@@ -1157,6 +1258,26 @@ export default function PicoAIDock() {
                 ✕
               </button>
             </div>
+          </div>
+
+          {/* Indikator Token x/5 & tombol Upgrade Token (Segera Hadir) di pojok kanan atas panel chat */}
+          <div className="pk-quota-bar" aria-label="Status token AI">
+            <span
+              className={`pk-token-pill${remainingTokens <= 0 ? ' is-empty' : ''}`}
+              title={resetHint ? `Kuota 5x/3 jam berjalan · reset ${resetHint}` : 'Kuota 5x pemakaian per 3 jam berjalan'}
+            >
+              <i className="fa-solid fa-bolt" aria-hidden="true" />
+              Token: {remainingTokens}/{maxTokens}
+            </span>
+            <button
+              type="button"
+              className="pk-upgrade-btn"
+              disabled
+              title="Upgrade Token segera hadir"
+            >
+              <span>Upgrade Token</span>
+              <span className="pk-upgrade-tag">Segera Hadir</span>
+            </button>
           </div>
 
           {/* Strip konteks latsol/materi aktif */}

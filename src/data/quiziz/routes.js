@@ -9,8 +9,9 @@ export const SUBJECT_SLUGS = ['bahasainggris', 'pai', 'ftk', 'kdk', 'pancasila',
 
 export const PATHS = {
   beranda: '/quiziz',
-  latsolLama: '/quiziz?view=quiz',            // alias lama (tetap valid): filter Latsol di beranda
-  materiHub: '/quiziz/materi',                // alias lama (tetap valid): dialihkan ke filter Materi di beranda
+  mala: '/quiziz?view=mala',                  // pintu gabungan Materi dan Latsol (MALA)
+  latsolLama: '/quiziz?view=quiz',            // alias lama (tetap valid): filter Latsol di MALA
+  materiHub: '/quiziz/materi',                // alias lama (tetap valid): dialihkan ke filter Materi di MALA
   berandaMateri: '/quiziz?view=materi',
   berandaPraktikum: '/quiziz?view=praktikum',
   uas: '/quizizuas',
@@ -35,9 +36,10 @@ export const osceHub = () => PATHS.osce;
 export const osceSoloPath = (caseId) => `/quizizuas/osce/solo/${encodeURIComponent(caseId)}`;
 export const osceRoomPath = (code) => `/quizizuas/osce/room/${encodeURIComponent(code)}`;
 
-/** Filter katalog di beranda <-> nilai ?view= di URL. `quiz` dipertahankan sebagai nama lama untuk Latsol. */
-export const FILTER_VIEW = { semua: '', latsol: 'quiz', materi: 'materi', praktikum: 'praktikum' };
+/** Filter katalog di MALA <-> nilai ?view= di URL. `quiz` dipertahankan sebagai nama lama untuk Latsol. */
+export const FILTER_VIEW = { semua: 'mala', latsol: 'quiz', materi: 'materi', praktikum: 'praktikum' };
 export function filterFromView(view) {
+  if (!view || view === 'mala' || view === 'all') return 'semua';
   const hit = Object.entries(FILTER_VIEW).find(([, v]) => v && v === view);
   return hit ? hit[0] : 'semua';
 }
@@ -50,37 +52,35 @@ export const babPath = (slug, mode, babId) => `/quiziz/${slug}/${mode === 'prakt
 /** Halaman awal (dashboard) reader sebuah matkul. */
 export const readerBase = (slug, mode) => (mode === 'praktikum' ? praktikumPath(slug) : materiPath(slug));
 
-/** Navigasi utama: satu daftar untuk top bar (desktop/tablet) dan tab bar bawah (mobile). */
+/** Navigasi utama (5 pintu): Beranda, MALA (Materi & Latsol), UTS, UAS, dan AI. */
 export const NAV_ITEMS = [
   { id: 'beranda', label: 'Beranda', to: PATHS.beranda, icon: 'fa-house' },
-  { id: 'materi', label: 'Materi', to: PATHS.berandaMateri, icon: 'fa-book-open' },
-  { id: 'latsol', label: 'Latsol', to: PATHS.latsolLama, icon: 'fa-list-check' },
+  { id: 'mala', label: 'MALA', shortLabel: 'MALA', to: PATHS.mala, icon: 'fa-book-open' },
   { id: 'uts', label: 'UTS', to: PATHS.uasUts, icon: 'fa-box-archive' },
   { id: 'uas', label: 'UAS', to: PATHS.uas, icon: 'fa-graduation-cap' },
-  { id: 'anatomy', label: 'Anatomy Lab', shortLabel: 'Anatomy', to: PATHS.anatomyLab, icon: 'fa-cube' },
-  { id: 'ai', label: 'Tanya AI', shortLabel: 'AI', to: PATHS.ai, icon: 'fa-robot' },
+  { id: 'ai', label: 'AI', shortLabel: 'AI', to: PATHS.ai, icon: 'fa-sparkles' },
 ];
 
 /**
  * Item navigasi yang aktif untuk sebuah lokasi, atau null (mis. login, kuesioner, rute tak dikenal).
- * Materi: filter Materi/Praktikum di beranda + semua halaman materi/praktikum. Latsol: filter Latsol + halaman latihan per matkul.
+ * MALA: filter Materi/Latsol/Praktikum di /quiziz + semua halaman materi, praktikum, latsol, Gizi Klinik, & Anatomy Lab 3D.
  */
 export function activeNav(pathname, search = '') {
   const path = String(pathname).replace(/\/+$/, '') || '/';
-  if (path === PATHS.anatomyLab || path.startsWith(PATHS.anatomyLab + '/')) return 'anatomy';
+  if (path === PATHS.anatomyLab || path.startsWith(PATHS.anatomyLab + '/')) return 'mala';
   if (path === PATHS.uasUts || path.startsWith(PATHS.uasUts + '/')) return 'uts';
   if (path === PATHS.uas || path.startsWith(PATHS.uas + '/')) return 'uas';
   if (path === PATHS.beranda) {
-    const f = filterFromView(new URLSearchParams(search).get('view'));
-    return f === 'latsol' ? 'latsol' : f === 'materi' || f === 'praktikum' ? 'materi' : 'beranda';
+    const view = new URLSearchParams(search).get('view');
+    return view ? 'mala' : 'beranda';
   }
   const [, root, slug, section] = path.split('/');
   if (root !== 'quiziz') return null;
   if (slug === 'ai' && !section) return 'ai';
-  if (slug === 'materi' && !section) return 'materi';
-  if (slug === 'anfis' && !section) return 'latsol';
-  if (slug === 'gizi-klinik') return 'latsol';
+  if (slug === 'materi' && !section) return 'mala';
+  if (slug === 'anfis' && !section) return 'mala';
+  if (slug === 'gizi-klinik') return 'mala';
   if (!SUBJECT_SLUGS.includes(slug)) return null;
-  if (!section) return 'latsol';
-  return section === 'materi' || section === 'praktikum' ? 'materi' : null;
+  if (!section) return 'mala';
+  return section === 'materi' || section === 'praktikum' ? 'mala' : null;
 }
