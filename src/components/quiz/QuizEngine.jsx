@@ -1123,14 +1123,7 @@ export default function QuizEngine({
 
   /* ─────── EFFECTS ─────── */
 
-  // Google Fonts
-  useEffect(() => {
-    const el = document.createElement('link');
-    el.rel  = 'stylesheet';
-    el.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap';
-    document.head.appendChild(el);
-    return () => el.remove();
-  }, []);
+  // Font utama (Plus Jakarta Sans, Playfair Display, JetBrains Mono) sudah dimuat global di index.html.
 
   // noindex
   useEffect(() => {

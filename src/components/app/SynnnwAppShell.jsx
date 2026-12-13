@@ -10,7 +10,8 @@ import { buildLoginUrl } from '@/lib/authRedirect';
 import { readQuizProfile, QUIZ_PROFILE_EVENT } from '@/lib/quizProfile';
 import { StreakNavPill } from '../quiz/DailyStreakWidget';
 import { AppModeContext } from './AppModeContext';
-import AppSplashScreen from './AppSplashScreen';
+import { triggerGlobalSplashReplay } from './AppSplashScreen';
+import { SharedActiveBg } from '../MotionPrimitives';
 import PWAInstallButton from './PWAInstallButton';
 import OfflineIndicator from './OfflineIndicator';
 import BeginnerTutorialModal from '../quiz/BeginnerTutorialModal';
@@ -25,7 +26,6 @@ import {
 import '../../styles/synnnwApp.css';
 
 const ADMIN_EMAIL = 'aldokraksaan@gmail.com';
-const SPLASH_SESSION_KEY = 'synnnw_app_splash_seen_v1';
 
 function getPageTitle(pathname, search = '') {
   if (pathname.startsWith('/app/quiziz/uts')) return 'UTS';
@@ -56,13 +56,6 @@ export default function SynnnwAppShell({ user }) {
   const navigate = useNavigate();
   const { pathname, search } = location;
 
-  const [showSplash, setShowSplash] = useState(() => {
-    try {
-      return sessionStorage.getItem(SPLASH_SESSION_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [, setProfileTick] = useState(0);
 
@@ -84,14 +77,9 @@ export default function SynnnwAppShell({ user }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [drawerOpen]);
 
-  const finishSplash = useCallback(() => {
-    try { sessionStorage.setItem(SPLASH_SESSION_KEY, '1'); } catch { /* ignore */ }
-    setShowSplash(false);
-  }, []);
-
   const replaySplash = useCallback(() => {
     setDrawerOpen(false);
-    setShowSplash(true);
+    triggerGlobalSplashReplay();
   }, []);
 
   const openDrawer = useCallback(() => setDrawerOpen(true), []);
@@ -252,8 +240,6 @@ export default function SynnnwAppShell({ user }) {
   return (
     <AppModeContext.Provider value={ctxValue}>
       <div className="sw-app" data-in-app-shell="true">
-        {showSplash && <AppSplashScreen onDone={finishSplash} />}
-
         {/* Sidebar Permanen Desktop (>= 1024px) */}
         <aside className="sw-sidebar" data-tour="app-sidebar" aria-label="Sidebar SynnnW Studio">
           {sidebarContent}
@@ -296,51 +282,45 @@ export default function SynnnwAppShell({ user }) {
           </div>
 
           <nav className="sw-bottombar" data-tour="app-bottombar" aria-label="Navigasi bawah SynnnW Studio">
-            <Link
-              to="/app/quiziz"
-              className={`sw-btab${activeBottomTab === 'beranda' ? ' is-active' : ''}`}
-              aria-current={activeBottomTab === 'beranda' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><TabIconBeranda size={20} /></span>
-              <span>Beranda</span>
-            </Link>
-            <Link
-              to="/app/quiziz?view=mala"
-              className={`sw-btab${activeBottomTab === 'mala' ? ' is-active' : ''}`}
-              aria-current={activeBottomTab === 'mala' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><TabIconMala size={20} /></span>
-              <span>MALA</span>
-            </Link>
-            <Link
-              to="/app/quiziz/uts"
-              className={`sw-btab${activeBottomTab === 'uts' ? ' is-active' : ''}`}
-              aria-current={activeBottomTab === 'uts' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><TabIconUts size={20} /></span>
-              <span>UTS</span>
-            </Link>
-            <Link
-              to="/app/quiziz/uas"
-              className={`sw-btab${activeBottomTab === 'uas' ? ' is-active' : ''}`}
-              aria-current={activeBottomTab === 'uas' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><TabIconUas size={20} /></span>
-              <span>UAS</span>
-            </Link>
-            <Link
-              to="/app/quiziz/ai"
-              className={`sw-btab${activeBottomTab === 'ai' ? ' is-active' : ''}`}
-              aria-current={activeBottomTab === 'ai' ? 'page' : undefined}
-            >
-              <span className="sw-btab-ico"><TabIconAi size={22} /></span>
-              <span>AI</span>
-            </Link>
+            {[
+              { id: 'beranda', to: '/app/quiziz', label: 'Beranda', icon: <TabIconBeranda size={20} /> },
+              { id: 'mala', to: '/app/quiziz?view=mala', label: 'MALA', icon: <TabIconMala size={20} /> },
+              { id: 'uts', to: '/app/quiziz/uts', label: 'UTS', icon: <TabIconUts size={20} /> },
+              { id: 'uas', to: '/app/quiziz/uas', label: 'UAS', icon: <TabIconUas size={20} /> },
+              { id: 'ai', to: '/app/quiziz/ai', label: 'AI', icon: <TabIconAi size={22} /> },
+            ].map((tab) => {
+              const active = activeBottomTab === tab.id;
+              return (
+                <Link
+                  key={tab.id}
+                  to={tab.to}
+                  className={`sw-btab${active ? ' is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span className="sw-btab-ico" style={{ position: 'relative', background: 'transparent' }}>
+                    {active && (
+                      <SharedActiveBg
+                        layoutId="sw-btab-active"
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          borderRadius: 999,
+                          background: 'var(--accent)',
+                          zIndex: 0,
+                        }}
+                      />
+                    )}
+                    <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex' }}>{tab.icon}</span>
+                  </span>
+                  <span>{tab.label}</span>
+                </Link>
+              );
+            })}
           </nav>
         </div>
 
         <OfflineIndicator />
-        <BeginnerTutorialModal autoOpen={!showSplash && !isSignedIn} />
+        <BeginnerTutorialModal autoOpen={!isSignedIn} />
       </div>
     </AppModeContext.Provider>
   );

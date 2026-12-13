@@ -8,9 +8,7 @@
 }
 
 .bt-scrim--fallback {
-  background: rgba(5, 7, 11, 0.78);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(14, 16, 20, 0.78);
 }
 
 .bt-spotlight {

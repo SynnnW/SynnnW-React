@@ -7,7 +7,9 @@
 // tombol mulai Ujian / Latsol / Simulasi atau membuka / mengecek Materi.
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import MascotSprite from '../mascot/MascotSprite';
+import { RollingNumber, MorphBackdrop, MorphDialog } from '../MotionPrimitives';
 import {
   STREAK_EVENT,
   getStreakFlameTier,
@@ -310,7 +312,7 @@ export function DailyStreakCard({ user, compact = false }) {
             />
             <div>
               <div className="ds-count-line">
-                <strong className="ds-count-num">{count}</strong>
+                <strong className="ds-count-num"><RollingNumber value={count} /></strong>
                 <span className="ds-count-unit">Hari Streak</span>
                 {streak.todayActive && (
                   <span className={`ds-tier-label ds-tier-label--${flameTier.id}`}>
@@ -409,33 +411,36 @@ export function StreakNavPill({ user }) {
           tier={flameTier.id}
           size={18}
         />
-        <span className="ds-nav-num">{streak.effectiveStreak}</span>
+        <span className="ds-nav-num"><RollingNumber value={streak.effectiveStreak} /></span>
       </button>
 
-      {open && (
-        <div
-          className="ds-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Streak Harian Pico"
-          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
-        >
-          <div className="ds-modal-box">
-            <div className="ds-modal-head">
-              <strong>🔥 Streak Harian · {flameTier.label}</strong>
-              <button
-                type="button"
-                className="ds-modal-close"
-                onClick={() => setOpen(false)}
-                aria-label="Tutup jendela streak"
-              >
-                ✕
-              </button>
-            </div>
-            <DailyStreakCard user={user} compact />
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <MorphBackdrop
+            key="ds-streak-modal"
+            className="ds-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Streak Harian Pico"
+            onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
+          >
+            <MorphDialog className="ds-modal-box">
+              <div className="ds-modal-head">
+                <strong>🔥 Streak Harian · {flameTier.label}</strong>
+                <button
+                  type="button"
+                  className="ds-modal-close"
+                  onClick={() => setOpen(false)}
+                  aria-label="Tutup jendela streak"
+                >
+                  ✕
+                </button>
+              </div>
+              <DailyStreakCard user={user} compact />
+            </MorphDialog>
+          </MorphBackdrop>
+        )}
+      </AnimatePresence>
     </>
   );
 }

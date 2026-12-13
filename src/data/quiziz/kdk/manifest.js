@@ -134,8 +134,8 @@ export const KDK_TM_META = {
     tm: 16,
     scope: 'uas',
     babId: 'studi-kasus-lkm',
-    title: 'UAS — Evaluasi CPMK 3, 4 & 5 (100 Soal + 50 HOTS)',
-    shortTitle: 'UAS — Evaluasi CPMK 3, 4 & 5',
-    desc: 'Evaluasi akhir semester mencakup Standar/IPE-CP (CPMK 3), Etik-Legal & Advokasi (CPMK 4), dan Kehilangan/Berduka & Bullying Remaja (CPMK 5).',
+    title: 'UAS — Kisi-Kisi 7 Materi (35 Sulit + 100 + 50 HOTS)',
+    shortTitle: 'UAS — Kisi-Kisi 7 Materi',
+    desc: 'Evaluasi akhir semester sesuai Kisi-Kisi UAS: Yankes (TM 4), Profesi & Kompetensi (TM 5–6), Etik-Legal & Advokasi (TM 9–12), Kehilangan/Berduka (TM 13–14A), dan IPE-CP (TM 15).',
   },
 };

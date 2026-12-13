@@ -30,6 +30,7 @@ import {
   syncUserPresenceToFirestore,
 } from '@/lib/userActivityTracker';
 import { QuizTabIcon } from '@/components/Ico';
+import { SharedActiveBg } from '../MotionPrimitives';
 import '../../styles/quizGlass.css';
 import '../../styles/quizShell.css';
 
@@ -80,9 +81,25 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
 
       {variant === 'full' && (
         <nav className="qz-top-nav" aria-label="Navigasi Quiziz">
-          {NAV_ITEMS.map((n) => (
-            <Link key={n.id} to={n.to} className="qz-top-link" aria-current={active === n.id ? 'page' : undefined}>{n.label}</Link>
-          ))}
+          {NAV_ITEMS.map((n) => {
+            const isActive = active === n.id;
+            return (
+              <Link key={n.id} to={n.to} className="qz-top-link" aria-current={isActive ? 'page' : undefined}>
+                {isActive && (
+                  <SharedActiveBg
+                    layoutId="qz-top-active"
+                    className="mp-shared-bg"
+                    style={{
+                      borderRadius: 'var(--qzg-r-pill)',
+                      background: 'var(--accent)',
+                      boxShadow: 'var(--nm-raise-sm)',
+                    }}
+                  />
+                )}
+                <span>{n.label}</span>
+              </Link>
+            );
+          })}
         </nav>
       )}
 
@@ -181,12 +198,30 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
 function TabBar({ active }) {
   return (
     <nav className="qz-tabbar" aria-label="Navigasi bawah Quiziz">
-      {NAV_ITEMS.map((n) => (
-        <Link key={n.id} to={n.to} className="qz-tab" aria-current={active === n.id ? 'page' : undefined}>
-          <span className="qz-tab-ico"><QuizTabIcon id={n.id} size={20} /></span>
-          <span>{n.shortLabel || n.label}</span>
-        </Link>
-      ))}
+      {NAV_ITEMS.map((n) => {
+        const isActive = active === n.id;
+        return (
+          <Link key={n.id} to={n.to} className="qz-tab" aria-current={isActive ? 'page' : undefined}>
+            <span className="qz-tab-ico">
+              {isActive && (
+                <SharedActiveBg
+                  layoutId="qz-tab-active"
+                  className="mp-shared-bg"
+                  style={{
+                    borderRadius: 'var(--qzg-r-pill)',
+                    background: 'var(--accent)',
+                    boxShadow: 'var(--nm-raise-sm)',
+                  }}
+                />
+              )}
+              <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex' }}>
+                <QuizTabIcon id={n.id} size={20} />
+              </span>
+            </span>
+            <span>{n.shortLabel || n.label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

@@ -2,7 +2,10 @@
 // Katalog beranda Quiziz: baris matkul dengan status jujur (dibaca dari registry), filter, kartu "Lanjutkan", dan baris UAS.
 // Status selalu ikon + teks (bukan hanya warna); yang belum ada tampil rapi (garis putus-putus), bukan seperti error.
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Ico from '../Ico';
+import { SharedActiveBg } from '../MotionPrimitives';
+import { EASE_OUT, DUR, SPRING_EDITORIAL } from '../../lib/motion';
 import { FILTERS, SUBJECTS, doneCount } from '../../data/quiziz/registry';
 import { PATHS } from '../../data/quiziz/routes';
 import { openPalette, shortcutLabel } from './paletteBus';
@@ -27,9 +30,21 @@ export function FilterChips({ value, onChange }) {
         const on = value === f.id;
         return (
           <button key={f.id} type="button" className="qz-fchip" aria-pressed={on} onClick={() => onChange(f.id)}>
-            {on && <i className="fa-solid fa-check" aria-hidden="true" />}
-            {f.label}
-            <span className="qz-fchip-count">{SUBJECTS.filter(f.test).length}</span>
+            {on && (
+              <SharedActiveBg
+                layoutId="qz-filter-active"
+                style={{
+                  borderRadius: 999,
+                  background: 'var(--accent)',
+                  boxShadow: 'var(--nm-inset-sm)',
+                }}
+              />
+            )}
+            <span className="qz-fchip-inner">
+              {on && <i className="fa-solid fa-check" aria-hidden="true" />}
+              {f.label}
+              <span className="qz-fchip-count">{SUBJECTS.filter(f.test).length}</span>
+            </span>
           </button>
         );
       })}
@@ -63,7 +78,19 @@ export function CourseRow({ subject: s, filter }) {
   const quick = all.filter((t) => t !== primary);
   const done = s.materi ? doneCount(s.slug, 'materi') : 0;
   return (
-    <li className="qz-row" data-soon={primary ? undefined : 'true'}>
+    <motion.li
+      layout="position"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{
+        layout: SPRING_EDITORIAL,
+        opacity: { duration: DUR.fast, ease: EASE_OUT },
+        y: { duration: DUR.base, ease: EASE_OUT },
+      }}
+      className="qz-row"
+      data-soon={primary ? undefined : 'true'}
+    >
       <span className="qz-row-ico" aria-hidden="true"><Ico e={s.icon} /></span>
       <div className="qz-row-main">
         <h3 className="qz-row-name">{s.name}</h3>
@@ -86,13 +113,24 @@ export function CourseRow({ subject: s, filter }) {
           <Link to={s.paths.latsol} className="qz-row-link" aria-label={`Buka halaman ${s.name}`}>Buka halaman</Link>
         )}
       </div>
-    </li>
+    </motion.li>
   );
 }
 
 export function UasRow() {
   return (
-    <li className="qz-row">
+    <motion.li
+      layout="position"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{
+        layout: SPRING_EDITORIAL,
+        opacity: { duration: DUR.fast, ease: EASE_OUT },
+        y: { duration: DUR.base, ease: EASE_OUT },
+      }}
+      className="qz-row"
+    >
       <span className="qz-row-ico" aria-hidden="true"><i className="fa-solid fa-graduation-cap" /></span>
       <div className="qz-row-main">
         <h3 className="qz-row-name">Quiziz UAS &amp; Arsip UTS</h3>
@@ -106,7 +144,7 @@ export function UasRow() {
         <Link to={PATHS.uas} className="qz-btn qz-btn-primary" aria-label="Masuk ke Quiziz UAS">Masuk UAS</Link>
         <Link to={PATHS.uasUts} className="qz-row-link" aria-label="Buka Arsip Bank Soal UTS">Arsip UTS</Link>
       </div>
-    </li>
+    </motion.li>
   );
 }
 

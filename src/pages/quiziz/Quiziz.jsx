@@ -6,6 +6,8 @@
 //     Template Beranda & MALA dipakai ulang sepenuhnya untuk Keperawatan dan Gizi Klinik — hanya datanya yang berbeda.
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, LayoutGroup } from 'framer-motion';
+import { StaggerGroup, StaggerCard } from '../../components/MotionPrimitives';
 import SubjectComments from '../../components/SubjectComments';
 import SaranWebsite from '../../components/SaranWebsite';
 import useQuizAuth from '../../components/quiz/useQuizAuth';
@@ -202,40 +204,42 @@ export default function Quiziz() {
           <DailyStreakCard user={user} />
 
           <section aria-label="Pintu utama ruang belajar">
-            <div className="qz-nav-grid qz-nav-grid--4">
+            <StaggerGroup className="qz-nav-grid qz-nav-grid--4" step={0.055}>
               {cards.map((card) => (
-                <Link
-                  key={card.id}
-                  to={card.to}
-                  data-tour={card.id}
-                  title={card.tooltip || undefined}
-                  className={`qz-nav-card${card.featured ? ' qz-nav-card--featured' : ''}`}
-                >
-                  <div>
-                    <div className="qz-nav-card-top">
-                      <span className="qz-nav-card-ico" aria-hidden="true">
-                        {card.id === 'ai' ? (
-                          <span className="qz-ai-monogram">AI</span>
-                        ) : (
-                          <i className={`fa-solid ${card.icon}`} />
-                        )}
-                      </span>
-                      <span className="qz-nav-card-badge">{card.badge}</span>
+                <StaggerCard key={card.id} style={{ display: 'flex' }}>
+                  <Link
+                    to={card.to}
+                    data-tour={card.id}
+                    title={card.tooltip || undefined}
+                    className={`qz-nav-card${card.featured ? ' qz-nav-card--featured' : ''}`}
+                    style={{ width: '100%' }}
+                  >
+                    <div>
+                      <div className="qz-nav-card-top">
+                        <span className="qz-nav-card-ico" aria-hidden="true">
+                          {card.id === 'ai' ? (
+                            <span className="qz-ai-monogram">AI</span>
+                          ) : (
+                            <i className={`fa-solid ${card.icon}`} />
+                          )}
+                        </span>
+                        <span className="qz-nav-card-badge">{card.badge}</span>
+                      </div>
+                      <h2 className="qz-nav-card-title">{card.title}</h2>
+                      {card.sublabel && (
+                        <p className="qz-nav-card-sublabel">{card.sublabel}</p>
+                      )}
+                      <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
+                        <p className="qz-nav-card-desc" style={{ margin: 0 }}>{card.desc}</p>
+                      </CollapsibleDesc>
                     </div>
-                    <h2 className="qz-nav-card-title">{card.title}</h2>
-                    {card.sublabel && (
-                      <p className="qz-nav-card-sublabel">{card.sublabel}</p>
-                    )}
-                    <CollapsibleDesc label="Lihat deskripsi" closeLabel="Tutup deskripsi">
-                      <p className="qz-nav-card-desc" style={{ margin: 0 }}>{card.desc}</p>
-                    </CollapsibleDesc>
-                  </div>
-                  <span className="qz-nav-card-cta">
-                    {card.cta} <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                  </span>
-                </Link>
+                    <span className="qz-nav-card-cta">
+                      {card.cta} <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </StaggerCard>
               ))}
-            </div>
+            </StaggerGroup>
           </section>
         </div>
       </QuizShell>
@@ -356,10 +360,14 @@ export default function Quiziz() {
                 </span>
               </p>
 
-              <ul className="qz-rows">
-                {rows.map((s) => <CourseRow key={s.slug} subject={s} filter={filter} />)}
-                {filter === 'semua' && <UasRow />}
-              </ul>
+              <LayoutGroup id="qz-catalog-rows">
+                <ul className="qz-rows">
+                  <AnimatePresence mode="popLayout">
+                    {rows.map((s) => <CourseRow key={s.slug} subject={s} filter={filter} />)}
+                    {filter === 'semua' && <UasRow key="__uas_row" />}
+                  </AnimatePresence>
+                </ul>
+              </LayoutGroup>
             </section>
           )}
 

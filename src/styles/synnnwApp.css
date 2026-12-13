@@ -19,12 +19,12 @@
 }
 
 [data-theme='light'] .sw-app {
-  --sw-surface: #ffffff;
-  --sw-surface-2: #f6f3ec;
-  --sw-bg: #f2eee5;
-  --sw-border: rgba(23, 22, 15, 0.1);
-  --sw-text: #17160f;
-  --sw-muted: #5d5b52;
+  --sw-surface: var(--nm-bg, #f2eee5);
+  --sw-surface-2: var(--bg2, #e9e4d8);
+  --sw-bg: var(--bg, #f2eee5);
+  --sw-border: var(--nm-edge, rgba(23, 22, 15, 0.14));
+  --sw-text: var(--text, #17160f);
+  --sw-muted: var(--text-dim, #5b574b);
 }
 
 /* ═══ 1. SPLASH SCREEN PICO 3D ═══ */
@@ -49,13 +49,7 @@
   pointer-events: none;
 }
 .sw-splash-glow {
-  position: absolute;
-  width: min(76vw, 380px);
-  height: min(76vw, 380px);
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 68%);
-  filter: blur(18px);
-  pointer-events: none;
+  display: none;
 }
 .sw-splash-center {
   position: relative;
@@ -218,8 +212,9 @@
 .sw-account-box {
   padding: 12px;
   border-radius: 14px;
-  background: var(--sw-surface-2);
-  border: 1px solid var(--sw-border);
+  background: var(--nm-bg, var(--sw-surface-2));
+  border: 1px solid var(--nm-edge, var(--sw-border));
+  box-shadow: var(--nm-inset-sm, none);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -470,8 +465,7 @@
   position: fixed;
   inset: 0;
   z-index: 1050;
-  background: rgba(10, 12, 16, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(14, 16, 20, 0.68);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -612,9 +606,10 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 24px;
-  border-radius: 20px;
-  background: var(--sw-surface);
-  border: 1px solid var(--sw-border);
+  border-radius: var(--r-l, 20px);
+  background: var(--nm-bg, var(--sw-surface));
+  border: 1px solid var(--nm-edge, var(--sw-border));
+  box-shadow: var(--nm-raise-sm, none);
 }
 .sw-dash-hero-copy {
   display: flex;
@@ -686,16 +681,17 @@
   flex-direction: column;
   gap: 10px;
   padding: 18px;
-  border-radius: 18px;
-  background: var(--sw-surface);
-  border: 1px solid var(--sw-border);
+  border-radius: var(--r-m, 16px);
+  background: var(--nm-bg, var(--sw-surface));
+  border: 1px solid var(--nm-edge, var(--sw-border));
+  box-shadow: var(--nm-raise-sm, none);
   text-decoration: none;
   color: var(--sw-text);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .sw-module-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--sw-border));
+  border-color: color-mix(in srgb, var(--accent-text) 52%, var(--nm-edge, var(--sw-border)));
+  box-shadow: var(--nm-raise, none);
 }
 .sw-module-ico {
   width: 42px;
@@ -768,8 +764,7 @@
   position: fixed;
   inset: 0;
   z-index: 9600;
-  background: rgba(10, 12, 16, 0.62);
-  backdrop-filter: blur(5px);
+  background: rgba(14, 16, 20, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -777,15 +772,15 @@
 }
 .sw-modal-card {
   width: min(100%, 400px);
-  border-radius: 20px;
+  border-radius: var(--r-l, 20px);
   padding: 20px;
-  background: var(--sw-surface);
-  border: 1px solid var(--sw-border);
+  background: var(--nm-bg, var(--sw-surface));
+  border: 1px solid var(--nm-edge, var(--sw-border));
   color: var(--sw-text);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--nm-raise-lg, 0 24px 60px rgba(0, 0, 0, 0.35));
 }
 .sw-modal-head {
   display: flex;

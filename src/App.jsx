@@ -1,12 +1,17 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import QuizOnboardingGate from './components/quiz/QuizOnboardingGate';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { useTheme, useLang } from './hooks/useApp';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
 import FloatingUtils from './components/FloatingUtils';
+import AppSplashScreen, {
+  SPLASH_REPLAY_EVENT,
+  hasSeenGlobalSplash,
+  markGlobalSplashSeen,
+} from './components/app/AppSplashScreen';
 
 import { auth, db } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
@@ -169,9 +174,11 @@ export default function App() {
   }, [user]);
 
   return (
-    <BrowserRouter>
-      <Layout user={user} loadingAuth={loadingAuth} />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Layout user={user} loadingAuth={loadingAuth} />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 
@@ -248,6 +255,18 @@ function Layout({ user, loadingAuth }) {
   /* ── Halaman app/quiz/menfess: sembunyikan FloatingUtils & Mascot ── */
   const isQuizPage = isAppMode || isMenfess || isQuizPath(pathname) || isAnatomyLab;
   const [routeSuspended, setRouteSuspended] = useState(false);
+  const [showGlobalSplash, setShowGlobalSplash] = useState(() => !hasSeenGlobalSplash());
+
+  useEffect(() => {
+    const onReplay = () => setShowGlobalSplash(true);
+    window.addEventListener(SPLASH_REPLAY_EVENT, onReplay);
+    return () => window.removeEventListener(SPLASH_REPLAY_EVENT, onReplay);
+  }, []);
+
+  const finishGlobalSplash = () => {
+    markGlobalSplashSeen();
+    setShowGlobalSplash(false);
+  };
 
   // Mode maintenance global: default MATI TOTAL; hanya aktif jika Admin menyalakannya dari Admin Dashboard
   // (Admin, /login, dan /admin-dashboard selalu bebas akses).
@@ -259,7 +278,12 @@ function Layout({ user, loadingAuth }) {
     <PicoAIProvider user={user}>
       <a className="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Lewati ke konten'}</a>
       <ScrollToTop />
-      <PicoLoaderOverlay suspenseActive={routeSuspended} />
+      <AnimatePresence>
+        {showGlobalSplash && (
+          <AppSplashScreen key="synnnw-global-splash" onDone={finishGlobalSplash} />
+        )}
+      </AnimatePresence>
+      {!showGlobalSplash && <PicoLoaderOverlay suspenseActive={routeSuspended} />}
 
       {/* FloatingUtils disembunyikan di semua halaman app & quiz */}
       {!isQuizPage && <FloatingUtils />}

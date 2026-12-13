@@ -47,7 +47,7 @@ const normalizeQ = (q, i) => {
     text: q.text ?? q.question,
     correct: q.correct ?? q.correctIndex,
     materiTag: q.materiTag || (meta ? `TM ${tmNum} · ${meta.shortTitle || meta.title}` : ''),
-    materiSub: q.materiSub || q.topic || (meta?.scope === 'uas' ? 'Cakupan UAS (TM 9–15)' : 'Cakupan UTS (TM 1–7)'),
+    materiSub: q.materiSub || q.topic || (meta?.scope === 'uas' ? 'Kisi-Kisi UAS KDK' : 'Cakupan UTS (TM 1–7)'),
   };
 };
 
@@ -159,8 +159,8 @@ export default function QuizKDK() {
             onClick={() =>
               setPrintPack({
                 key: 'print_kdk_uas100',
-                title: 'UAS Konsep Dasar Keperawatan (100 Soal · TM 9–15)',
-                subtitle: 'Cakupan CPMK 3, 4, & 5: Etika/Moral, Aspek Legal UU 17/2023, Advokasi, LKM 3, Kehilangan & Berduka, LKM 4 Bullying, dan IPE-CP.',
+                title: 'UAS Konsep Dasar Keperawatan (100 Soal · Kisi-Kisi 7 Materi)',
+                subtitle: 'Cakupan lengkap Kisi-Kisi UAS: Yankes (TM 4), Profesi (TM 5–6), Etika/Moral, Aspek Legal UU 17/2023, Advokasi, LKM 3, Loss & Grief, & IPE-CP.',
                 questions: uas100Normalized,
               })
             }
@@ -174,7 +174,7 @@ export default function QuizKDK() {
               setPrintPack({
                 key: 'print_kdk_hots50',
                 title: 'Latihan HOTS UAS KDK (50 Soal Studi Kasus C4–C5)',
-                subtitle: '50 soal penalaran klinis, dilema etis-legal, advokasi, asuhan berduka NANDA-NOC-NIC, pencegahan bullying, dan kolaborasi IPE-CP.',
+                subtitle: '50 soal penalaran klinis 7 Materi Kisi-Kisi UAS: Yankes, Profesi, Etik-Legal UU 17/2023, Advokasi, Loss & Grief, & IPE-CP (opsi seragam pendek-panjang).',
                 questions: uas50HotsNormalized,
               })
             }
@@ -190,12 +190,12 @@ export default function QuizKDK() {
           subjects={[{
             key: 'kdk_uas',
             icon: '📋',
-            name: 'UAS Konsep Dasar Keperawatan · TM 9–15',
+            name: 'UAS Konsep Dasar Keperawatan · Kisi-Kisi 7 Materi',
             abbr: 'KDK · UAS',
             available: true,
             color: 'var(--accent-text)',
             gradient: 'var(--accent)',
-            desc: 'Bank soal UAS KDK (100 Soal UAS Komprehensif TM 9–15 + 50 Soal Latihan HOTS C4–C5) lengkap dengan diagram slide & bedah kasus LKM.',
+            desc: 'Bank soal UAS KDK (35 Sulit + 100 UAS + 50 HOTS C4–C5) sesuai Kisi-Kisi 7 Materi (TM 4, 5–6, 9–15) dengan opsi A–E panjang rata.',
             materiLabel: 'Baca Materi KDK (TM 1–15 & LKM 1–4)',
             materiUrl: materiPath('kdk'),
             navigateTo: materiPath('kdk'),
@@ -207,7 +207,7 @@ export default function QuizKDK() {
               label: '35 Soal UAS Sulit Ringkas KDK (HOTS)',
               soalCount: uas35HardNormalized.length,
               hardModeMinutes: 40,
-              desc: '35 soal HOTS C4–C5 terfokus (5 soal × 7 bab UAS TM 9–15) dengan panjang opsi A–E sama rata, diagram slide, dan label Bagian Materi di setiap soal.',
+              desc: '35 soal HOTS C4–C5 terfokus (5 soal × 7 Materi Kisi-Kisi UAS: TM 4, 5–6, 9–15) dengan opsi A–E rata pendek/panjang seimbang.',
               typeClass: 'qz-type-practice',
               badgeBg: 'color-mix(in srgb, var(--accent) 14%, transparent)',
               badgeBorder: 'color-mix(in srgb, var(--accent) 44%, transparent)',
@@ -217,15 +217,15 @@ export default function QuizKDK() {
             {
               key: 'uas100',
               icon: '📖',
-              label: 'Paket UAS KDK (100 Soal · TM 9–15)',
+              label: 'Paket UAS KDK (100 Soal · Kisi-Kisi 7 Materi)',
               soalCount: uas100Normalized.length,
               hardModeMinutes: 100,
-              desc: '100 soal komprehensif cakupan UAS KDK (TM 9–15: Etika/Kode Etik, Hukum UU 17/2023, Advokasi, LKM 3, Loss & Grief Kübler-Ross, LKM 4 Bullying, & IPE-CP) beserta diagram slide.',
+              desc: '100 soal komprehensif sesuai Kisi-Kisi UAS KDK (TM 4 Yankes, TM 5–6 Profesi, TM 9 Etika, TM 10 Legal, TM 11 Advokasi, TM 12 LKM 3, TM 13/14A Loss & Grief, TM 15 IPE-CP) beropsi rata.',
               typeClass: 'qz-type-learn',
               badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
               badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
               badgeColor: 'var(--accent-text)',
-              badgeLabel: 'UAS · 100 SOAL (TM 9–15)',
+              badgeLabel: 'UAS · 100 SOAL',
             },
             {
               key: 'hots50',
@@ -233,7 +233,7 @@ export default function QuizKDK() {
               label: 'Latihan HOTS UAS KDK (50 Soal C4–C5)',
               soalCount: uas50HotsNormalized.length,
               hardModeMinutes: 60,
-              desc: '50 soal latihan HOTS vignette klinis & dilema etis-legal tingkat tinggi (C4–C5) dengan opsi A–E seimbang dan label Bagian Materi di setiap soal.',
+              desc: '50 soal latihan HOTS vignette klinis 7 Materi Kisi-Kisi UAS dengan opsi A–E seragam (kombinasi pendek-padat & panjang-analitik agar tak bisa ditebak dari panjang jawaban).',
               typeClass: 'qz-type-practice',
               badgeBg: 'color-mix(in srgb, var(--warn) 14%, transparent)',
               badgeBorder: 'color-mix(in srgb, var(--warn) 44%, transparent)',
@@ -388,7 +388,7 @@ export default function QuizKDK() {
 
           <CollapsibleDesc label="Lihat rincian paket UAS & 14 TM KDK" closeLabel="Tutup rincian">
             <p className="uas-sub" style={{ marginTop: 4 }}>
-              Persiapan lengkap UAS KDK (<strong>KKA1101</strong>): kerjakan <strong>100 Soal UAS KDK (TM 9–15)</strong>, uji penalaran klinis dan etis-legal pada <strong>50 Soal Latihan HOTS (C4–C5)</strong>, atau perdalam tiap pertemuan melalui <strong>14 TM × 30 Soal = {KDK_PER_TM_TOTAL} Soal Per-TM</strong> lengkap dengan diagram slide resmi dan bedah kasus LKM 1–4.
+              Diselaraskan dengan <strong>Kisi-Kisi UAS 7 Materi KDK (KKA1101)</strong> — mencakup TM 4 (Yankes), TM 5–6 (Profesi &amp; Kompetensi), TM 9 (Etika/Moral), TM 10 (Aspek Legal UU 17/2023), TM 11 (Advokasi), TM 12 (LKM 3), TM 13/14A (Loss &amp; Grief), serta TM 15 (IPE–IPC). Semua paket UAS beropsi <strong>A–E seragam panjang rata</strong> (kombinasi pendek &amp; panjang) agar tidak dapat ditebak dari panjang jawaban.
             </p>
           </CollapsibleDesc>
 
@@ -451,7 +451,7 @@ export default function QuizKDK() {
               className={`qz-btn ${tab === 'ringkas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
               onClick={() => setTab('ringkas')}
             >
-              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Bab UAS)
+              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Materi UAS)
             </button>
             <button
               type="button"
@@ -473,7 +473,7 @@ export default function QuizKDK() {
           </div>
         </section>
 
-        {/* ── TAB 0: Bacaan Mengingat Sebelum Ujian (7 Bab UAS KDK) ── */}
+        {/* ── TAB 0: Bacaan Mengingat Sebelum Ujian (7 Materi Kisi-Kisi UAS KDK) ── */}
         {tab === 'ringkas' && (
           <div style={{ marginBottom: 20 }}>
             <QuickRecallPanel
@@ -482,8 +482,8 @@ export default function QuizKDK() {
               onPrintUas35={() =>
                 setPrintPack({
                   key: 'print_kdk_uas35_recall',
-                  title: '35 Soal UAS Sulit Ringkas KDK (HOTS · TM 9–15)',
-                  subtitle: '5 Soal × 7 Bab UAS KDK (TM 9–15) dengan panjang opsi A–E sama rata & label Bagian Materi.',
+                  title: '35 Soal UAS Sulit Ringkas KDK (HOTS · Kisi-Kisi 7 Materi)',
+                  subtitle: '5 Soal × 7 Materi Kisi-Kisi UAS KDK (TM 4, 5–6, 9–15) dengan opsi A–E panjang rata.',
                   questions: uas35HardNormalized,
                 })
               }
@@ -498,11 +498,11 @@ export default function QuizKDK() {
             <div className="uas-sec-head" style={{ marginBottom: 12 }}>
               <div>
                 <h3 id="kdk-pack-heading" className="uas-sec-title">
-                  Paket UAS Konsep Dasar Keperawatan (TM 9–15 · CPMK 3, 4 &amp; 5)
+                  Paket UAS Konsep Dasar Keperawatan (Kisi-Kisi 7 Materi · TM 4, 5–6, 9–15)
                 </h3>
                 <CollapsibleDesc label="Lihat cakupan 35 Sulit, 100 Soal UAS & 50 Soal HOTS" closeLabel="Tutup cakupan">
                   <p className="uas-sec-sub" style={{ margin: 0 }}>
-                    Mencakup TM 9 (Prinsip Moral, Etika &amp; Kode Etik PPNI/ICN), TM 10 (Aspek Legal UU No. 17/2023 &amp; PP No. 28/2024), TM 11 (Advokasi Keperawatan), TM 12 (LKM 3 Dilema Etis-Legal: DNR, Kanker, Tranexamat 10×, TikTok OK), TM 13 (Kehilangan &amp; Berduka Kübler-Ross + NANDA-NOC-NIC), TM 14 (LKM 4 Berduka &amp; Pencegahan Bullying Remaja), serta TM 15 (IPE-CP &amp; Standar Praktik).
+                    Mengikuti Kisi-Kisi UAS: TM 4 (Pelayanan dalam Sistem Yankes), TM 5–6 (Keperawatan sebagai Profesi &amp; Kompetensi Esensial), TM 9 (Moral, Etika, Ethics of Care, &amp; Kode Etik), TM 10 (Aspek Legal UU 17/2023), TM 11 (Advokasi), TM 12 (LKM 3 Dilema Etis-Legal), TM 13 &amp; 14 Bag. A (Loss &amp; Grief Kübler-Ross + NANDA–NOC–NIC), dan TM 15 (IPE–IPC).
                   </p>
                 </CollapsibleDesc>
               </div>
@@ -515,10 +515,10 @@ export default function QuizKDK() {
                   <div className="uas-subj-id">
                     <span className="uas-subj-ico" aria-hidden="true">🎯</span>
                     <div>
-                      <h4 className="uas-subj-name">35 Soal UAS Sulit Ringkas KDK (5 Soal × 7 Bab TM 9–15)</h4>
+                      <h4 className="uas-subj-name">35 Soal UAS Sulit Ringkas KDK (5 Soal × 7 Materi Kisi-Kisi)</h4>
                       <CollapsibleDesc label="Lihat deskripsi paket 35 soal sulit" closeLabel="Tutup deskripsi">
                         <p className="uas-subj-scope" style={{ margin: 0 }}>
-                          35 soal HOTS C4–C5 terfokus (5 soal per bab TM 9–15) dengan panjang opsi A–E sama rata agar tidak mudah ditebak, lengkap dengan label Bagian Materi &amp; diagram slide resmi. Pas dikerjakan setelah membaca tab Bacaan Mengingat!
+                          35 soal HOTS C4–C5 terfokus (5 soal per materi kisi-kisi UAS: TM 4, 5–6, 9, 10, 11, 13, 15) dengan opsi A–E panjang rata (campuran opsi pendek &amp; panjang seimbang) agar tidak bisa ditebak dari panjang jawaban.
                         </p>
                       </CollapsibleDesc>
                     </div>
@@ -555,8 +555,8 @@ export default function QuizKDK() {
                       onClick={() =>
                         setPrintPack({
                           key: 'print_kdk_uas35_card',
-                          title: '35 Soal UAS Sulit Ringkas KDK (HOTS · TM 9–15)',
-                          subtitle: '5 Soal × 7 Bab UAS KDK (TM 9–15) dengan opsi A–E setara dan pembahasan lengkap.',
+                          title: '35 Soal UAS Sulit Ringkas KDK (HOTS · Kisi-Kisi 7 Materi)',
+                          subtitle: '5 Soal × 7 Materi Kisi-Kisi UAS KDK (TM 4, 5–6, 9–15) dengan opsi A–E rata dan pembahasan.',
                           questions: uas35HardNormalized,
                         })
                       }
@@ -573,10 +573,10 @@ export default function QuizKDK() {
                   <div className="uas-subj-id">
                     <span className="uas-subj-ico" aria-hidden="true">📖</span>
                     <div>
-                      <h4 className="uas-subj-name">Paket UAS KDK (100 Soal · TM 9–15)</h4>
+                      <h4 className="uas-subj-name">Paket UAS KDK (100 Soal · Kisi-Kisi 7 Materi)</h4>
                       <CollapsibleDesc label="Lihat deskripsi paket 100 soal" closeLabel="Tutup deskripsi">
                         <p className="uas-subj-scope" style={{ margin: 0 }}>
-                          100 soal komprehensif cakupan penuh setelah UTS (TM 9–15) proporsional di seluruh 7 bab UAS, lengkap dengan soal bergambar diagram ICN, Kode Etik PPNI, infografis Advokasi, serta bagan Kübler-Ross &amp; NANDA–NOC–NIC.
+                          100 soal proporsional sesuai Kisi-Kisi UAS (TM 4, 5–6, 9–15) beropsi A–E rata (opsi pendek juga kerap benar!), lengkap dengan soal bergambar diagram ICN, Kode Etik PPNI, infografis Yankes &amp; Advokasi, serta bagan Kübler-Ross.
                         </p>
                       </CollapsibleDesc>
                     </div>
@@ -606,8 +606,8 @@ export default function QuizKDK() {
                       onClick={() =>
                         setPrintPack({
                           key: 'print_kdk_uas100_card',
-                          title: 'UAS Konsep Dasar Keperawatan (100 Soal · TM 9–15)',
-                          subtitle: 'Cakupan penuh TM 9–15 (CPMK 3, 4, & 5) dengan kunci jawaban seimbang A–E dan pembahasan lengkap.',
+                          title: 'UAS Konsep Dasar Keperawatan (100 Soal · Kisi-Kisi 7 Materi)',
+                          subtitle: 'Cakupan penuh Kisi-Kisi UAS KDK (TM 4, 5–6, 9–15) dengan opsi A–E panjang rata.',
                           questions: uas100Normalized,
                         })
                       }
@@ -627,7 +627,7 @@ export default function QuizKDK() {
                       <h4 className="uas-subj-name">Latihan HOTS UAS KDK (50 Soal C4–C5)</h4>
                       <CollapsibleDesc label="Lihat deskripsi paket 50 soal HOTS" closeLabel="Tutup deskripsi">
                         <p className="uas-subj-scope" style={{ margin: 0 }}>
-                          50 soal latihan HOTS vignette klinis &amp; dilema etis-legal tingkat tinggi (C4–C5): panjang opsi A–E seimbang, menguji pengambilan keputusan perawat pada kasus kritis, sengketa UU 17/2023, advokasi, duka maladaptif, bullying remaja, dan komunikasi SBAR/CPPT.
+                          50 soal latihan HOTS vignette klinis tingkat tinggi (C4–C5) di seluruh 7 Materi Kisi-Kisi UAS (termasuk TM 4 Yankes &amp; TM 5–6 Profesi), dengan panjang opsi A–E seimbang pendek &amp; panjang sehingga anti-tebak-panjang.
                         </p>
                       </CollapsibleDesc>
                     </div>
@@ -658,7 +658,7 @@ export default function QuizKDK() {
                         setPrintPack({
                           key: 'print_kdk_hots50_card',
                           title: 'Latihan HOTS UAS KDK (50 Soal Studi Kasus C4–C5)',
-                          subtitle: '50 soal penalaran tingkat tinggi (HOTS C4–C5) UAS Konsep Dasar Keperawatan.',
+                          subtitle: '50 soal penalaran tingkat tinggi (HOTS C4–C5) Kisi-Kisi 7 Materi UAS Konsep Dasar Keperawatan.',
                           questions: uas50HotsNormalized,
                         })
                       }
@@ -670,11 +670,11 @@ export default function QuizKDK() {
               </article>
             </div>
 
-            {/* Pintasan Cepat ke TM 9–15 (Cakupan UAS Per-TM 30 Soal) */}
+            {/* Pintasan Cepat ke Per-TM Cakupan Kisi-Kisi UAS (TM 4, 5–6, & 9–15) */}
             <div style={{ marginTop: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
                 <h4 className="uas-sec-title" style={{ fontSize: '1rem', margin: 0 }}>
-                  Latihan Per-TM Cakupan UAS (TM 9–15 · 30 Soal per TM)
+                  Latihan Per-TM Cakupan Kisi-Kisi UAS (TM 4, 5–6, &amp; 9–15 · 30 Soal/TM)
                 </h4>
                 <button
                   type="button"
@@ -687,9 +687,10 @@ export default function QuizKDK() {
               </div>
 
               <div className="uas-subj-grid">
-                {[9, 10, 11, 12, 13, 14, 15].map((tmNum) => {
+                {[4, 5, 6, 9, 10, 11, 12, 13, 14, 15].map((tmNum) => {
                   const meta = KDK_TM_META[tmNum];
                   const qList = soalPerTm[tmNum] || [];
+                  const isKisiPreUts = tmNum <= 6;
                   return (
                     <article key={tmNum} className="uas-subj-card">
                       <div className="uas-subj-top">
@@ -704,7 +705,9 @@ export default function QuizKDK() {
                             </CollapsibleDesc>
                           </div>
                         </div>
-                        <span className="uas-pill uas-pill--accent">{qList.length} Soal</span>
+                        <span className="uas-pill uas-pill--accent">
+                          {isKisiPreUts ? `Kisi UAS · ${qList.length}` : `${qList.length} Soal`}
+                        </span>
                       </div>
 
                       <div className="uas-subj-foot" style={{ marginTop: 10 }}>

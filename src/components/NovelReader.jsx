@@ -9,24 +9,25 @@
 import { useState, useEffect, useRef } from 'react';
 
 const CSS = `
-.nvr-root { max-width: 640px; margin: 0 auto; font-family: 'Inter','Segoe UI',system-ui,sans-serif; color: #f4f4f6; }
+.nvr-root { max-width: 68ch; margin: 0 auto; font-family: var(--font-body); color: var(--text); }
 .nvr-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
-  background: rgba(7,7,9,0.92);padding: 10px 4px; border-bottom: 1px solid var(--border); }
-.nvr-back { background: none; border: 1px solid var(--border2); color: #8d8d99; border-radius: 2px;
-  padding: 7px 12px; cursor: pointer; font-size: 12.5px; white-space: nowrap; }
-.nvr-chtitle { flex: 1; font-weight: 700; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nvr-fontbtn { background: var(--glass2); border: 1px solid var(--border2); color: #c9c9d2;
-  border-radius: 2px; width: 28px; height: 28px; cursor: pointer; font-size: 13px; line-height: 1; }
-.nvr-progress { height: 3px; background: var(--glass2); }
-.nvr-progress-fill { height: 100%; background: linear-gradient(90deg,var(--accent-text),var(--accent-text)); transition: width 0.15s; }
+  background: color-mix(in srgb, var(--nm-bg) 94%, transparent); padding: 10px 6px; border-bottom: 1px solid var(--nm-edge); }
+.nvr-back { background: var(--nm-bg); border: 1px solid var(--nm-edge); color: var(--text-dim); border-radius: var(--r-s);
+  min-height: 40px; padding: 0 12px; cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: var(--nm-raise-sm); }
+.nvr-back:hover { color: var(--text); }
+.nvr-chtitle { flex: 1; font-weight: 700; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.nvr-fontbtn { background: var(--nm-bg); border: 1px solid var(--nm-edge); color: var(--text);
+  border-radius: var(--r-s); min-width: 36px; min-height: 36px; cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1; box-shadow: var(--nm-raise-sm); }
+.nvr-progress { height: 3px; background: var(--border); }
+.nvr-progress-fill { height: 100%; background: var(--accent-text); transition: width 0.15s; }
 .nvr-page { padding: 28px 18px 72px; }
-.nvr-title { font-family: 'Space Grotesk','Inter',sans-serif; font-size: clamp(1.3rem,5vw,1.7rem); font-weight: 800; margin-bottom: 4px; }
-.nvr-sub { color: #8d8d99; font-size: 0.82rem; margin-bottom: 24px; }
-.nvr-body p { line-height: 1.9; margin-bottom: 1.1em; color: #e3e3e9; }
+.nvr-title { font-family: var(--font-display); font-size: clamp(1.45rem,5vw,1.95rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--text); }
+.nvr-sub { color: var(--text-dim); font-size: 0.84rem; margin-bottom: 24px; }
+.nvr-body p { line-height: 1.85; margin-bottom: 1.15em; color: var(--text); }
 .nvr-nav { display: flex; gap: 10px; margin-top: 32px; }
-.nvr-nav button { flex: 1; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent-text);
-  border-radius: 2px; padding: 12px; cursor: pointer; font-size: 13px; font-weight: 600; }
-.nvr-nav button:disabled { opacity: 0.35; cursor: default; }
+.nvr-nav button { flex: 1; min-height: 44px; background: var(--nm-bg); border: 1px solid var(--nm-edge); color: var(--accent-text);
+  border-radius: var(--r-s); padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 700; box-shadow: var(--nm-raise-sm); }
+.nvr-nav button:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 `;
 
 const FONT_STEPS = [15, 16.5, 18, 20];

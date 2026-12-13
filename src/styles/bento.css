@@ -238,7 +238,7 @@
 .bn-kicker, .bn-work-meta, .bn-pill, .bn-chip, .bn-seg button, .bn-who small {
   font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-meta);
 }
-.bn-title { font-size: var(--fs-h1); line-height: .96; letter-spacing: -0.03em; }
+.bn-title { font-size: var(--fs-h1); line-height: .96; letter-spacing: -0.03em; text-wrap: balance; }
 .bn-title span { font-style: italic; color: var(--accent-text); }
 .bn-chip { border: 1px solid var(--border2); background: transparent; color: var(--text-dim); border-radius: 99px; min-height: 40px; }
 .bn-chip:hover { color: var(--text); border-color: var(--text); }
@@ -259,11 +259,11 @@
 .bn-contact { border-radius: var(--r-notch); }
 .bn-contact .bn-btn { color: var(--on-accent); border-color: color-mix(in srgb, var(--on-accent) 45%, transparent); }
 .bn-contact .bn-btn:hover { background: color-mix(in srgb, var(--on-accent) 10%, transparent); border-color: var(--on-accent); }
-.bn-contact .bn-btn--solid { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent-text); }
-.bn-contact .bn-btn--solid:hover { background: color-mix(in srgb, var(--on-accent) 85%, #fff); }
+.bn-contact .bn-btn--solid { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.bn-contact .bn-btn--solid:hover { background: color-mix(in srgb, var(--on-accent) 88%, #fff); color: var(--accent); }
 .bn-num, .bn-note i, .bn-ico, .bn-tool h3 i { color: var(--accent-text); }
-.bn-num { font-family: var(--font-mono); }
-.bn-stats b { font-family: var(--font-display); }
+.bn-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bn-stats b, .bn-big { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
 .bn-open i { animation: none; box-shadow: none; }
 .bn-modal { background: color-mix(in srgb, var(--bg) 82%, #000); }
 

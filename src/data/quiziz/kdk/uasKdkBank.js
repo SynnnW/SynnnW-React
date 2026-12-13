@@ -1,10 +1,10 @@
 // src/data/quiziz/kdk/uasKdkBank.js
-// Bank Soal UAS Konsep Dasar Keperawatan (KDK · KKA1101):
-//   1. kdkUas100    — 100 Soal UAS KDK (Cakupan penuh TM 9–15 + integrasi CPMK 3, 4, & 5 + Soal Bergambar Slide)
-//   2. kdkUas50Hots — 50 Soal Latihan HOTS (C4–C5 Studi Kasus Klinis, Etis-Legal UU 17/2023, Advokasi, Berduka, Bullying, & IPE-CP)
+// Bank Soal UAS Konsep Dasar Keperawatan (KDK · KKA1101) — Diselaraskan dengan Kisi-Kisi UAS 7 Materi:
+//   1. kdkUas100    — 100 Soal UAS KDK (TM 4, 5–6, 9, 10, 11, 12, 13, 14A, & 15) dengan panjang opsi A–E rata (pendek & panjang seimbang)
+//   2. kdkUas50Hots — 50 Soal Latihan HOTS C4–C5 (7 Materi Kisi-Kisi UAS: Yankes, Profesi, Etik-Moral, Legal UU 17/2023, Advokasi, Loss & Grief, IPE-CP)
 
 import { KDK_TM_META } from './manifest.js';
-import { soalPerTmUas30 } from './soalPerTm.js';
+import { soalPerTm } from './soalPerTm.js';
 
 function placeCorrectAtSlot(q, targetSlot, idNum) {
   const opts = Array.isArray(q.options) ? [...q.options] : [];
@@ -28,26 +28,189 @@ function placeCorrectAtSlot(q, targetSlot, idNum) {
     correct: opts.length === 5 ? slot : origIdx,
     correctIndex: opts.length === 5 ? slot : origIdx,
     materiTag: q.materiTag || (meta ? `TM ${tmNum} · ${meta.shortTitle || meta.title}` : `TM ${tmNum}`),
-    materiSub: q.materiSub || q.topic || 'Cakupan UAS KDK (TM 9–15)',
+    materiSub: q.materiSub || q.topic || 'Kisi-Kisi UAS KDK (7 Materi)',
   };
 }
 
 /**
- * 50 Soal Latihan HOTS C4–C5 UAS KDK (Vignette Klinis, Dilema Etis-Legal, Advokasi, Loss & Grief, Bullying, & IPE-CP)
- * Dirancang khusus dengan panjang opsi A–E yang seimbang dan analisis penalaran tingkat tinggi.
+ * 50 Soal Latihan HOTS C4–C5 UAS KDK mencakup seluruh 7 Materi Kisi-Kisi UAS:
+ *   - TM 4  (Pelayanan Keperawatan dalam Sistem Yankes): 5 soal (#1–#5)
+ *   - TM 5–6 (Keperawatan sebagai Profesi & Kompetensi Esensial): 5 soal (#6–#10)
+ *   - TM 9  (Konsep Moral, Nilai, Etika, Ethics of Care, & Kode Etik): 7 soal (#11–#17)
+ *   - TM 10 (Aspek Legal, STR/SIPP, Pelimpahan, Consent, 4D, MDP/Mediasi): 7 soal (#18–#24)
+ *   - TM 11 (Advokasi Keperawatan & Karakteristik Advokat): 6 soal (#25–#30)
+ *   - TM 12 (LKM 3 Dilema Etis-Legal & Keselamatan Pasien): 5 soal (#31–#35)
+ *   - TM 13 & 14A (Kehilangan, Berduka Kübler-Ross, NANDA-NOC-NIC, & Praktik Berduka): 8 soal (#36–#43)
+ *   - TM 15 (Konsep IPE–IPC, Domain IPEC, SBAR/CPPT, & Peran Tim): 7 soal (#44–#50)
+ * Semua 50 soal menggunakan opsi seragam (perpaduan 12 set opsi pendek-padat & 38 set opsi panjang-analitik)
+ * dengan jawaban benar dominan di panjang tengah/pendek sehingga tidak dapat ditebak dari panjang jawaban.
  */
 const RAW_KDK_UAS_50_HOTS = [
-  // ── TM 9: Prinsip Moral, Etika & Kode Etik (8 soal HOTS: #1–#8) ──
+  // ── MATERI 1 (TM 4): Pelayanan Keperawatan dalam Sistem Yankes (5 soal HOTS: #1–#5) ──
+  {
+    tm: 4,
+    topic: 'Integrasi 3 Fungsi Kozier (1991) pada Asuhan Pasien Stroke Akut',
+    text: 'Saat merawat pasien stroke iskemik di bangsal neurologi, perawat Ners menjalankan tiga aktivitas berurutan: (1) melakukan reposisi alih baring tiap 2 jam dan perawatan kulit mandiri, (2) memberikan infus citicoline sesuai resep tertulis DPJP, serta (3) menyusun program latihan menelan bersama ahli gizi dan terapis wicara. Klasifikasi berurutan ketiga fungsi menurut Kozier (1991) adalah…',
+    options: [
+      'Independen — Dependen — Interdependen',
+      'Dependen — Independen — Interdependen',
+      'Interdependen — Dependen — Independen',
+      'Independen — Interdependen — Dependen',
+      'Dependen — Interdependen — Independen',
+    ],
+    correct: 0,
+    explanation: 'Asuhan keperawatan dasar (alih baring) adalah fungsi independen; pelaksanaan terapi obat medis adalah fungsi dependen; koordinasi lintas profesi gizi/terapis adalah fungsi interdependen (kolaboratif).',
+  },
+  {
+    tm: 4,
+    topic: '5 Tingkat Pencegahan Leavell & Clark — Specific Protection vs Early Diagnosis',
+    text: 'Di sebuah Puskesmas, perawat mengadakan dua program pada hari yang sama: Kegiatan P berupaya memberikan vaksinasi Hepatitis B bagi calon tenaga magang sebelum terpapar, sedangkan Kegiatan Q melakukan skrining gula darah puasa massal pada warga obesitas tanpa gejala untuk mendeteksi diabetes melitus dini. Pasangan tingkatan pencegahan Leavell & Clark untuk P dan Q adalah…',
+    options: [
+      'Specific Protection — Early Diagnosis/Prompt Treatment',
+      'Health Promotion — Specific Protection terhadap infeksi',
+      'Early Diagnosis — Disability Limitation komplikasi dini',
+      'Health Promotion — Rehabilitation pascapenyakit kronis',
+      'Disability Limitation — Rehabilitation fungsi metabolik',
+    ],
+    correct: 0,
+    explanation: 'Imunisasi khusus melindungi kelompok berisiko dari agen spesifik (Specific Protection / Primer), sedangkan skrining penemuan kasus tanpa gejala adalah Early Diagnosis & Prompt Treatment (Sekunder).',
+  },
+  {
+    tm: 4,
+    topic: 'Piramida Faskes & Rujukan Berjenjang JKN vs Kondisi Gawat Darurat',
+    image: '/assets/kdk/tm04-piramida-faskes.png',
+    imageCaption: 'Piramida Tingkat Fasilitas Pelayanan Kesehatan — Slide TM 4 KDK',
+    text: 'Merujuk pada Piramida Fasilitas Pelayanan Kesehatan di atas, seorang peserta JKN di desa tiba-tiba mengalami nyeri dada khas infark miokard akut disertai keringat dingin dan syok saat tengah malam, padahal rumahnya berjarak 5 menit dari RSUD Tipe C namun 40 menit dari Puskesmas induk yang sedang tutup rawat inap. Keputusan rujukan paling tepat secara regulasi pelayanan kesehatan adalah…',
+    options: [
+      'Langsung bawa ke IGD RSUD terdekat karena kondisi gawat darurat dikecualikan dari syarat surat rujukan FKTP',
+      'Menunggu Puskesmas induk buka pukul 07.00 pagi untuk meminta surat rujukan berjenjang FKTP terlebih dahulu',
+      'Membawa pasien ke posyandu lansia desa guna melakukan pemeriksaan tekanan darah awal sebelum ke klinik pratama',
+      'Meminta keluarga mengurus pemindahan fasilitas tingkat pertama secara daring sebelum pasien diperiksa di IGD RSUD',
+      'Membawa pasien ke RS rujukan nasional Tipe A terlebih dahulu karena hanya fasilitas tersier yang menangani kegawatan',
+    ],
+    correct: 0,
+    explanation: 'Dalam skema rujukan berjenjang JKN, kegawatdaruratan yang mengancam nyawa (emergensi) merupakan pengecualian resmi sehingga pasien wajib langsung dibawa ke IGD faskes terdekat tanpa surat rujukan awal.',
+  },
+  {
+    tm: 4,
+    topic: '5 Peran Lulusan Ners — Sinergi UKP & UKM + Determinan Sosial (SDOH)',
+    image: '/assets/kdk/tm04-kesimpulan-infografis.png',
+    imageCaption: 'Kesimpulan Pelayanan Keperawatan dalam Sistem Kesehatan — Slide TM 4 KDK',
+    text: 'Seorang anak balita dari keluarga pemulung di bantaran sungai berulang kali dirawat di Puskesmas akibat diare dehidrasi berat meski selalu sembuh setelah rehidrasi dan antibiotik. Saat kunjungan rumah, perawat menemukan jamban tidak layak dan sumber air sumur dangkal tercemar. Pendekatan lulusan Ners yang menyatukan UKP, UKM, dan analisis Determinan Sosial Kesehatan (SDOH) adalah…',
+    options: [
+      'Tangani rehidrasi klinis anak, edukasi PHBS keluarga, & koordinasi sanitasi air lintas sektor RT',
+      'Berikan paket antibiotik dosis pencegahan mingguan bagi seluruh anggota keluarga tanpa mengkaji sumber air',
+      'Fokuskan asuhan pada perawatan rehidrasi intravena di ruang rawat Puskesmas setiap kali anak kambuh diare',
+      'Sarankan orang tua membeli air kemasan galon setiap hari tanpa mengkaji keterbatasan penghasilan keluarga',
+      'Minta kader posyandu mencatat frekuensi diare bulanan tanpa perlu intervensi perbaikan lingkungan tempat tinggal',
+    ],
+    correct: 0,
+    explanation: 'Perawat tidak berhenti pada kuratif klinis (UKP), tetapi menelusuri akar SDOH (air bersih, sanitasi, ekonomi) dan menggerakkan upaya promotif-preventif komunitas (UKM) lintas sektor.',
+  },
+  {
+    tm: 4,
+    topic: 'Sistem Klien dalam Keperawatan & Program Rujuk Balik (PRB) Sekunder ke Primer',
+    text: 'Setelah dirawat di RSUD Tipe C akibat krisis hipertensi, tekanan darah seorang pasien lansia kini stabil dan dokter spesialis menyusun regimen obat pemeliharaan jangka panjang. Agar pemantauan kepatuhan minum obat, diet natrium keluarga, dan deteksi dini kekambuhan tetap berkesinambungan dekat rumah pasien, mekanisme sistem yankes yang paling tepat adalah…',
+    options: [
+      'Program Rujuk Balik (PRB) ke Puskesmas dengan resume medikasi jelas serta edukasi keluarga',
+      'Perpanjangan kontrol bulanan langsung di poli subspesialis RS Tipe A tanpa melibatkan faskes primer',
+      'Penghentian seluruh obat antihipertensi begitu tekanan darah pasien normal sebelum kembali ke rumah',
+      'Penyerahan jadwal pemantauan tekanan darah sepenuhnya kepada pasien secara mandiri tanpa laporan ke klinik',
+      'Pengalihan perawatan jangka panjang ke laboratorium swasta komersial tanpa koordinasi tenaga Puskesmas',
+    ],
+    correct: 0,
+    explanation: 'Alur dua arah pada piramida yankes mencakup Program Rujuk Balik (PRB) dari RS sekunder ke FKTP (Puskesmas/klinik) agar perawat primer dan keluarga memantau kondisi kronis pasien secara berkelanjutan.',
+  },
+
+  // ── MATERI 2 (TM 5 & TM 6): Keperawatan sebagai Profesi & Kompetensi Esensial (5 soal HOTS: #6–#10) ──
+  {
+    tm: 5,
+    topic: '3 Pilar Dimensi Profesi & Kriteria Otonomi Klinis vs Profesi Medis',
+    image: '/assets/kdk/tm05-dimensi-profesi.png',
+    imageCaption: 'Diagram Dimensi Profesi Keperawatan — Slide TM 5 KDK',
+    text: 'Mengacu pada diagram 3 Pilar Dimensi Profesi Keperawatan di atas, ketika seorang dokter jaga meminta perawat bangsal menyuntikkan dosis obat di luar rentang aman protokol tanpa catatan instruksi tertulis dan perawat menolak dengan menyajikan data tanda vital terkini serta dasar regulasi kewenangan, sikap perawat tersebut mewujudkan integrasi…',
+    options: [
+      'Disiplin Ilmu, Etik, dan Hukum profesi secara bersamaan',
+      'Pelayanan kuratif murni di bawah komando penuh dokter jaga',
+      'Kepatuhan administratif tanpa mempertimbangkan bukti klinis',
+      'Fungsi dependen tanpa perlu memperhatikan standar keselamatan',
+      'Solidaritas sejawat di atas pertimbangan regulasi rumah sakit',
+    ],
+    correct: 0,
+    explanation: 'Penolakan berbasis bukti ilmiah tanda vital (Disiplin Ilmu), perlindungan keselamatan klien (Etik), dan tuntutan instruksi sah/kewenangan (Hukum) menyatukan ketiga pilar dimensi profesi.',
+  },
+  {
+    tm: 5,
+    topic: 'Responsibility vs Accountability dalam Praktik Profesi (Slide TM 5)',
+    image: '/assets/kdk/tm05-status-profesi.png',
+    imageCaption: 'Kriteria Status Keperawatan sebagai Profesi — Slide TM 5 KDK',
+    text: 'Pada gambar kriteria status profesi di atas, perawat wajib bertanggung jawab (responsible) sekaligus bertanggung gugat (accountable). Seorang perawat berinisiatif menunda pemberian dosis digoksin pagi setelah menemukan nadi apikal pasien turun menjadi 48×/menit, mencatat alasannya secara rinci di CPPT, dan segera melaporkannya kepada DPJP. Tindakan tersebut membuktikan makna…',
+    options: [
+      'Accountability: berani memutuskan berdasar ilmu & siap tanggung gugat',
+      'Pelanggaran disiplin kerja karena ubah jadwal obat tanpa izin keluarga',
+      'Penghindaran tugas dengan serahkan keputusan ke dokter penanggung jawab',
+      'Delegasi tanggung jawab hukum penuh kepada unit farmasi rumah sakit',
+      'Sikap pasif menunggu instruksi visite meski kondisi klinis bahaya',
+    ],
+    correct: 0,
+    explanation: 'Accountability (tanggung gugat) bukan sekadar patuh mekanis menjalankan jadwal, melainkan kesediaan mengambil keputusan klinis berbasis ilmu demi keselamatan pasien dan mampu mempertanggungjawabkannya secara ilmiah, etik, dan hukum.',
+  },
+  {
+    tm: 5,
+    topic: 'Sosialisasi Profesional & Nilai Fundamental Altruisme–Keadilan Sosial',
+    text: 'Seorang mahasiswa Ners yang baru memasuki stase klinik awal melihat dua pasien datang hampir bersamaan: pasien pertama adalah kerabat petinggi yayasan RS dengan nyeri lutut ringan, sedangkan pasien kedua adalah pekerja harian lepas tanpa keluarga dengan sesak napas akut. Dengan tetap berempati namun memprioritaskan triase pasien kedua, mahasiswa tersebut mempraktikkan sosialisasi nilai fundamental profesi…',
+    options: [
+      'Altruisme, Martabat Manusia, Keadilan Sosial',
+      'Konformitas hierarki demi citra mahasiswa',
+      'Eksklusivitas VIP di atas tingkat gawat',
+      'Otonomi sepihak tanpa mengkaji nyeri klien',
+      'Netralitas pasif saat urutkan antrean loket',
+    ],
+    correct: 0,
+    explanation: 'Sosialisasi profesional sejak tahap akademik hingga klinik membentuk internalisasi nilai fundamental profesi: Altruisme, Human Dignity (martabat setara tiap manusia), dan Social Justice (keadilan layanan sesuai kebutuhan klinis).',
+  },
+  {
+    tm: 5,
+    topic: 'Pembelajaran Berkelanjutan (PKB) & Evidence-Based Practice (EBP)',
+    text: 'Sebuah ruang rawat bedah masih rutin mengompres luka bakar ringan dengan pasta gigi atau alkohol 70% karena "kebiasaan turun-temurun ruangan sejak 15 tahun lalu", meskipun pedoman terkini membuktikan cara tersebut merusak jaringan granulasi dan memperlambat epitelialisasi. Upaya perawat primer mengusulkan telaah jurnal ilmiah terkini dan lokakarya pembaruan SOP unit mencerminkan penerapan…',
+    options: [
+      'Pembelajaran berkelanjutan & EBP guna memutakhirkan standar asuhan ruangan',
+      'Penolakan terhadap budaya senioritas ruangan tanpa dasar dokumentasi ilmiah',
+      'Pengalihan tanggung jawab perawatan luka bersih kepada staf farmasi klinik',
+      'Penerapan metode turun-temurun yang lebih hemat biaya perawatan harian bangsal',
+      'Pembatasan kemandirian klinis perawat dalam menentukan teknik balutan luka',
+    ],
+    correct: 0,
+    explanation: 'Kriteria keperawatan sebagai profesi menuntut pembelajaran seumur hidup (continuing education/PKB) serta praktik berbasis bukti ilmiah (EBP), bukan sekadar rutinitas empiris lama yang merugikan pasien.',
+  },
+  {
+    tm: 6,
+    topic: 'Integrasi 5 Area Kompetensi Kepmenkes 425/2020 & 5 Standar Praktik PPNI',
+    image: '/assets/kdk/tm06-area-kepmenkes425.png',
+    imageCaption: '5 Area Kompetensi Perawat Kepmenkes 425/2020 — Slide TM 6 KDK',
+    text: 'Amati diagram 5 Area Kompetensi Kepmenkes 425/2020 di atas. Ketika seorang perawat melakukan pengkajian nyeri dan pola napas pasien PPOK dengan menghormati keyakinan ibadah klien, menuliskan diagnosis SDKI, mengevaluasi pencapaian target SLKI, lalu memimpin rapat audit mutu unit untuk menekan risiko jatuh, perilaku ini secara terpadu mengintegrasikan…',
+    options: [
+      'Etik-Legal-Peka Budaya sebagai inti asuhan & mutu',
+      'Penelitian akademik terpisah dari layanan langsung',
+      'Kewenangan resep mandiri pengganti dokter spesialis',
+      'Administrasi akreditasi saat kunjungan penilai luar',
+      'Fokus tanda vital fisik tanpa pertimbangan nilai',
+    ],
+    correct: 0,
+    explanation: 'Dalam Kepmenkes 425/2020, Praktik berdasarkan Etik, Legal, dan Peka Budaya menjadi inti lingkaran yang menjiwai pemberian asuhan profesional (5 Standar PPNI), kepemimpinan-manajemen, edukasi-riset, serta pengembangan mutu.',
+  },
+
+  // ── MATERI 3 (TM 9): Konsep Moral, Etika & Kode Etik (7 soal HOTS: #11–#17) ──
   {
     tm: 9,
     topic: 'Konflik Autonomy vs Nonmaleficence pada Pasien Menolak Restrain',
-    text: 'Seorang pasien lansia pasca-kraniotomi dengan kesadaran fluktuatif berulang kali mencoba mencabut selang drainase intrakranialnya. Keluarga menolak pemasangan pengikat pergelangan tangan (restrain) karena merasa tidak tega, padahal tercabutnya drain berisiko memicu perdarahan fatal. Keputusan etis perawat yang paling tepat menyeimbangkan prinsip Nonmaleficence dan penghormatan martabat pasien adalah…',
+    text: 'Seorang pasien lansia pasca-kraniotomi dengan kesadaran fluktuatif berulang kali mencoba mencabut selang drainase intrakranialnya. Keluarga menolak pemasangan pengikat pergelangan tangan (restrain) karena merasa tidak tega, padahal tercabutnya drain berisiko memicu perdarahan fatal. Keputusan etis perawat yang paling tepat menyeimbangkan Nonmaleficence dan penghormatan martabat pasien adalah…',
     options: [
-      'Mengedukasi risiko pencabutan drain, mendahulukan alternatif non-restrain dan pendampingan, lalu memakai restrain minimal sesuai SOP bila darurat',
-      'Memasang restrain lunak pada kedua pergelangan tangan segera setelah dokter jaga memberi izin lisan, lalu menjelaskan alasannya ke keluarga esok pagi',
-      'Menghormati penolakan keluarga sepenuhnya sebagai wujud otonomi wali dengan cukup meminta keluarga menandatangani surat penolakan pemasangan restrain',
-      'Meminta dokter meresepkan sedasi ringan rutin pada malam hari agar pasien tenang tanpa perlu memasang pengikat mekanis di pergelangan tangannya',
-      'Memindahkan pasien ke ruang isolasi dekat meja jaga perawat agar pengawasan visual lebih mudah tanpa perlu mendiskusikan alternatif dengan keluarga',
+      'Edukasi risiko, dahulukan alternatif non-restrain & pendampingan, lalu restrain minimal sesuai SOP bila darurat',
+      'Memasang restrain lunak pada kedua pergelangan tangan segera setelah dokter jaga memberi izin lisan via telepon',
+      'Menghormati penolakan keluarga sepenuhnya cukup dengan meminta mereka menandatangani surat penolakan restrain',
+      'Meminta dokter meresepkan sedasi ringan rutin pada malam hari agar pasien tenang tanpa memasang ikatan pergelangan',
+      'Memindahkan pasien ke ruang isolasi dekat meja jaga perawat agar pengawasan mudah tanpa berdiskusi lagi ke keluarga',
     ],
     correct: 0,
     explanation: 'Prinsip Nonmaleficence dan Human Dignity menuntut restrain hanya sebagai upaya terakhir (last resort) dengan pembatasan paling minimal (least restrictive), didahului edukasi keluarga, informed consent, dan pemantauan ketat.',
@@ -55,720 +218,576 @@ const RAW_KDK_UAS_50_HOTS = [
   {
     tm: 9,
     topic: 'Prinsip Justice & Alokasi Tempat Tidur ICU Terbatas',
-    text: 'Di ruang IGD, tersisa satu tempat tidur ICU ventilator terakhir. Pada saat bersamaan datang dua pasien gagal napas akut: Pasien A adalah pejabat daerah dengan gagal multiorgan terminal stadium akhir yang tidak lagi responsif terhadap terapi maksimal, sedangkan Pasien B adalah buruh bangunan dengan syok hipovolemik dan kontusio paru akut yang memiliki peluang reversibilitas tinggi bila segera mendapat dukungan ventilator. Berdasarkan prinsip bioetik Justice dan triase klinis, keputusan tim yang paling etis adalah…',
+    text: 'Di ruang IGD, tersisa satu tempat tidur ICU ventilator terakhir. Pada saat bersamaan datang dua pasien gagal napas akut: Pasien A adalah pejabat daerah dengan gagal multiorgan terminal yang tidak lagi responsif terhadap terapi maksimal, sedangkan Pasien B adalah buruh bangunan dengan syok hipovolemik dan kontusio paru akut yang memiliki peluang reversibilitas tinggi bila segera mendapat dukungan ventilator. Keputusan tim yang paling sesuai prinsip bioetik Justice adalah…',
     options: [
-      'Memprioritaskan ventilator bagi Pasien B atas dasar reversibilitas klinis objektif sambil memberi perawatan paliatif bermartabat bagi Pasien A',
-      'Menentukan penerima ventilator berdasarkan urutan jam registrasi masuk IGD (first-come first-served) agar prosedur alokasi dinilai netral secara administratif',
-      'Mengalokasikan ventilator bagi Pasien A karena gagal multiorgan terminal membutuhkan dukungan alat lebih kompleks dibanding trauma paru pada Pasien B',
-      'Menyerahkan penentuan penerima tempat tidur ICU kepada kesepakatan kedua keluarga pasien melalui mediasi cepat yang difasilitasi kepala jaga IGD',
-      'Menggunakan undian acak berbasis nomor rekam medis antara Pasien A dan Pasien B agar tim medis terbebas dari bias penilaian prognosis klinis',
+      'Prioritaskan ventilator bagi Pasien B berdasar reversibilitas klinis objektif sambil beri paliatif bermartabat bagi Pasien A',
+      'Menentukan penerima ventilator berdasarkan urutan jam registrasi masuk IGD agar prosedur alokasi dinilai netral secara sistem',
+      'Mengalokasikan ventilator bagi Pasien A karena gagal multiorgan terminal membutuhkan dukungan alat lebih kompleks dari trauma',
+      'Menyerahkan penentuan penerima tempat tidur ICU kepada kesepakatan kedua keluarga melalui mediasi cepat kepala jaga IGD malam',
+      'Menggunakan undian acak berbasis nomor rekam medis antara kedua pasien agar tim terhindar dari bias penilaian klinis dokter',
     ],
     correct: 0,
-    explanation: 'Prinsip Justice dalam alokasi sumber daya kritis (triage) berlandaskan kebutuhan klinis objektif dan peluang manfaat medis (medical utility & urgency), bebas dari bias status sosial-ekonomi.',
+    explanation: 'Prinsip Justice dalam triase sumber daya kritis berlandaskan kebutuhan klinis objektif dan peluang manfaat medis (medical utility & urgency), bebas dari bias status sosial-ekonomi.',
   },
   {
     tm: 9,
     topic: 'Diagram Konsentris Nilai ICN — Integrasi 4 Kuadran',
     image: '/assets/kdk/tm09-icn-values.png',
     imageCaption: 'ICN Code of Ethics for Nurses Professional Values — Slide 16 TM 9',
-    text: 'Cermati diagram konsentris nilai profesional ICN di atas. Seorang perawat klinis menyadari bahwa protokol pembuangan limbah kemoterapi di ruangannya belum aman bagi staf dan mencemari saluran air sekitar. Ia kemudian menyusun telaah berbasis bukti (Research), mengusulkan revisi kebijakan rumah sakit (Policy), serta memperjuangkan keselamatan pasien dan lingkungan. Tindakan perawat ini secara simultan menghubungkan kuadran…',
+    text: 'Cermati diagram konsentris nilai profesional ICN di atas. Seorang perawat klinis menyadari bahwa protokol pembuangan limbah kemoterapi di ruangannya belum aman bagi staf dan mencemari saluran air sekitar. Ia menyusun telaah berbasis bukti (Research), mengusulkan revisi kebijakan RS (Policy), serta melindungi keselamatan pasien dan lingkungan. Tindakan ini menyatukan…',
     options: [
-      'Keempat kuadran ICN sekaligus: Patients (keselamatan), Practice (standar aman), Profession (riset/kebijakan), dan Global Health (lingkungan)',
-      'Hanya kuadran Nurses and Practice dan Nurses and the Profession karena isu pengelolaan limbah sitostatika tidak termasuk lingkup Global Health',
-      'Hanya kuadran Nurses and Global Health karena pencemaran saluran air merupakan ranah kesehatan lingkungan di luar standar praktik klinis ruangan',
-      'Kuadran Nurses and Patients dan Administration saja karena revisi prosedur limbah medis sepenuhnya merupakan wewenang manajerial non-klinis RS',
-      'Hanya kuadran Nurses and the Profession karena kegiatan telaah bukti ilmiah (Research) dan usulan kebijakan (Policy) terpisah dari asuhan pasien',
+      'Keempat kuadran ICN: Patients, Practice, Profession, dan Global Health sekaligus',
+      'Hanya kuadran Nurses and Practice saja karena limbah sitostatika urusan teknis',
+      'Kuadran Global Health semata sebab pencemaran air berada di luar wewenang ruang',
+      'Kuadran Administration saja karena revisi kebijakan limbah murni tugas manajerial',
+      'Hanya kuadran Profession karena kegiatan riset dan kebijakan terpisah dari asuhan',
     ],
     correct: 0,
-    explanation: 'Diagram konsentris ICN menunjukkan bahwa seorang Nurse dapat bergerak lintas ranah (Clinical practice, Policy, Research) dan menyatukan tanggung jawab terhadap Pasien, Praktik, Profesi, serta Kesehatan Global.',
+    explanation: 'Diagram konsentris ICN menunjukkan perawat bergerak lintas ranah (Clinical practice, Policy, Research) menyatukan tanggung jawab terhadap Pasien, Praktik, Profesi, serta Kesehatan Global.',
   },
   {
     tm: 9,
-    topic: '5 Pokok Kode Etik PPNI — Dilema Loyalitas Sejawat vs Keselamatan Klien',
+    topic: '5 Pokok Kode Etik PPNI — Loyalitas Sejawat vs Keselamatan Klien',
     image: '/assets/kdk/tm09-kode-etik-ppni.png',
     imageCaption: '5 Pokok Kode Etik Perawat Nasional Indonesia — Slide 17 TM 9',
-    text: 'Mengacu pada 5 Pokok Kode Etik PPNI di atas, seorang perawat mendapati rekan seniornya yang juga sahabat dekatnya tercium bau alkohol saat berdinas malam dan hendak melakukan pengenceran obat elektrolit pekat (KCl) untuk pasien anak. Ketika ditegur secara empat mata, senior tersebut menolak digantikan dan meminta perawat tutup mulut demi solidaritas teman. Tindakan perawat yang paling tepat menurut hierarki Kode Etik PPNI adalah…',
+    text: 'Mengacu pada 5 Pokok Kode Etik PPNI di atas, seorang perawat mendapati rekan seniornya yang juga sahabat dekatnya tercium bau alkohol saat berdinas malam dan hendak mengencerkan elektrolit pekat (KCl) untuk pasien anak. Ketika ditegur empat mata, senior itu menolak digantikan dan meminta perawat tutup mulut demi solidaritas teman. Tindakan perawat yang paling tepat adalah…',
     options: [
-      'Mengambil alih persiapan obat secara tegas demi keselamatan klien, mencegah kontak klinis senior, dan melapor ke penyelia jaga malam untuk pengamanan shift',
-      'Membiarkan senior tetap menyiapkan pengenceran obat KCl sambil mengawasinya dari dekat agar tidak melukai harga diri rekan sejawat di ruang tindakan',
-      'Menyelesaikan shift malam secara diam-diam tanpa melapor ke penyelia, lalu menasihati senior secara pribadi keesokan harinya di luar lingkungan rumah sakit',
-      'Hanya menukar tugas pemberian obat KCl dengan pekerjaan dokumentasi tanpa melaporkan kondisi dugaan pengaruh alkohol kepada penanggung jawab shift malam',
-      'Meminta pendapat perawat junior lain di grup pesan ruangan terlebih dahulu sebelum memutuskan apakah perlu melapor kepada kepala ruangan esok pagi',
+      'Ambil alih obat demi keselamatan klien, cegah kontak senior, & lapor penyelia',
+      'Biarkan senior mengencerkan KCl sambil diawasi agar tidak rusak relasi',
+      'Selesaikan shift diam-diam tanpa melapor, lalu nasihati senior esok hari',
+      'Tukar tugas obat KCl dengan dokumentasi tanpa melapor ke penyelia shift',
+      'Minta pendapat junior lain di grup ruangan sebelum lapor kepala ruang',
     ],
     correct: 0,
-    explanation: 'Dalam Kode Etik PPNI maupun ICN, tanggung jawab utama perawat adalah keselamatan klien; menjaga hubungan sejawat tidak pernah berarti menutup-nutupi kondisi impaired practice yang mengancam nyawa pasien.',
+    explanation: 'Dalam Kode Etik PPNI maupun ICN, keselamatan klien berada di atas loyalitas pribadi; membiarkan sejawat dalam kondisi terganggu (impaired practice) mengancam nyawa pasien.',
   },
   {
     tm: 9,
     topic: 'Prinsip Veracity & Fidelity pada Kesalahan Administrasi Pemeriksaan',
-    text: 'Seorang pasien telah berpuasa selama 10 jam untuk pemeriksaan USG abdomen dan laboratorium profil lipid pagi ini sesuai janji perawat shift malam. Namun saat pagi tiba, perawat menyadari formulir pengantar laboratorium lupa dikirim ke instalasi lab sehingga jadwal pengambilan darah tertunda 2 jam. Sikap perawat yang mencerminkan integritas, Veracity, dan pemulihan Fidelity adalah…',
+    text: 'Seorang pasien telah berpuasa 10 jam untuk pemeriksaan USG abdomen dan profil lipid pagi ini sesuai janji perawat shift malam. Saat pagi tiba, perawat menyadari formulir pengantar laboratorium lupa dikirim ke instalasi lab sehingga jadwal pengambilan darah tertunda 2 jam. Sikap perawat yang mencerminkan integritas, Veracity, dan pemulihan Fidelity adalah…',
     options: [
-      'Mengakui keterlambatan formulir secara jujur dan meminta maaf, mengoordinasikan prioritas sampel cito ke lab, lalu memastikan pasien segera makan',
-      'Menjelaskan kepada pasien bahwa antrean laboratorium sedang padat pagi ini agar pasien tidak kecewa terhadap kinerja tim perawat shift malam sebelumnya',
-      'Mempersilakan pasien minum teh manis hangat dahulu untuk mengurangi lemas sambil menunggu petugas laboratorium datang mengambil darah profil lipidnya',
-      'Meminta perawat shift malam yang sudah pulang untuk menelepon dan menjelaskan sendiri alasan keterlambatan pengiriman formulir pengantar ke pasien',
-      'Menjadwalkan ulang seluruh pemeriksaan profil lipid keesokan paginya saja tanpa memberi tahu pasien mengenai formulir pengantar yang terlambat dikirim',
+      'Akui keterlambatan formulir secara jujur dan minta maaf, koordinasikan prioritas cito ke lab, lalu segera beri makan',
+      'Menjelaskan kepada pasien bahwa antrean laboratorium sedang padat pagi ini agar tidak merusak citra tim shift malam',
+      'Mempersilakan pasien minum teh manis hangat dahulu untuk mengurangi lemas sambil menunggu petugas lab mengambil darah',
+      'Meminta perawat shift malam yang sudah pulang untuk menelepon sendiri menjelaskan keterlambatan pengiriman formulir',
+      'Menjadwalkan ulang seluruh pemeriksaan profil lipid keesokan paginya tanpa memberi tahu keterlambatan formulir',
     ],
     correct: 0,
-    explanation: 'Integritas dan Veracity menuntut pengakuan jujur atas kendala yang terjadi tanpa menyalahkan pihak lain, disertai langkah korektif cepat untuk memenuhi komitmen layanan kepada pasien (Fidelity & Accountability).',
+    explanation: 'Veracity dan integritas menuntut pengakuan jujur atas kendala nyata tanpa mengarang alasan, disertai langkah korektif cepat untuk memenuhi komitmen asuhan (Fidelity).',
   },
   {
     tm: 9,
     topic: 'Carol Gilligan Ethics of Care vs Etika Keadilan Formal',
-    text: 'Seorang ibu tunggal yang merawat anaknya di ruang rawat anak tampak menangis dan terlambat 15 menit kembali ke ruangan saat jam pergantian penunggu karena harus mengantar anak bungsunya ke penitipan tetangga. Aturan tata tertib keamanan RS menyatakan bahwa penunggu yang terlambat dilarang masuk sampai jam besuk sore. Pendekatan perawat yang memadukan kepatuhan tata tertib dengan Ethics of Care (Carol Gilligan) adalah…',
+    text: 'Seorang ibu tunggal yang menunggui anaknya di ruang rawat anak tampak menangis dan terlambat 15 menit kembali saat pergantian penunggu karena harus menitipkan anak bungsunya ke tetangga. Aturan tata tertib keamanan RS melarang penunggu masuk hingga jam besuk sore. Pendekatan perawat yang memadukan kepatuhan tata tertib dengan Ethics of Care (Carol Gilligan) adalah…',
     options: [
-      'Memvalidasi situasi ibu secara empatik, mengoordinasikan izin masuk khusus dengan petugas keamanan, dan membantu menyusun jadwal dukungan keluarga',
-      'Menerapkan tata tertib keamanan secara seragam tanpa pengecualian agar seluruh keluarga penunggu lain melihat keadilan prosedural rumah sakit',
-      'Mengizinkan ibu masuk diam-diam melalui pintu darurat belakang bangsal tanpa berkoordinasi dengan petugas keamanan agar prosesnya cepat selesai',
-      'Meminta ibu menunggu di lobi hingga jam besuk sore sambil meyakinkannya bahwa perawat ruangan sudah cukup berpengalaman menenangkan anak menangis',
-      'Membuat surat peringatan administratif terlebih dahulu di meja jaga agar keterlambatan penunggu tercatat resmi sebelum membahas izin masuk dengan keamanan',
+      'Validasi situasi ibu empatik, koordinasikan izin khusus dengan keamanan, dan bantu susun dukungan keluarga',
+      'Menerapkan tata tertib keamanan secara kaku tanpa pengecualian agar seluruh keluarga lain melihat keadilan formal',
+      'Mengizinkan ibu masuk diam-diam lewat pintu darurat belakang bangsal tanpa berkoordinasi dengan petugas keamanan',
+      'Meminta ibu menunggu di lobi hingga jam besuk sore sambil meyakinkan bahwa perawat bangsal sudah biasa menangani',
+      'Membuat surat peringatan administratif terlebih dahulu di meja jaga sebelum membahas izin masuk dengan pihak keamanan',
     ],
     correct: 0,
-    explanation: 'Ethics of Care (Carol Gilligan) menekankan kepekaan terhadap konteks relasional, kerentanan unik klien, dan empati manusiawi dalam menerapkan aturan, sehingga aturan tetap melayani kesejahteraan pasien.',
-  },
-  {
-    tm: 9,
-    topic: 'Kerahasiaan Medis (Confidentiality) vs Permintaan Pihak Ketiga/Atasan Kerja Pasien',
-    text: 'Seorang manajer perusahaan menelepon langsung ke meja jaga perawat ruang penyakit dalam dan meminta perawat menyebutkan diagnosis lengkap serta hasil tes serologi karyawannya yang sedang dirawat inap dengan alasan "perusahaan yang menanggung biaya asuransi tambahan karyawan tersebut". Tindakan perawat yang paling tepat secara etis dan legal adalah…',
-    options: [
-      'Menolak sopan memberi data lewat telepon serta menjelaskan bahwa informasi medis hanya dibuka lewat prosedur rekam medis dengan izin tertulis pasien',
-      'Menyebutkan diagnosis utama secara lisan saja tanpa merinci hasil laboratorium serologi sebagai kompromi karena perusahaan adalah penjamin biaya rawat',
-      'Meminta manajer mengirimkan foto kartu identitas perusahaan via pesan singkat terlebih dahulu sebelum membacakan ringkasan diagnosis lewat telepon',
-      'Menyampaikan perkiraan lama hari rawat dan daftar obat pasien tanpa menyebutkan nama diagnosis pasti agar perusahaan dapat mengatur jadwal kerja',
-      'Mengarahkan manajer tersebut untuk menanyakan langsung hasil tes serologi kepada petugas administrasi kasir rawat inap yang mengurus klaim asuransi',
-    ],
-    correct: 0,
-    explanation: 'Status sebagai atasan kerja atau penjamin biaya tidak memberikan hak akses langsung lewat telepon atas rahasia medis pasien tanpa otorisasi tertulis pasien melalui alur resmi rekam medis RS.',
+    explanation: 'Ethics of Care (Carol Gilligan) menekankan kepekaan terhadap konteks relasional, kerentanan unik klien, dan empati dalam menerapkan aturan agar aturan melayani kesejahteraan pasien.',
   },
   {
     tm: 9,
     topic: 'Etika Media Sosial — Anonimitas Semu (Pseudo-Anonymity) Kasus Langka',
     image: '/assets/kdk/tm09-kasus-medsos-1.png',
     imageCaption: 'Kasus Pelanggaran Etik di Media Sosial — Slide TM 9 KDK',
-    text: 'Seorang perawat membuat utas cerita di media sosial mengenai pasien kecelakaan tunggal mobil sport merah di jembatan kota X tadi malam pukul 23.00 dengan kondisi klinis spesifik dan status kehamilan yang baru terungkap di IGD, tanpa menyebutkan nama pasien. Mengapa unggahan tersebut tetap melanggar prinsip Confidentiality dan Kode Etik PPNI?',
+    text: 'Seorang perawat mengunggah cerita di media sosial mengenai pasien kecelakaan tunggal mobil sport merah di jembatan kota X pukul 23.00 malam tadi lengkap dengan status kehamilan yang baru terungkap di IGD, tanpa menuliskan nama pasien. Mengapa unggahan tersebut tetap melanggar Confidentiality dan Kode Etik PPNI?',
     options: [
-      'Karena kombinasi detail waktu, lokasi, kendaraan, dan kondisi klinis spesifik memudahkan publik mengidentifikasi pasien (triangulasi identitas)',
-      'Karena setiap pembahasan kasus klinis di media sosial tetap dilarang kecuali bila perawat menyertakan sumber referensi jurnal ilmiah yang relevan',
-      'Karena status kehamilan pasien hanya boleh disampaikan melalui siaran pers resmi bagian humas rumah sakit setelah mendapat izin kepala IGD',
-      'Karena perawat seharusnya menunggu minimal tujuh hari pascakecelakaan sebelum membagikan kronologi kejadian secara anonim untuk edukasi publik',
-      'Karena pelanggaran terjadi semata-mata akibat penyebutan jenis kendaraan dan jam kejadian, sementara status kehamilan pasien tidak bersifat rahasia',
+      'Detail waktu, lokasi, & kondisi unik memudahkan identifikasi pasien',
+      'Setiap bahasan klinis di medsos terlarang walau memakai kasus fiktif',
+      'Status kehamilan hanya boleh diumumkan melalui siaran resmi humas',
+      'Perawat wajib menunggu tujuh hari sebelum unggah kronologi kejadian',
+      'Pelanggaran muncul dari jenis mobil, bukan pengungkapan status medis',
     ],
     correct: 0,
-    explanation: 'Menghilangkan nama pasien tidak otomatis menjamin anonimitas; menyebutkan detail unik (waktu, lokasi, kasus langka) yang memudahkan publik mengenali siapa pasien tersebut tetap merupakan pelanggaran berat Confidentiality.',
+    explanation: 'Menghilangkan nama tidak menjamin anonimitas jika kombinasi detail unik (waktu, lokasi, jenis mobil, kondisi klinis) memungkinkan publik menebak identitas asli pasien (triangulasi identitas).',
   },
 
-  // ── TM 10: Aspek Legal, UU 17/2023 & Hukum (7 soal HOTS: #9–#15) ──
+  // ── MATERI 4 (TM 10): Aspek Legal, UU 17/2023 & Hukum (7 soal HOTS: #18–#24) ──
   {
     tm: 10,
-    topic: 'Batas Tindakan Life-Saving Gawat Darurat vs Kondisi Non-Darurat (UU 17/2023)',
-    text: 'Di sebuah Puskesmas pedalaman yang sedang tidak memiliki dokter di tempat pada malam hari, datang seorang pasien dengan syok anafilaktik berat pasca-sengatan lebah (stridor laring, TD 70/40 mmHg, akral dingin) serta seorang pasien lain yang meminta eksisi lipoma jinak kecil di punggung yang sudah ada sejak 3 tahun lalu. Berdasarkan ketentuan kewenangan keadaan darurat dalam UU No. 17 Tahun 2023, keputusan legal perawat yang paling tepat adalah…',
+    topic: 'Batas Tindakan Life-Saving Darurat vs Tindakan Elektif (UU 17/2023)',
+    text: 'Di sebuah Puskesmas pedalaman yang sedang tidak memiliki dokter pada malam hari, datang dua pasien bersamaan: Pasien 1 mengalami syok anafilaktik berat pasca-sengatan lebah (stridor laring, TD 70/40 mmHg), sedangkan Pasien 2 meminta eksisi benjolan lipoma jinak kecil yang sudah ada 3 tahun di punggung. Keputusan legal perawat berdasarkan kewenangan darurat UU No. 17/2023 adalah…',
     options: [
-      'Melakukan tindakan life-saving sesuai protokol anafilaktik lalu merujuk/melapor, namun menolak eksisi lipoma jinak dan menjadwalkannya saat dokter ada',
-      'Melakukan stabilisasi anafilaktik dan sekaligus mengekskisi lipoma kecil tersebut bila pasien menandatangani persetujuan tindakan medis secara sukarela',
-      'Menunda pemberian epinefrin pada pasien syok anafilaktik sampai dokter Puskesmas dapat dihubungi melalui panggilan video untuk memberi mandat tertulis',
-      'Hanya memberikan oksigenasi nasal kanul tanpa obat darurat pada pasien pertama lalu merujuk kedua pasien sekaligus ke rumah sakit kabupaten malam itu',
-      'Melakukan eksisi lipoma secara cepat terlebih dahulu untuk mengurangi antrean Puskesmas sebelum memulai tata laksana syok anafilaktik yang lebih kompleks',
+      'Lakukan life-saving anafilaktik lalu lapor/rujuk, tetapi tolak eksisi lipoma dan jadwalkan saat dokter ada',
+      'Stabilisasi anafilaktik sekaligus eksisi lipoma jinak bila Pasien 2 bersedia menandatangani surat persetujuan',
+      'Tunda pemberian epinefrin pada pasien syok anafilaktik sampai dokter Puskesmas mengirim mandat tertulis resmi',
+      'Berikan oksigen kanul saja pada Pasien 1 tanpa obat darurat lalu rujuk kedua pasien sekaligus malam itu',
+      'Lakukan eksisi lipoma secara cepat terlebih dahulu agar antrean Puskesmas berkurang sebelum resusitasi syok',
     ],
     correct: 0,
-    explanation: 'Kewenangan khusus keadaan darurat dalam UU No. 17/2023 hanya berlaku strictly untuk tindakan penyelamatan nyawa/mencegah kecacatan (life-saving) saat tenaga medis tidak ada, dan tidak berlaku untuk tindakan elektif non-darurat.',
+    explanation: 'Kewenangan khusus keadaan darurat dalam UU 17/2023 hanya berlaku ketat untuk penyelamatan nyawa atau pencegahan kecacatan (life-saving) saat dokter tidak ada, bukan tindakan elektif non-darurat.',
   },
   {
     tm: 10,
-    topic: 'Pelimpahan Wewenang Delegatif vs Mandat — Analisis Tanggung Gugat',
-    text: 'Seorang dokter spesialis anestesi memberikan pelimpahan wewenang tertulis secara mandat kepada perawat ICU untuk melakukan titrasi kecepatan syringe pump norepinefrin sesuai rentang target MAP ≥ 65 mmHg. Namun, perawat salah mengatur kecepatan pompa menjadi tiga kali lipat dari batas maksimal protokol tertulis karena tidak memverifikasi layar pompa, sehingga pasien mengalami krisis hipertensi dan aritmia. Bagaimana analisis pertanggungjawaban hukum atas kejadian tersebut?',
+    topic: 'Pelimpahan Wewenang Mandat — Tanggung Gugat atas Kelalaian Teknis',
+    text: 'Dokter spesialis anestesi memberi pelimpahan mandat tertulis kepada perawat ICU untuk menitrasi syringe pump norepinefrin sesuai rentang target MAP ≥ 65 mmHg. Namun perawat salah menyetel laju pompa tiga kali lipat batas maksimal protokol karena lalai memverifikasi layar, sehingga pasien mengalami krisis hipertensi. Bagaimana pertanggungjawaban hukumnya?',
     options: [
-      'Walau berstatus mandat di bawah supervisi dokter, perawat tetap bertanggung gugat secara hukum atas kelalaian teknis yang menyimpang dari SOP/instruksi',
-      'Seluruh pertanggungjawaban hukum sepenuhnya melekat pada dokter anestesi karena dalam pelimpahan mandat penerima mandat bebas dari tanggung gugat pribadi',
-      'Tanggung gugat hanya beralih kepada perawat apabila status pelimpahan wewenang sejak awal berbentuk delegatif dan bukan pelimpahan mandat tertulis',
-      'Tanggung jawab hukum dialihkan kepada kepala instalasi pemeliharaan alat medis apabila kalibrasi syringe pump belum dilakukan dalam enam bulan terakhir',
-      'Kesalahan titrasi obat vasoaktif pada pasien kritis secara otomatis diklasifikasikan sebagai risiko medis murni sehingga tidak menimbulkan tanggung gugat',
+      'Perawat tetap bertanggung gugat hukum atas kelalaian teknis yang menyimpang dari SOP/instruksi',
+      'Seluruh tanggung jawab hukum melekat penuh ke dokter karena penerima mandat bebas gugatan pribadi',
+      'Tanggung gugat hanya beralih ke perawat apabila bentuk pelimpahan sejak awal bersifat delegatif resmi',
+      'Tanggung jawab hukum otomatis beralih kepada petugas kalibrasi alat elektromedis rumah sakit',
+      'Kesalahan penyetelan laju obat vasoaktif diklasifikasikan sebagai risiko medis tanpa tanggung gugat',
     ],
     correct: 0,
-    explanation: 'Dalam pelimpahan mandat, dokter bertanggung jawab atas indikasi dan instruksi medisnya, tetapi perawat pelaksana tetap bertanggung gugat secara hukum apabila melakukan kelalaian teknis yang menyimpang dari instruksi tertulis dan SOP.',
+    explanation: 'Dalam pelimpahan mandat, dokter bertanggung jawab atas indikasi dan instruksinya, namun perawat pelaksana tetap bertanggung gugat secara hukum apabila melakukan kelalaian teknis menyimpang dari SOP/instruksi.',
   },
   {
     tm: 10,
-    topic: 'Pembuktian 4 Unsur Negligence (4D) dalam Sengketa Pasien Jatuh',
-    text: 'Seorang pasien lansia berusia 78 tahun yang mendapat terapi diuretik intravena dan sedatif ringan telah teridentifikasi memiliki skor Risiko Jatuh Tinggi (Morse Fall Scale = 65) saat masuk bangsal. Namun, perawat tidak memasang gelang penanda risiko jatuh, membiarkan pagar tempat tidur terbuka, dan tidak merespons bel panggilan pasien yang ingin ke kamar mandi selama 25 menit, hingga akhirnya pasien turun sendiri, terjatuh, dan mengalami fraktur kolum femoris. Dalam kerangka 4D Negligence, bagaimana terpenuhinya keempat unsur tersebut?',
+    topic: 'Pembuktian 4 Unsur Negligence (4D) pada Kasus Pasien Jatuh',
+    text: 'Pasien lansia 78 tahun dengan skor Risiko Jatuh Tinggi (Morse = 65) akibat diuretik intravena tidak dipasangi gelang penanda, pagar tempat tidur dibiarkan turun, dan bel panggilan tidak direspons 25 menit, hingga pasien turun sendiri, jatuh, dan mengalami fraktur femur. Manakah bukti yang mengikat unsur Direct Causation dan Damage secara tepat?',
     options: [
-      'Keempat unsur terpenuhi: Duty (hubungan asuhan), Dereliction (abaikan SOP jatuh), Direct Causation (pasien turun sendiri lalu jatuh), Damage (fraktur)',
-      'Unsur Direct Causation tidak terpenuhi karena keputusan pasien untuk turun sendiri dari tempat tidur memutus hubungan sebab-akibat dengan tugas perawat',
-      'Hanya unsur Duty dan Damage yang terpenuhi, sementara unsur Dereliction gugur apabila beban kerja bangsal sedang padat saat pasien menekan bel panggilan',
-      'Unsur Dereliction baru dianggap terpenuhi secara hukum apabila perawat terbukti sengaja mendorong pasien atau memindahkan tempat tidur tanpa rem terkunci',
-      'Kejadian fraktur pada usia 78 tahun dikategorikan sebagai risiko osteoporosis alami sehingga unsur Damage dalam sengketa kelalaian medis tidak berlaku',
+      'Abaikan proteksi jatuh memicu turun sendiri lalu fraktur femur',
+      'Usia 78 tahun otomatis buat fraktur dianggap osteoporosis alami',
+      'Keputusan turun sendiri langsung memutus sebab-akibat perawat',
+      'Unsur Dereliction gugur apabila bangsal sedang ramai saat jaga',
+      'Kerugian baru sah bila perawat terbukti sengaja mendorong jatuh',
     ],
     correct: 0,
-    explanation: 'Kasus ini memenuhi keempat unsur 4D secara lengkap karena risiko sudah teridentifikasi (foreseeable), standar pencegahan jatuh diabaikan (breach/dereliction), dan penyimpangan tersebut berhubungan kausal langsung (direct causation) dengan cedera fraktur (damage).',
+    explanation: 'Risiko jatuh sudah teridentifikasi (foreseeable), standar pencegahan diabaikan (Dereliction), yang berakibat kausal langsung pasien turun sendiri dan jatuh (Direct Causation) hingga timbul fraktur (Damage).',
   },
   {
     tm: 10,
-    topic: 'Alur Pemeriksaan Majelis Disiplin Profesi (MDP) & Mediasi dalam UU No. 17/2023',
-    text: 'Keluarga seorang pasien yang mengalami komplikasi infeksi luka operasi merasa tidak puas lalu langsung mendatangi kantor kepolisian untuk melaporkan perawat ruangan dengan tuduhan tindak pidana kelalaian berat, tanpa pernah berdialog dengan pihak rumah sakit. Mengacu pada ketentuan penyelesaian sengketa dalam UU No. 17 Tahun 2023 tentang Kesehatan, bagaimana mekanisme hukum yang tepat seharusnya berjalan?',
+    topic: 'Majelis Disiplin Profesi (MDP) & Mediasi Sengketa dalam UU 17/2023',
+    text: 'Keluarga pasien yang mengalami infeksi luka operasi tidak puas lalu langsung melaporkan perawat bangsal ke kepolisian dengan tuduhan pidana kelalaian berat tanpa pernah berdialog dengan rumah sakit. Mengacu pada UU No. 17 Tahun 2023 tentang Kesehatan, mekanisme hukum yang wajib ditempuh sebelum proses penyidikan pidana berjalan adalah…',
     options: [
-      'Penyidikan pidana wajib meminta rekomendasi Majelis Disiplin Profesi (MDP) atas standar profesi terlebih dahulu, dengan mengutamakan jalur mediasi',
-      'Kepolisian dapat langsung memproses penyidikan pidana sambil berjalan paralel tanpa memerlukan rekomendasi tertulis dari Majelis Disiplin Profesi',
-      'Sengketa dugaan kelalaian keperawatan hanya dapat diperiksa oleh dewan etik organisasi profesi PPNI dan tidak pernah boleh masuk ranah hukum negara',
-      'Jalur mediasi alternatif hanya berlaku untuk sengketa administrasi tagihan rumah sakit dan tidak diterapkan pada dugaan kelalaian tindakan klinis',
-      'Rekomendasi Majelis Disiplin Profesi hanya diperlukan bagi dokter spesialis, sedangkan tenaga keperawatan langsung tunduk pada pemeriksaan pengadilan umum',
+      'Wajib meminta rekomendasi Majelis Disiplin Profesi (MDP) dulu dan mengutamakan jalur mediasi',
+      'Kepolisian langsung memproses penyidikan pidana paralel tanpa perlu telaah disiplin profesi',
+      'Sengketa dugaan kelalaian hanya diperiksa komite etik RS dan kebal dari ranah hukum negara',
+      'Jalur mediasi alternatif hanya berlaku pada sengketa biaya rawat inap, bukan tindakan klinis',
+      'Rekomendasi Majelis Disiplin Profesi hanya dikhususkan bagi dokter spesialis, bukan perawat',
     ],
     correct: 0,
-    explanation: 'UU No. 17/2023 melindungi ketertiban hukum kesehatan dengan mewajibkan rekomendasi Majelis Disiplin Profesi (MDP) sebagai pintu gerbang penilaian standar profesi sebelum proses pidana, serta mengedepankan mediasi restoratif.',
+    explanation: 'UU 17/2023 mewajibkan rekomendasi Majelis Disiplin Profesi (MDP) sebagai pintu penilaian standar profesi sebelum penyidikan pidana dan mengedepankan mediasi penyelesaian sengketa.',
   },
   {
     tm: 10,
     topic: 'Informed Consent pada Pasien Gawat Darurat Tanpa Keluarga Pendamping',
-    text: 'Seorang korban kecelakaan beruntun dibawa oleh warga ke IGD dalam kondisi syok perdarahan intraabdomen berat dan penurunan kesadaran (GCS 7), tanpa kartu identitas dan belum ada satu pun anggota keluarga yang dapat dihubungi. Tim medis dan keperawatan harus segera melakukan tindakan resusitasi invasif dan operasi penyelamatan nyawa dalam hitungan menit. Bagaimana status hukum Informed Consent pada situasi ini?',
+    text: 'Korban kecelakaan lalu lintas dibawa warga ke IGD dalam kondisi syok perdarahan intraabdomen dan GCS 7 tanpa kartu identitas maupun keluarga yang dapat dihubungi. Operasi penyelamatan nyawa harus segera dilakukan dalam hitungan menit. Bagaimana status hukum Informed Consent pada situasi ini?',
     options: [
-      'Tindakan life-saving darurat dapat langsung dilakukan tanpa izin tertulis (pengecualian hukum darurat), disertai dokumentasi lengkap dan penjelasan ke keluarga nanti',
-      'Tim IGD wajib meminta dua orang warga pengantar menandatangani formulir persetujuan operasi sementara sebagai pengganti wali sah pasien secara hukum',
-      'Resusitasi cairan boleh langsung diberikan, namun tindakan pembedahan invasif tetap wajib menunggu konfirmasi tertulis minimal dari petugas kepolisian setempat',
-      'Tim bedah hanya diperbolehkan memulai operasi darurat setelah komite etik rumah sakit menerbitkan surat keputusan kolektif dalam rapat luar biasa',
-      'Pengecualian persetujuan tindakan medis dalam kondisi darurat hanya berlaku untuk tindakan non-invasif dan tidak mencakup prosedur operasi penyelamatan nyawa',
+      'Tindakan life-saving langsung dikerjakan tanpa izin tertulis (pengecualian darurat) & dicatat',
+      'Tim IGD wajib meminta dua warga pengantar menandatangani persetujuan operasi sebagai wali sah',
+      'Resusitasi cairan boleh dimulai, namun operasi wajib menunggu konfirmasi tertulis pihak polisi',
+      'Tim bedah hanya boleh mulai operasi setelah komite etik RS menggelar rapat luar biasa dahulu',
+      'Pengecualian persetujuan tindakan medis darurat hanya berlaku untuk prosedur non-invasif saja',
     ],
     correct: 0,
-    explanation: 'Dalam hukum kesehatan (UU 17/2023), pada kondisi gawat darurat untuk menyelamatkan nyawa/mencegah kecacatan ketika pasien tidak sadar dan keluarga tidak ada, persetujuan tindakan dikecualikan agar pertolongan tidak terlambat.',
+    explanation: 'Pada kondisi gawat darurat untuk menyelamatkan nyawa ketika pasien tidak sadar dan wali tidak ada, hukum mengecualikan izin tertulis sebelumnya agar pertolongan tidak terlambat.',
   },
   {
     tm: 10,
-    topic: 'Integritas Rekam Medis Elektronik (RME) & Audit Trail Hukum',
-    text: 'Setelah terjadi komplikasi extravasasi cairan kemoterapi pada punggung tangan pasien pukul 14.00 WIB, seorang perawat baru menyadari bahwa dirinya belum mendokumentasikan hasil observasi kondisi infus sejak pukul 10.00 WIB. Rekan kerjanya menyarankan agar perawat masuk ke sistem Rekam Medis Elektronik (RME) dan mengubah jam input seolah-olah observasi telah dilakukan rutin setiap jam sejak pagi. Mengapa tindakan manipulasi waktu mundur tanpa tanda late-entry tersebut sangat berbahaya secara hukum?',
+    topic: 'Integritas Rekam Medis Elektronik (RME) & Larangan Backdating',
+    text: 'Setelah terjadi ekstravasasi obat pukul 14.00 WIB, perawat menyadari dirinya lupa mendokumentasikan observasi infus pukul 10.00 WIB. Rekan kerjanya menyarankan membuka RME dan mengubah jam input seolah-olah dicatat pukul 10.00 WIB. Mengapa tindakan backdating tersebut keliru dan bagaimana prosedur yang sah?',
     options: [
-      'Karena RME menyimpan jejak audit waktu aktual; manipulasi mundur merusak pembelaan hukum sebagai pemalsuan dokumen, seharusnya menulis "Late Entry" jujur',
-      'Karena perubahan waktu input pada RME hanya sah secara hukum apabila mendapat persetujuan lisan dari kepala ruangan dalam batas waktu 24 jam setelah shift',
-      'Karena observasi infus kemoterapi yang telah terlewat sebaiknya tidak perlu ditambahkan lagi ke dalam RME agar tidak menimbulkan inkonsistensi urutan jam',
-      'Karena sistem RME secara teknis hanya menerima tambahan catatan susulan apabila dilakukan oleh dokter penanggung jawab pelayanan dan bukan perawat primer',
-      'Karena pencatatan mundur diperbolehkan untuk tindakan rutin selama perawat benar-benar memeriksa tangan pasien secara visual walau lupa mencatatnya pagi itu',
+      'RME merekam jejak audit waktu asli; ubah jam dianggap pemalsuan, wajib tulis "Late Entry" jujur',
+      'Perubahan jam input pada RME sah hukum asal disetujui lisan oleh kepala ruang dalam 24 jam',
+      'Observasi yang terlewat sebaiknya dibiarkan kosong selamanya agar urutan jam RME tetap rapi',
+      'Pencatatan susulan pada RME secara hukum hanya boleh diinput oleh dokter penanggung jawab',
+      'Pencatatan mundur diperbolehkan jika perawat yakin sempat melihat kondisi infus pukul sepuluh',
     ],
     correct: 0,
-    explanation: 'Jika terjadi keterlambatan dokumentasi, prosedur hukum yang sah adalah menuliskan "Late Entry" (pencatatan susulan) secara jujur dengan mencantumkan jam tindakan terjadi dan jam aktual pencatatan dibuat—bukan memanipulasi seolah-olah ditulis tepat waktu.',
+    explanation: 'RME menyimpan audit trail waktu aktual; memanipulasi waktu seolah ditulis tepat waktu menghancurkan kredibilitas hukum sebagai pemalsuan, sehingga prosedur sahnya adalah menulis "Late Entry" secara jujur.',
   },
   {
     tm: 10,
-    topic: 'Batas Legalitas SIPP & Praktik di Luar Lokasi Izin Fasilitas Kesehatan',
-    text: 'Seorang perawat Ners memiliki STR seumur hidup yang sah serta dua SIPP aktif di Rumah Sakit A dan Klinik B. Suatu ketika, pemilik Klinik C (tempat perawat tersebut belum memiliki SIPP) memintanya bekerja rutin tiga kali seminggu menggantikan perawat yang resign selama enam bulan ke depan tanpa mengurus SIPP di Klinik C. Berdasarkan regulasi perizinan praktik UU No. 17 Tahun 2023 & PP No. 28 Tahun 2024, bagaimana status hukum praktik rutin di Klinik C tersebut?',
+    topic: 'Batas Legalitas SIPP & Praktik Rutin di Luar Lokasi Izin Fasilitas',
+    text: 'Seorang perawat Ners memiliki STR seumur hidup dan dua SIPP aktif di RS A dan Klinik B. Pemilik Klinik C memintanya bekerja rutin 3 hari/minggu selama 6 bulan ke depan tanpa mengurus SIPP di Klinik C. Berdasarkan UU 17/2023 & PP 28/2024, bagaimana status legalitas praktik rutin di Klinik C tersebut?',
     options: [
-      'Tidak sah secara hukum karena SIPP mengikat spesifik pada lokasi fasilitas yang tertera di izin, sehingga praktik rutin tanpa SIPP Klinik C melanggar aturan',
-      'Sah secara hukum selama perawat telah memegang STR seumur hidup nasional dan jumlah total tempat praktiknya tidak melebihi batas tiga fasilitas kesehatan',
-      'Sah secara sementara hingga enam bulan penuh cukup dengan melampirkan surat tugas internal dari pemilik Klinik C tanpa menerbitkan SIPP baru di PTSP',
-      'Sah selama perawat tersebut tidak melakukan tindakan invasif mandiri dan seluruh kegiatannya di Klinik C hanya berupa pengkajian serta edukasi pasien',
-      'Tidak sah semata-mata karena perawat sudah memiliki dua SIPP aktif, sebab regulasi terbaru hanya mengizinkan maksimal dua tempat praktik per tenaga kesehatan',
+      'Tidak sah karena SIPP mengikat spesifik pada alamat fasilitas yang tertera di surat izin praktik',
+      'Sah secara hukum selama perawat sudah memegang STR seumur hidup nasional dari konsil kesehatan',
+      'Sah sementara enam bulan penuh cukup dengan melampirkan surat penugasan internal pemilik klinik',
+      'Sah selama perawat tidak melakukan tindakan invasif dan hanya memberi edukasi serta pengkajian',
+      'Tidak sah hanya karena perawat wajib menyelesaikan izin cuti kerja tertulis di RS A terlebih dulu',
     ],
     correct: 0,
-    explanation: 'Meskipun STR berlaku seumur hidup secara nasional, SIPP diterbitkan spesifik untuk tempat/fasilitas praktik tertentu sesuai kuota dan izin dinas kesehatan/PTSP; praktik rutin tanpa SIPP di lokasi tersebut melanggar ketentuan perizinan.',
+    explanation: 'Meskipun STR berlaku seumur hidup secara nasional, SIPP diterbitkan spesifik untuk tempat praktik tertentu; praktik rutin tanpa SIPP di fasilitas tersebut melanggar ketentuan perizinan.',
   },
 
-  // ── TM 11: Advokasi dalam Keperawatan (7 soal HOTS: #16–#22) ──
+  // ── MATERI 5 (TM 11): Advokasi dalam Keperawatan (6 soal HOTS: #25–#30) ──
   {
     tm: 11,
-    topic: 'Infografis 5 Ruang Lingkup Advokasi — Eskalasi dari Individu (01) ke Organisasi (04)',
+    topic: 'Infografis 5 Ruang Lingkup Advokasi — Eskalasi Individu (01) ke Organisasi (04)',
     image: '/assets/kdk/tm11-ruang-lingkup.png',
     imageCaption: '5 Ruang Lingkup Advokasi Keperawatan — Slide Infografis TM 11 KDK',
-    text: 'Perhatikan infografis 5 Ruang Lingkup Advokasi di atas. Seorang perawat ruang anak awalnya mengadvokasi seorang pasien balita (01 Individu) agar mendapatkan pompa infus pediatrik presisi tinggi demi mencegah kelebihan cairan. Namun ia mendapati bahwa seluruh bangsal anak di rumah sakit tersebut hanya memiliki dua unit pompa infus yang berfungsi. Langkah eskalasi advokasi perawat dari lingkup Individu (01) menuju lingkup Organisasi (04) yang paling tepat adalah…',
+    text: 'Perhatikan infografis 5 Ruang Lingkup Advokasi di atas. Seorang perawat ruang anak awalnya mengadvokasi satu balita (01 Individu) agar mendapat pompa infus presisi demi mencegah kelebihan cairan, lalu mendapati seluruh bangsal anak hanya punya dua pompa berfungsi. Langkah eskalasi dari Individu (01) menuju Organisasi (04) yang tepat adalah…',
     options: [
-      'Menyusun analisis risiko keselamatan berbasis data kasus bangsal anak lalu mengajukannya lewat kepala ruang dan komite mutu untuk pengadaan pompa infus',
-      'Mengatur pergantian pemakaian dua pompa infus yang ada secara bergilir tiap beberapa jam antarbalita tanpa perlu melaporkan kekurangan alat ke manajemen RS',
-      'Mengedukasi orang tua pasien balita tentang keterbatasan fasilitas rumah sakit agar mereka dapat mempertimbangkan rujukan mandiri ke rumah sakit swasta lain',
-      'Menyampaikan keluhan kekurangan pompa infus secara informal saat pergantian shift tanpa mendokumentasikan insiden risiko kelebihan cairan di laporan mutu',
-      'Menunggu jadwal akreditasi rumah sakit tahunan berikutnya agar usulan pengadaan pompa infus pediatrik dimasukkan sekaligus bersama daftar inventaris ruangan',
+      'Susun analisis risiko data bangsal lalu ajukan pengadaan ke komite mutu',
+      'Atur pemakaian dua pompa bergilir tiap jam tanpa melapor ke manajemen',
+      'Edukasi keluarga agar pindah ke rumah sakit swasta berfasilitas lengkap',
+      'Sampaikan keluhan lisan saat operan shift tanpa dokumentasi insiden',
+      'Tunggu akreditasi rumah sakit tahun depan agar usulan alat ikut dicatat',
     ],
     correct: 0,
-    explanation: 'Ketika masalah keselamatan seorang pasien (01 Individu) berakar pada keterbatasan sarana struktural di rumah sakit, perawat mengekskalasi advokasinya ke lingkup Organisasi (04) melalui advokasi kebijakan dan mutu berbasis data.',
+    explanation: 'Saat masalah satu pasien (01 Individu) berakar pada kekurangan sarana sistemik unit, perawat mengekskalasi advokasi ke lingkup Organisasi (04) berbasis bukti keselamatan pasien.',
   },
   {
     tm: 11,
-    topic: 'Infografis 3 Bentuk Advokasi — Sinergi Advokasi Langsung, Kebijakan, & Etis',
+    topic: 'Infografis 3 Bentuk Advokasi — Sinergi Advokasi Langsung (01) & Etis (03)',
     image: '/assets/kdk/tm11-bentuk-advokasi.png',
     imageCaption: '3 Bentuk Advokasi Keperawatan — Slide Infografis TM 11 KDK',
-    text: 'Mengacu pada infografis 3 Bentuk Advokasi di atas, seorang pasien paliatif dengan gangguan bicara pascastroke dipaksa oleh anak sulungnya untuk menjalani pemasangan akses kemoterapi agresif yang sebelumnya telah ditolak secara tertulis oleh pasien saat masih mampu berbicara jelas. Bagaimana perawat memadukan Advokasi Langsung (01) dan Advokasi Etis (03) dalam situasi tersebut?',
+    text: 'Mengacu pada infografis 3 Bentuk Advokasi di atas, seorang pasien paliatif dengan gangguan bicara pascastroke dipaksa anak sulungnya menjalani pemasangan akses kemoterapi agresif yang sebelumnya sudah ditolak tertulis oleh pasien saat masih lancar bicara. Cara perawat memadukan Advokasi Langsung (01) dan Advokasi Etis (03) adalah…',
     options: [
-      'Menyuarakan kehendak pasien dengan dokumen penolakan sah dan alat bantu komunikasi non-verbal (Langsung), sekaligus mengawal Autonomy di rapat etik (Etis)',
-      'Mengikuti keputusan anak sulung sementara waktu sebagai wali pengganti karena pasien mengalami gangguan bicara pascastroke, lalu mendiskusikannya keesokan hari',
-      'Hanya menyerahkan berkas penolakan tertulis pasien kepada dokter tanpa memfasilitasi verifikasi ulang kehendak pasien secara langsung melalui komunikasi non-verbal',
-      'Meminta komite etik mengambil alih seluruh komunikasi dengan keluarga tanpa melibatkan pasien karena kondisi disartria dianggap menghilangkan kapasitas otonomi',
-      'Menunda seluruh perawatan paliatif rutin ruangan sampai anak sulung dan anggota keluarga lain sepakat secara tertulis mengenai rencana kemoterapi agresif',
+      'Suarakan kehendak pasien via bantu komunikasi & dokumen, lalu kawal rapat etik',
+      'Ikuti keputusan anak sulung sementara karena pasien masih gangguan disartria',
+      'Serahkan berkas penolakan lama ke dokter tanpa verifikasi non-verbal pasien',
+      'Minta komite etik ambil alih komunikasi penuh tanpa libatkan pasien sendiri',
+      'Tunda seluruh perawatan paliatif rutin sampai keluarga sepakat atas terapi',
     ],
     correct: 0,
-    explanation: 'Perawat menjalankan Advokasi Langsung (menjadi penyambung lidah/memfasilitasi komunikasi pasien yang kesulitan bicara) sekaligus Advokasi Etis (mengawal prinsip Autonomy atas kehendak sah pasien di hadapan tim dan keluarga).',
+    explanation: 'Advokasi Langsung membantu memfasilitasi suara dan dokumen sah pasien di samping tempat tidur, sementara Advokasi Etis mengawal prinsip Autonomy pasien di hadapan keluarga dan tim etik.',
   },
   {
     tm: 11,
-    topic: 'Infografis 7 Strategi Advokasi — Kolaborasi Interprofesional (05) & Dukungan Sejawat (06)',
+    topic: 'Infografis 7 Strategi Advokasi — Dukungan Sejawat (06) & Kolaborasi (05)',
     image: '/assets/kdk/tm11-strategi-advokasi.png',
     imageCaption: '7 Strategi Perawat dalam Mengadvokasi Pasien — Slide Infografis TM 11 KDK',
-    text: 'Berdasarkan 7 Strategi Advokasi pada gambar di atas, seorang perawat junior merasa tertekan dan takut ketika sarannya untuk menunda pelepasan selang dada (WSD) karena masih ada undulasi dan produksi cairan aktif ditolak secara ketus dalam percakapan singkat. Bagaimana perawat senior menerapkan strategi Dukungan Sejawat (06) dan Kolaborasi Interprofesional (05) untuk memperkuat advokasi tersebut?',
+    text: 'Berdasarkan 7 Strategi Advokasi pada gambar di atas, seorang perawat junior merasa takut setelah sarannya menunda pelepasan selang dada (WSD) karena masih ada undulasi dan cairan aktif ditolak ketus dokter bedah. Langkah perawat senior memadukan Dukungan Sejawat (06) dan Kolaborasi Interprofesional (05) adalah…',
     options: [
-      'Memvalidasi pengkajian perawat junior, mendampingi penyusunan tren data WSD dalam format SBAR, lalu melakukan konfirmasi ulang profesional ke dokter bedah',
-      'Menyarankan perawat junior tetap melaksanakan pelepasan WSD sesuai instruksi awal agar hubungan kerja dengan dokter spesialis tidak semakin tegang di bangsal',
-      'Mengambil alih kasus sepenuhnya dan meminta perawat junior tidak ikut berbicara lagi kepada dokter spesialis agar ia terlindung dari tekanan psikologis',
-      'Mencatat keberatan perawat junior di buku laporan internal perawat saja sambil menunggu jadwal visite rutin dokter bedah keesokan paginya tanpa konfirmasi ulang',
-      'Menyampaikan keluhan atas nada ketus dokter bedah langsung ke direksi rumah sakit terlebih dahulu sebelum mengonfirmasi data klinis undulasi selang WSD pasien',
+      'Validasi junior, susun data WSD format SBAR, lalu dampingi konfirmasi ke dokter bedah',
+      'Sarankan junior tetap melepas selang WSD sesuai perintah awal agar hubungan tetap baik',
+      'Ambil alih kasus penuh dan larang junior berbicara kepada dokter demi jaga mentalnya',
+      'Catat keberatan junior di buku laporan perawat saja sambil tunggu visite rutin besok',
+      'Laporkan nada ketus dokter ke direksi rumah sakit sebelum mengonfirmasi tren data WSD',
     ],
     correct: 0,
-    explanation: 'Strategi Dukungan Sejawat (06) memperkuat moral courage perawat junior melalui bimbingan senior, sedangkan Kolaborasi Interprofesional (05) memastikan argumen advokasi disampaikan secara berbasis bukti dan terstruktur (SBAR).',
+    explanation: 'Dukungan Sejawat (06) menguatkan keberanian moral perawat junior, dan Kolaborasi Interprofesional (05) membawa argumen advokasi berbasis bukti objektif lewat komunikasi SBAR.',
   },
   {
     tm: 11,
-    topic: 'Advokasi Eksistensial (Sally Gadow) vs Paternalisme Terselubung',
-    text: 'Seorang pasien perempuan berusia 42 tahun dengan kanker payudara stadium awal ditawari dua opsi medis yang secara ilmiah memiliki angka harapan hidup setara: mastektomi total atau lumpektomi (bedah konservasi payudara) dilanjutkan radioterapi. Seorang perawat berkata: "Ibu tidak usah pikir panjang, ikuti saja pilihan saya yaitu mastektomi total karena menurut pribadi saya itu paling praktis, Ibu tidak perlu membaca brosur opsi lumpektomi." Mengapa ucapan perawat ini melanggar hakikat advokasi?',
+    topic: 'Advokasi Sejati (Empowerment) vs Paternalisme Terselubung',
+    text: 'Seorang pasien kanker payudara stadium awal ditawari dua opsi dengan angka kesintasan setara: mastektomi total atau lumpektomi plus radioterapi. Perawat berkata: "Ibu tidak usah pikir panjang, pilih saja mastektomi total seperti saran saya, brosur opsi lumpektomi tidak usah dibaca." Mengapa sikap ini menyalahi hakikat advokasi?',
     options: [
-      'Karena perawat jatuh pada paternalisme yang menutup informasi alternatif, padahal advokasi sejati memberdayakan pasien memilih sesuai nilai hidupnya',
-      'Karena perawat seharusnya merekomendasikan opsi lumpektomi dan radioterapi secara sepihak sebagai prosedur yang lebih modern secara estetika bagi pasien',
-      'Karena penyampaian brosur informasi pilihan terapi kanker hanya boleh dilakukan setelah pasien menandatangani surat persetujuan tindakan di poliklinik bedah',
-      'Karena ucapan tersebut hanya melanggar etika apabila pilihan mastektomi total terbukti memiliki angka kesembuhan lebih rendah dibandingkan terapi konservasi',
-      'Karena dalam konsep advokasi eksistensial Sally Gadow, perawat dilarang berdiskusi mengenai alternatif pengobatan bersama pasien sebelum operasi selesai',
+      'Menutup akses informasi sehingga jatuh ke paternalisme alih-alih memberdayakan pilihan otonom pasien',
+      'Perawat seharusnya justru mewajibkan pilihan lumpektomi karena lebih baik secara kosmetik pasien',
+      'Penyampaian informasi pilihan terapi kanker hanya boleh dilakukan sesudah pasien tanda tangan operasi',
+      'Ucapan tersebut hanya dianggap salah bila mastektomi total punya angka kesembuhan jauh lebih rendah',
+      'Perawat dilarang berdiskusi tentang alternatif terapi apa pun bersama pasien sebelum operasi selesai',
     ],
     correct: 0,
-    explanation: 'Advokasi bukanlah paternalisme ("saya putuskan apa yang terbaik untuk Anda"), melainkan pemberdayaan (empowerment) agar pasien memahami seluruh opsi secara jernih dan menentukan pilihannya sendiri secara otonom.',
+    explanation: 'Advokasi bukanlah paternalisme ("saya tentukan yang terbaik untuk Anda"), melainkan pemberdayaan informasi jernih agar pasien memilih bebas sesuai nilai hidupnya.',
   },
   {
     tm: 11,
-    topic: 'Advokasi pada Pasien Anak & Kejujuran Sesuai Usia (Assent)',
-    text: 'Seorang anak berusia 9 tahun yang dirawat karena leukemia akut akan menjalani tindakan aspirasi sumsum tulang (BMP) dengan anestesi lokal. Orang tua meminta perawat membohongi anak tersebut dengan mengatakan bahwa ia "hanya akan difoto biasa dan tidak akan disuntik sama sekali" agar anak mau masuk ke ruang tindakan. Ditinjau dari prinsip advokasi anak dan hubungan saling percaya, langkah perawat yang paling tepat adalah…',
+    topic: 'Advokasi Pasien Anak & Kejujuran Sesuai Usia (Assent)',
+    text: 'Seorang anak berusia 9 tahun akan menjalani aspirasi sumsum tulang (BMP) dengan anestesi lokal. Orang tua meminta perawat membohongi anak dengan berkata "hanya akan difoto biasa tanpa disuntik" agar anak mau masuk ruangan. Tindakan advokasi anak dan hubungan saling percaya yang paling tepat adalah…',
     options: [
-      'Mengedukasi orang tua bahwa kebohongan merusak trust jangka panjang anak, lalu menyiapkan anak jujur sesuai usia dengan bermain terapeutik dan pereda nyeri',
-      'Menuruti permintaan orang tua untuk mengatakan tindakan hanya berupa foto biasa demi menghormati kewenangan penuh orang tua sebagai pemegang consent anak',
-      'Menjelaskan seluruh detail teknis penusukan jarum tulang secara medis langsung kepada anak tanpa mendiskusikan pendekatannya terlebih dahulu dengan orang tua',
-      'Menunda prosedur aspirasi sumsum tulang hingga anak berusia cukup dewasa untuk memberikan persetujuan tindakan mandiri tanpa rasa cemas terhadap suntikan',
-      'Mengalihkan penjelasan kepada perawat lain saat masuk ruang tindakan agar perawat utama tidak perlu menjawab pertanyaan anak mengenai ada tidaknya suntikan',
+      'Edukasi orang tua dampak rusaknya trust, lalu siapkan anak jujur sesuai usia dengan bermain & antinyeri',
+      'Turuti permintaan orang tua untuk menyebut foto biasa karena orang tua adalah pemegang izin hukum anak',
+      'Jelaskan detail teknis tusukan jarum tulang langsung kepada anak tanpa membicarakan pendekatan ke orang tua',
+      'Tunda tindakan aspirasi sumsum tulang hingga anak mencapai usia dewasa agar mampu memberi persetujuan sendiri',
+      'Minta perawat lain mengambil alih saat masuk ruang tindakan agar perawat utama terhindar dari pertanyaan anak',
     ],
     correct: 0,
-    explanation: 'Mengadvokasi pasien anak mencakup menghormati kebutuhan anak akan kejujuran yang sesuai usianya (pediatric assent & trust), mempersiapkan koping anak lewat bermain terapeutik, dan mengoptimalkan pereda nyeri.',
+    explanation: 'Advokasi anak menjaga hubungan saling percaya (trust) dengan memberi penjelasan jujur sesuai usia perkembangan, bermain terapeutik, dan pengendalian nyeri optimal.',
   },
   {
     tm: 11,
-    topic: 'Advokasi Kebijakan (02) — Perlindungan Rasio Staf & Keselamatan Asuhan',
-    text: 'Di sebuah unit perawatan intensif neonatus (NICU), lonjakan pasien bayi prematur berventilator menyebabkan satu orang perawat harus memegang 6 bayi kritis sekaligus per shift (jauh melampaui standar aman 1:1 atau 1:2), sehingga waktu respons alarm saturasi mulai terlambat. Bagaimana tim perawat NICU menjalankan Advokasi Kebijakan (02) secara profesional dan efektif?',
+    topic: 'Moral Courage Perawat saat Tekanan Pemulangan Dini Pasien Tak Stabil',
+    text: 'Pasien pasca-perdarahan saluran cerna atas dijadwalkan pulang sore ini demi efisiensi tempat tidur, namun pada pukul 13.00 pasien kembali pusing saat duduk, nadi naik dari 82 menjadi 114×/menit, dan keluar melena segar 250 mL. Tindakan perawat yang mencerminkan karakteristik Moral Courage dan Advokasi Langsung adalah…',
     options: [
-      'Mendokumentasikan data ketergantungan pasien, respons alarm, dan standar rasio, lalu mengusulkan realokasi staf atau pengaturan kapasitas ke bidang keperawatan',
-      'Tetap menerima seluruh rujukan bayi kritis tambahan tanpa melapor agar citra kesigapan unit NICU di mata manajemen rumah sakit tetap terjaga dengan baik',
-      'Meningkatkan batas ambang bunyi alarm monitor saturasi sementara agar frekuensi bunyi alarm berkurang dan perawat lebih fokus menyelesaikan dokumentasi',
-      'Menolak secara sepihak seluruh transfer bayi baru dari ruang bersalin tanpa melalui koordinasi tertulis dengan kepala instalasi dan direktur pelayanan medis',
-      'Membagi sebagian tugas pemantauan tanda vital bayi berventilator kepada keluarga penunggu agar beban pengawasan perawat berkurang selama lonjakan pasien',
+      'Tunda pulang sementara, baringkan aman, catat melena, & lapor DPJP via SBAR',
+      'Selesaikan pulang sesuai jadwal sambil berpesan ke keluarga bila pusing',
+      'Beri air putih serta obat oral lambung lalu tunda lapor sampai sore nanti',
+      'Minta keluarga sendiri yang lapor keluhan melena ke bagian loket pulang',
+      'Catat saja nadi 114×/menit di lembar observasi tanpa menahan jadwal pulang',
     ],
     correct: 0,
-    explanation: 'Advokasi kebijakan di tingkat organisasi dilakukan dengan menyajikan bukti kuantitatif/klinis hubungan rasio staf terhadap keselamatan pasien melalui jalur struktural resmi, tanpa pernah menelantarkan pasien yang sedang dirawat.',
-  },
-  {
-    tm: 11,
-    topic: 'Moral Courage Perawat saat Menghadapi Tekanan Pemulangan Dini Pasien Belum Stabil',
-    text: 'Seorang pasien pasca-perdarahan saluran cerna atas dijadwalkan pulang sore ini karena pertimbangan efisiensi lama hari rawat, namun pada pengkajian pukul 13.00 perawat mendapati pasien kembali mengeluh pusing saat duduk, konjungtiva pucat, nadi meningkat dari 82×/m menjadi 114×/m, dan keluar feses hitam cair (melena) segar 250 mL. Tindakan perawat yang mencerminkan karakteristik Moral Courage dan Advokasi Langsung adalah…',
-    options: [
-      'Menahan sementara pemulangan, memosisikan tirah baring aman, mendokumentasikan melena objektif, dan menghubungi DPJP via SBAR untuk evaluasi ulang Hb',
-      'Tetap menyelesaikan proses pemulangan sesuai rencana pagi sambil berpesan kepada keluarga agar segera kembali ke IGD jika pusing pasien berlanjut di rumah',
-      'Memberikan tambahan minum air putih dan obat oral pelindung lambung terlebih dahulu, lalu menunda pelaporan ke DPJP sampai hasil observasi jam 17.00',
-      'Meminta keluarga pasien sendiri yang menyampaikan keluhan feses hitam kepada bagian administrasi rawat inap agar surat pulang dapat dibatalkan secara resmi',
-      'Hanya mencatat frekuensi nadi 114×/menit di lembar observasi harian tanpa menunda proses pemulangan karena kewenangan membatalkan pulang ada pada DPJP',
-    ],
-    correct: 0,
-    explanation: 'Perawat adalah garda pengawas terakhir sebelum pasien pulang; ketika muncul tanda ketidakstabilan hemodinamik/perdarahan aktif, moral courage menuntut perawat mengadvokasi penundaan pulang demi keselamatan nyawa pasien.',
+    explanation: 'Ketika muncul tanda ketidakstabilan hemodinamik/perdarahan aktif menjelang pulang, perawat advokat harus berani menahan pemulangan demi keselamatan nyawa dan segera mengoordinasikan evaluasi ulang DPJP.',
   },
 
-  // ── TM 12: LKM 3 Dilema Etis-Legal & Sengketa (8 soal HOTS: #23–#30) ──
+  // ── MATERI 4 & 3 (TM 12 LKM 3): Dilema Etis-Legal & Keselamatan Pasien (5 soal HOTS: #31–#35) ──
   {
     tm: 12,
-    topic: 'LKM 3 Kasus 1 (DNR ICU) — Konflik Internal Antar-Anggota Keluarga Pasien Koma',
-    text: 'Dalam pengembangan skenario LKM 3 Kasus 1 di ruang ICU, seorang pasien gagal ginjal terminal (58 tahun) jatuh koma tanpa sempat meninggalkan wasiat medis tertulis. Istri sah yang merawat pasien sehari-hari meminta DNR karena tidak tega melihat penderitaan pasien, sedangkan adik kandung pasien yang baru datang dari luar kota menuntut seluruh tindakan resusitasi dilakukan dan mengancam akan menuntut RS jika tidak dilakukan RJP. Bagaimana langkah etis-legal tim keperawatan dan medis menghadapi konflik tersebut?',
+    topic: 'LKM 3 Kasus 1 (DNR ICU) — Konflik Internal Anggota Keluarga Pasien Koma',
+    text: 'Seorang pasien gagal ginjal terminal (58 tahun) di ICU jatuh koma tanpa wasiat medis tertulis. Istri sah meminta DNR karena tidak tega melihat penderitaan pasien, sedangkan adik kandung pasien yang baru tiba menuntut resusitasi penuh dan mengancam menggugat rumah sakit. Langkah etis-legal tim yang paling tepat adalah…',
     options: [
-      'Menjelaskan hierarki wali sah (pasangan sah), memfasilitasi family conference bersama DPJP dan komite etik, sambil menjaga terapi standar hingga ada keputusan tertulis',
-      'Langsung menetapkan status DNR berdasarkan permintaan lisan istri sah semata tanpa perlu melibatkan adik kandung maupun mengadakan konferensi keluarga',
-      'Memenuhi tuntutan adik kandung secara sepihak dengan mencabut pertimbangan DNR demi menghindari potensi gugatan hukum terhadap rumah sakit di kemudian hari',
-      'Meminta istri dan adik kandung menyelesaikan perbedaan pendapat mereka sendiri di luar ICU lalu kembali menyerahkan surat keputusan final ke meja perawat',
-      'Menghentikan terapi suportif dasar secara bertahap sambil menunggu konsensus keluarga tercapai dalam pertemuan rutin komite etik minggu berikutnya',
+      'Jelaskan kedudukan wali sah, adakan family conference bersama DPJP & komite etik, sambil jaga terapi standar',
+      'Langsung tetapkan status DNR berdasar permintaan lisan istri sah semata tanpa melibatkan keluarga besar',
+      'Penuhi tuntutan adik kandung secara sepihak dengan mencabut pertimbangan DNR demi menghindari gugatan RS',
+      'Minta istri dan adik kandung berdebat sendiri di luar ICU lalu kembali membawa surat keputusan akhir keluarga',
+      'Hentikan terapi suportif dasar secara bertahap sambil menunggu konsensus keluarga pada pertemuan pekan depan',
     ],
     correct: 0,
-    explanation: 'Ketika pasien tidak lagi kompeten dan terjadi perbedaan pendapat di dalam keluarga, tim mengacu pada kedudukan keluarga inti yang sah secara hukum sembari memfasilitasi family conference bersama DPJP dan komite etik berdasarkan SOP tertulis RS.',
+    explanation: 'Ketika pasien koma dan keluarga berbeda pendapat, tim mengacu pada urutan wali sah terdekat sembari memfasilitasi family conference bersama DPJP dan komite etik berdasarkan SOP tertulis.',
   },
   {
     tm: 12,
-    topic: 'LKM 3 Kasus 1 (DNR ICU) — Pencabutan/Peninjauan Ulang Status DNR oleh Pasien Sadar',
-    text: 'Seorang pasien penyakit paru kronis tahap akhir yang masih sadar penuh telah menandatangani formulir DNR resmi bersama DPJP kemarin pagi. Namun malam ini saat mengalami sesak napas yang memberat, pasien memegang tangan perawat dan berkata dengan jelas: "Sus, saya berubah pikiran, tolong bantu saya sepenuhnya termasuk pasang alat bantu napas kalau napas saya berhenti." Bagaimana status hukum permintaan terbaru pasien tersebut?',
+    topic: 'LKM 3 Kasus 1 — Pencabutan Status DNR oleh Pasien yang Kompeten',
+    text: 'Seorang pasien PPOK tahap akhir yang sadar penuh telah menandatangani formulir DNR kemarin pagi. Malam ini saat sesak memberat, pasien menggenggam tangan perawat dan berkata jelas: "Sus, saya berubah pikiran, tolong bantu saya sepenuhnya termasuk pasang alat bantu napas kalau napas saya berhenti." Bagaimana status hukum permintaan baru pasien itu?',
     options: [
-      'Keputusan DNR dapat dicabut kapan saja oleh pasien yang kompeten; perawat menghormati kehendak baru itu, melapor DPJP untuk revisi status, dan memberi pertolongan penuh',
-      'Formulir DNR tertulis kemarin tetap berlaku mengikat secara hukum sampai pasien bersama keluarga inti menandatangani akta pembatalan di depan komite etik RS',
-      'Perubahan keinginan pasien saat sesak napas dianggap reaksi panik sesaat sehingga status DNR tetap dipertahankan hingga evaluasi psikiatri esok pagi',
-      'Perawat hanya boleh memberikan oksigen masker tanpa intubasi karena formulir DNR yang telah diregistrasi dalam rekam medis tidak dapat diubah pada shift malam',
-      'Pencabutan status DNR memerlukan persetujuan tertulis dari seluruh anggota keluarga yang kemarin turut menjadi saksi penandatanganan formulir awal pasien',
+      'Kehendak DNR dapat dicabut kapan saja oleh pasien kompeten; lapor DPJP revisi dan beri bantuan penuh',
+      'Formulir DNR tertulis kemarin mengikat permanen sampai terbit akta pembatalan resmi komite etik RS',
+      'Perubahan keinginan saat sesak napas dianggap reaksi panik sementara hingga evaluasi psikiatri besok',
+      'Perawat hanya boleh memberi oksigen masker karena status DNR tidak bisa direvisi pada waktu jaga malam',
+      'Pencabutan status DNR hanya sah apabila disetujui tertulis oleh seluruh saksi anggota keluarga kemarin',
     ],
     correct: 0,
-    explanation: 'Informed refusal / keputusan DNR bukanlah kontrak mati yang mengikat sepihak: pasien yang kompeten berhak mencabut atau mengubah keputusan DNR-nya kapan saja, dan kehendak terbaru pasien wajib segera ditindaklanjuti.',
+    explanation: 'Keputusan DNR / informed refusal bukanlah kontrak permanen tak dapat diubah; pasien kompeten berhak mencabut keputusan penolakannya kapan saja.',
   },
   {
     tm: 12,
-    topic: 'LKM 3 Kasus 2 (Diagnosis Kanker Stadium IV) — Pertanyaan Langsung Pasien kepada Perawat',
-    text: 'Pada LKM 3 Kasus 2, keluarga Ny. 47 tahun (kanker ovarium stadium IV, prognosis 3–6 bulan) telah berpesan agar diagnosis dirahasiakan. Saat perawat sedang merapikan infus, Ny. 47 tahun menatap mata perawat dan bertanya langsung: "Sus, jujur saja pada saya, apakah hasil pemeriksaan kemarin menunjukkan kanker saya sudah menyebar parah dan umur saya tinggal sebentar?" Respons komunikasi perawat yang paling tepat tanpa berbohong namun tetap menjaga kolaborasi tim adalah…',
+    topic: 'LKM 3 Kasus 2 (Kanker Stadium IV) — Pertanyaan Langsung Pasien (SPIKES & Veracity)',
+    text: 'Pada LKM 3 Kasus 2, keluarga Ny. 47 tahun (kanker ovarium stadium IV) meminta diagnosis dirahasiakan. Saat perawat merapikan infus, Ny. 47 tahun menatap perawat dan bertanya: "Sus, jujur saja, apakah kanker saya sudah parah dan hidup saya tinggal sebentar?" Respons komunikasi yang menjaga Veracity dan kolaborasi tim adalah…',
     options: [
-      'Menggali persepsi dan kesiapan pasien secara empatik tanpa berbohong, lalu segera memfasilitasi pertemuan DPJP bersama pasien dan keluarga untuk penjelasan utuh',
-      'Menjawab menenangkan bahwa hasil pemeriksaan menunjukkan perbaikan ringan agar pasien tetap bersemangat sesuai pesan keluarga yang merawatnya setiap hari',
-      'Langsung menyebutkan secara rinci diagnosis kanker stadium IV dan perkiraan sisa usia 3–6 bulan saat itu juga di samping tempat tidur sebelum memanggil dokter',
-      'Mengalihkan pembicaraan ke jadwal obat dan menyarankan pasien menanyakan sendiri langsung kepada keluarganya karena perawat tidak berwenang membahas hasil lab',
-      'Menjawab bahwa perawat sama sekali belum membaca berkas hasil patologi kemarin supaya terhindar dari konflik antara permintaan keluarga dan pertanyaan pasien',
+      'Gali persepsi dan kesiapan pasien empatik tanpa berbohong, lalu fasilitasi pertemuan bersama DPJP & keluarga',
+      'Jawab menenangkan bahwa hasil pemeriksaan membaik sesuai pesan keluarga agar semangat pasien tetap terjaga',
+      'Sebutkan langsung stadium IV dan sisa usia 3–6 bulan di tempat tidur saat itu juga sebelum memanggil DPJP',
+      'Alihkan pembicaraan ke jadwal obat dan minta pasien bertanya sendiri ke anaknya karena bukan tugas perawat',
+      'Katakan bahwa perawat sama sekali belum melihat hasil patologi kemarin supaya terhindar dari dilema keluarga',
     ],
     correct: 0,
-    explanation: 'Respons tersebut menjaga prinsip Veracity (tidak berbohong), menerapkan tahap penggalian persepsi/kesiapan pasien (Invitation/Perception dalam SPIKES), serta menggerakkan koordinasi tim medis-keluarga untuk penyampaian diagnosis yang bertanggung jawab.',
+    explanation: 'Menggali persepsi dan kesiapan pasien menjaga Veracity tanpa berbohong sekaligus menggerakkan komunikasi terkoordinasi bersama DPJP dan keluarga (pendekatan SPIKES).',
   },
   {
     tm: 12,
-    topic: 'LKM 3 Kasus 2 (Diagnosis Kanker Stadium IV) — Mediasi Budaya Keluarga Kolektif vs Otonomi Pasien',
-    text: 'Dalam konteks masyarakat Indonesia yang memiliki budaya kekeluargaan kolektif kuat, keinginan keluarga pada LKM 3 Kasus 2 untuk menyembunyikan diagnosis kanker sebenarnya lahir dari niat kasih sayang melindungi pasien dari guncangan batin. Strategi komunikasi perawat untuk mengubah penolakan keluarga menjadi dukungan kolaboratif bagi pasien adalah…',
+    topic: 'LKM 3 Kasus 3 (Overdosis Asam Tranexamat 10×) — Rekomendasi Sistem (RCA)',
+    text: 'Setelah insiden LKM 3 Kasus 3—di mana perawat kelelahan menyuntikkan 5.000 mg (10 ampul) asam tranexamat alih-alih 500 mg karena tulisan medication chart buruk—Komite Keselamatan Pasien menyusun Root Cause Analysis (RCA). Rekomendasi perbaikan sistem (system redesign) yang paling efektif mencegah terulangnya kesalahan serupa adalah…',
     options: [
-      'Memvalidasi niat kasih sayang keluarga dahulu, lalu menjelaskan risiko cemas terisolasi dan mengajak penyampaian bertahap yang hangat bersama tim dan keluarga',
-      'Menyatakan secara tegas kepada keluarga bahwa pasal hukum kesehatan melarang mereka ikut campur dalam penyampaian diagnosis medis kepada pasien dewasa',
-      'Menyetujui permintaan keluarga untuk menyembunyikan diagnosis sepanjang masa rawat inap sebagai bentuk penghormatan penuh terhadap nilai budaya kolektif setempat',
-      'Meminta pasien dan keluarga berdiskusi sendiri tanpa kehadiran tenaga kesehatan agar keputusan keterbukaan informasi tetap mengikuti adat istiadat keluarga',
-      'Menyerahkan brosur tertulis tentang kanker ovarium stadium IV secara diam-diam di meja pasien tanpa perlu melakukan mediasi ulang bersama anggota keluarga',
+      'Resep elektronik jelas, double check >2 ampul, & batas jam kerja shift',
+      'Beri surat peringatan keras & ulangi diklat tanpa ubah format catatan',
+      'Wajibkan penyuntikan obat antiperdarahan dikerjakan langsung oleh dokter',
+      'Ganti seluruh ampul 500 mg dengan kemasan kecil tanpa verifikasi resep',
+      'Minta perawat meneken ganti rugi pribadi bila salah baca tulisan tangan',
     ],
     correct: 0,
-    explanation: 'Memvalidasi niat kasih sayang keluarga terlebih dahulu menurunkan sikap defensif keluarga, sehingga keluarga bersedia bekerja sama dengan tim kesehatan dalam menyampaikan informasi secara bertahap dan suportif.',
+    explanation: 'Pendekatan RCA mengatasi akar laten sistemik: standar penulisan resep/RME jelas, red-flag double check independen bila jumlah ampul tak lazim, serta pengendalian kelelahan kerja.',
   },
   {
     tm: 12,
-    topic: 'LKM 3 Kasus 3 (Overdosis Asam Tranexamat 10×) — Pencegahan Sistemik Medication Error di Bangsal',
-    text: 'Belajar dari tragedi LKM 3 Kasus 3 di mana Perawat Rina menyuntikkan 5.000 mg (10 ampul @500 mg) asam tranexamat akibat tulisan medication chart yang buruk dan kelelahan shift panjang, Komite Keselamatan Pasien RS melakukan Root Cause Analysis (RCA). Rekomendasi perbaikan sistem (system redesign) yang paling efektif mencegah terulangnya insiden serupa adalah…',
+    topic: 'LKM 3 Kasus 4 (Video TikTok Ruang Operasi) — Batas Kebebasan Berekspresi',
+    text: 'Tenaga kesehatan yang mengunggah video menari di ruang operasi saat proses persalinan pasien berlangsung membela diri dengan dalih "membuat video TikTok adalah kebebasan berekspresi setiap warga". Mengapa argumen pembelaan tersebut gugur secara etik maupun hukum kesehatan?',
     options: [
-      'Standarisasi resep elektronik jelas, aturan red-flag double check independen bila dosis >2 ampul/vial, serta pengaturan batas jam kerja shift yang aman',
-      'Menjatuhkan sanksi surat peringatan keras kepada perawat pelaksana dan mewajibkan pelatihan ulang 7 Benar tanpa mengubah format catatan obat maupun jam shift',
-      'Menetapkan kebijakan agar seluruh penyuntikan obat antiperdarahan di ruang rawat inap hanya boleh dilakukan langsung oleh dokter jaga ruangan setiap shift',
-      'Mengganti seluruh sediaan ampul 500 mg di rumah sakit dengan dosis tunggal yang jauh lebih kecil tanpa membangun sistem verifikasi silang resep elektronik',
-      'Mewajibkan perawat menandatangani surat pernyataan kesanggupan ganti rugi pribadi apabila terjadi kesalahan baca tulisan tangan pada medication chart bangsal',
+      'Saat berdinas, ekspresi dibatasi wajib lindungi privasi, martabat, dan keselamatan pasien',
+      'Regulasi melarang mutlak seluruh tenaga kesehatan memiliki akun media sosial di luar dinas',
+      'Konten hiburan di ruang tindakan dibenarkan selama wajah pasien ditutup stiker pengenal',
+      'Hak kebebasan berekspresi hanya gugur apabila pasien mengajukan gugatan perdata tertulis',
+      'Pelanggaran terbatas pada tata tertib membawa ponsel pribadi, bukan menyangkut martabat pasien',
     ],
     correct: 0,
-    explanation: 'Pendekatan Root Cause Analysis (RCA) dalam keselamatan pasien memperbaiki akar laten sistem: kejelasan penulisan resep, kebijakan red-flag jumlah ampul (>2 ampul wajib double check/konfirmasi), dan manajemen kelelahan kerja.',
-  },
-  {
-    tm: 12,
-    topic: 'LKM 3 Kasus 3 (Overdosis Asam Tranexamat 10×) — Pertanggungjawaban Hukum Korporasi RS vs Individu',
-    text: 'Pada LKM 3 Kasus 3, keluarga pasien yang masuk ICU akibat kejang pasca-overdosis asam tranexamat 10× lipat mengajukan tuntutan ganti rugi biaya perawatan ICU dan pemulihan. Pihak manajemen RS mencoba lepas tangan dengan menyatakan bahwa "kesalahan tersebut murni tanggung jawab pribadi Perawat Rina sehingga RS tidak wajib menanggung biaya ICU pasien." Mengapa argumen manajemen RS tersebut tidak tepat menurut hukum kesehatan (UU No. 17 Tahun 2023)?',
-    options: [
-      'Karena doktrin corporate/vicarious liability dalam UU 17/2023 mewajibkan RS bertanggung jawab atas kerugian kelalaian nakes, apalagi faktor sistem kerja turut andil',
-      'Karena dalam UU 17/2023 seluruh kesalahan pemberian obat di rumah sakit membebaskan tenaga kesehatan individu sepenuhnya dari evaluasi disiplin profesi',
-      'Karena pertanggungjawaban rumah sakit hanya berlaku jika pasien merupakan peserta jaminan kesehatan swasta dan tidak berlaku untuk pasien pembiayaan umum',
-      'Karena komplikasi kejang pasca-pemberian obat secara otomatis menjadi tanggung jawab pabrik farmasi pembuat ampul asam tranexamat sebelum ditanggung rumah sakit',
-      'Karena manajemen rumah sakit wajib menanggung biaya ICU hanya apabila perawat pelaksana terbukti tidak memiliki STR aktif saat melakukan penyuntikan obat',
-    ],
-    correct: 0,
-    explanation: 'UU No. 17/2023 menegaskan tanggung jawab hukum rumah sakit atas kerugian akibat kelalaian tenaga kesehatan yang bekerja di dalamnya, apalagi bila kegagalan tata kelola sistem kerja RS menjadi faktor kontributor.',
-  },
-  {
-    tm: 12,
-    topic: 'LKM 3 Kasus 4 (Video TikTok Ruang Operasi) — Pembongkaran Argumen "Kebebasan Berekspresi"',
-    text: 'Pada LKM 3 Kasus 4, tenaga kesehatan yang mengunggah video menari di ruang operasi saat proses persalinan pasien sedang berlangsung membela diri dengan mengatakan bahwa "membuat video di TikTok adalah hak asasi kebebasan berekspresi setiap warga negara." Mengapa argumen tersebut gugur secara etis dan konstitusional/hukum?',
-    options: [
-      'Karena saat berdinas di ruang klinis, kebebasan berekspresi dibatasi secara sah oleh kewajiban melindungi hak privasi, martabat, dan keselamatan pasien',
-      'Karena regulasi rumah sakit melarang seluruh tenaga kesehatan memiliki akun media sosial aktif apa pun meskipun digunakan di luar jam dinas dan di rumah',
-      'Karena pembuatan konten hiburan di ruang tindakan sebenarnya dibenarkan sepanjang wajah pasien tidak tersorot langsung oleh kamera dan tidak menyebut nama',
-      'Karena hak kebebasan berekspresi hanya gugur apabila pasien yang sedang menjalani persalinan mengajukan gugatan perdata tertulis ke pengadilan negeri',
-      'Karena pelanggaran utamanya hanyalah penggunaan ponsel pribadi di ruang steril tanpa izin humas, bukan menyangkut martabat maupun hak privasi pasien',
-    ],
-    correct: 0,
-    explanation: 'Dalam hukum dan etika profesi, hak kebebasan berekspresi seseorang tidak pernah boleh melanggar hak asasi orang lain (hak privasi, kerahasiaan medis, martabat, dan keselamatan pasien) serta ikatan kewajiban profesional.',
-  },
-  {
-    tm: 12,
-    topic: 'LKM 3 Kasus 4 — Dampak Institusional & Krisis Kepercayaan Publik',
-    text: 'Selain sanksi etik-disiplin terhadap individu pembuat video pada LKM 3 Kasus 4, apa dampak sistemik paling serius dari viralnya konten tidak etis di ruang persalinan/operasi terhadap pelayanan kesehatan masyarakat secara luas?',
-    options: [
-      'Menimbulkan krisis kepercayaan publik sehingga pasien rentan dan ibu hamil merasa takut mengakses layanan persalinan aman karena khawatir privasinya dieksploitasi',
-      'Meningkatnya biaya operasional ruang operasi rumah sakit akibat kewajiban mengganti seluruh perangkat komunikasi medis yang digunakan oleh tim bedah',
-      'Berkurangnya jumlah mahasiswa kesehatan yang berminat mengambil peminatan kamar bedah semata-mata karena aturan larangan membawa ponsel semakin diperketat',
-      'Dampak sistemik terbatas pada penurunan rating ulasan daring rumah sakit terkait selama beberapa minggu tanpa memengaruhi perilaku pencarian pengobatan warga',
-      'Kewajiban seluruh rumah sakit menutup akses pendampingan keluarga di ruang bersalin secara permanen guna mencegah kebocoran dokumentasi tindakan medis',
-    ],
-    correct: 0,
-    explanation: 'Kepercayaan publik (public trust) adalah modal utama pelayanan kesehatan; pelanggaran privasi di ruang tindakan merusak rasa aman masyarakat untuk mengakses layanan persalinan dan pembedahan yang selamat.',
+    explanation: 'Kebebasan berekspresi tidak pernah boleh melanggar hak asasi pasien atas privasi, kerahasiaan medis, martabat, dan keselamatan di ruang tindakan klinis.',
   },
 
-  // ── TM 13: Kehilangan & Berduka / Loss & Grief (7 soal HOTS: #31–#37) ──
+  // ── MATERI 6 (TM 13 & TM 14 Bag A): Kehilangan & Berduka + Praktik Berduka (8 soal HOTS: #36–#43) ──
   {
     tm: 13,
-    topic: 'Tahapan Berduka Kübler-Ross — Dinamika Non-Linier & Kemunduran Fase',
+    topic: 'Tahapan Kübler-Ross — Sifat Non-Linier & Kemunduran Fase',
     image: '/assets/kdk/tm13-kubler-ross.png',
     imageCaption: 'Tahapan Berduka Kübler-Ross Grief Cycle — Slide 6 TM 13 KDK',
-    text: 'Perhatikan diagram Grief Cycle Kübler-Ross di atas. Seorang pasien gagal ginjal kronis yang dua bulan lalu tampak sudah tenang menerima jadwal hemodialisisnya (Acceptance), pagi ini tiba-tiba membanting buku catatan dietnya dan berteriak marah kepada perawat (Anger) setelah mendengar kabar bahwa fistula akses vaskulernya mengalami penyumbatan dan harus dioperasi ulang. Analisis keperawatan yang paling tepat terhadap perubahan perilaku pasien tersebut adalah…',
+    text: 'Perhatikan siklus Grief Cycle Kübler-Ross di atas. Seorang pasien gagal ginjal kronis yang dua bulan lalu tampak tenang menerima hemodialisis (Acceptance), pagi ini membanting buku diet dan berteriak marah saat tahu fistula aksesnya tersumbat dan harus dioperasi ulang. Analisis keperawatan paling tepat terhadap perubahan perilaku tersebut adalah…',
     options: [
-      'Tahapan berduka bersifat dinamis dan non-linier; stresor kehilangan baru dapat memicu kembalinya fase Anger sehingga perlu penerimaan tenang dan dukungan koping',
-      'Pasien sebenarnya belum pernah mencapai fase Acceptance sejati dua bulan lalu karena secara teoretis fase penerimaan bersifat final dan tidak bisa mundur lagi',
-      'Kemunculan kemarahan setelah fase penerimaan menandakan transisi langsung menuju berduka patologis kronis yang memerlukan rujukan farmakoterapi psikiatri',
-      'Perilaku membanting buku menunjukkan pasien memasuki fase Bargaining terselubung untuk menunda jadwal operasi perbaikan fistula akses vaskulernya hari ini',
-      'Perawat perlu langsung mengonfrontasi pasien bahwa kemarahannya tidak rasional agar pasien segera sadar dan kembali tenang pada tahap Acceptance sebelumnya',
+      'Berduka bersifat dinamis non-linier; krisis baru dapat memicu kembalinya Anger',
+      'Pasien belum pernah masuk Acceptance karena fase akhir tak dapat mundur',
+      'Kemarahan setelah penerimaan berarti duka patologis yang wajib psikoterapi',
+      'Membanting buku tanda fase Bargaining terselubung guna tunda operasi ulang',
+      'Perawat konfrontasi langsung pasien bahwa marahnya tidak rasional saat ini',
     ],
     correct: 0,
-    explanation: 'Kübler-Ross menegaskan bahwa kelima tahapan berduka tidak berjalan kaku satu arah (non-linier); kehilangan tambahan atau krisis klinis baru dapat memicu fluktuasi kembali ke tahap Anger, Bargaining, atau Depression.',
+    explanation: 'Kübler-Ross menegaskan kelima fase tidak berjalan linear kaku; stresor klinis atau kehilangan baru dapat memicu fluktuasi kembali ke Anger, Bargaining, atau Depression.',
   },
   {
     tm: 13,
-    topic: 'Alur Askep NANDA–NOC–NIC — Penentuan Diagnosis 00301 vs 00302 vs 00285',
+    topic: 'Alur Askep NANDA–NOC–NIC — Pembedaan NANDA 00285 vs 00301 vs 00302',
     image: '/assets/kdk/tm13-askep-nanda.png',
     imageCaption: 'Alur Asuhan Keperawatan Pasien Kehilangan (NANDA–NOC–NIC) — Slide TM 13 KDK',
-    text: 'Merujuk pada bagan Alur Asuhan Keperawatan Pasien Kehilangan (NANDA 00301, 00302, 00285) di atas, seorang pria berusia 45 tahun yang kehilangan istrinya empat bulan lalu datang ke poli keperawatan komunitas dan berkata: "Saya masih sering sedih, tetapi saya ingin belajar cara mengelola rasa rindu ini dengan sehat, saya ingin mulai mengikuti kelompok dukungan di masjid dan merapikan kembali jadwal makan anak-anak saya." Diagnosis keperawatan NANDA yang paling akurat untuk kondisi pria tersebut adalah…',
+    text: 'Merujuk pada bagan NANDA–NOC–NIC di atas, seorang pria 45 tahun yang istrinya wafat empat bulan lalu berkata saat kunjungan poli: "Saya masih sering rindu, tetapi saya ingin belajar mengelola kesedihan ini dengan sehat, ikut kelompok dukungan masjid, dan merapikan kembali jadwal makan anak-anak." Diagnosis keperawatan NANDA yang paling akurat adalah…',
     options: [
-      'Kesiapan untuk Berduka yang Lebih Mendalam (NANDA 00285) karena klien menunjukkan motivasi aktif dan pola koping konstruktif menuju resolusi duka sehat',
-      'Berduka Maladaptif (NANDA 00301) karena klien masih merasakan kesedihan dan rasa rindu yang berulang hingga bulan keempat pascakepergian istrinya',
-      'Risiko Berduka Maladaptif (NANDA 00302) karena keterlibatan klien pada kelompok dukungan komunitas menandakan ketergantungan emosional pada pihak luar',
-      'Penyangkalan Tidak Efektif karena keinginan merapikan jadwal makan anak dianggap sebagai upaya menghindari rasa sedih akibat kehilangan pasangan hidupnya',
-      'Koping Keluarga Menurun karena klien memilih mencari kelompok dukungan di luar rumah alih-alih menyimpan seluruh perasaan dukanya secara mandiri di rumah',
+      'Kesiapan Berduka Lebih Mendalam (NANDA 00285)',
+      'Berduka Maladaptif Kronis (NANDA 00301)',
+      'Risiko Berduka Maladaptif (NANDA 00302)',
+      'Penyangkalan Tidak Efektif (NANDA 00072)',
+      'Ketidakberdayaan Koping (NANDA 00074)',
     ],
     correct: 0,
-    explanation: 'NANDA 00285 (Kesiapan untuk Berduka yang Lebih Mendalam / Promosi Kesehatan) ditegakkan ketika klien yang mengalami kehilangan menunjukkan keinginan dan langkah konstruktif untuk memproses dukanya menuju pemulihan.',
+    explanation: 'NANDA 00285 (Readiness for Enhanced Grieving) dipilih saat klien menunjukkan motivasi aktif dan koping konstruktif untuk memproses dukanya menuju resolusi sehat.',
   },
   {
     tm: 13,
-    topic: 'Studi Kasus TM 13 — Janda 58 Tahun (7 Bulan Pasca-Kehilangan Suami)',
-    text: 'Pada studi kasus resmi slide TM 13, seorang perempuan berusia 58 tahun telah kehilangan suaminya 7 bulan yang lalu. Saat dikunjungi perawat, klien masih tampak sangat murung, mengalami insomnia kronis, nafsu makan turun drastis, jarang keluar kamar, dan berkata bahwa hidupnya terasa hampa karena selama 35 tahun pernikahan seluruh urusan rumah tangga dan sosial selalu bergantung penuh pada almarhum suaminya. Mengapa klien pada kasus ini mengalami hambatan berat menuju tahap Acceptance, dan apa intervensi NIC yang paling tepat?',
+    topic: 'Studi Kasus TM 13 — Janda 58 Tahun (7 Bulan) & Ketergantungan Peran Tinggi',
+    text: 'Pada studi kasus slide TM 13, seorang perempuan 58 tahun kehilangan suami 7 bulan lalu, masih tampak sangat murung, insomnia kronis, tidak keluar kamar, dan merasa hidupnya hampa karena selama 35 tahun pernikahan seluruh urusan rumah tangga maupun sosial bergantung penuh pada almarhum. Apa faktor penghambat utama resolusi dukanya dan intervensi NIC yang tepat?',
     options: [
-      'Ketergantungan peran tinggi dan sempitnya dukungan sosial memicu Berduka Maladaptif; intervensi memadukan NIC Dukungan Berduka dan Peningkatan Koping bertahap',
-      'Faktor usia 58 tahun merupakan penyebab tunggal hambatan duka sehingga intervensi difokuskan penuh pada terapi nutrisi tinggi kalori dan obat tidur rutin',
-      'Durasi tujuh bulan masih tergolong fase Denial awal sehingga perawat cukup melakukan observasi pasif tanpa melatih kemandirian peran sosial maupun rumah tangga',
-      'Klien perlu segera diminta menyingkirkan seluruh barang kenangan almarhum suami agar proses pelepasan ikatan emosional berlangsung cepat menuju Acceptance',
-      'Intervensi NIC difokuskan pada pembatasan pembicaraan mengenai almarhum suami setiap kunjungan supaya klien tidak terus-menerus mengingat masa lalu pernikahannya',
+      'Ketergantungan peran tinggi & minim jaringan sosial; terapkan Dukungan Berduka & Peningkatan Koping',
+      'Faktor usia 58 tahun menjadi penyebab tunggal sehingga fokus penuh hanya pada terapi nutrisi serta sedatif',
+      'Durasi tujuh bulan tergolong fase Denial normal sehingga cukup observasi pasif tanpa melatih peran baru',
+      'Klien harus segera diminta membuang seluruh barang kenangan suami agar pelepasan ikatan cepat selesai',
+      'Batasi seluruh pembicaraan tentang almarhum setiap kunjungan agar ingatan duka klien tidak sering terpicu',
     ],
     correct: 0,
-    explanation: 'Dari 8 faktor yang memengaruhi berduka, sifat hubungan yang sangat bergantung (high dependency relationship) dan minimnya aktivitas sosial membuat kehilangan pasangan sekaligus meruntuhkan peran harian klien, sehingga butuh fasilitasi duka dan pemberdayaan koping bertahap.',
+    explanation: 'Hubungan ketergantungan tinggi dan sempitnya dukungan sosial (2 dari 8 faktor berduka) membuat kehilangan pasangan sekaligus meruntuhkan struktur hidup harian klien.',
   },
   {
     tm: 13,
-    topic: 'Anticipatory Grief (Berduka Antisipatif) — Risiko Pelepasan Ikatan Prematur',
-    text: 'Keluarga dari seorang pasien koma berkepanjangan di ruang rawat intensif telah melalui proses berduka antisipatif (anticipatory grief) selama dua bulan. Pada minggu kesembilan, perawat memperhatikan bahwa keluarga mulai sangat jarang berkunjung, tidak lagi mengajak bicara atau menyentuh tangan pasien saat datang, dan berbicara seolah-olah pasien sudah tiada. Risiko psikososial apa yang sedang terjadi pada proses anticipatory grief tersebut, dan bagaimana peran perawat?',
+    topic: 'Anticipatory Grief — Risiko Pelepasan Ikatan Prematur pada Pasien Koma',
+    text: 'Keluarga pasien koma lama di ICU telah menjalani proses anticipatory grief selama dua bulan. Pada minggu kesembilan, keluarga hampir berhenti menjenguk, tidak menyentuh tangan pasien, dan mulai membicarakan pasien seolah-olah telah tiada. Risiko psikososial apa yang sedang terjadi dan bagaimana respons perawat?',
     options: [
-      'Terjadi pelepasan ikatan emosional prematur sebelum pasien wafat; perawat mendampingi keluarga menjaga kehadiran hangat sekaligus kesiapan koping realistis',
-      'Keluarga telah mencapai resolusi berduka antisipatif secara sehat sehingga perawat perlu mendukung pengurangan frekuensi kunjungan demi mencegah kelelahan emosional',
-      'Kondisi tersebut menandakan keluarga masih terjebak pada fase Denial sehingga perawat harus menegaskan ulang prognosis terminal pasien dengan bahasa lebih keras',
-      'Perilaku menjauh merupakan mekanisme perlindungan wajar pada pasien koma yang tidak lagi membutuhkan stimulasi sentuhan maupun kehadiran suara keluarganya',
-      'Perawat perlu membatasi interaksi langsung keluarga dengan pasien dan mengalihkan seluruh dukungan psikososial kepada sesi konseling pascakematian saja nanti',
+      'Terjadi pelepasan ikatan emosional prematur; perawat jaga kehadiran hangat keluarga & koping realistis',
+      'Keluarga sudah mencapai resolusi berduka sempurna sehingga pengurangan kunjungan perlu terus didorong',
+      'Perilaku tersebut menunjukkan fase Denial awal sehingga dokter perlu menegaskan ulang status terminal',
+      'Menjauh adalah reaksi wajar karena pasien koma tidak lagi membutuhkan stimulasi sentuhan suara hangat',
+      'Batasi interaksi keluarga dengan pasien di ruang ICU sampai sesi konseling pascakematian berlangsung',
     ],
     correct: 0,
-    explanation: 'Meskipun anticipatory grief membantu keluarga bersiap menghadapi kehilangan, apabila berlangsung lama dapat memicu risiko pelepasan ikatan prematur (keluarga menjauh saat pasien masih hidup dan masih butuh sentuhan/kehadiran keluarga).',
+    explanation: 'Anticipatory grief berkepanjangan berisiko memicu pelepasan ikatan prematur sebelum pasien benar-benar wafat; perawat membantu keluarga menjaga kehadiran bermakna.',
   },
   {
     tm: 13,
-    topic: 'Perceived Loss vs Actual Loss pada Pasien Pensiun & Penyakit Kronis',
-    text: 'Seorang mantan kepala sekolah berusia 61 tahun yang baru pensiun dan didiagnosis hipertensi ringan mengeluh merasa tidak berharga, mudah tersinggung, dan merasa tidak lagi dihormati oleh orang sekitar, meskipun secara finansial tabungannya sangat cukup dan kondisi fisiknya bugar. Tetangganya menganggap keluhan tersebut mengada-ada karena tidak ada anggota keluarga atau harta yang hilang. Analisis konsep kehilangan (TM 13) yang paling tepat digunakan perawat adalah…',
+    topic: 'Perceived Loss pada Masa Pensiun & Kehilangan Peran Sosial',
+    text: 'Seorang mantan kepala sekolah 61 tahun yang baru pensiun merasa tidak berharga, hampa, dan mudah tersinggung meski tabungan cukup, tubuh relatif bugar, dan seluruh keluarga lengkap. Konsep kehilangan paling tepat untuk memahami penderitaan psikologis klien tersebut adalah…',
     options: [
-      'Klien mengalami Perceived Loss pada aspek diri (peran, status, harga diri) yang berdampak nyata secara psikologis sehingga perlu validasi empatik dan peran baru',
-      'Klien mengalami Actual Loss kategori objek eksternal karena berakhirnya masa dinas otomatis menghilangkan fasilitas jabatan dan lingkungan kerja sehari-harinya',
-      'Respons emosional klien belum tergolong kehilangan menurut konsep keperawatan karena tidak disertai kematian orang terdekat maupun hilangnya fungsi organ fisik',
-      'Keluhan mudah tersinggung semata-mata merupakan efek fisiologis diagnosis hipertensi ringan sehingga cukup ditangani lewat edukasi diet rendah garam dan obat',
-      'Klien mengalami Anticipatory Grief terhadap proses penuaan sehingga intervensi terbaik adalah menasihatinya agar bersyukur atas kondisi finansial yang sudah mapan',
+      'Perceived Loss pada aspek peran & harga diri',
+      'Actual Loss akibat hilangnya objek aset luar',
+      'Anticipatory Grief menjelang masa lanjut usia',
+      'Disenfranchised Grief tanpa dukungan keluarga',
+      'Efek samping fisiologis diagnosis hipertensi',
     ],
     correct: 0,
-    explanation: 'Perceived loss (kehilangan yang dirasakan secara internal/subjektif, seperti hilangnya peran sosial, wibawa, atau rasa percaya diri saat pensiun) memicu respons berduka nyata yang wajib divalidasi dan difasilitasi adaptasinya oleh perawat.',
+    explanation: 'Perceived loss bersifat subjektif-internal (hilangnya wibawa, peran kerja, harga diri pascapensiun), namun memicu respons berduka nyata yang perlu divalidasi.',
   },
   {
     tm: 13,
-    topic: 'Menghadapi Fase Anger (Kemarahan) yang Diarahkan kepada Perawat',
-    text: 'Seorang suami yang istrinya baru saja didiagnosis mengalami kegagalan organ multipel di ICU berkata dengan nada tinggi kepada perawat: "Kenapa dari kemarin infus dan alat-alat ini tidak membuat istri saya sadar?! Kalian semua di sini kerjanya lambat sekali!" Padahal seluruh terapi dan pemantauan telah dijalankan tepat waktu sesuai standar. Respons terapeutik perawat yang memahami mekanisme fase Anger (Kübler-Ross) adalah…',
+    topic: 'Respons Terapeutik Perawat pada Fase Kemarahan (Anger) Keluarga',
+    text: 'Suami dari pasien kritis di ICU membentak perawat jaga: "Dari kemarin infus dan alat ini tidak membuat istri saya bangun! Kerja kalian lambat sekali!" Padahal seluruh terapi telah berjalan tepat waktu sesuai prosedur. Respons terapeutik perawat yang memahami mekanisme fase Anger adalah…',
     options: [
-      'Tetap tenang dan non-defensif karena memahami marah itu proyeksi cemas, memvalidasi perasaan suami, lalu menjelaskan perkembangan perawatan secara terstruktur',
-      'Menunjukkan lembar catatan tindakan lengkap secara tegas agar suami menyadari seluruh prosedur sudah tepat waktu dan segera menarik kembali tuduhan kelambatan',
-      'Meminta suami meninggalkan ruang tunggu ICU terlebih dahulu hingga emosinya mereda sepenuhnya sebelum tim perawat bersedia memberikan penjelasan perkembangan',
-      'Menyetujui keluhan suami secara umum bahwa proses pemulihan memang lambat agar perdebatan segera berakhir tanpa perlu membahas kondisi gagal organ istrinya',
-      'Mengalihkan sepenuhnya komunikasi dengan suami kepada dokter spesialis karena perawat pelaksana sebaiknya tidak menanggapi ekspresi kemarahan keluarga pasien',
+      'Tetap tenang non-defensif karena marah ialah proyeksi cemas, validasi perasaan, lalu jelaskan perkembangan',
+      'Tunjukkan lembar catatan jam tindakan secara tegas agar suami menyadari seluruh prosedur sudah tepat waktu',
+      'Minta suami keluar meninggalkan ruang tunggu ICU dahulu hingga emosinya reda sebelum diberi penjelasan lagi',
+      'Setujui saja keluhan suami bahwa perawatan memang lambat agar perdebatan segera berhenti tanpa penjelasan',
+      'Alihkan seluruh komunikasi dengan suami kepada dokter jaga karena perawat pelaksana tidak perlu menanggapi',
     ],
     correct: 0,
-    explanation: 'Pada fase Anger, keluarga sering memproyeksikan rasa tidak berdaya kepada staf terdekat; sikap tenang, non-defensif, dan empatik perawat meredakan eskalasi emosi dan membuka ruang komunikasi terapeutik.',
+    explanation: 'Kemarahan pada fase Anger adalah proyeksi rasa tak berdaya keluarga; sikap tenang, tidak defensif, dan validasi empatik menurunkan eskalasi emosi.',
   },
   {
     tm: 13,
-    topic: 'Kepekaan Budaya dalam Ekspresi Berduka (Cultural Grief Expression)',
-    text: 'Di sebuah ruang rawat inap, terdapat dua keluarga yang baru saja kehilangan anggota keluarganya pada malam yang sama. Keluarga pertama berasal dari latar budaya yang mengekspresikan duka dengan menangis meratap keras bersama kerabat, sedangkan keluarga kedua berasal dari latar budaya yang memandang ketabahan harus ditunjukkan dengan sikap diam tenang tanpa meneteskan air mata di depan orang luar. Bagaimana penilaian dan tindakan keperawatan yang peka budaya (culturally congruent grief care)?',
+    topic: 'Kepekaan Budaya dalam Ekspresi Berduka (8 Faktor Berduka)',
+    text: 'Dua keluarga baru kehilangan orang tercinta di bangsal yang sama: Keluarga X mengekspresikan duka dengan meratap menangis keras bersama kerabat, sedangkan Keluarga Y menunjukkan ketabahan dengan sikap diam tenang tanpa meneteskan air mata di depan petugas. Penilaian asuhan berduka yang peka budaya adalah…',
     options: [
-      'Memahami keduanya ekspresi duka valid sesuai norma budaya; memfasilitasi ruang privat bagi keluarga pertama serta hadir suportif bagi keluarga kedua tanpa menghakimi',
-      'Mendorong keluarga kedua agar segera mengekspresikan tangisan di ruang perawatan karena sikap diam tenang selalu menandakan penyangkalan duka yang tidak sehat',
-      'Meminta keluarga pertama menahan suara ratapan demi ketenangan bangsal sekaligus menilai mereka berisiko lebih tinggi mengalami berduka maladaptif dibanding keluarga kedua',
-      'Menerapkan protokol pendampingan duka yang seragam bagi kedua keluarga tanpa membedakan latar budaya agar pelayanan keperawatan dianggap objektif dan adil',
-      'Mengurangi kehadiran perawat pada keluarga kedua karena sikap tenang mereka menandakan kebutuhan dukungan psikososial sudah terpenuhi secara mandiri oleh keluarga',
+      'Keduanya ekspresi valid; beri ruang privat Keluarga X dan tetap hadir suportif bagi Keluarga Y',
+      'Dorong Keluarga Y segera menangis keras di bangsal karena sikap diam tenang pertanda Denial',
+      'Tegur Keluarga X agar menahan ratapan serta nilai mereka lebih berisiko mengalami duka maladaptif',
+      'Terapkan pendampingan seragam tanpa mempertimbangkan budaya agar tetap dianggap objektif adil',
+      'Kurangi kunjungan pada Keluarga Y karena ketenangan mereka berarti masalah emosi telah selesai',
     ],
     correct: 0,
-    explanation: 'Konteks sosial-budaya adalah salah satu dari 8 faktor utama yang memengaruhi ekspresi berduka; ekspresi vokal maupun ketenangan hening sama-sama merupakan respons duka yang valid dalam budayanya masing-masing.',
+    explanation: 'Sosial-budaya adalah faktor utama ekspresi berduka; ekspresi vokal maupun diam bermartabat sama-sama wajar bila sesuai norma budaya klien.',
+  },
+  {
+    tm: 14,
+    topic: 'Praktik Asuhan Berduka (LKM 4 Bag A) — Remaja Kehilangan Orang Tua & Penurunan Nilai',
+    text: 'Pada praktik LKM 4 Bagian A, seorang siswa SMP (14 tahun) yang ayahnya baru wafat dua bulan lalu sering melamun di kelas, nilai turun, dan mudah menangis saat ditanya tugas, sehingga mulai diejek teman sekelas. Intervensi kolaboratif perawat PKPR/UKS bersama guru dan ibu siswa yang paling tepat adalah…',
+    options: [
+      'Beri dukungan duka individual, koordinasi penyesuaian tugas suportif guru, & tumbuhkan empati kelas',
+      'Berikan teguran disiplin kepada pengekek saja sambil tetap menuntut siswa mengejar seluruh tugas tertunda',
+      'Sarankan siswa mengambil cuti sekolah penuh dua bulan di rumah agar terhindar dari tuntutan nilai ulangan',
+      'Arahkan siswa mengikuti bimbingan belajar tambahan setiap sore supaya nilai ulangannya kembali meningkat',
+      'Tunggu sampai enam bulan pascakehilangan sebelum memberikan konseling duka terstruktur bagi siswa remaja',
+    ],
+    correct: 0,
+    explanation: 'Penurunan konsentrasi adalah respons kognitif berduka yang normal pada remaja; intervensi mengintegrasikan dukungan duka bersama keluarga, adaptasi akademik suportif, dan pencegahan ejekan sebaya.',
   },
 
-  // ── TM 14: LKM 4 Praktik Berduka & Pencegahan Bullying Remaja (6 soal HOTS: #38–#43) ──
-  {
-    tm: 14,
-    topic: 'Membedakan Konflik Sebaya Setara vs Bullying Relasional/Cyberbullying (LKM 4)',
-    text: 'Seorang guru SMP berkonsultasi kepada perawat Puskesmas mengenai dua kejadian di kelasnya. Kejadian 1: Dua siswa berselisih pendapat saat menentukan tema mading kelas, sempat beradu argumen selama 10 menit, lalu berdamai setelah jam istirahat. Kejadian 2: Sekelompok lima siswa populer secara rutin selama dua bulan membuat grup obrolan khusus untuk menyebarkan foto editan memalukan seorang siswa pendiam, melarang teman sekelas lain berbicara dengannya, dan menyembunyikan tasnya setiap minggu. Analisis pembeda yang paling tepat menurut materi LKM 4 adalah…',
-    options: [
-      'Kejadian 1 konflik sebaya setara, sedangkan Kejadian 2 bullying (relasional, fisik barang, cyberbullying) karena sengaja menyakiti, berulang, dan timpang kuasa',
-      'Kejadian 1 termasuk bullying verbal sementara karena melibatkan adu argumen keras di kelas, sedangkan Kejadian 2 hanya kenakalan digital tanpa kontak fisik',
-      'Kedua kejadian sama-sama termasuk kategori bullying ringan karena sama-sama menimbulkan ketidaknyamanan emosional pada siswa di lingkungan sekolah menengah',
-      'Kejadian 2 hanya memenuhi unsur cyberbullying melalui grup obrolan, sementara melarang teman berbicara dan menyembunyikan tas bukan bagian dari pola perundungan',
-      'Kejadian 2 belum dapat diklasifikasikan sebagai bullying berat selama orang tua siswa pendiam belum mengajukan laporan resmi dan tidak ada cedera fisik terlihat',
-    ],
-    correct: 0,
-    explanation: 'Inti pembeda bullying (LKM 4) adalah adanya kesengajaan merugikan, repetisi (berulang selama dua bulan), dan ketidakseimbangan kuasa/kekuatan (kelompok 5 siswa populer vs 1 siswa pendiam), baik melalui pengucilan relasional maupun media digital.',
-  },
-  {
-    tm: 14,
-    topic: 'Asuhan Terpadu Korban Bullying dengan Gejala Psikosomatis & Penolakan Sekolah',
-    text: 'Seorang siswi kelas VII SMP (13 tahun) dibawa ibunya ke Puskesmas karena setiap Senin sampai Jumat pagi selalu mengeluh mual hebat, nyeri ulu hati, dan gemetar saat hendak memakai seragam sekolah, namun keluhan fisik tersebut hilang saat hari libur. Pemeriksaan fisik abdomen dan laboratorium dalam batas normal. Saat perawat mengajak siswi tersebut berbicara secara empat mata di ruang PKPR yang aman, siswi menangis dan mengaku diejek fisiknya setiap hari di grup angkatan dan di kantin sekolah. Langkah intervensi keperawatan yang paling komprehensif adalah…',
-    options: [
-      'Memvalidasi trauma siswi, mengkaji kecemasan/keamanan jiwa, mengedukasi dukungan komunikasi keluarga, dan berkolaborasi rahasia dengan BK/UKS untuk menghentikan bullying',
-      'Menjelaskan kepada ibu bahwa keluhan mual bersifat psikogenik ringan sehingga cukup diberikan vitamin penambah nafsu makan dan latihan relaksasi sebelum berangkat sekolah',
-      'Menjaga kerahasiaan total dengan tidak memberi tahu orang tua maupun pihak sekolah sama sekali sambil hanya melatih siswi mengabaikan ejekan teman sebayanya di kantin',
-      'Menyarankan ibu segera mengajukan surat izin belajar dari rumah selama satu semester penuh agar keluhan nyeri ulu hati mereda tanpa melibatkan pihak guru BK sekolah',
-      'Memfokuskan intervensi pada terapi simtomatik keluhan lambung terlebih dahulu di Puskesmas selama sebulan sebelum mempertimbangkan pengkajian ulang masalah perundungan',
-    ],
-    correct: 0,
-    explanation: 'Keluhan psikosomatis pagi hari (school refusal) adalah manifestasi fisik dari kecemasan/trauma bullying; penanganannya menuntut konseling terapeutik korban, edukasi pola asuh suportif keluarga, dan intervensi lingkungan sekolah.',
-  },
-  {
-    tm: 14,
-    topic: '6 Langkah Dasar Remaja Mengatasi Bullying — Meluruskan Sikap Victim-Blaming',
-    text: 'Saat seorang siswa SMP memberanikan diri melapor (*speak up*) bahwa dirinya diancam dan diperas uang sakunya secara berulang oleh kakak kelas di belakang kantin, seorang oknum dewasa justru berkata: "Kamu sih jalan sendirian lewat belakang kantin dan kelihatan lemah, makanya jangan cengeng, lawan saja sendiri!" Ditinjau dari 4 Faktor Pemicu dan 6 Langkah Dasar pada materi LKM 4, mengapa respons tersebut sangat merusak upaya pencegahan *bullying*?',
-    options: [
-      'Karena victim-blaming dan anjuran melawan sendiri mengabaikan ketimpangan kuasa, mematikan keberanian speak up, serta memperparah trauma psikologis korban',
-      'Karena anjuran melawan sendiri hanya tepat diterapkan pada perundungan verbal di media sosial dan kurang sesuai bila pelaku berasal dari tingkat kelas berbeda',
-      'Karena dalam 6 Langkah Dasar LKM 4 korban memang seharusnya menghindari area kantin sepenuhnya dahulu sebelum melapor kepada guru atau orang tua di sekolah',
-      'Karena respons tersebut sebenarnya efektif membangun ketahanan mental remaja namun kurang tepat apabila disampaikan sebelum orang tua korban dipanggil ke sekolah',
-      'Karena masalah pemerasan uang saku di belakang kantin tergolong konflik disiplin biasa sehingga tidak memerlukan perlindungan sistemik dari otoritas sekolah',
-    ],
-    correct: 0,
-    explanation: 'Dalam bullying terdapat ketidakseimbangan kuasa (power imbalance) sehingga korban tidak berada pada posisi setara untuk "melawan sendiri"; keberanian melapor ke otoritas sekolah justru adalah langkah benar yang wajib dilindungi.',
-  },
-  {
-    tm: 14,
-    topic: 'Intervensi Keperawatan Jiwa pada Pelaku Bullying & Keluarga Pelaku',
-    text: 'Dalam program kolaborasi Puskesmas dan SMP untuk menangani seorang siswa remaja yang berulang kali menjadi pelaku intimidasi verbal dan *cyberbullying*, perawat kesehatan jiwa melakukan pengkajian keluarga dan menemukan bahwa siswa tersebut sering menerima hukuman fisik keras serta makian verbal di rumah setiap kali nilai ujiannya turun. Pendekatan intervensi keperawatan yang tepat terhadap pelaku dan keluarganya adalah…',
-    options: [
-      'Menegakkan konsekuensi disiplin edukatif yang jelas, memberi konseling regulasi emosi dan empati bagi remaja, serta mengedukasi pola asuh tanpa kekerasan di rumah',
-      'Membebaskan remaja pelaku dari sanksi disiplin sekolah karena perilaku intimidasinya terbukti merupakan dampak langsung dari kekerasan pola asuh di lingkungan keluarga',
-      'Menfokuskan sanksi skorsing tegas kepada remaja pelaku saja di sekolah tanpa mengintervensi dinamika komunikasi orang tua karena urusan rumah di luar kewenangan UKS',
-      'Mempertemukan pelaku dan korban dalam satu ruangan secara langsung pada sesi pertama untuk bermaafan sebelum pelaku mendapatkan pelatihan regulasi emosi maupun empati',
-      'Mengarahkan konseling hanya pada peningkatan strategi belajar remaja agar nilai ujiannya membaik sehingga orang tuanya tidak lagi memberikan hukuman keras di rumah',
-    ],
-    correct: 0,
-    explanation: 'Perspektif keperawatan kesehatan jiwa pada LKM 4 menangani pelaku secara akuntabel sekaligus terapeutik: menghentikan perilaku agresif, membangun empati/regulasi emosi, dan memutus rantai kekerasan dalam pola asuh keluarga.',
-  },
-  {
-    tm: 14,
-    topic: 'Sinergi 5 Pihak (Sekolah, Keluarga, Masyarakat, Nakes, & Inovasi Digital) dalam LKM 4',
-    text: 'Sebuah SMP telah memasang poster anti-bullying di koridor sekolah, tetapi insiden perundungan di luar gerbang sekolah dan di grup media sosial tetap tinggi karena orang tua acuh terhadap aktivitas gawai anak, warung sekitar sekolah membiarkan siswa berkumpul mengintimidasi adik kelas, dan belum ada alur rujukan konseling ke Puskesmas. Berdasarkan analisis Faktor Pemicu ke-4 pada LKM 4, mengapa program sekolah tersebut belum berhasil?',
-    options: [
-      'Karena pencegahan tidak cukup parsial di sekolah, melainkan butuh sinergi 5 pihak: Sekolah, Keluarga, Masyarakat sekitar, Layanan Kesehatan, dan Inovasi Digital',
-      'Karena poster anti-bullying di koridor sekolah perlu diganti seluruhnya dengan pemasangan kamera pengawas di gerbang sekolah tanpa melibatkan warga maupun Puskesmas',
-      'Karena pencegahan perundungan di luar jam pelajaran sepenuhnya merupakan tanggung jawab orang tua di rumah dan bukan bagian dari jejaring kolaborasi sekolah',
-      'Karena program anti-bullying baru dapat berjalan efektif apabila seluruh siswa SMP dilarang menggunakan gawai dan media sosial hingga lulus jenjang menengah pertama',
-      'Karena fokus utama pencegahan seharusnya diarahkan pada pemberian sanksi denda bagi pemilik warung sekitar dibandingkan membangun alur konseling bersama tenaga kesehatan',
-    ],
-    correct: 0,
-    explanation: 'Resume LKM 4 menegaskan bahwa bullying terjadi lintas ruang (sekolah, rumah/gawai digital, lingkungan masyarakat), sehingga solusinya wajib melibatkan kolaborasi terpadu 5 elemen: sekolah, keluarga, masyarakat, tenaga kesehatan, dan inovasi digital.',
-  },
-  {
-    tm: 14,
-    topic: 'Integrasi Praktik Berduka LKM 4 — Remaja dengan Kehilangan Orang Tua & Penurunan Akademik',
-    text: 'Seorang siswa SMP berusia 14 tahun yang kehilangan ayahnya dua bulan lalu akibat serangan jantung mendadak tampak sering melamun di kelas, nilai ulangannya turun, dan mudah menangis ketika guru menanyakan tugas rumah. Beberapa teman sekelasnya mulai mengejeknya sebagai "anak cengeng dan pemalas". Tindakan kolaboratif perawat UKS/Puskesmas bersama guru yang mengintegrasikan Bagian A (Asuhan Berduka) dan Bagian B (Pencegahan Bullying) LKM 4 adalah…',
-    options: [
-      'Memberi pendampingan duka individual bersama ibu, mengoordinasikan penyesuaian beban belajar suportif dengan guru, serta mengintervensi kelas menumbuhkan empati',
-      'Memfokuskan intervensi pada teguran disiplin terhadap teman yang mengejek saja sambil tetap mewajibkan siswa mengejar ketertinggalan nilai agar fokusnya kembali',
-      'Menyarankan siswa mengambil cuti belajar penuh selama dua bulan ke depan di rumah supaya terhindar dari ejekan teman sekelas dan tekanan tugas pelajaran sekolah',
-      'Mengarahkan siswa segera mengikuti bimbingan belajar tambahan setiap sore untuk memperbaiki nilai ulangannya agar tidak lagi mendapat julukan pemalas dari teman',
-      'Menunggu hingga enam bulan pascakehilangan ayah sebelum memberikan konseling duka terstruktur karena reaksi menangis dan melamun masih dianggap wajar pada remaja',
-    ],
-    correct: 0,
-    explanation: 'Kasus ini menggabungkan dua inti LKM 4: penurunan konsentrasi adalah respons kognitif-emosional normal pada remaja yang berduka mendadak, sementara ejekan sebaya harus segera diintervensi dengan promosi empati agar tidak berkembang menjadi bullying di atas duka.',
-  },
-
-  // ── TM 15 + CPMK 3: IPE-CP & Standar Praktik Profesional (7 soal HOTS: #44–#50) ──
+  // ── MATERI 7 (TM 15 & CPMK 3): Konsep IPE–IPC & Kolaborasi Interprofesional (7 soal HOTS: #44–#50) ──
   {
     tm: 15,
-    topic: 'Pencegahan Siloed Care melalui Rekonsiliasi Kolaboratif di CPPT (Domain 2 & 4 IPEC)',
-    text: 'Seorang pasien lansia dirawat dengan gagal jantung kongestif dan osteoartritis lutut. Di lembar CPPT, dokter spesialis jantung menginstruksikan pembatasan cairan ketat dan diuretik furosemid, sementara konsulen nyeri dari tim lain menuliskan tambahan obat antiinflamasi NSAID dosis tinggi yang berisiko menahan natrium/air dan memperburuk fungsi ginjal serta gagal jantung pasien. Saat perawat primer menelaah CPPT, tindakan kolaboratif yang paling tepat sesuai Domain 2 dan Domain 4 IPEC adalah…',
+    topic: 'Pencegahan Siloed Care di CPPT (Domain 2 & 4 IPEC)',
+    text: 'Pasien lansia dirawat dengan gagal jantung kongestif dan osteoartritis. Di CPPT, dokter jantung membatasi cairan dan memberi furosemid, sedangkan konsulen nyeri dari tim lain meresepkan NSAID dosis tinggi yang berisiko meretensi natrium dan merusak ginjal. Saat menelaah CPPT, tindakan kolaboratif perawat sesuai Domain 2 dan 4 IPEC adalah…',
     options: [
-      'Segera mengomunikasikan potensi kontradiksi terapi via SBAR bersama apoteker klinis dan kedua dokter sebelum obat diberikan agar regimen nyeri disesuaikan aman',
-      'Tetap memberikan obat NSAID dosis pertama sesuai instruksi tertulis konsulen nyeri, lalu memantau ketat produksi urine pasien selama 24 jam sebelum melapor ulang',
-      'Menunda sendiri pemberian NSAID tanpa menghubungi konsulen nyeri maupun apoteker klinis karena instruksi spesialis jantung dinilai memiliki prioritas klinis lebih tinggi',
-      'Menyerahkan sepenuhnya evaluasi interaksi obat kepada apoteker ruangan pada jadwal rekonsiliasi besok pagi agar tidak melampaui kewenangan profesi medis di CPPT',
-      'Memberikan separuh dosis NSAID yang diinstruksikan sebagai jalan tengah sementara sambil menuliskan catatan kecil di lembar CPPT untuk dibaca saat visite siang',
+      'Komunikasikan kontradiksi terapi via SBAR ke apoteker dan kedua dokter',
+      'Tetap berikan dosis pertama NSAID lalu pantau produksi urine 24 jam',
+      'Tunda sendiri pemberian NSAID tanpa menghubungi konsulen nyeri maupun tim',
+      'Serahkan evaluasi interaksi obat ke jadwal rekonsiliasi farmasi besok',
+      'Berikan separuh dosis NSAID sementara sambil menulis catatan kecil CPPT',
     ],
     correct: 0,
-    explanation: 'Perawat dan apoteker klinis yang berkolaborasi aktif menelaah CPPT (Domain 2 Roles & Domain 4 Teamwork) berfungsi sebagai jaring pengaman yang mencegah bahaya siloed care/fragmentasi resep antar-spesialis.',
+    explanation: 'Telaah kolaboratif CPPT oleh perawat bersama apoteker dan dokter (Domain 2 Roles & Domain 4 Teamwork) menjadi pengaman penting melawan siloed care/fragmentasi terapi.',
   },
   {
     tm: 15,
-    topic: 'Aplikasi Komunikasi SBAR & TBAK pada Situasi Kritis Sepsis Maternal',
-    text: 'Pada pukul 02.00 dini hari, seorang ibu pascapersalinan hari ke-2 mengalami demam menggigil 39,4°C, tekanan darah turun menjadi 85/50 mmHg, nadi 128×/m, frekuensi napas 28×/m, dan lokia berbau busuk. Perawat menghubungi dokter spesialis obstetri melalui telepon. Urutan pelaporan dan konfirmasi instruksi yang paling akurat mencerminkan standar komunikasi interprofesional (Domain 3 IPEC) adalah…',
+    topic: 'Komunikasi SBAR & TBAK pada Situasi Kritis Sepsis Maternal (Domain 3)',
+    text: 'Pukul 02.00 WIB, ibu pascapersalinan H+2 demam 39,4°C, TD 85/50 mmHg, nadi 128×/menit, RR 28×/menit, dan lokia berbau busuk. Saat menelepon dokter spesialis obstetri untuk eskalasi sepsis, standar komunikasi interprofesional (Domain 3 IPEC) yang paling akurat dijalankan perawat adalah…',
     options: [
-      'Melaporkan terstruktur via SBAR (Situasi syok/sepsis, Background persalinan H+2, Assessment TTV/lokia, Recommendation resusitasi/antibiotik) lalu TBAK instruksi',
-      'Menyampaikan kronologi persalinan secara rinci dari pembukaan awal dahulu baru melaporkan tekanan darah terakhir, lalu langsung menyiapkan infus sebelum menutup telepon',
-      'Mengirimkan foto lembar observasi tanda vital melalui pesan singkat ke dokter spesialis terlebih dahulu lalu menunggu balasan tertulis sebelum memulai tindakan cairan',
-      'Melaporkan keluhan demam tinggi dan meminta instruksi antipiretik lewat telepon, sedangkan verifikasi ulang TBAK cukup dilakukan saat visite dokter pukul 07.00 pagi',
-      'Menjalankan protokol pemberian cairan pemeliharaan dan kompres hangat mandiri hingga subuh lalu menyampaikan ringkasan SBAR lengkap pada jam kerja dokter spesialis',
+      'Laporkan via SBAR (Situasi syok, Background H+2, Assessment TTV, Recommendation) lalu TBAK instruksi',
+      'Ceritakan kronologi persalinan lengkap dari awal baru sampaikan TD terakhir, lalu tutup telepon cepat',
+      'Kirimkan foto lembar observasi tanda vital via pesan singkat lalu tunggu balasan tertulis sebelum tindakan',
+      'Laporkan demam tinggi minta antipiretik telepon, sedangkan baca ulang TBAK ditunda sampai visite pagi',
+      'Jalankan cairan pemeliharaan dan kompres hangat mandiri hingga subuh lalu buat ringkasan SBAR di jam kerja',
     ],
     correct: 0,
-    explanation: 'Kombinasi SBAR (untuk menyampaikan urgensi klinis secara padat dan sistematis) serta TBAK/Read-Back (untuk memverifikasi akurasi instruksi verbal darurat) adalah standar emas Domain 3 IPEC.',
+    explanation: 'SBAR memadatkan eskalasi klinis secara sistematis, sementara TBAK (Tulis–Baca–Konfirmasi kembali) memastikan keakuratan instruksi verbal darurat di malam hari.',
   },
   {
     tm: 15,
-    topic: 'Shared Decision-Making (Pengambilan Keputusan Bersama) Lintas Profesi & Keluarga',
-    text: 'Seorang pasien stroke iskemik mengalami disfagia (gangguan menelan) sedang. Tim interprofesional mengadakan rapat bersama pasien dan istrinya: dokter mengusulkan pemasangan NGT sementara demi mencegah pneumonia aspirasi, terapis wicara/menelan memaparkan hasil latihan menelan bertahap, ahli gizi menghitung kebutuhan cairan dan protein kental, sedangkan perawat menyampaikan bahwa pasien sangat cemas jika dipasang selang hidung karena trauma masa lalu. Bagaimana proses Shared Decision-Making (Domain 1 & 4 IPEC) yang paling tepat dijalankan?',
+    topic: 'Shared Decision-Making Lintas Profesi & Preferensi Pasien (Domain 1 & 4)',
+    text: 'Pada pasien stroke dengan disfagia sedang, dokter mengusulkan NGT sementara, terapis menelan melaporkan progres latihan, ahli gizi menyiapkan formula kental, namun perawat menyampaikan pasien sangat takut dipasang NGT karena trauma masa lalu. Proses Shared Decision-Making tim dan keluarga yang paling tepat adalah…',
     options: [
-      'Memaparkan manfaat dan risiko transparan, menghormati trauma pasien, lalu menyepakati uji diet tekstur modifikasi terawasi dengan kriteria objektif pemasangan NGT',
-      'Menetapkan pemasangan NGT sementara sebagai keputusan final tim medis dengan alasan pencegahan pneumonia aspirasi selalu mengesampingkan kecemasan subjektif pasien',
-      'Menyetujui penuh keinginan pasien menolak NGT tanpa menetapkan batas evaluasi objektif asupan kalori dan keamanan menelan demi menghormati prinsip otonomi pasien',
-      'Meminta dokter, ahli gizi, dan terapis menelan menyampaikan rekomendasinya masing-masing secara terpisah di kamar pasien agar istri dapat memilih salah satu saran',
-      'Menunda keputusan jalur nutrisi selama tiga hari sambil menunggu pasien beradaptasi secara emosional terhadap gagasan pemasangan selang NGT di ruang perawatan',
+      'Papar risiko-manfaat transparan, hormati trauma, & sepakati uji diet modifikasi dengan batas objektif NGT',
+      'Putuskan pemasangan NGT wajib sepihak oleh dokter karena pencegahan aspirasi selalu mengalahkan cemas pasien',
+      'Setujui penolakan NGT sepenuhnya tanpa menetapkan target evaluasi asupan cairan dan batas keamanan menelan',
+      'Minta dokter, ahli gizi, dan terapis menjelaskan rekomendasinya terpisah agar istri memilih salah satu saja',
+      'Tunda keputusan jalur pemenuhan nutrisi tiga hari penuh sambil menunggu ketakutan pasien reda sendiri di kamar',
     ],
     correct: 0,
-    explanation: 'Shared decision-making menyatukan kepakaran lintas profesi (dokter, perawat, ahli gizi, terapis) dengan nilai dan preferensi pasien/keluarga untuk menghasilkan rencana asuhan yang aman sekaligus dihormati oleh pasien.',
+    explanation: 'Shared decision-making menyatukan kepakaran klinis interprofesional dengan nilai/pengalaman pasien untuk merumuskan rencana aman yang disepakati bersama.',
   },
   {
     tm: 15,
-    topic: 'Resolusi Konflik Hierarki & Budaya Keselamatan Pasien dalam Tim Bedah/Klinis',
-    text: 'Sebelum insisi operasi орtopedi dimulai, pada prosedur Time-Out Surgical Safety Checklist, perawat sirkuler menyadari bahwa sisi tungkai yang ditandai di kamar rawat adalah lutut KANAN, sedangkan lembar jadwal di papan tulis ruang operasi tertulis lutut KIRI. Ketika perawat menghentikan proses untuk verifikasi, salah satu anggota tim bedah berkata dengan nada kesal: "Jangan menghambat waktu, ikuti saja papan tulis!" Sikap perawat yang mencerminkan Domain 1 (Values/Ethics) dan Domain 4 (Teamwork) IPEC adalah…',
+    topic: 'Resolusi Konflik Hierarki Time-Out Bedah (Domain 1 & 4 IPEC)',
+    text: 'Saat prosedur Time-Out sebelum insisi ortopedi, perawat sirkuler menemukan tanda spidol di kulit pasien ada pada lutut KANAN, tetapi papan jadwal tertulis lutut KIRI. Ketika perawat menghentikan proses untuk verifikasi, salah satu anggota tim berkata kesal: "Jangan menghambat waktu, ikuti papan tulis!" Tindakan perawat sesuai Domain 1 & 4 IPEC adalah…',
     options: [
-      'Tetap tegas namun santun menghentikan insisi (stop the line) sampai tim memverifikasi silang rekam medis, radiologi, dan informed consent untuk cegah salah sisi',
-      'Mengikuti arahan tim bedah mengacu papan tulis ruang operasi sambil mencatat perbedaan data tersebut di laporan insiden pascaoperasi untuk evaluasi kepala kamar bedah',
-      'Menyetujui dimulainya persiapan insisi sementara perawat sirkuler secara paralel menelepon perawat bangsal untuk mengonfirmasi ulang sisi lutut yang seharusnya dioperasi',
-      'Mengacu sepenuhnya pada tanda spidol di kulit lutut kanan pasien tanpa perlu memeriksa ulang foto radiologi maupun formulir informed consent demi menghemat waktu operasi',
-      'Menyerahkan keputusan verifikasi sisi operasi sepenuhnya kepada dokter anestesi yang bertugas karena perawat sirkuler hanya bertugas membaca daftar tilik Time-Out',
+      'Tegas santun hentikan insisi (stop the line) sampai rekam medis, radiologi, & consent cocok',
+      'Ikuti arahan papan tulis ruang operasi sambil mencatat perbedaan sisi untuk laporan insiden pascaoperasi',
+      'Izinkan insisi dimulai sementara perawat menelepon perawat bangsal untuk mengecek sisi lutut yang benar',
+      'Ikuti tanda spidol kulit pasien saja tanpa memeriksa ulang berkas foto radiologi maupun surat persetujuan',
+      'Serahkan keputusan akhir verifikasi sisi lutut sepenuhnya kepada dokter anestesi yang bertugas di ruangan',
     ],
     correct: 0,
-    explanation: 'Dalam IPEC Domain 1 & 4, keselamatan pasien berada di atas hierarki dan ketergesa-gesaan waktu; kebijakan "stop the line" saat ditemukan diskrepansi pada Time-Out adalah kewajiban kolaboratif seluruh anggota tim.',
+    explanation: 'Dalam keselamatan pasien interprofesional, setiap anggota tim berkewajiban melakukan "stop the line" saat ada diskrepansi prosedur hingga terverifikasi tuntas.',
   },
   {
     tm: 15,
-    topic: 'Integrasi 5 Standar Praktik PPNI dengan Praktik Kolaboratif IPE-CP (CPMK 3)',
+    topic: 'Penerapan 4 Domain Kompetensi IPEC — Identifikasi Domain dari Skenario',
+    text: 'Di bangsal penyakit dalam, dokter mengevaluasi terapi insulin, apoteker menelaah interaksi obat, ahli gizi menyusun indeks glikemik diet, dan perawat memantau respons hipoglikemia serta edukasi suntik mandiri sehingga tidak ada tugas yang tumpang tindih atau terlewat. Domain kompetensi IPEC manakah yang paling menonjol diterapkan tim tersebut?',
+    options: [
+      'Roles & Responsibilities (Domain 2)',
+      'Values & Ethics for Practice (Domain 1)',
+      'Interprofessional Communication (Domain 3)',
+      'Teams & Teamwork Dynamics (Domain 4)',
+      'Policy & Resource Governance (Domain 5)',
+    ],
+    correct: 0,
+    explanation: 'Kejelasan pembagian peran, lingkup kompetensi, dan saling melengkapi antarprofesi tanpa tumpang tindih adalah inti Domain 2 IPEC: Roles & Responsibilities.',
+  },
+  {
+    tm: 15,
+    topic: 'Integrasi 5 Standar Praktik PPNI dalam Praktik Kolaboratif IPC (CPMK 3)',
     image: '/assets/kdk/tm06-standar-ppni.png',
-    imageCaption: '5 Standar Praktik Keperawatan PPNI (2005) — Integrasi CPMK 3 UAS KDK',
-    text: 'Perhatikan 5 Standar Praktik Keperawatan PPNI (2005) di atas dalam kaitannya dengan Interprofessional Collaborative Practice (IPC) di ruang rawat inap. Mengapa penguasaan penuh perawat atas kelima Standar Praktik PPNI (Pengkajian s.d. Evaluasi) justru menjadi syarat mutlak agar seorang perawat dihormati sebagai mitra setara dalam tim interprofesional?',
+    imageCaption: '5 Standar Praktik Keperawatan PPNI (2005) — Integrasi UAS KDK',
+    text: 'Mengacu pada 5 Standar Praktik Keperawatan PPNI di atas, mengapa penguasaan tuntas perawat atas kelima standar (Pengkajian s.d. Evaluasi) justru menjadi fondasi mutlak agar perawat diakui sebagai mitra setara di dalam tim IPC dan CPPT?',
     options: [
-      'Karena kontribusi unik perawat di tim dan CPPT lahir dari data Pengkajian 24 jam, ketajaman Diagnosis respons manusia, Perencanaan, Implementasi, dan Evaluasi',
-      'Karena 5 Standar Praktik PPNI berfungsi membatasi peran profesi kesehatan lain agar tidak ikut memberikan masukan dalam penyusunan rencana pemulangan pasien',
-      'Karena dalam praktik IPC, perawat hanya diwajibkan menguasai Standar I Pengkajian dan Standar IV Implementasi, sedangkan evaluasi luaran menjadi tugas dokter utama',
-      'Karena penerapan 5 Standar Praktik PPNI memungkinkan perawat menggantikan peran apoteker dan ahli gizi ketika anggota tim lain berhalangan hadir saat visite bersama',
-      'Karena kelima standar tersebut merupakan persyaratan administratif akreditasi bangsal yang terpisah dari substansi diskusi klinis lintas profesi di ruang rawat inap',
+      'Kontribusi unik perawat di tim lahir dari data 24 jam, diagnosis respons manusia, dan evaluasi terukur',
+      'Kelima standar PPNI membatasi profesi medis dan gizi agar tidak memberi masukan pada pemulangan pasien',
+      'Dalam praktik IPC, perawat cukup mengerjakan Pengkajian dan Implementasi sementara evaluasi milik dokter',
+      'Penguasaan 5 standar membuat perawat boleh menggantikan peran apoteker maupun ahli gizi saat visite tim',
+      'Standar PPNI merupakan instrumen akreditasi bangsal yang terpisah dari substansi diskusi klinis CPPT',
     ],
     correct: 0,
-    explanation: 'Kolaborasi interprofesional yang kuat berdiri di atas kejelasan identitas dan kompetensi masing-masing profesi; 5 Standar Praktik PPNI adalah fondasi kontribusi ilmiah perawat di dalam tim kesehatan.',
+    explanation: 'Kolaborasi interprofesional yang setara berdiri di atas kejelasan kontribusi keilmuan masing-masing profesi; 5 Standar PPNI memastikan data dan rencana keperawatan bernilai strategis di CPPT.',
   },
   {
     tm: 15,
-    topic: 'Integrasi Kepmenkes 425/2020 & UU 17/2023 dalam Kolaborasi Home Care Lintas Profesi',
-    image: '/assets/kdk/tm06-area-kepmenkes425.png',
-    imageCaption: '5 Area Kompetensi Perawat Kepmenkes 425/2020 — Integrasi CPMK 3 & 4 UAS KDK',
-    text: 'Mengacu pada 5 Area Kompetensi Perawat (Kepmenkes 425/2020) di atas dan aspek legal UU No. 17/2023, seorang perawat Ners mengelola pasien pascastroke dengan ulkus dekubitus derajat III dan diabetes melitus melalui layanan perawatan lanjutan di rumah (home care) bersama dokter keluarga, fisioterapis, dan ahli gizi Puskesmas. Ketika pada kunjungan minggu ketiga perawat menemukan tanda selulitis meluas dan demam tinggi pada luka pasien, langkah profesional yang menyatukan kelima area kompetensi Kepmenkes 425/2020 dan prinsip IPC adalah…',
+    topic: 'Evaluasi Mutu Kolaborasi Tim (Debriefing Lintas Unit Pasca-Resusitasi)',
+    text: 'Tim IGD dan Bank Darah baru saja menyelamatkan pasien syok trauma multipel, namun selama resusitasi sempat terjadi keterlambatan 8 menit pengiriman darah akibat kesalahpahaman alur permintaan cito. Tindak lanjut yang paling mencerminkan kematangan Domain 4 IPEC (Teams & Teamwork) adalah…',
     options: [
-      'Mengkaji luka dan TTV akurat, melapor segera via SBAR ke dokter keluarga untuk terapi/rujukan sesuai batas kewenangan legal, serta mengedukasi keluarga berbasis bukti',
-      'Melakukan perawatan luka steril dan memberikan antibiotik oral lini pertama sesuai pengalaman klinis lalu melaporkan hasilnya ke dokter keluarga pada kunjungan pekan depan',
-      'Menunda pembersihan luka dan langsung meminta keluarga membawa pasien ke IGD rumah sakit sendiri tanpa menyertakan dokumentasi pengkajian luka maupun koordinasi SBAR',
-      'Meningkatkan frekuensi ganti balutan menjadi dua kali sehari dengan salep antiseptik tambahan sambil menunggu hasil evaluasi kadar gula darah rutin akhir bulan ini',
-      'Mengalihkan pemantauan tanda demam dan perluasan kemerahan luka sepenuhnya kepada fisioterapis yang dijadwalkan mengunjungi pasien keesokan paginya di rumah',
+      'Adakan debriefing reflektif lintas unit tanpa menyalahkan guna memperbaiki alur permintaan cito',
+      'Tutup evaluasi kasus karena pasien sudah selamat ke ruang bedah tanpa perlu bahas keterlambatan',
+      'Minta IGD dan Bank Darah rapat internal terpisah saja agar tidak memicu ketegangan antarprofesi',
+      'Buat laporan tertulis menunjuk petugas penerima telepon bank darah sebagai penyebab tunggal insiden',
+      'Tambahkan lembar tanda tangan berlapis baru pada permintaan darah tanpa mengkaji titik sumbatannya',
     ],
     correct: 0,
-    explanation: 'Tindakan tersebut menyatukan inti Kepmenkes 425/2020 (taat batas Etik-Legal UU 17/2023), ketajaman klinis, manajemen kolaborasi rujukan SBAR lintas profesi (IPC), dan edukasi berbasis bukti.',
-  },
-  {
-    tm: 15,
-    topic: 'Evaluasi Mutu Kolaborasi Tim (Debriefing & Quality Improvement Lintas Profesi)',
-    text: 'Sebuah tim interprofesional di IGD baru saja selesai menangani kasus resusitasi trauma multipel yang kompleks. Meskipun nyawa pasien berhasil diselamatkan dan dipindahkan ke ruang operasi, selama proses resusitasi tadi sempat terjadi keterlambatan 8 menit dalam penyediaan darah transfusi darurat akibat kesalahpahaman alur permintaan antara perawat IGD, dokter jaga, dan petugas bank darah. Langkah tindak lanjut tim yang paling mencerminkan kematangan Domain 4 IPEC (Teams & Teamwork) adalah…',
-    options: [
-      'Mengadakan debriefing reflektif lintas unit tanpa menyalahkan pribadi, memetakan titik sumbatan komunikasi, dan menyepakati protokol alur permintaan darah cito',
-      'Menutup evaluasi kasus secara langsung karena pasien berhasil selamat ke ruang operasi, sehingga keterlambatan delapan menit dianggap variasi wajar situasi darurat',
-      'Meminta masing-masing unit (IGD dan Bank Darah) mengadakan rapat evaluasi internal secara terpisah agar tidak memicu ketegangan komunikasi antarprofesi rumah sakit',
-      'Menyusun laporan tertulis khusus yang menunjuk petugas penerima telepon bank darah sebagai penyebab utama keterlambatan untuk ditindaklanjuti bagian kepegawaian',
-      'Menambahkan formulir tanda tangan berlapis baru pada setiap permintaan darah darurat tanpa mengevaluasi akar kesalahpahaman komunikasi verbal yang terjadi di IGD',
-    ],
-    correct: 0,
-    explanation: 'Tim interprofesional berkinerja tinggi selalu melakukan evaluasi reflektif (team debriefing) secara konstruktif untuk memperbaiki alur koordinasi lintas unit secara berkelanjutan demi keselamatan pasien berikutnya.',
+    explanation: 'Tim kolaboratif berkinerja tinggi rutin melakukan debriefing konstruktif bebas sikap menyalahkan (just culture) untuk menyempurnakan alur koordinasi lintas unit.',
   },
 ];
 
@@ -777,51 +796,849 @@ export const kdkUas50Hots = RAW_KDK_UAS_50_HOTS.map((q, idx) =>
 );
 
 /**
- * 100 Soal UAS KDK (Cakupan Lengkap TM 9–15: 7 TM UAS + soal visual diagram slide).
- * Diambil secara proporsional dari bank 210 soal UAS TM 9–15:
- *   - TM 9 (Etika, Moral & Kode Etik): 15 soal (termasuk 4 soal diagram ICN, PPNI, & kasus medsos)
- *   - TM 10 (Aspek Legal & UU 17/2023): 15 soal
- *   - TM 11 (Advokasi Keperawatan): 14 soal (termasuk 4 soal infografis ruang lingkup, bentuk, & strategi)
- *   - TM 12 (LKM 3 Dilema Etis-Legal): 14 soal (4 kasus LKM 3: DNR, Kanker, Tranexamat 10x, TikTok OK)
- *   - TM 13 (Kehilangan & Berduka): 14 soal (termasuk 5 soal bagan Kübler-Ross & NANDA-NOC-NIC)
- *   - TM 14 (LKM 4 Berduka & Bullying Remaja): 14 soal
- *   - TM 15 (IPE-CP & Kolaborasi Interprofesional): 14 soal
- * Total = 15 + 15 + 14 + 14 + 14 + 14 + 14 = 100 Soal UAS KDK dengan distribusi kunci jawaban [20, 20, 20, 20, 20].
+ * Override opsi seragam untuk 100 Soal UAS KDK (kdkUas100).
+ * Tiap entri memuat [opsiBenar, distraktor1, distraktor2, distraktor3, distraktor4] dengan correct: 0
+ * (lalu didistribusikan merata ke slot A–E oleh placeCorrectAtSlot), memadukan set opsi pendek-padat
+ * dan panjang-analitik sehingga panjang opsi seragam (rasio max/min <= 1.20) & tidak bisa ditebak.
  */
-const UAS_100_COUNTS_BY_TM = [
-  [9, 15],
-  [10, 15],
-  [11, 14],
-  [12, 14],
-  [13, 14],
-  [14, 14],
-  [15, 14],
+const UAS_100_BALANCED_OVERRIDES = {
+  // ── TM 4 (12 soal) ──
+  401: {
+    options: [
+      'Secondary — Early Diagnosis & Treatment',
+      'Primary — Health Promotion masyarakat',
+      'Primary — Specific Protection imunisasi',
+      'Tertiary — Disability Limitation lanjut',
+      'Tertiary — Rehabilitation fungsi sosial',
+    ],
+    correct: 0,
+  },
+  402: {
+    options: [
+      'Disability limitation cegah cacat; Rehabilitation pulih fungsi',
+      'Disability limitation saat sembuh; Rehabilitation sebelum sakit',
+      'Keduanya identik berupa vaksinasi dasar lengkap pada bayi baru lahir',
+      'Rehabilitation berfokus semata pada penyuluhan cuci tangan warga',
+      'Disability limitation hanya dikerjakan di klinik tanpa rujukan RS',
+    ],
+    correct: 0,
+  },
+  403: {
+    options: [
+      'Pelayanan Tersier — RS Rujukan Tipe A atau B',
+      'Pelayanan Primer — Posyandu atau klinik desa',
+      'Pelayanan Sekunder — Puskesmas tanpa spesialis',
+      'Pelayanan Mandiri — Praktik bidan desa saja',
+      'Pelayanan Informal — Kelompok swadaya masyarakat',
+    ],
+    correct: 0,
+  },
+  404: {
+    options: [
+      'Terintegrasi & desentralisasi; Primer → Sekunder → Tersier',
+      'Tersentralisasi mutlak di pusat tanpa libatkan daerah maupun swasta',
+      'Pasien bebas langsung ke IGD RS Tipe A untuk seluruh keluhan ringan',
+      'Perawat hanya bekerja di layanan kuratif RS tanpa peran promotif desa',
+      'Sistem kesehatan berorientasi aspek biologis saja tanpa sasaran warga',
+    ],
+    correct: 0,
+  },
+  405: {
+    options: [
+      'Health Educator & Promoter',
+      'Care Provider intubasi ICU',
+      'Researcher uji obat fase III',
+      'Manager anggaran RS Tipe A',
+      'Administrator logistik dinas',
+    ],
+    correct: 0,
+  },
+  406: {
+    options: [
+      'Independen — Dependen — Interdependen',
+      'Dependen — Independen — Interdependen',
+      'Interdependen — Dependen — Independen',
+      'Independen — Interdependen — Dependen',
+      'Dependen — Interdependen — Independen',
+    ],
+    correct: 0,
+  },
+  408: {
+    options: [
+      'Stabilisasi awal, edukasi darurat keluarga, resume asuhan, & koordinasi RS',
+      'Biarkan keluarga mencari kendaraan sendiri tanpa resume kondisi medis awal',
+      'Tahan pasien selama tiga hari tanpa menghubungi dokter atau fasilitas rujukan',
+      'Minta keluarga tanda tangan penolakan perawatan agar tidak membuat rujukan',
+      'Kirimkan pasien ke apotek umum terdekat dahulu tanpa surat pengantar resmi',
+    ],
+    correct: 0,
+  },
+  409: {
+    options: [
+      'Klien Kelompok dengan kebutuhan serupa',
+      'Klien Individu di ruang isolasi tunggal',
+      'Klien Organ seluler di laboratorium RS',
+      'Klien Subspesialis bedah jantung anak',
+      'Klien Keluarga inti satu rumah saja',
+    ],
+    correct: 0,
+  },
+  410: {
+    options: [
+      'Determinan sosial: sanitasi, air bersih, & ekonomi',
+      'Pemilihan merek antibiotik termahal di apotek lokal',
+      'Prosedur teknis pemasangan kateter urin steril di IGD',
+      'Kepemimpinan direktur utama RS rujukan tersier pusat',
+      'Riwayat pendidikan S2 seluruh dokter jaga puskesmas',
+    ],
+    correct: 0,
+  },
+  413: {
+    options: [
+      'Sekunder (FKTL spesialistik dasar)',
+      'Primer (FKTP komunitas & klinik)',
+      'Tersier (subspesialis bedah mikro)',
+      'Pencegahan primer di posyandu lansia',
+      'Kader kesehatan rukun tetangga desa',
+    ],
+    correct: 0,
+  },
+  416: {
+    options: [
+      'UKP asuhan holistik individu langsung; UKM pemberdayaan & promosi komunitas',
+      'UKP dan UKM sama-sama membatasi tugas perawat pada verifikasi klaim asuransi',
+      'UKP khusus dokter spesialis, sedangkan UKM hanya dilakukan oleh kader warga',
+      'UKP melarang perawat edukasi pasien, sedangkan UKM melarang pengkajian fisik',
+      'UKP berlaku di luar negeri saja, sedangkan UKM hanya di rumah sakit Tipe A',
+    ],
+    correct: 0,
+  },
+  419: {
+    options: [
+      'Program Rujuk Balik (PRB) ke Puskesmas dengan resume & kontrol patuh obat',
+      'Pasien dilarang kembali ke Puskesmas untuk pemeriksaan tekanan darah rutin',
+      'Pasien wajib menetap selamanya di ruang rawat RS rujukan meski telah stabil',
+      'Seluruh rekam medis dimusnahkan saat pulang agar FKTP memeriksa dari nol',
+      'Pasien diminta membeli obat keras bebas tanpa pengawasan fasilitas primer',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 5 (8 soal) & TM 6 (4 soal) ──
+  501: {
+    options: [
+      'Disiplin Ilmu, Etik, Hukum',
+      'Promotif, Preventif, Kuratif',
+      'Dokter, Apoteker, Ahli Gizi',
+      'Primer, Sekunder, & Tersier',
+      'Gaji, Wibawa, dan Gedung RS',
+    ],
+    correct: 0,
+  },
+  502: {
+    options: [
+      'Mampu menjelaskan dasar ilmiah, etik, & terima konsekuensi asuhan',
+      'Menyerahkan seluruh kesalahan prosedur ke kepala ruang agar bebas sanksi',
+      'Bebas dari tuntutan hukum apa pun selama mengenakan seragam dinas lengkap',
+      'Hanya menjalankan tindakan bila didampingi tim hukum rumah sakit di shift',
+      'Menghindari pengambilan keputusan klinis dengan menunggu instruksi lisan',
+    ],
+    correct: 0,
+  },
+  503: {
+    options: [
+      'Punya body of knowledge pendidikan tinggi, otonomi, & terikat kode etik',
+      'Profesi tidak diperbolehkan menerima imbalan jasa finansial apa pun',
+      'Pekerjaan biasa selalu menuntut gelar magister sebelum mulai bertugas',
+      'Profesi hanya dikerjakan oleh pegawai negeri sipil di rumah sakit daerah',
+      'Pekerjaan biasa memiliki organisasi kode etik jauh lebih ketat dari PPNI',
+    ],
+    correct: 0,
+  },
+  504: {
+    options: [
+      'Teori sistematis, otoritas, martabat, kode etik, budaya, & nafkah utama',
+      'Modal usaha besar, gedung bertingkat, serta promosi komersial yang luas',
+      'Bebas mutlak dari pengawasan organisasi profesi maupun regulasi negara',
+      'Jadwal kerja fleksibel penuh tanpa perlu standar kompetensi minimal',
+      'Hanya mempekerjakan tenaga sukarela tanpa ikatan kontrak kerja formal',
+    ],
+    correct: 0,
+  },
+  505: {
+    options: [
+      'Altruisme, Martabat Manusia, Keadilan Sosial',
+      'Netralitas pasif tanpa keterlibatan empatik',
+      'Komersialisme dan hierarki kelas ruangan',
+      'Otonomi sepihak dan eksklusivitas pasien VIP',
+      'Ketergantungan birokrasi dan kepatuhan pasif',
+    ],
+    correct: 0,
+  },
+  510: {
+    options: [
+      'Mulai pendidikan tinggi berlanjut seumur hidup via PKB',
+      'Hanya berlangsung selama satu minggu orientasi staf RS',
+      'Berlangsung lewat ujian hafalan sebelum praktik klinik',
+      'Hanya diwajibkan bagi perawat yang bekerja di luar negeri',
+      'Terhenti otomatis begitu terima Surat Tanda Registrasi',
+    ],
+    correct: 0,
+  },
+  514: {
+    options: [
+      'Ilmu, teknologi, & regulasi terus berubah sehingga kompetensi wajib update',
+      'Karena ijazah Sarjana Keperawatan otomatis kedaluwarsa sesudah satu tahun kerja',
+      'Sebagai satu-satunya syarat mengurus izin cuti tahunan di rumah sakit daerah',
+      'Agar perawat lebih sering mengikuti seminar daring tanpa perlu merawat pasien',
+      'Untuk menggantikan peran organisasi profesi PPNI di kancah internasional',
+    ],
+    correct: 0,
+  },
+  518: {
+    options: [
+      'Responsibility laksana tugas; Accountability siap jawab ilmiah-etik-hukum',
+      'Tanggung jawab urus obat oral; tanggung gugat urus kebersihan ruangan',
+      'Tanggung jawab milik mahasiswa praktik; tanggung gugat milik direktur RS',
+      'Tanggung gugat berarti perawat berhak menggugat pasien bila lambat sembuh',
+      'Tidak ada perbedaan substantif selain hiasan bahasa pada sumpah profesi',
+    ],
+    correct: 0,
+  },
+  601: {
+    options: [
+      'Standar ukuran patokan mutu; Kompetensi kemampuan terobservasi laksanakan standar',
+      'Standar adalah kemampuan pribadi perawat; kompetensi ialah peraturan presiden RI',
+      'Standar hanya berlaku untuk dokter spesialis; kompetensi milik mahasiswa kedokteran',
+      'Standar berarti ijazah diploma akademik; kompetensi berarti surat keterangan sehat',
+      'Keduanya hanya diterapkan pada fasilitas pelayanan tersier rumah sakit tipe A',
+    ],
+    correct: 0,
+  },
+  602: {
+    options: [
+      'Standar V — Evaluasi capaian luaran kesehatan',
+      'Standar I — Pengkajian data awal pasien baru',
+      'Standar II — Penetapan diagnosis keperawatan',
+      'Standar IV — Pelaksanaan tindakan mandiri',
+      'Standar III — Perencanaan intervensi keperawatan',
+    ],
+    correct: 0,
+  },
+  603: {
+    options: [
+      'Praktik berdasarkan Etik, Legal, dan Peka Budaya',
+      'Kepemimpinan dan Manajemen Anggaran Rumah Sakit',
+      'Pengembangan Kualitas Infrastruktur Gedung Klinik',
+      'Pendidikan dan Penelitian Laboratorium Dasar',
+      'Promosi Komersial Layanan Kesehatan Swasta',
+    ],
+    correct: 0,
+  },
+  611: {
+    options: [
+      'Tugas, wewenang asuhan, pelimpahan wewenang, & keadaan tertentu',
+      'Tata cara penetapan tarif BPJS Kesehatan sektor layanan pariwisata',
+      'Kurikulum mata kuliah umum Pancasila pada fakultas teknik vokasi',
+      'Standar konstruksi bangunan gedung puskesmas rawat inap pesisir',
+      'Pembatasan penggunaan stetoskop diagnostik khusus dokter spesialis',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 9 (15 soal) ──
+  901: {
+    options: [
+      'Etika: kajian sistematis benar-salah & prinsip profesi; Moral: kebiasaan norma perilaku baik-buruk',
+      'Etika berlaku secara pribadi tanpa standar tertulis; Moral ditetapkan resmi oleh undang-undang negara',
+      'Etika hanya mengatur tata krama berpakaian dinas; Moral hanya menyangkut urusan peribadatan pribadi',
+      'Etika dan Moral keduanya identik sepenuhnya dengan peraturan pidana tanpa melibatkan nilai hati nurani',
+      'Moral adalah teori ilmiah di kampus; Etika adalah tradisi turun-temurun yang tidak berubah zaman',
+    ],
+    correct: 0,
+  },
+  902: {
+    options: [
+      'Altruisme dan Social Justice',
+      'Paternalisme dan Otoritarian',
+      'Individualisme dan Netralitas',
+      'Kompetisi dan Komersialisasi',
+      'Konformitas dan Eksklusivitas',
+    ],
+    correct: 0,
+  },
+  905: {
+    options: [
+      'Fidelity (menepati janji)',
+      'Nonmaleficence (cegah luka)',
+      'Justice (keadilan layanan)',
+      'Confidentiality (rahasia)',
+      'Autonomy (hak memilih pasien)',
+    ],
+    correct: 0,
+  },
+  906: {
+    options: [
+      'Confidentiality (kerahasiaan data klinis)',
+      'Beneficence (promosi perilaku cuci tangan)',
+      'Fidelity (kesetiaan pada jadwal kontrol)',
+      'Justice (keadilan akses ruang gawat darurat)',
+      'Veracity (kejujuran penulisan resep medis)',
+    ],
+    correct: 0,
+  },
+  909: {
+    options: [
+      'Langgar Confidentiality, martabat pasien, Nonmaleficence, & rusaknya kepercayaan publik',
+      'Menyalahi batas pelimpahan wewenang delegatif dokter pada pemasangan alat kateter urin',
+      'Melanggar Justice pembagian waktu jaga akibat merekam konten ketika pasien masih dirawat',
+      'Bertentangan dengan prinsip Fidelity semata karena tanpa persetujuan kepala ruang inap',
+      'Melanggar prinsip Veracity karena dokumentasi klinis seharusnya hanya dicatat di CPPT',
+    ],
+    correct: 0,
+  },
+  910: {
+    options: [
+      'Dilarang rekam/foto pasien tanpa informed consent tertulis & izin resmi institusi',
+      'Boleh mengambil foto prosedur klinis selama pasien dalam anestesi umum tak sadar',
+      'Boleh untuk portofolio mahasiswa selama sudah ada izin lisan dari perawat senior',
+      'Boleh diunggah ke akun edukasi pribadi selama wajah pasien ditutup stiker pengenal',
+      'Sesuai etika profesi apabila unggahan video dibatasi pada grup tertutup staf unit',
+    ],
+    correct: 0,
+  },
+  912: {
+    options: [
+      'Rumuskan opsi tindakan & analisis dampak etis-legal berdasarkan bioetik',
+      'Mengundi pilihan secara acak supaya perawat tidak menanggung rasa bersalah',
+      'Langsung abaikan aturan hukum demi mengikuti pendapat pihak paling vokal',
+      'Menghapus catatan keperawatan agar dilema etik tidak terekam dalam RME',
+      'Menunda keputusan sampai pergantian shift lalu menyerahkan tanpa laporan',
+    ],
+    correct: 0,
+  },
+  914: {
+    options: [
+      'Justice (keadilan triase klinis)',
+      'Conscientious objection pribadi',
+      'Confidentiality data rekam medis',
+      'Nepotisme relasi sosial perawat',
+      'Fidelity janji pada kenalan lama',
+    ],
+    correct: 0,
+  },
+  922: {
+    options: [
+      'Perawat & Praktik (jaga mutu, kompetensi, & batas wewenang)',
+      'Perawat & Klien (hormati otonomi keputusan serta nilai budaya)',
+      'Perawat & Masyarakat (berperan aktif pemberdayaan warga lokal)',
+      'Perawat & Sejawat (pelihara hubungan kerja & saling ingatkan)',
+      'Perawat & Profesi (berpartisipasi aktif riset serta regulasi)',
+    ],
+    correct: 0,
+  },
+  926: {
+    options: [
+      '(3) Kumpul fakta & rumuskan opsi; (4) Analisis pro-kontra berdasar bioetik & hukum',
+      '(3) Tunggu pasien pulang paksa sendiri; (4) Tulis evaluasi tanpa diskusi tim',
+      '(3) Langsung vonis keluarga bersalah; (4) Unggah kronologi ke media sosial publik',
+      '(3) Pindahkan pasien tanpa persetujuan; (4) Hapus catatan pengkajian awal RME',
+      '(3) Pilih opsi paling menguntungkan staf; (4) Sembunyikan hasil dari kepala unit',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 10 (15 soal) ──
+  1001: {
+    options: [
+      'STR berlaku seumur hidup; SIPP diperpanjang berkala dengan pemenuhan SKP',
+      'STR dihapuskan seluruhnya sehingga perawat cukup memakai ijazah profesi',
+      'SIPP berlaku seumur hidup tanpa evaluasi, sedangkan STR diperpanjang 5 tahun',
+      'STR dan SIPP keduanya diperpanjang otomatis tiap 3 tahun tanpa syarat SKP',
+      'SIPP hanya diwajibkan untuk praktik mandiri, tidak berlaku bagi staf RS',
+    ],
+    correct: 0,
+  },
+  1002: {
+    options: [
+      'Belum sah berpraktik klinis di faskes tersebut sampai SIPP resmi terbit',
+      'Sudah sah melakukan tindakan mandiri penuh sepanjang STR aktif tersedia',
+      'Berwenang memberi asuhan langsung di bawah supervisi selama dua tahun awal',
+      'Diperbolehkan membuka klinik perawatan luka mandiri tanpa tindakan invasif',
+      'Otomatis menerima izin operasional sementara satu tahun dari perguruan tinggi',
+    ],
+    correct: 0,
+  },
+  1003: {
+    options: [
+      'Delegatif alihkan tanggung jawab teknis ke penerima; Mandat tetap di bawah supervisi',
+      'Delegatif hanya lisan saat gawat darurat; Mandat selalu tertulis untuk tugas bangsal',
+      'Mandat alihkan tanggung jawab hukum penuh; Delegatif tetap menjadi tanggung jawab dokter',
+      'Mandat mencakup penetapan diagnosis medis; Delegatif hanya observasi tanda vital rutin',
+      'Delegatif berlaku untuk semua tenaga tanpa syarat; Mandat wajib sertifikasi spesialis',
+    ],
+    correct: 0,
+  },
+  1004: {
+    options: [
+      'Segera beri pertolongan life-saving sesuai standar & koordinasi rujukan',
+      'Tunda seluruh tindakan pertolongan sampai mandat tertulis dokter diterima',
+      'Minta keluarga tanda tangan pembebasan tuntutan dahulu sebelum membebaskan napas',
+      'Cukup observasi tanda vital tanpa obat darurat sampai ambulans rujukan datang',
+      'Serahkan keputusan pemberian obat emergensi ke kepala puskesmas non-medis',
+    ],
+    correct: 0,
+  },
+  1006: {
+    options: [
+      'Duty, Dereliction, Direct causation, Damage',
+      'Diagnosis, Documentation, Delegation, Delay',
+      'Duty, Disclosure, Decision, dan Defense',
+      'Dignity, Devotion, Diligence, dan Discharge',
+      'Default, Deviation, Delay, dan Dispute hukum',
+    ],
+    correct: 0,
+  },
+  1007: {
+    options: [
+      'Bukti hukum otentik pemantauan, intervensi, & evaluasi sesuai standar',
+      'Menggantikan kewajiban informed consent tertulis seluruh tindakan invasif medis',
+      'Otomatis membebaskan perawat dari evaluasi disiplin bila terjadi cedera pasien',
+      'Hanya dipakai oleh bagian keuangan guna menghitung tagihan klaim asuransi RS',
+      'Dapat diubah mundur waktunya setelah sengketa muncul untuk melengkapi kronologi',
+    ],
+    correct: 0,
+  },
+  1008: {
+    options: [
+      'Majelis Disiplin Profesi (MDP)',
+      'Dewan Pengawas Kesehatan Daerah',
+      'Komite Keperawatan Internal RS',
+      'Pengadilan Tata Usaha Negara RI',
+      'Ombudsman Pelayanan Publik RI',
+    ],
+    correct: 0,
+  },
+  1009: {
+    options: [
+      'Utamakan mediasi/musyawarah restoratif sebelum proses litigasi pengadilan',
+      'Langsung penahanan paksa di kantor polisi tanpa pemeriksaan ahli maupun dialog',
+      'Penghapusan seluruh data rekam medis pasien agar kesalahan tidak mudah terlacak',
+      'Pemblokiran akses layanan ruang gawat darurat rumah sakit oleh pihak pelapor',
+      'Penyelesaian sengketa lewat pemungutan suara terbuka di media sosial publik',
+    ],
+    correct: 0,
+  },
+  1010: {
+    options: [
+      'Vicarious Liability korporasi',
+      'Universal Caring Leininger',
+      'Conscientious Objection klinik',
+      'Therapeutic Privilege dokter',
+      'Disenfranchised Grief keluarga',
+    ],
+    correct: 0,
+  },
+  1017: {
+    options: [
+      'Walau STR seumur hidup, perpanjang SIPP tiap 5 tahun wajib penuhi SKP',
+      'Karena STR seumur hidup hanya berlaku selama tiga bulan pertama sesudah lulus UKOM',
+      'Karena perawat yang kurang SKP dalam seminggu langsung dijatuhi sanksi pidana berat',
+      'Karena jumlah SKP hanya menentukan urutan pembagian jadwal jaga malam ruang inap',
+      'Karena SIPP sudah dihapus seluruhnya sehingga perawat cukup menyerahkan ijazah',
+    ],
+    correct: 0,
+  },
+  1021: {
+    options: [
+      'Pasien itu sendiri (kompeten), walau keluarga/pasangan mendampingi di ruangan',
+      'Tetangga sebelah rumah pasien yang kebetulan mengantar memakai mobil pribadinya',
+      'Kepala ruangan rawat inap yang bertindak mewakili pihak manajemen rumah sakit',
+      'Paman jauh pasien tanpa perlu meminta persetujuan langsung dari pasien sadar',
+      'Petugas keamanan rumah sakit sebagai saksi tunggal tanpa tanda tangan pasien',
+    ],
+    correct: 0,
+  },
+  1024: {
+    options: [
+      'Tarik satu garis lurus, tulis data benar, tanggal, jam, & paraf',
+      'Hapus angka keliru memakai penghapus tinta lalu minta paraf kepala ruang',
+      'Tutup angka keliru dengan cairan koreksi putih rapi lalu timpa tulisan baru',
+      'Ganti seluruh lembar kertas observasi dengan formulir kosong dan salin ulang',
+      'Biarkan angka salah pada lembar asli lalu catat revisi di buku saku pribadi',
+    ],
+    correct: 0,
+  },
+  1025: {
+    options: [
+      'Periksa ada-tidaknya langgar standar profesi & beri rekomendasi lanjut tidaknya pidana',
+      'Mengaudit laporan keuangan tahunan RS serta mencabut izin operasional fasilitas',
+      'Menjatuhkan langsung putusan pidana penjara dan ganti rugi tanpa sidang negeri',
+      'Menyusun tarif layanan keperawatan nasional dan skema klaim jaminan kesehatan',
+      'Mewakili tenaga kesehatan sebagai pengacara pembela di sidang gugatan perdata',
+    ],
+    correct: 0,
+  },
+  1028: {
+    options: [
+      'Punya STR & SIPP mandiri, pasang papan nama, penuhi standar fasilitas & asuhan',
+      'Berwenang menetapkan diagnosis medis primer dan meresepkan obat keras mandiri',
+      'Cukup mengantongi STR seumur hidup tanpa perlu mengurus SIPP tempat mandiri',
+      'Boleh menangani kegawatdaruratan bedah minor di rumah tanpa jejaring rujukan RS',
+      'Dibebaskan dari pencatatan rekam keperawatan selama hanya melayani rawat luka',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 11 (13 soal) ──
+  1101: {
+    options: [
+      'Melindungi hak, suara, keselamatan, & memberdayakan pilihan otonom pasien',
+      'Menggantikan peran dokter menentukan jenis resep antibiotik dan pembedahan',
+      'Memutuskan sepihak terapi medis pasien karena keluarga dianggap awam kesehatan',
+      'Mengurus penyelesaian sengketa pembiayaan asuransi swasta secara penuh di kasir',
+      'Menjalankan seluruh instruksi keluarga meski bertentangan dengan kehendak pasien',
+    ],
+    correct: 0,
+  },
+  1103: {
+    options: [
+      'Melaporkan alat tidak steril atau rasio tak aman lewat alur keselamatan pasien',
+      'Menjelaskan perbandingan dua pilihan diet natrium kepada pasien hipertensi poli',
+      'Menghadiri rapat dengar pendapat DPR membahas rancangan regulasi JKN nasional',
+      'Mendampingi keluarga mengisi berkas rujukan berjenjang ke rumah sakit tersier',
+      'Mengoordinasikan jadwal pelatihan komunikasi terapeutik staf keperawatan baru',
+    ],
+    correct: 0,
+  },
+  1104: {
+    options: [
+      'Advokasi kebijakan (pengaruhi regulasi)',
+      'Advokasi langsung (pendampingan pasien)',
+      'Advokasi edukatif (penyuluhan komunitas)',
+      'Advokasi etis internal (insiden bangsal)',
+      'Advokasi logistik (manajemen sarana RS)',
+    ],
+    correct: 0,
+  },
+  1105: {
+    options: [
+      'Strategi 02 (mutu), 04 (berpusat pasien), & 05 (kolaborasi)',
+      'Strategi 01 (legislatif) & Strategi 03 (audit klaim asuransi)',
+      'Strategi 06 (batasi pasien kronis) & 07 (kurangi jam poli)',
+      'Strategi 01 (kampanye medsos) & 07 (sanksi disiplin individu)',
+      'Strategi 03 (pendaftaran mandiri) & 06 (sentralisasi resep)',
+    ],
+    correct: 0,
+  },
+  1106: {
+    options: [
+      'Beri info objektif, lengkap, & jelas agar pasien memilih sesuai nilainya',
+      'Saring informasi efek samping berat agar pasien tenang menyetujui tindakan',
+      'Arahkan pasien memilih opsi paling murah agar beban biaya keluarga turun',
+      'Utamakan kesepakatan keluarga inti meski pasien sadar memilih berbeda',
+      'Serahkan seluruh penjelasan klinis ke dokter agar perawat bersikap pasif',
+    ],
+    correct: 0,
+  },
+  1108: {
+    options: [
+      'Tegas, tekun, moral courage, & akuntabilitas etis profesi',
+      'Hindari konfrontasi dengan menunda pelaporan ke akhir bulan',
+      'Patuhi senioritas mutlak demi menjaga harmoni antarstaf RS',
+      'Berdebat agresif di depan pasien agar otoritas tampak kuat',
+      'Fleksibel mengikuti kemauan atasan agar berkas cepat beres',
+    ],
+    correct: 0,
+  },
+  1109: {
+    options: [
+      '04 — Organisasi (kebijakan keselamatan RS)',
+      '01 — Individu (hak perawatan satu pasien)',
+      '02 — Keluarga (keputusan terapi keluarga)',
+      '03 — Komunitas (akses warga desa setempat)',
+      '05 — Profesi & Masyarakat tingkat nasional',
+    ],
+    correct: 0,
+  },
+  1110: {
+    options: [
+      'Advokasi berdayakan otonomi pasien; paternalisme merampas hak pilih',
+      'Paternalisme hanya di Puskesmas; advokasi khusus di ruang intensif',
+      'Advokasi melarang dokter memberikan saran terapi apa pun pada pasien',
+      'Advokasi berarti perawat mengambil alih hak hukum seluruh aset pasien',
+      'Keduanya identik karena sama-sama bertujuan meringankan tugas jaga',
+    ],
+    correct: 0,
+  },
+  1116: {
+    options: [
+      'Komunitas (03) & Profesi-Masyarakat (05)',
+      'Individu (01) dan Keluarga inti (02)',
+      'Organisasi internal rumah sakit (04)',
+      'Individu (01) serta Organisasi unit (04)',
+      'Pelayanan kuratif spesialistik RS Tipe A',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 12 (6 soal) ──
+  1201: {
+    options: [
+      'RS lalai belum miliki SOP DNR; perawat tak boleh hentikan CPR hanya berdasar lisan',
+      'Pasien gagal ginjal terminal beserta keluarga tidak berhak menolak resusitasi ICU',
+      'Perawat dibenarkan menghentikan CPR sepihak berdasarkan permintaan lisan keluarga',
+      'Tanggung jawab penuh di dokter karena perawat wajib menuruti permintaan lisan',
+      'SOP DNR tertulis tidak diperlukan RS karena lisan keluarga setara rekam medis',
+    ],
+    correct: 0,
+  },
+  1202: {
+    options: [
+      'Tahan emosi pribadi, pastikan keamanan/CPR sambil koordinasi DPJP & family conference',
+      'Langsung hentikan seluruh bantuan hidup di tempat tidur berdasarkan persetujuan lisan',
+      'Pindahkan pasien keluar ICU ke bangsal biasa tanpa mengonfirmasi instruksi tertulis',
+      'Minta keluarga menyusun surat DNR tulisan tangan sendiri tanpa melibatkan DPJP',
+      'Abaikan keberatan keluarga serta melarang mereka masuk menjenguk selama 48 jam',
+    ],
+    correct: 0,
+  },
+  1207: {
+    options: [
+      'Kelalaian (negligence) penuhi 4D: Duty, gagal 7 Benar, Direct Causation, Damage',
+      'Tanggung jawab mutlak instalasi farmasi sehingga perawat bebas dari verifikasi ulang',
+      'Bukan kelalaian hukum karena kesalahan pembacaan dosis terjadi tanpa kesengajaan',
+      'Kesalahan administratif ringan yang cukup diselesaikan lewat teguran lisan kepala',
+      'Risiko medis tak terhindarkan yang masuk kategori komplikasi wajar asam traneksamat',
+    ],
+    correct: 0,
+  },
+  1209: {
+    options: [
+      'Telaah Majelis Disiplin Profesi sebelum pidana, utamakan mediasi, & audit mutu RS',
+      'Langsung memenjarakan perawat Rina tanpa pemeriksaan ahli maupun penelusuran RS',
+      'Menutup paksa seluruh operasional rumah sakit selama satu tahun tanpa investigasi',
+      'Meminta perawat membayar damai diam-diam tanpa melibatkan manajemen atau Dinkes',
+      'Mengabaikan panggilan resmi Dinas Kesehatan karena rumah sakit menolak diaudit',
+    ],
+    correct: 0,
+  },
+  1210: {
+    options: [
+      'Langgar ganda Etik & Hukum: Kode Etik, Confidentiality, privasi UU Kes, & ITE',
+      'Hanya merupakan pelanggaran etika berpakaian ringan tanpa konsekuensi hukum',
+      'Tidak melanggar etik apabila unggahan video tersebut mendapat jutaan tanda suka',
+      'Hanya merupakan pelanggaran hak cipta lagu latar TikTok oleh pihak rumah sakit',
+      'Dibolehkan hukum sepanjang video tersebut dihapus 24 jam sesudah viral publik',
+    ],
+    correct: 0,
+  },
+  1229: {
+    options: [
+      'Hasil mediasi tim-keluarga, informasi tersampaikan, respons pasien, & rencana paliatif',
+      'Ringkasan kesepakatan lisan keluarga tanpa mencatat pertanyaan langsung dari pasien',
+      'Penilaian subjektif perawat soal ketidaksetujuan atas sikap tertutup pihak keluarga',
+      'Hanya instruksi obat antinyeri harian karena diskusi dilema etik tidak masuk CPPT',
+      'Pernyataan sepihak bahwa komunikasi prognosis telah dialihkan penuh ke keluarga',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 13 (13 soal) & TM 14 Bagian A Praktik Berduka (2 soal) ──
+  1304: {
+    options: [
+      'Kesiapan Berduka Lebih Mendalam (00285)',
+      'Berduka Maladaptif Berkepanjangan (00301)',
+      'Risiko Berduka Maladaptif (NANDA 00302)',
+      'Ketidakefektifan Koping Individu Kronis',
+      'Distres Spiritual Akut Pascakehilangan',
+    ],
+    correct: 0,
+  },
+  1307: {
+    options: [
+      'Anticipatory Grief (berduka antisipatif)',
+      'Complicated Bereavement Disorder kronis',
+      'Berduka Maladaptif Berkepanjangan (00301)',
+      'Disenfranchised Grief (duka tak diakui)',
+      'Delayed Grief (reaksi berduka tertunda)',
+    ],
+    correct: 0,
+  },
+  1308: {
+    options: [
+      'Disenfranchised Grief',
+      'Anticipatory Grieving',
+      'Delayed Chronic Grief',
+      'Inhibited Grief State',
+      'Adaptive Grief Stages',
+    ],
+    correct: 0,
+  },
+  1309: {
+    options: [
+      'Sulit konsentrasi, bingung, sering lupa, & pikiran terpaku kehilangan',
+      'Sesak dada, kelelahan ekstrem, nafsu makan turun, & gangguan tidur',
+      'Menarik diri dari komunitas, hindari teman, & tolak kumpul keluarga',
+      'Sedih mendalam, marah berkepanjangan, cemas, & rasa bersalah berat',
+      'Keraguan terhadap makna hidup serta kehilangan harapan masa depan',
+    ],
+    correct: 0,
+  },
+  1317: {
+    options: [
+      'Bargaining; dengarkan empatik tanpa patahkan harap, dukung spiritual & keluarga',
+      'Acceptance; fokuskan asuhan pada persiapan pulang karena pasien sudah ikhlas',
+      'Anger; validasi kemarahan lalu tegaskan bahwa kesembuhan total sudah mustahil',
+      'Denial; hadapkan pasien langsung pada bukti objektif sisa waktu hidupnya',
+      'Depression; berikan ruang isolasi tenang tanpa intervensi hingga sedih reda',
+    ],
+    correct: 0,
+  },
+  1328: {
+    options: [
+      'Akui & validasi kehilangan sebagai duka nyata, beri ruang aman tanpa hakimi',
+      'Dorong ibu menerima anggapan bahwa keguguran dini wajar segera dilupakan',
+      'Anjurkan pembatasan obrolan kehamilan dengan suami agar sedih tak terpicu',
+      'Fokuskan intervensi pada perdarahan fisik semata karena duka cepat pulih',
+      'Tegakkan diagnosis depresi berat dan rujuk rawat inap psikiatri segera',
+    ],
+    correct: 0,
+  },
+  1411: {
+    options: [
+      'Dengar aktif empatik, normalisasi sedih, dukung keluarga, & kelompok sebaya',
+      'Serahkan seluruh pemulihan emosi pada unggahan media sosial anonim remaja',
+      'Katakan jangan lemah dan segera cari teman pengganti besok pagi di kelas',
+      'Isolasi remaja dari seluruh teman sekolahnya selama enam bulan penuh',
+      'Paksa remaja segera berhenti merasa sedih dalam batas waktu satu hari',
+    ],
+    correct: 0,
+  },
+  1426: {
+    options: [
+      'Fasilitasi dukungan duka kelompok, luruskan rasa bersalah, & pantau risiko',
+      'Fokuskan pendampingan hanya ke keluarga almarhum karena teman bukan rentan',
+      'Hentikan pembahasan duka di sekolah dan lanjutkan ujian agar teralihkan',
+      'Liburkan seluruh kelas beberapa minggu tanpa konseling terarah apa pun',
+      'Evaluasi kronologi candaan grup demi mencari siswa yang paling bersalah',
+    ],
+    correct: 0,
+  },
+
+  // ── TM 15 (12 soal) ──
+  1501: {
+    options: [
+      'IPE: belajar lintas profesi bersama; CP: kolaborasi nyata layani pasien',
+      'IPE: kerja tim di rumah sakit; CP: perkuliahan teori dasar bersama di kampus',
+      'IPE: supervisi satu arah dokter; CP: tugas terpisah profesi di unit berbeda',
+      'IPE: sertifikasi spesialis lanjutan; CP: koordinasi klaim pembiayaan RS',
+      'IPE: diskusi kasus satu profesi; CP: pelimpahan penuh medis ke perawat',
+    ],
+    correct: 0,
+  },
+  1502: {
+    options: [
+      'Values/Ethics, Roles/Responsibilities, Communication, Teams/Teamwork',
+      'Assessment, Nursing Diagnosis, Outcome Identification, Evaluation',
+      'Autonomy, Beneficence, Nonmaleficence, Interprofessional Accountability',
+      'Leadership, Resource Allocation, Governance, dan Quality Assurance',
+      'Primary Prevention, Secondary Screening, Tertiary Care, Rehabilitation',
+    ],
+    correct: 0,
+  },
+  1507: {
+    options: [
+      'Salah dosis, benturan diet-insulin, & lambat deteksi efek samping',
+      'Meningkatnya durasi rapat ronde klinis harian antarprofesi ruangan',
+      'Bertambahnya variasi edukasi pasien yang mempercepat kemandirian',
+      'Penurunan biaya operasional karena tiap profesi fokus tugas minimal',
+      'Peningkatan kerapian administrasi akibat catatan terpisah mandiri',
+    ],
+    correct: 0,
+  },
+  1516: {
+    options: [
+      'Sekadar multiprofesional pasif; IPE menuntut diskusi interaktif & keputusan tim',
+      'Karena IPE mewajibkan mahasiswa lintas prodi bertukar seragam & ujian klinik',
+      'Karena mahasiswa keperawatan dilarang duduk di ruang sama dengan kedokteran',
+      'Karena IPE baru boleh dilaksanakan setelah bekerja minimal sepuluh tahun',
+      'Karena kuliah aula terlalu hemat biaya untuk dihitung sebagai kegiatan IPE',
+    ],
+    correct: 0,
+  },
+  1517: {
+    options: [
+      'Siloed care; atasi dengan IPC lewat ronde bersama, SBAR, & CPPT terpadu',
+      'Kolaborasi lanjut; atasi dengan melarang pasien bertanya banyak profesi',
+      'Otonomi mutlak; atasi dengan memisahkan gedung kerja tiap profesi jauh',
+      'Delegasi medis; atasi dengan menyerahkan diet dan dosis obat ke kasir RS',
+      'Praktik mandiri; atasi dengan menghapus lembar catatan perkembangan RS',
+    ],
+    correct: 0,
+  },
+  1523: {
+    options: [
+      'Pasien dan keluarganya sebagai pusat nilai, budaya, & preferensi terapi',
+      'Kepala bagian teknologi informasi pengelola jaringan komputer rumah sakit',
+      'Perusahaan asuransi swasta yang tidak melihat kondisi klinis langsung',
+      'Ketua komite medik tunggal tanpa perlu menanyakan preferensi keluarga',
+      'Pemasok alat kesehatan yang menawarkan produk baru ke logistik RS',
+    ],
+    correct: 0,
+  },
+};
+
+/**
+ * Komposisi 100 Soal UAS KDK (mencakup 100% 7 Materi Kisi-Kisi UAS):
+ *   - TM 4  (Pelayanan Keperawatan Sistem Yankes)           : 12 soal
+ *   - TM 5  (Keperawatan sebagai Profesi)                   :  8 soal
+ *   - TM 6  (Kompetensi Esensial & Standar Praktik)         :  4 soal
+ *   - TM 9  (Konsep Moral, Etika, Ethics of Care, Kode Etik): 15 soal
+ *   - TM 10 (Aspek Legal, UU 17/2023, Pelimpahan, 4D, MDP)  : 15 soal
+ *   - TM 11 (Advokasi Keperawatan & Advokat Efektif)        : 13 soal
+ *   - TM 12 (LKM 3 Dilema Etis-Legal & Keselamatan)         :  6 soal
+ *   - TM 13 (Kehilangan & Berduka / Loss & Grief)           : 13 soal
+ *   - TM 14 (LKM 4 Bagian A — Praktik Asuhan Berduka)       :  2 soal
+ *   - TM 15 (Konsep IPE–IPC & Kolaborasi Interprofesional)  : 12 soal
+ * Total = 12 + 8 + 4 + 15 + 15 + 13 + 6 + 13 + 2 + 12 = 100 soal ([20,20,20,20,20] A–E).
+ */
+const UAS_100_SOURCE_IDS = [
+  // TM 4 (12)
+  401, 402, 403, 404, 405, 406, 408, 409, 410, 413, 416, 419,
+  // TM 5 (8)
+  501, 502, 503, 504, 505, 510, 514, 518,
+  // TM 6 (4)
+  601, 602, 603, 611,
+  // TM 9 (15) — bebas topik missing
+  901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 912, 914, 921, 922, 926,
+  // TM 10 (15) — legalitas, pelimpahan, darurat, consent, RME, 4D, MDP/mediasi
+  1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1017, 1021, 1024, 1025, 1028,
+  // TM 11 (13) — ruang lingkup, bentuk, strategi, aspek kunci, karakteristik
+  1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1116, 1117, 1118,
+  // TM 12 (6) — LKM 3 etis-legal
+  1201, 1202, 1207, 1209, 1210, 1229,
+  // TM 13 (13) — jenis kehilangan, Kübler-Ross, dimensi/faktor, NANDA-NOC-NIC
+  1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1317, 1319, 1328, 1329,
+  // TM 14A (2) — LKM 4 Praktik Asuhan Berduka
+  1411, 1426,
+  // TM 15 (12) — definisi IPE/IPC, siloed care, 4 domain IPEC, SBAR, CPPT, ronde/code blue
+  1501, 1502, 1503, 1504, 1505, 1506, 1507, 1516, 1517, 1523, 1524, 1528,
 ];
 
-function selectForUas100(tmList, targetCount) {
-  if (!Array.isArray(tmList) || tmList.length <= targetCount) return tmList || [];
-  // Utamakan seluruh soal bergambar (diagram slide) + soal dengan cakupan topik paling komprehensif dari paruh 1 & paruh 2
-  const withImg = tmList.filter((q) => Boolean(q.image));
-  const withoutImg = tmList.filter((q) => !q.image);
-  const picked = [...withImg];
-  // Ambil selang-seling dari bagian 1 (1..15) dan bagian 2 (16..30) agar seluruh subtopik TM terwakili merata
-  let left = 0;
-  let right = withoutImg.length - 1;
-  let takeFromLeft = true;
-  while (picked.length < targetCount && left <= right) {
-    if (takeFromLeft) {
-      picked.push(withoutImg[left++]);
-    } else {
-      picked.push(withoutImg[right--]);
-    }
-    takeFromLeft = !takeFromLeft;
-  }
-  return picked.slice(0, targetCount);
-}
+const SOAL_BY_ID = Object.values(soalPerTm)
+  .flat()
+  .reduce((acc, q) => {
+    if (q && q.id != null) acc[q.id] = q;
+    return acc;
+  }, {});
 
-const RAW_KDK_UAS_100 = UAS_100_COUNTS_BY_TM.flatMap(([tmNum, count]) =>
-  selectForUas100(soalPerTmUas30[tmNum] || [], count)
-);
+const RAW_KDK_UAS_100 = UAS_100_SOURCE_IDS.map((id) => {
+  const base = SOAL_BY_ID[id];
+  if (!base) throw new Error(`UAS 100 source question #${id} not found in soalPerTm`);
+  const over = UAS_100_BALANCED_OVERRIDES[id];
+  return over ? { ...base, ...over } : base;
+});
 
 export const kdkUas100 = RAW_KDK_UAS_100.map((q, idx) =>
   placeCorrectAtSlot(q, idx % 5, idx + 1)

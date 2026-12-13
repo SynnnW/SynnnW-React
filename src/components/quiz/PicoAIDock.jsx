@@ -3,7 +3,9 @@
 // di seluruh area Quiziz, Materi, Latsol, dan UAS.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { TemperMascot2D } from '../CloudeeBubble';
+import { EASE_OUT, DUR, SPRING_EDITORIAL } from '../../lib/motion';
 import { usePicoAI } from './picoContextDef';
 import { formatThreadTime } from './picoHistoryStore';
 import PicoMarkdown from './PicoMarkdown';
@@ -1207,8 +1209,19 @@ export default function PicoAIDock() {
       <style>{CSS}</style>
 
       {/* Panel Chat Terpadu + Riwayat Per Akun */}
-      {chatOpen && (
-        <div className="pk-panel" style={panelStyle} role="dialog" aria-label="Pico AI 2D">
+      <AnimatePresence>
+        {chatOpen && (
+          <motion.div
+            key="pk-panel"
+            className="pk-panel"
+            style={{ ...panelStyle, transformOrigin: isLeft ? 'bottom left' : 'bottom right' }}
+            role="dialog"
+            aria-label="Pico AI 2D"
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={SPRING_EDITORIAL}
+          >
           <div className="pk-head">
             <div className="pk-head-id">
               <TemperMascot2D mood={busy ? 'annoyed' : mood} size={32} />
@@ -1488,42 +1501,50 @@ export default function PicoAIDock() {
               </div>
             </>
           )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Speech bubble singkat — otomatis muncul di kanan saat dock di kiri, dan di kiri saat dock di kanan */}
-      {!minimized && !chatOpen && bubbleOpen && bubbleText && (
-        <div
-          className={`pk-bubble${isLeft ? ' on-right' : ''}${isAngryMood ? ' is-angry' : ''}`}
-          style={bubbleStyle}
-          role="status"
-        >
-          <div className="pk-bubble-head">
-            <span className="pk-bubble-name">{isAngryMood ? 'Pico 2D 💢' : 'Pico 2D'}</span>
-            <button
-              type="button"
-              className="pk-bubble-x"
-              onClick={() => setBubbleOpen(false)}
-              aria-label="Tutup komentar"
-            >
-              ✕
-            </button>
-          </div>
-          <div>{bubbleText}</div>
-          <div className="pk-bubble-cta">
-            <button
-              type="button"
-              className="pk-mini-chat-btn"
-              onClick={() => {
-                setBubbleOpen(false);
-                setChatOpen(true);
-              }}
-            >
-              <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Buka Pico AI
-            </button>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {!minimized && !chatOpen && bubbleOpen && bubbleText && (
+          <motion.div
+            key="pk-bubble"
+            className={`pk-bubble${isLeft ? ' on-right' : ''}${isAngryMood ? ' is-angry' : ''}`}
+            style={{ ...bubbleStyle, transformOrigin: isLeft ? 'bottom left' : 'bottom right' }}
+            role="status"
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.96 }}
+            transition={{ duration: DUR.fast, ease: EASE_OUT }}
+          >
+            <div className="pk-bubble-head">
+              <span className="pk-bubble-name">{isAngryMood ? 'Pico 2D 💢' : 'Pico 2D'}</span>
+              <button
+                type="button"
+                className="pk-bubble-x"
+                onClick={() => setBubbleOpen(false)}
+                aria-label="Tutup komentar"
+              >
+                ✕
+              </button>
+            </div>
+            <div>{bubbleText}</div>
+            <div className="pk-bubble-cta">
+              <button
+                type="button"
+                className="pk-mini-chat-btn"
+                onClick={() => {
+                  setBubbleOpen(false);
+                  setChatOpen(true);
+                }}
+              >
+                <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Buka Pico AI
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Dock kompak bebas digeser ke mana saja */}
       <div

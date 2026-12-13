@@ -55,41 +55,32 @@
   background: color-mix(in srgb, var(--accent, #22c55e) 45%, var(--nm-edge, rgba(148,163,184,.35)));
 }
 
-/* ── Border 1: Api Ungu (7 Hari Streak) ── */
+/* ── Border 1: Streak 7 Hari (Deep Teal-Emerald) ── */
 .avb-frame--streak_7 .avb-ring {
   background: conic-gradient(
     from 0deg,
-    #6d28d9,
-    #a855f7,
-    #f0abfc,
-    #c026d3,
-    #7c3aed,
-    #6d28d9
+    #0f766e,
+    #14b8a6,
+    #99f6e4,
+    #0d9488,
+    #115e59,
+    #0f766e
   );
-  box-shadow:
-    0 0 12px rgba(168, 85, 247, 0.55),
-    0 0 22px rgba(147, 51, 234, 0.25);
-  animation: avbSpin 4.5s linear infinite;
+  animation: avbSpin 5.5s linear infinite;
 }
 
-/* ── Border 2: Pelangi Finisher (10 Hari Streak) ── */
+/* ── Border 2: Streak 10 Hari (Electric Lime-Gold) ── */
 .avb-frame--streak_10 .avb-ring {
   background: conic-gradient(
     from 0deg,
-    #ff3b30,
-    #ff9500,
-    #ffd60a,
-    #22c55e,
-    #06b6d4,
-    #3b82f6,
-    #a855f7,
-    #ec4899,
-    #ff3b30
+    #3e5200,
+    #a3e635,
+    #d7ff3a,
+    #f2c14e,
+    #65a30d,
+    #3e5200
   );
-  box-shadow:
-    0 0 14px rgba(236, 72, 153, 0.45),
-    0 0 24px rgba(59, 130, 246, 0.28);
-  animation: avbSpin 3.6s linear infinite;
+  animation: avbSpin 4.5s linear infinite;
 }
 
 /* ── Border 3: Eksklusif Admin (Sovereign Gold-Emerald) ── */
@@ -147,13 +138,13 @@
 }
 
 .avb-badge--purple {
-  background: linear-gradient(135deg, #7c3aed, #c026d3);
-  color: #ffffff;
+  background: #0f766e;
+  color: #f2eee5;
 }
 
 .avb-badge--rainbow {
-  background: linear-gradient(135deg, #ff3b30, #ffd60a, #22c55e, #3b82f6, #a855f7);
-  color: #17160f;
+  background: var(--accent, #d7ff3a);
+  color: var(--on-accent, #17160f);
 }
 
 /* ── Galeri Pilihan Border di Halaman Profil (/quiziz/profil) ── */
@@ -308,7 +299,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  background: var(--accent-text);
 }
 
 /* Mini avatar di TopBar QuizShell */

@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
+import { SharedActiveBg } from '@/components/MotionPrimitives';
 
 export { default as Icon } from './Icon';
 export { default as Logo } from './Logo';
@@ -57,17 +58,35 @@ export function Field({ label, hint, error, counter, htmlFor, children }) {
 }
 
 export function Segmented({ value, onChange, options, label }) {
+  const segId = useId();
   return (
     <div className="mf-seg" role="radiogroup" aria-label={label}>
-      {options.map(o => (
-        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
-      ))}
+      {options.map(o => {
+        const checked = value === o.value;
+        return (
+          <button key={o.value} type="button" role="radio" aria-checked={checked} onClick={() => onChange(o.value)}>
+            {checked && (
+              <SharedActiveBg
+                layoutId={`mf-seg-${segId}`}
+                className="mp-shared-bg"
+                style={{
+                  borderRadius: 'var(--mf-r-pill)',
+                  background: 'var(--mf-surface)',
+                  boxShadow: '0 1px 3px rgba(0,0,0,.18)',
+                }}
+              />
+            )}
+            <span>{o.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
 
 export function Tabs({ tabs, value, onChange, label }) {
   const wrap = useRef(null);
+  const tabId = useId();
   useEffect(() => {
     const w = wrap.current; const el = w?.querySelector('[aria-selected="true"]');
     if (w && el) w.scrollTo({ left: el.offsetLeft - (w.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
@@ -79,12 +98,26 @@ export function Tabs({ tabs, value, onChange, label }) {
   };
   return (
     <div className="mf-tabs" role="tablist" aria-label={label} onKeyDown={onKey} ref={wrap}>
-      {tabs.map(t => (
-        <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={value === t.id} tabIndex={value === t.id ? 0 : -1}
-          className="mf-tab" onClick={() => onChange(t.id)}>
-          {t.icon && <Icon name={t.icon} size={18} />}{t.label}{t.count > 0 && <span className="mf-count">{t.count}</span>}
-        </button>
-      ))}
+      {tabs.map(t => {
+        const active = value === t.id;
+        return (
+          <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={active} tabIndex={active ? 0 : -1}
+            className="mf-tab" onClick={() => onChange(t.id)}>
+            {t.icon && <Icon name={t.icon} size={18} />}{t.label}{t.count > 0 && <span className="mf-count">{t.count}</span>}
+            {active && (
+              <SharedActiveBg
+                layoutId={`mf-tab-${tabId}`}
+                style={{
+                  inset: 'auto 0 -3px 0',
+                  height: 3,
+                  borderRadius: 999,
+                  background: 'var(--mf-primary)',
+                }}
+              />
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

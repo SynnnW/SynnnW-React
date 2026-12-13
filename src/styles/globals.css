@@ -31,11 +31,12 @@
 
   /* neumorphism — dual shadow (dark) */
   --nm-bg:#23272D; --nm-hi:#2E343B; --nm-lo:#14161A;
-  --nm-edge:rgba(236,233,224,.07);
+  --nm-edge:rgba(236,233,224,.09);
+  --surface:var(--nm-bg); --surface-2:var(--bg3); --text-muted:var(--text-dim);
 
-  /* tipografi */
+  /* tipografi: Playfair Display (editorial) + Plus Jakarta Sans (UI/body) + JetBrains Mono (data/tabular) */
   --font-display:'Playfair Display','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --font-ui:var(--font-body);
   --fs-hero:clamp(3.4rem,10vw + .5rem,10.5rem);
@@ -83,7 +84,8 @@
   --ok:#146C37; --bad:#B42323; --warn:#8A5A00; --info:#075E94;
 
   --nm-bg:#E7E2D6; --nm-hi:#FBF9F2; --nm-lo:#C2BCAB;
-  --nm-edge:rgba(23,22,15,.08);
+  --nm-edge:rgba(23,22,15,.10);
+  --surface:var(--nm-bg); --surface-2:var(--bg2); --text-muted:var(--text-dim);
 }
 
 /* ═══ Primitif neumorphism (global — dipakai dashboard, kuis, hasil kuis) ═══

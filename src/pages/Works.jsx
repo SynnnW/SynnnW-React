@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import LineReveal from '../components/LineReveal';
 import Magnetic from '../components/Magnetic';
 import { ThumbImg, Reveal, Arrow, ContactCard } from '../components/BentoKit';
+import { RollingNumber, SharedActiveBg } from '../components/MotionPrimitives';
+import { EASE_IN_OUT, EASE_OUT, SPRING_EDITORIAL } from '../lib/motion';
 import { useLang, waLink, IG_URL, workSpans } from '../lib/bento';
 
 /* ══════════════════════════════════════════════════════
@@ -432,38 +434,47 @@ const FILTER_CATS = [
 
 const MotionLink = motion.create(Link);
 
-/* Bento card grid (same card language as Journal). Nothing depends on cursor movement. */
+/* Bento card grid with smooth layout reflow + exit animations on filter/sort. */
 function WorkIndex({ items, isID }) {
   const spans = workSpans(items.length);
   return (
-    <div className="bn-grid bn-grid--rows wk-bento">
-      {items.map((k, i) => {
-        const title = isID ? k.titleID : k.titleEN;
-        const cat = k.category.find(c => c !== 'Design') || k.category[0];
-        return (
-          <MotionLink
-            key={k.id}
-            to={k.route}
-            className={`bn-work bn-span-${spans[i]}`}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.4, delay: Math.min(i, 7) * 0.04, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="bn-work-in">
-              {k.image && <ThumbImg src={k.image} alt={title} priority={i < 2} />}
-              <span className="bn-work-shade" />
-              <span className="bn-work-go"><Arrow /></span>
-              <span className="bn-work-txt">
-                <span className="bn-work-head"><em className="bn-pill">{cat}</em></span>
-                <strong className="bn-work-title">{title}</strong>
-                <span className="bn-work-meta">{k.year}</span>
-              </span>
-            </span>
-          </MotionLink>
-        );
-      })}
-    </div>
+    <LayoutGroup id="works-grid">
+      <div className="bn-grid bn-grid--rows wk-bento">
+        <AnimatePresence mode="popLayout">
+          {items.map((k, i) => {
+            const title = isID ? k.titleID : k.titleEN;
+            const cat = k.category.find(c => c !== 'Design') || k.category[0];
+            return (
+              <MotionLink
+                key={k.id}
+                layout="position"
+                to={k.route}
+                className={`bn-work bn-span-${spans[i]}`}
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16, ease: EASE_IN_OUT } }}
+                transition={{
+                  layout: SPRING_EDITORIAL,
+                  opacity: { duration: 0.32, delay: Math.min(i, 6) * 0.03, ease: EASE_OUT },
+                  y: { duration: 0.36, delay: Math.min(i, 6) * 0.03, ease: EASE_OUT },
+                }}
+              >
+                <span className="bn-work-in">
+                  {k.image && <ThumbImg src={k.image} alt={title} priority={i < 2} />}
+                  <span className="bn-work-shade" />
+                  <span className="bn-work-go"><Arrow /></span>
+                  <span className="bn-work-txt">
+                    <span className="bn-work-head"><em className="bn-pill">{cat}</em></span>
+                    <strong className="bn-work-title">{title}</strong>
+                    <span className="bn-work-meta">{k.year}</span>
+                  </span>
+                </span>
+              </MotionLink>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+    </LayoutGroup>
   );
 }
 
@@ -527,11 +538,11 @@ export default function Works({ lang: propLang }) {
           </Reveal>
 
           <Reveal className="bn-card bn-hot bn-span-2" delay={0.08}>
-            <span className="bn-kicker" style={{ color: 'rgba(255,255,255,.85)' }}>
+            <span className="bn-kicker">
               {activeFilter === 'All' ? L('All projects', 'Semua proyek') : activeFilter}
             </span>
             <div>
-              <div className="bn-big">{items.length}</div>
+              <div className="bn-big"><RollingNumber value={items.length} /></div>
               <small>{L('projects shown', 'proyek ditampilkan')}</small>
             </div>
           </Reveal>
@@ -540,25 +551,65 @@ export default function Works({ lang: propLang }) {
         {/* ── Filter + urutan ── */}
         <Reveal className="bn-bar">
           <div className="bn-chips" role="tablist" aria-label={L('Filter by category', 'Filter kategori')}>
-            {FILTER_CATS.map(c => (
-              <button
-                key={c.key}
-                role="tab"
-                aria-selected={activeFilter === c.key}
-                className={`bn-chip${activeFilter === c.key ? ' on' : ''}`}
-                onClick={() => update({ filter: c.key })}
-              >
-                {c.label} <i>{counts[c.key]}</i>
-              </button>
-            ))}
+            {FILTER_CATS.map(c => {
+              const on = activeFilter === c.key;
+              return (
+                <button
+                  key={c.key}
+                  role="tab"
+                  aria-selected={on}
+                  className={`bn-chip${on ? ' on' : ''}`}
+                  style={{ position: 'relative', background: 'transparent' }}
+                  onClick={() => update({ filter: c.key })}
+                >
+                  {on && (
+                    <SharedActiveBg
+                      layoutId="wk-filter-pill"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 'inherit',
+                        background: 'var(--accent)',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                    {c.label} <i>{counts[c.key]}</i>
+                  </span>
+                </button>
+              );
+            })}
           </div>
           <div className="bn-seg" role="group" aria-label={L('Sort', 'Urutkan')}>
-            <button className={sortOrder === 'newest' ? 'on' : ''} onClick={() => update({ sort: 'newest' })}>
-              {L('Newest', 'Terbaru')}
-            </button>
-            <button className={sortOrder === 'oldest' ? 'on' : ''} onClick={() => update({ sort: 'oldest' })}>
-              {L('Oldest', 'Terlama')}
-            </button>
+            {[
+              { id: 'newest', label: L('Newest', 'Terbaru') },
+              { id: 'oldest', label: L('Oldest', 'Terlama') },
+            ].map(s => {
+              const on = sortOrder === s.id;
+              return (
+                <button
+                  key={s.id}
+                  className={on ? 'on' : ''}
+                  style={{ position: 'relative', background: 'transparent' }}
+                  onClick={() => update({ sort: s.id })}
+                >
+                  {on && (
+                    <SharedActiveBg
+                      layoutId="wk-sort-pill"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 'inherit',
+                        background: 'var(--text)',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{s.label}</span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
 
@@ -570,7 +621,7 @@ export default function Works({ lang: propLang }) {
         {items.length === 0 && (
           <div className="bn-empty">{L('No works found in this category.', 'Belum ada karya di kategori ini.')}</div>
         )}
-        <WorkIndex key={`${activeFilter}-${sortOrder}`} items={items} isID={isID} />
+        <WorkIndex items={items} isID={isID} />
 
         {/* ── CTA ── */}
         <ContactCard

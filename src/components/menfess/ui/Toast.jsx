@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { EASE_OUT, DUR, SPRING_EDITORIAL } from '@/lib/motion';
 
 const Ctx = createContext(null);
 export function useMfToast() { return useContext(Ctx) || { show: () => {} }; }
@@ -26,7 +28,25 @@ export function ToastProvider({ children }) {
     <Ctx.Provider value={{ show, dismiss }}>
       {children}
       <div className="mf-toasts" aria-live="polite" role="status">
-        {items.map(t => <div key={t.id} className={`mf-toast ${t.kind}`}>{t.msg}</div>)}
+        <AnimatePresence mode="popLayout">
+          {items.map(t => (
+            <motion.div
+              key={t.id}
+              layout="position"
+              className={`mf-toast ${t.kind}`}
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.96 }}
+              transition={{
+                layout: SPRING_EDITORIAL,
+                duration: DUR.fast,
+                ease: EASE_OUT,
+              }}
+            >
+              {t.msg}
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </Ctx.Provider>
   );

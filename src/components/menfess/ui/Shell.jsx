@@ -11,6 +11,9 @@ import { cacheGet } from '@/lib/menfess/cache';
 import { buildLoginUrl } from '@/lib/authRedirect';
 import { useAppMode } from '@/components/app/AppModeContext';
 import { getUnifiedUserIdentity } from '@/lib/quizProfile';
+import { AnimatePresence, motion } from 'framer-motion';
+import { SharedActiveBg } from '@/components/MotionPrimitives';
+import { EASE_OUT, DUR } from '@/lib/motion';
 
 export const IG = 'https://www.instagram.com/secretmenfess.26/';
 
@@ -75,26 +78,37 @@ function UserMenu({ onLogout, base }) {
           <img src={avatarPhoto} alt={identity?.displayName || 'Profil'} referrerPolicy="no-referrer" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
         ) : initial}
       </button>
-      {open && (
-        <div className="mf-menu" role="menu">
-          {!isAnon && identity?.displayName && (
-            <div style={{ padding: '6px 12px 8px', fontSize: '.78rem', fontWeight: 700, opacity: 0.78, borderBottom: '1px solid rgba(0,0,0,.08)' }}>
-              {identity.displayName}
-            </div>
-          )}
-          <Link to={`${base}/app?tab=riwayat`} role="menuitem"><Icon name="history" /> Riwayatku</Link>
-          <Link to={`${base}/app?tab=akun`} role="menuitem"><Icon name="user" /> Akun &amp; pengaturan</Link>
-          {isAdmin && <Link to={`${base}/admin`} role="menuitem"><Icon name="shield" /> Panel admin</Link>}
-          {!inAppShell && (
-            <>
-              <hr />
-              <a href="/" role="menuitem"><Icon name="external" /> Situs SynnnW</a>
-            </>
-          )}
-          <hr />
-          <button type="button" role="menuitem" onClick={onLogout}><Icon name="logout" /> Keluar</button>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="mf-user-menu"
+            className="mf-menu"
+            role="menu"
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.97 }}
+            transition={{ duration: DUR.fast, ease: EASE_OUT }}
+            style={{ transformOrigin: 'top right' }}
+          >
+            {!isAnon && identity?.displayName && (
+              <div style={{ padding: '6px 12px 8px', fontSize: '.78rem', fontWeight: 700, opacity: 0.78, borderBottom: '1px solid rgba(0,0,0,.08)' }}>
+                {identity.displayName}
+              </div>
+            )}
+            <Link to={`${base}/app?tab=riwayat`} role="menuitem"><Icon name="history" /> Riwayatku</Link>
+            <Link to={`${base}/app?tab=akun`} role="menuitem"><Icon name="user" /> Akun &amp; pengaturan</Link>
+            {isAdmin && <Link to={`${base}/admin`} role="menuitem"><Icon name="shield" /> Panel admin</Link>}
+            {!inAppShell && (
+              <>
+                <hr />
+                <a href="/" role="menuitem"><Icon name="external" /> Situs SynnnW</a>
+              </>
+            )}
+            <hr />
+            <button type="button" role="menuitem" onClick={onLogout}><Icon name="logout" /> Keluar</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -140,9 +154,26 @@ function TopBar({ onLogout, base }) {
       <div className="mf-topbar-inner">
         <Logo to={base} />
         <nav className="mf-nav-links" aria-label="Navigasi utama">
-          <NavLink end to={base} className="mf-nav-link">Beranda</NavLink>
-          <NavLink to={`${base}/feed`} className="mf-nav-link">Feed</NavLink>
-          <NavLink to={`${base}/aturan`} className="mf-nav-link">Aturan</NavLink>
+          {[
+            { to: base, label: 'Beranda', end: true },
+            { to: `${base}/feed`, label: 'Feed', end: false },
+            { to: `${base}/aturan`, label: 'Aturan', end: false },
+          ].map((navItem) => (
+            <NavLink key={navItem.to} end={navItem.end} to={navItem.to} className="mf-nav-link">
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <SharedActiveBg
+                      layoutId="mf-nav-active"
+                      className="mp-shared-bg"
+                      style={{ borderRadius: 'var(--mf-r-pill)', background: 'var(--mf-soft)' }}
+                    />
+                  )}
+                  <span>{navItem.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
         <div className="mf-grow" />
         {ready && !user && (
@@ -175,7 +206,17 @@ function BottomNav({ base }) {
     <nav className="mf-bottomnav" aria-label="Navigasi bawah">
       {items.map(i => (
         <Link key={i.label} to={i.to} replace={i.on} aria-current={i.on ? 'page' : undefined}>
-          <span className="mf-bn-ic"><Icon name={i.icon} size={22} />{i.badge > 0 && <span className="mf-count mf-bn-badge">{i.badge}</span>}</span>
+          <span className="mf-bn-ic">
+            {i.on && (
+              <SharedActiveBg
+                layoutId="mf-bn-active"
+                className="mp-shared-bg"
+                style={{ borderRadius: 14, background: 'var(--mf-soft)' }}
+              />
+            )}
+            <Icon name={i.icon} size={22} />
+            {i.badge > 0 && <span className="mf-count mf-bn-badge">{i.badge}</span>}
+          </span>
           {i.label}
         </Link>
       ))}

@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import Ico from '../Ico';
+import { RollingNumber } from '../MotionPrimitives';
 
 const SVG_ANIM_CSS = `
 @keyframes msvg-dash {
@@ -38,18 +39,16 @@ const SVG_ANIM_CSS = `
   animation: msvg-spin-slow 24s linear infinite;
 }
 
-/* ─── Hero Card Awal Materi Seragam ─── */
+/* ─── Hero Card Awal Materi Seragam (Subtle Neumorphism ber-hairline) ─── */
 .mat-hero-card {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
-  background:
-    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
-    linear-gradient(145deg, color-mix(in srgb, var(--nm-bg) 94%, var(--accent)), var(--nm-bg));
-  padding: 1.5rem;
+  border-radius: var(--r-m, 14px);
+  border: 1px solid var(--nm-edge, var(--border));
+  background: var(--nm-bg);
+  padding: clamp(1.15rem, 2.4vw, 1.65rem);
   margin-bottom: 1.35rem;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--nm-raise);
 }
 .mat-hero-grid {
   display: grid;
@@ -66,106 +65,119 @@ const SVG_ANIM_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent-text, var(--accent));
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  margin-bottom: 0.65rem;
+  color: var(--accent-text);
+  margin-bottom: 0.55rem;
 }
 .mat-hero-title {
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.45rem, 3.2vw, 2rem);
-  font-weight: 800;
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 0 0 0.45rem;
   color: var(--text);
-  line-height: 1.2;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 .mat-hero-sub {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--text-dim, var(--text-faint));
   margin: 0 0 1rem;
 }
 .mat-prog-box {
-  background: color-mix(in srgb, var(--nm-bg) 86%, var(--text) 4%);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.75rem 0.95rem;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge, var(--border));
+  border-radius: var(--r-s, 6px);
+  box-shadow: var(--nm-inset-sm);
+  padding: 0.8rem 0.95rem;
   margin-bottom: 1rem;
 }
 .mat-prog-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 6px;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 7px;
 }
 .mat-prog-track {
   height: 7px;
-  border-radius: 4px;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--text) 10%, transparent);
   overflow: hidden;
 }
 .mat-prog-fill {
   height: 100%;
-  border-radius: 4px;
-  background: var(--accent);
+  border-radius: 999px;
+  background: var(--accent-text);
   transition: width 0.35s ease;
 }
 .mat-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 .mat-btn-primary {
   background: var(--accent);
-  color: var(--on-accent, #0a0d08);
-  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: 4px;
-  padding: 0.62rem 1.05rem;
+  color: var(--on-accent, #17160f);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--on-accent));
+  border-radius: var(--r-s, 6px);
+  min-height: 44px;
+  padding: 0 1.15rem;
   font-size: 13px;
-  font-weight: 800;
-  font-family: inherit;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition: transform 0.18s ease, opacity 0.18s ease;
-}
-.mat-btn-primary:hover {
-  transform: translateY(-1px);
-  opacity: 0.94;
-}
-.mat-btn-secondary {
-  background: color-mix(in srgb, var(--nm-bg) 90%, var(--text));
-  color: var(--text);
-  border: 1px solid var(--border2, var(--border));
-  border-radius: 4px;
-  padding: 0.62rem 0.95rem;
-  font-size: 12.5px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  box-shadow: var(--nm-raise-sm);
+  transition: opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.mat-btn-primary:hover {
+  opacity: 0.92;
+}
+.mat-btn-primary:active {
+  box-shadow: var(--nm-inset-sm);
+  transform: translateY(1px);
+}
+.mat-btn-secondary {
+  background: var(--nm-bg);
+  color: var(--text);
+  border: 1px solid var(--border2, var(--border));
+  border-radius: var(--r-s, 6px);
+  min-height: 44px;
+  padding: 0 1.05rem;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: var(--nm-raise-sm);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .mat-btn-secondary:hover {
-  transform: translateY(-1px);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
+}
+.mat-btn-secondary:active {
+  box-shadow: var(--nm-inset-sm);
+  transform: translateY(1px);
 }
 .mat-hero-art {
-  background: color-mix(in srgb, var(--nm-bg) 82%, #000 18%);
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
-  border-radius: 6px;
-  padding: 0.75rem;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge, var(--border));
+  border-radius: var(--r-m, 14px);
+  box-shadow: var(--nm-inset);
+  padding: 0.85rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -178,10 +190,10 @@ const SVG_ANIM_CSS = `
   display: block;
 }
 .mat-hero-art-cap {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--text-dim, var(--text-faint));
-  margin-top: 6px;
+  margin-top: 8px;
   text-align: center;
 }
 
@@ -201,8 +213,9 @@ const SVG_ANIM_CSS = `
 }
 .mat-cat-title {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.08rem;
-  font-weight: 800;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin: 0;
   display: flex;
   align-items: center;
@@ -210,48 +223,49 @@ const SVG_ANIM_CSS = `
   color: var(--text);
 }
 .mat-cat-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent-text, var(--accent));
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  font-weight: 600;
+  color: var(--accent-text);
 }
 .mat-bab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 .mat-bab-card {
   position: relative;
   text-align: left;
   background: var(--nm-bg);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--mat-card-accent, var(--accent));
-  border-radius: 5px;
-  padding: 1rem 1.05rem;
+  border: 1px solid var(--nm-edge, var(--border));
+  border-radius: var(--r-m, 14px);
+  padding: 1.05rem 1.1rem;
   cursor: pointer;
   font-family: inherit;
   color: var(--text);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.7rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  gap: 0.75rem;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
+  box-shadow: var(--nm-raise-sm);
 }
 .mat-bab-card:hover:not(:disabled) {
-  transform: translateY(-3px);
-  border-color: var(--mat-card-accent, var(--accent));
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+  border-color: color-mix(in srgb, var(--accent-text) 55%, var(--nm-edge));
+}
+.mat-bab-card:active:not(:disabled) {
+  box-shadow: var(--nm-inset-sm);
+  transform: translateY(1px);
 }
 .mat-bab-card:disabled {
-  opacity: 0.48;
+  opacity: 0.5;
   cursor: not-allowed;
+  border-style: dashed;
+  box-shadow: var(--nm-inset-sm);
 }
 .mat-bab-card.is-done {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--ok) 7%, var(--nm-bg)), var(--nm-bg));
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--nm-edge));
 }
 .mat-bab-top {
   display: flex;
@@ -260,23 +274,21 @@ const SVG_ANIM_CSS = `
   gap: 8px;
 }
 .mat-bab-badge {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--mat-card-accent, var(--accent)) 14%, transparent);
-  color: var(--mat-card-accent, var(--accent-text, var(--accent)));
-  border: 1px solid color-mix(in srgb, var(--mat-card-accent, var(--accent)) 30%, transparent);
-}
-.mat-bab-status {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.mat-bab-status {
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--text-dim, var(--text-faint));
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 .mat-bab-status.done {
   color: var(--ok);
@@ -326,11 +338,10 @@ const SVG_ANIM_CSS = `
 /* ─── Ilustrasi SVG Interaktif di Dalam Bab ─── */
 .mat-visual-wrap {
   margin: 0.75rem 0 1.35rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-  border-radius: 6px;
-  background:
-    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    color-mix(in srgb, var(--nm-bg) 92%, #000 8%);
+  border: 1px solid var(--nm-edge, var(--border));
+  border-radius: var(--r-m, 14px);
+  background: var(--nm-bg);
+  box-shadow: var(--nm-inset-sm);
   padding: 1.1rem 1.15rem;
 }
 .mat-visual-head {
@@ -620,7 +631,7 @@ export function MateriLandingHero({
             <div className="mat-prog-head">
               <span>Progres Belajar Kamu</span>
               <span style={{ color: 'var(--accent-text, var(--accent))' }}>
-                {doneBabs}/{totalBabs} Bab Selesai ({pct}%)
+                <RollingNumber value={doneBabs} />/{totalBabs} Bab Selesai (<RollingNumber value={pct} suffix="%" />)
               </span>
             </div>
             <div className="mat-prog-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
@@ -676,7 +687,7 @@ export function MateriChapterGrid({ groups = [], progress = {}, onSelectBab }) {
       {groups.map((g, gIdx) => {
         const liveBabs = (g.babs || []).filter((b) => !b.segera);
         const doneInCat = liveBabs.filter((b) => progress[b.id]).length;
-        const accentColor = g.color || (gIdx === 0 ? 'var(--accent)' : gIdx === 1 ? '#38bdf8' : '#f59e0b');
+        const accentColor = g.color || (gIdx === 0 ? 'var(--accent-text)' : gIdx === 1 ? 'var(--info)' : 'var(--warn)');
 
         return (
           <section key={g.category} className="mat-cat-section" aria-label={g.category}>

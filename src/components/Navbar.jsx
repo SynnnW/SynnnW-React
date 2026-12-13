@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { auth } from '@/supabaseClient';
 import { onAuthStateChanged } from '@/lib/authCompat';
 import { getUnifiedUserIdentity } from '@/lib/quizProfile';
+import { SharedActiveBg } from '@/components/MotionPrimitives';
 
 /* ─────────────────────────────────────────
    CONSTANTS — Navbar global disederhanakan:
@@ -43,25 +44,28 @@ const NAV_CSS = `
   .nv-logo-st { font-family: var(--font-mono); font-size: .56rem; letter-spacing: .12em; padding: 1px 5px; background: var(--accent); color: var(--on-accent); border-radius: 2px; align-self: flex-start; margin-top: 3px; pointer-events: none; }
 
   /* ── 2 Menu Utama (desktop) ── */
-  .nv-pill { display: flex; align-items: center; gap: 6px; counter-reset: nvn; min-width: 0; }
-  .nv-item { position: relative; counter-increment: nvn; }
+  .nv-pill { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .nv-item { position: relative; }
   .nv-link {
-    display: flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: var(--r-s);
-    font-family: var(--font-mono); font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    position: relative;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--r-s);
+    font-family: var(--font-body); font-size: .84rem; font-weight: 600; letter-spacing: -.01em;
     color: var(--text-dim); white-space: nowrap; text-decoration: none;
-    transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    transition: color var(--dur-fast) ease;
   }
-  .nv-link::before { content: counter(nvn, decimal-leading-zero); font-size: .56rem; color: var(--text-faint); transition: color var(--dur-fast) ease; }
   .nv-link:hover { color: var(--text); }
-  .nv-link:hover::before { color: var(--accent-text); }
-  .nv-link.nv-active { background: var(--accent); color: var(--on-accent); }
-  .nv-link.nv-active::before { color: var(--on-accent); opacity: .75; }
+  .nv-link.nv-active { color: var(--on-accent); font-weight: 700; }
+  .nv-active-bg {
+    position: absolute; inset: 0; border-radius: inherit;
+    background: var(--accent); z-index: 0;
+  }
+  .nv-roll { position: relative; z-index: 1; }
 
   /* ── Tombol bahasa & aksi kanan ── */
   .nv-lang-btn {
-    min-width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    background: transparent; border: 1px solid var(--border2); color: var(--text); border-radius: 99px;
-    font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .08em; padding: 0 12px; flex-shrink: 0;
+    min-width: 44px; height: 40px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    background: transparent; border: 1px solid var(--border2); color: var(--text); border-radius: var(--r-s);
+    font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .06em; padding: 0 12px; flex-shrink: 0;
     transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   }
   .nv-lang-btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -71,30 +75,28 @@ const NAV_CSS = `
 
   /* ── CTA / Akun Terpadu ── */
   .nv-cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 15px;
     background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--r-notch); cursor: pointer; white-space: nowrap;
-    font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    font-family: var(--font-body); font-size: .8rem; font-weight: 700; letter-spacing: -.01em;
+    transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
   }
-  .nv-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px var(--shadow); }
-  .nv-cta:active { transform: translateY(0); }
-  .nv-cta i { font-size: .7rem; }
+  .nv-cta:hover { opacity: .92; }
+  .nv-cta:active { transform: translateY(1px); }
+  .nv-cta i { font-size: .72rem; }
   .nv-cta--account {
     background: transparent;
     color: var(--text);
     border: 1px solid var(--border2);
     border-radius: 999px;
     padding: 0 12px 0 6px;
-    text-transform: none;
-    letter-spacing: 0;
-    font-family: var(--font-body);
-    font-size: .78rem;
+    font-size: .8rem;
   }
   .nv-cta--account:hover {
     border-color: var(--accent-text);
+    opacity: 1;
   }
   .nv-avatar {
-    width: 24px; height: 24px; border-radius: 999px; object-fit: cover;
+    width: 26px; height: 26px; border-radius: 999px; object-fit: cover;
     display: inline-grid; place-items: center;
     background: var(--accent); color: var(--on-accent);
     font-size: .7rem; font-weight: 700; flex-shrink: 0;
@@ -114,8 +116,8 @@ const NAV_CSS = `
       gap: 0;
       padding: 0;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     .nv-bar {
       height: 48px;
@@ -128,12 +130,12 @@ const NAV_CSS = `
       min-width: 0;
     }
     .nv-pill { display: none; }
-    .nv-logo-text { font-size: 1.22rem; }
+    .nv-logo-text { font-size: 1.24rem; }
     .nv-logo-st { font-size: .5rem; margin-top: 2px; }
     .nv-right { gap: 6px; }
-    .nv-lang-btn { height: 34px; min-width: 36px; padding: 0 10px; font-size: .64rem; }
-    .nv-cta { min-height: 34px; padding: 0 12px; font-size: .66rem; gap: 6px; }
-    .nv-cta--account { padding: 0 10px 0 5px; font-size: .72rem; }
+    .nv-lang-btn { height: 36px; min-width: 40px; padding: 0 10px; font-size: .66rem; }
+    .nv-cta { min-height: 36px; padding: 0 12px; font-size: .74rem; gap: 6px; }
+    .nv-cta--account { padding: 0 10px 0 5px; font-size: .74rem; }
 
     .nv-slidebar {
       height: 44px;
@@ -146,31 +148,30 @@ const NAV_CSS = `
     }
 
     .nv-slide-link {
+      position: relative;
       flex: 0 1 auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 30px;
+      min-height: 34px;
       padding: 0 16px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      font-family: var(--font-mono);
-      font-size: .68rem;
+      border-radius: var(--r-s);
+      border: 1px solid var(--border2);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: .76rem;
       font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
       color: var(--text-dim);
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+      transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
     }
-    .nv-slide-link:active { transform: scale(0.97); }
+    .nv-slide-link:active { transform: scale(0.98); }
     .nv-slide-link.nv-active {
-      background: var(--accent);
       color: var(--on-accent);
       border-color: var(--accent);
+      font-weight: 700;
     }
   }
 
@@ -260,19 +261,23 @@ export default function Navbar({ lang, toggleLang }) {
 
           {/* ── 2 Menu Utama (desktop > 1024px): Home & Dashboard (/app) ── */}
           <div className="nv-pill" role="menubar">
-            {NAV_LINKS.map(link => (
-              <div key={link.key} className="nv-item" role="none">
-                <Link
-                  to={link.to}
-                  title={link.title}
-                  className={`nv-link${isActive(link.to) ? ' nv-active' : ''}`}
-                  role="menuitem"
-                  aria-current={isActive(link.to) ? 'page' : undefined}
-                >
-                  <span className="nv-roll">{link.label}</span>
-                </Link>
-              </div>
-            ))}
+            {NAV_LINKS.map(link => {
+              const active = isActive(link.to);
+              return (
+                <div key={link.key} className="nv-item" role="none">
+                  <Link
+                    to={link.to}
+                    title={link.title}
+                    className={`nv-link${active ? ' nv-active' : ''}`}
+                    role="menuitem"
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {active && <SharedActiveBg layoutId="nv-active-desk" className="nv-active-bg" />}
+                    <span className="nv-roll">{link.label}</span>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
 
           {/* ── Right actions (Lang + Akun Terpadu) ── */}
@@ -319,7 +324,8 @@ export default function Navbar({ lang, toggleLang }) {
                 className={`nv-slide-link${active ? ' nv-active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                {link.label}
+                {active && <SharedActiveBg layoutId="nv-active-mob" className="nv-active-bg" />}
+                <span className="nv-roll">{link.label}</span>
               </Link>
             );
           })}

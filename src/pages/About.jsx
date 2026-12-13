@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ThumbImg, Reveal, Arrow, ContactCard } from '../components/BentoKit';
+import { RollingNumber, MorphBackdrop, MorphDialog } from '../components/MotionPrimitives';
 import { useLang, waLink, IG_URL, evenSpans } from '../lib/bento';
 import { SHOWCASE_COUNT } from '../data/showcase';
 import { lockScroll } from '../lib/scrollLock';
@@ -189,13 +190,13 @@ function CertifModal({ src, filename, onClose }) {
   }, [onClose]);
 
   return (
-    <div className="bn-modal" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="bn-modal-box" onClick={e => e.stopPropagation()}>
+    <MorphBackdrop className="bn-modal" onClick={onClose} role="dialog" aria-modal="true">
+      <MorphDialog className="bn-modal-box" onClick={e => e.stopPropagation()}>
         <button className="bn-modal-x" onClick={onClose} aria-label="Close"><i className="fa-solid fa-xmark" /></button>
         <img src={src} alt={filename} draggable={false} onContextMenu={e => e.preventDefault()} />
         <p>{filename}</p>
-      </div>
-    </div>
+      </MorphDialog>
+    </MorphBackdrop>
   );
 }
 
@@ -286,9 +287,9 @@ export default function About({ lang: propLang }) {
           </Reveal>
 
           <Reveal className="bn-card bn-stats bn-span-4" delay={0.12}>
-            <div><b>4+</b><span>{L('Years active', 'Tahun aktif')}</span></div>
-            <div><b>{SHOWCASE_COUNT}</b><span>{L('Projects', 'Proyek')}</span></div>
-            <div><b>5</b><span>{L('Disciplines', 'Multidisiplin')}</span></div>
+            <div><b><RollingNumber value={4} suffix="+" /></b><span>{L('Years active', 'Tahun aktif')}</span></div>
+            <div><b><RollingNumber value={SHOWCASE_COUNT} /></b><span>{L('Projects', 'Proyek')}</span></div>
+            <div><b><RollingNumber value={5} /></b><span>{L('Disciplines', 'Multidisiplin')}</span></div>
           </Reveal>
         </div>
 
@@ -394,7 +395,16 @@ export default function About({ lang: propLang }) {
         />
       </div>
 
-      {certModal && <CertifModal src={certModal.src} filename={certModal.filename} onClose={() => setCertModal(null)} />}
+      <AnimatePresence>
+        {certModal && (
+          <CertifModal
+            key={certModal.filename}
+            src={certModal.src}
+            filename={certModal.filename}
+            onClose={() => setCertModal(null)}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 }

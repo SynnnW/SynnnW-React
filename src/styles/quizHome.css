@@ -33,6 +33,7 @@
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--text);
 }
 [data-area='quiziz'] .qz-beranda-copy {
@@ -75,8 +76,8 @@
   transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 [data-area='quiziz'] .qz-nav-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent-text) 45%, var(--nm-edge));
+  border-color: color-mix(in srgb, var(--accent-text) 52%, var(--nm-edge));
+  box-shadow: var(--nm-raise);
 }
 [data-area='quiziz'] .qz-nav-card:active {
   transform: translateY(1px);
@@ -164,9 +165,10 @@
 
 /* ── Filter ── */
 [data-area='quiziz'] .qz-filters { display: flex; flex-wrap: wrap; gap: var(--qz-s2); }
-[data-area='quiziz'] .qz-fchip { display: inline-flex; align-items: center; gap: var(--qz-s2); min-height: 44px; padding: 0 var(--qz-s4); font: inherit; font-size: .84rem; font-weight: 600; color: var(--text); background: var(--nm-bg); border: 1px solid var(--nm-edge); border-radius: 999px; box-shadow: var(--nm-raise-sm); cursor: pointer; transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease; }
+[data-area='quiziz'] .qz-fchip { position: relative; display: inline-flex; align-items: center; gap: var(--qz-s2); min-height: 44px; padding: 0 var(--qz-s4); font: inherit; font-size: .84rem; font-weight: 600; color: var(--text); background: var(--nm-bg); border: 1px solid var(--nm-edge); border-radius: 999px; box-shadow: var(--nm-raise-sm); cursor: pointer; transition: color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease; }
+[data-area='quiziz'] .qz-fchip-inner { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--qz-s2); }
 [data-area='quiziz'] .qz-fchip:active { transform: translateY(1px); }
-[data-area='quiziz'] .qz-fchip[aria-pressed='true'] { font-weight: 700; color: var(--on-accent); background: var(--accent); border-color: transparent; box-shadow: var(--nm-inset-sm); }
+[data-area='quiziz'] .qz-fchip[aria-pressed='true'] { font-weight: 700; color: var(--on-accent); background: transparent; border-color: transparent; box-shadow: none; }
 [data-area='quiziz'] .qz-fchip-count { font-family: var(--font-mono); font-size: .72rem; opacity: .75; }
 
 /* ── Baris matkul ── */
