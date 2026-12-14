@@ -5,6 +5,7 @@
 
 import { KDK_TM_META } from './manifest.js';
 import { soalPerTm } from './soalPerTm.js';
+import { RAW_KDK_KISI_TAMBAHAN_35 } from './kisiKisiTambahan.js';
 
 function placeCorrectAtSlot(q, targetSlot, idNum) {
   const opts = Array.isArray(q.options) ? [...q.options] : [];
@@ -1606,24 +1607,27 @@ const UAS_100_BALANCED_OVERRIDES = {
 const UAS_100_SOURCE_IDS = [
   // TM 4 (12)
   401, 402, 403, 404, 405, 406, 408, 409, 410, 413, 416, 419,
-  // TM 5 (8)
-  501, 502, 503, 504, 505, 510, 514, 518,
+  // TM 5 (8) — termasuk 9 Kompetensi Esensial TM 5 (#531)
+  501, 502, 503, 504, 505, 510, 514, 531,
   // TM 6 (4)
   601, 602, 603, 611,
-  // TM 9 (15) — bebas topik missing
-  901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 912, 914, 921, 922, 926,
-  // TM 10 (15) — legalitas, pelimpahan, darurat, consent, RME, 4D, MDP/mediasi
-  1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1017, 1021, 1024, 1025, 1028,
-  // TM 11 (13) — ruang lingkup, bentuk, strategi, aspek kunci, karakteristik
-  1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1116, 1117, 1118,
+  // TM 9 (15) — mencakup 6 Langkah ANA 2020 urut slide (#931) & Ethics of Care
+  901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 912, 914, 921, 922, 931,
+  // TM 10 (15) — mencakup legalitas material/formal (#1031), kredensialing/SPKK (#1032),
+  // keterbatasan tertentu (#1035), darurat 4 tujuan & rujuk (#1037), incident report (#1039),
+  // sengketa perdata right-based vs interest-based (#1040), & 4 jenis sanksi (#1041)
+  1001, 1002, 1003, 1005, 1006, 1007, 1008, 1028, 1031, 1032, 1035, 1037, 1039, 1040, 1041,
+  // TM 11 (13) — mencakup moral distress (#1131), moral resilience (#1132), prinsip etik advokasi (#1133), & komunikasi advokasi (#1134)
+  1101, 1102, 1103, 1105, 1106, 1107, 1108, 1109, 1110, 1131, 1132, 1133, 1134,
   // TM 12 (6) — LKM 3 etis-legal
   1201, 1202, 1207, 1209, 1210, 1229,
-  // TM 13 (13) — jenis kehilangan, Kübler-Ross, dimensi/faktor, NANDA-NOC-NIC
-  1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1317, 1319, 1328, 1329,
+  // TM 13 (13) — mencakup abbreviated grief (#1332), 8 faktor berduka (#1333), & studi kasus slide 11 (#1334)
+  1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1317, 1332, 1333, 1334,
   // TM 14A (2) — LKM 4 Praktik Asuhan Berduka
   1411, 1426,
-  // TM 15 (12) — definisi IPE/IPC, siloed care, 4 domain IPEC, SBAR, CPPT, ronde/code blue
-  1501, 1502, 1503, 1504, 1505, 1506, 1507, 1516, 1517, 1523, 1524, 1528,
+  // TM 15 (12) — mencakup Green & Johnson (#1531), IPEC v3 2023 (#1532), Call-out & Check-back (#1533),
+  // 4 strategi IPE-C (#1534), Ronde di Sisi Tempat Tidur (#1535), & peran 6 profesi (#1536)
+  1501, 1503, 1505, 1506, 1507, 1524, 1531, 1532, 1533, 1534, 1535, 1536,
 ];
 
 const SOAL_BY_ID = Object.values(soalPerTm)
@@ -1644,4 +1648,8 @@ export const kdkUas100 = RAW_KDK_UAS_100.map((q, idx) =>
   placeCorrectAtSlot(q, idx % 5, idx + 1)
 );
 
-export const KDK_UAS_TOTAL = kdkUas100.length + kdkUas50Hots.length;
+export const kdkKisiTambahan35 = RAW_KDK_KISI_TAMBAHAN_35.map((q, idx) =>
+  placeCorrectAtSlot(q, idx % 5, idx + 1)
+);
+
+export const KDK_UAS_TOTAL = kdkUas100.length + kdkUas50Hots.length + kdkKisiTambahan35.length;

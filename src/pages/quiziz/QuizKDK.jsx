@@ -19,7 +19,7 @@ import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { availableTM, KDK_MILESTONES, KDK_TM_META } from '../../data/quiziz/kdk/manifest';
 import { soalPerTm, KDK_PER_TM_TOTAL } from '../../data/quiziz/kdk/soalPerTm';
-import { kdkUas100, kdkUas50Hots, KDK_UAS_TOTAL } from '../../data/quiziz/kdk/uasKdkBank';
+import { kdkUas100, kdkUas50Hots, kdkKisiTambahan35, KDK_UAS_TOTAL } from '../../data/quiziz/kdk/uasKdkBank';
 import { KDK_QUICK_RECALL, kdkUas35Hard } from '../../data/quiziz/kdk/recallAndUas35';
 import {
   UAS_SCHEDULE_DOC,
@@ -121,6 +121,7 @@ export default function QuizKDK() {
   }, []);
 
   const uas35HardNormalized = useMemo(() => kdkUas35Hard.map(normalizeQ), []);
+  const kisiTambahan35Normalized = useMemo(() => kdkKisiTambahan35.map(normalizeQ), []);
   const uas100Normalized = useMemo(() => kdkUas100.map(normalizeQ), []);
   const uas50HotsNormalized = useMemo(() => kdkUas50Hots.map(normalizeQ), []);
 
@@ -202,6 +203,19 @@ export default function QuizKDK() {
           }]}
           quizTypes={[
             {
+              key: 'kisi35',
+              icon: '✨',
+              label: '35 Soal Pelengkap Kisi-Kisi & Slide Resmi KDK',
+              soalCount: kisiTambahan35Normalized.length,
+              hardModeMinutes: 40,
+              desc: '35 soal tambahan khusus menutup celah Kisi-Kisi & PPT resmi: Moral Distress & Resilience, Green & Johnson, IPEC v3 (2023), Call-out/Check-back, 4 Strategi IPE-C, Kewenangan Material/Formal, Kredensialing 3 th, Keterbatasan Tertentu, Darurat 4 Tujuan, Incident Report, Sengketa Perdata Right-Based vs Interest-Based, 4 Jenis Sanksi, 9 Kompetensi Esensial TM 5, & Abbreviated Grief.',
+              typeClass: 'qz-type-practice',
+              badgeBg: 'color-mix(in srgb, var(--ok) 14%, transparent)',
+              badgeBorder: 'color-mix(in srgb, var(--ok) 44%, transparent)',
+              badgeColor: 'var(--ok)',
+              badgeLabel: 'BARU · 35 SOAL KISI-KISI',
+            },
+            {
               key: 'uas35',
               icon: '🎯',
               label: '35 Soal UAS Sulit Ringkas KDK (HOTS)',
@@ -220,7 +234,7 @@ export default function QuizKDK() {
               label: 'Paket UAS KDK (100 Soal · Kisi-Kisi 7 Materi)',
               soalCount: uas100Normalized.length,
               hardModeMinutes: 100,
-              desc: '100 soal komprehensif sesuai Kisi-Kisi UAS KDK (TM 4 Yankes, TM 5–6 Profesi, TM 9 Etika, TM 10 Legal, TM 11 Advokasi, TM 12 LKM 3, TM 13/14A Loss & Grief, TM 15 IPE-CP) beropsi rata.',
+              desc: '100 soal komprehensif sesuai 100% Kisi-Kisi UAS KDK (TM 4 Yankes, TM 5–6 Profesi, TM 9 Etika, TM 10 Legal, TM 11 Advokasi, TM 12 LKM 3, TM 13/14A Loss & Grief, TM 15 IPE-CP) beropsi rata.',
               typeClass: 'qz-type-learn',
               badgeBg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
               badgeBorder: 'color-mix(in srgb, var(--accent) 40%, transparent)',
@@ -243,11 +257,13 @@ export default function QuizKDK() {
           ]}
           storagePrefix="qz_kdk_uas"
           questionGetter={(_subjKey, typeKey) => {
+            if (typeKey === 'kisi35') return kisiTambahan35Normalized;
             if (typeKey === 'uas35') return uas35HardNormalized;
             if (typeKey === 'hots50') return uas50HotsNormalized;
             return uas100Normalized;
           }}
           leaderboardKeyFor={(_subjKey, typeKey) => {
+            if (typeKey === 'kisi35') return 'lb_kdk_uas_kisi35';
             if (typeKey === 'uas35') return 'lb_kdk_uas_h35';
             if (typeKey === 'hots50') return 'lb_kdk_uas_l50';
             return 'lb_kdk_uas_p100';
@@ -304,7 +320,7 @@ export default function QuizKDK() {
               })
             }
           >
-            <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF (30 Soal)
+            <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF ({activeTmQuestions.length} Soal)
           </button>
         </div>
 
@@ -328,7 +344,7 @@ export default function QuizKDK() {
           quizTypes={[{
             key: typeKey,
             icon: '📝',
-            label: `Latihan Soal TM ${selectedTm} (30 Soal)`,
+            label: `Latihan Soal TM ${selectedTm} (${activeTmQuestions.length} Soal)`,
             soalCount: activeTmQuestions.length,
             hardModeMinutes: 35,
             desc: `${activeTmQuestions.length} soal studi kasus & visual materi TM ${selectedTm} (${activeMeta.scope.toUpperCase()}).`,
@@ -458,14 +474,14 @@ export default function QuizKDK() {
               className={`qz-btn ${tab === 'uas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
               onClick={() => setTab('uas')}
             >
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (35 Sulit + 100 + 50 HOTS)
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Paket UAS (35 Kisi + 35 Sulit + 100 + 50 HOTS)
             </button>
             <button
               type="button"
               className={`qz-btn ${tab === 'pertm' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
               onClick={() => setTab('pertm')}
             >
-              <i className="fa-solid fa-layer-group" aria-hidden="true" /> Per-TM (14 TM × 30 Soal = {KDK_PER_TM_TOTAL})
+              <i className="fa-solid fa-layer-group" aria-hidden="true" /> Per-TM (14 TM · {KDK_PER_TM_TOTAL} Soal)
             </button>
             <Link to={materiPath('kdk')} className="qz-btn qz-btn-glass">
               <i className="fa-solid fa-book-open" aria-hidden="true" /> Baca Materi &amp; LKM 1–4
@@ -509,6 +525,57 @@ export default function QuizKDK() {
             </div>
 
             <div className="uas-subj-grid">
+              {/* Kartu Baru: 35 Soal Pelengkap Kisi-Kisi & Slide PDF Resmi KDK */}
+              <article className="uas-subj-card uas-subj-card--featured" style={{ gridColumn: '1 / -1' }}>
+                <div className="uas-subj-top">
+                  <div className="uas-subj-id">
+                    <span className="uas-subj-ico" aria-hidden="true">✨</span>
+                    <div>
+                      <h4 className="uas-subj-name">35 Soal Pelengkap Kisi-Kisi &amp; Slide PDF Resmi KDK</h4>
+                      <CollapsibleDesc label="Lihat daftar topik baru yang ditambahkan" closeLabel="Tutup daftar topik">
+                        <p className="uas-subj-scope" style={{ margin: 0 }}>
+                          Menutup seluruh butir Kisi-Kisi &amp; PPT resmi yang sebelumnya belum masuk: Moral Distress &amp; Moral Resilience, Komunikasi &amp; Prinsip Advokasi, Green &amp; Johnson (4 Pilar Kolaborasi), IPEC v3 (2023), Call-out &amp; Check-back, 4 Strategi IPE-C &amp; Bedside Rounds, Kewenangan Material/Formal, Kredensialing 3 th (Mitra Bestari/SPKK), Keadaan Keterbatasan Tertentu, Darurat 4 Tujuan &amp; Wajib Rujuk, 7 Legal Protections &amp; Incident Report, Sengketa Perdata (Right-Based vs Interest-Based), 4 Jenis Sanksi, 9 Kompetensi Esensial TM 5, serta Abbreviated Grief &amp; 8 Faktor Berduka.
+                        </p>
+                      </CollapsibleDesc>
+                    </div>
+                  </div>
+                  <span className="uas-pill uas-pill--accent">BARU · 35 SOAL</span>
+                </div>
+
+                <div className="uas-subj-foot" style={{ marginTop: 12 }}>
+                  <div className="uas-subj-links">
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-primary"
+                      onClick={() => startKdkUas('kisi35', 'mulai')}
+                    >
+                      Mulai 35 Soal Pelengkap Kisi-Kisi →
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() => startKdkUas('kisi35', 'ranking')}
+                    >
+                      <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking
+                    </button>
+                    <button
+                      type="button"
+                      className="qz-btn qz-btn-glass qz-btn-sm"
+                      onClick={() =>
+                        setPrintPack({
+                          key: 'print_kdk_kisi35_card',
+                          title: '35 Soal Pelengkap Kisi-Kisi & Slide Resmi KDK',
+                          subtitle: '35 soal baru penutup seluruh celah Kisi-Kisi UAS & PPT resmi (TM 4, 5, 9, 10, 11, 13, 15).',
+                          questions: kisiTambahan35Normalized,
+                        })
+                      }
+                    >
+                      <i className="fa-solid fa-print" aria-hidden="true" /> Print PDF
+                    </button>
+                  </div>
+                </div>
+              </article>
+
               {/* Kartu 0: 35 Soal UAS Sulit Ringkas KDK */}
               <article className="uas-subj-card uas-subj-card--featured" style={{ gridColumn: '1 / -1' }}>
                 <div className="uas-subj-top">
@@ -674,7 +741,7 @@ export default function QuizKDK() {
             <div style={{ marginTop: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
                 <h4 className="uas-sec-title" style={{ fontSize: '1rem', margin: 0 }}>
-                  Latihan Per-TM Cakupan Kisi-Kisi UAS (TM 4, 5–6, &amp; 9–15 · 30 Soal/TM)
+                  Latihan Per-TM Cakupan Kisi-Kisi UAS (TM 4, 5–6, &amp; 9–15)
                 </h4>
                 <button
                   type="button"
@@ -717,7 +784,7 @@ export default function QuizKDK() {
                             className="qz-btn qz-btn-primary qz-btn-sm"
                             onClick={() => setSelectedTm(tmNum)}
                           >
-                            Latihan TM {tmNum} (30 Soal) →
+                            Latihan TM {tmNum} ({qList.length} Soal) →
                           </button>
                           <Link to={babPath('kdk', 'materi', meta.babId)} className="qz-row-link">
                             Materi
@@ -747,13 +814,13 @@ export default function QuizKDK() {
           </section>
         )}
 
-        {/* ── TAB 2: Semua 14 TM Per-TM (14 TM × 30 Soal = 420 Soal) ── */}
+        {/* ── TAB 2: Semua 14 TM Per-TM (455 Soal Terintegrasi) ── */}
         {tab === 'pertm' && (
           <section aria-label="Daftar 14 TM Konsep Dasar Keperawatan">
             <div className="uas-hub-sub" style={{ marginBottom: '1rem' }}>
               <span>
                 <i className="fa-solid fa-layer-group" aria-hidden="true" />{' '}
-                <strong>14 TM Aktif × 30 Soal = {KDK_PER_TM_TOTAL} Soal Latihan Per-TM</strong> (TM 1–7 Pra-UTS &amp; TM 9–15 Pasca-UTS/UAS) lengkap dengan diagram slide &amp; bedah kasus LKM 1–4.
+                <strong>14 TM Aktif = {KDK_PER_TM_TOTAL} Soal Latihan Per-TM</strong> (TM 1–7 Pra-UTS &amp; TM 9–15 Pasca-UTS/UAS + 35 Soal Pelengkap Kisi-Kisi) lengkap dengan diagram slide &amp; bedah kasus LKM 1–4.
               </span>
             </div>
 

@@ -1,10 +1,12 @@
 // src/data/quiziz/kdk/soalPerTm.js
-// Gabungan bank soal latihan Per-TM Konsep Dasar Keperawatan (KDK · KKA1101) — TM 1–7 & TM 9–15 (420 soal, 30/TM).
+// Gabungan bank soal latihan Per-TM Konsep Dasar Keperawatan (KDK · KKA1101) — TM 1–7 & TM 9–15
+// (420 soal inti 30/TM + 35 soal pelengkap kisi-kisi & slide PDF = 455 soal Per-TM).
 import { KDK_TM_META } from './manifest.js';
 import { soalPerTmUts } from './soalPerTmUts.js';
 import { soalPerTmUtsPart2 } from './soalPerTmUtsPart2.js';
 import { soalPerTmUas } from './soalPerTmUas.js';
 import { soalPerTmUasPart2 } from './soalPerTmUasPart2.js';
+import { soalTambahanPerTm } from './kisiKisiTambahan.js';
 
 function rotateOptionsToSlot(q, targetSlot, tmNum) {
   const opts = Array.isArray(q.options) ? [...q.options] : [];
@@ -30,20 +32,20 @@ function rotateOptionsToSlot(q, targetSlot, tmNum) {
   };
 }
 
-function mergeTmMap(baseMap, extraMap) {
+function mergeTmMap(baseMap, extraMap, kisiExtraMap = {}) {
   const keys = Array.from(new Set([...Object.keys(baseMap), ...Object.keys(extraMap)]))
     .map(Number)
     .sort((a, b) => a - b);
   const out = {};
   for (const tm of keys) {
-    const combined = [...(baseMap[tm] || []), ...(extraMap[tm] || [])];
+    const combined = [...(baseMap[tm] || []), ...(extraMap[tm] || []), ...(kisiExtraMap[tm] || [])];
     out[tm] = combined.map((q, idx) => rotateOptionsToSlot(q, (idx + tm) % 5, tm));
   }
   return out;
 }
 
-export const soalPerTmUts30 = mergeTmMap(soalPerTmUts, soalPerTmUtsPart2);
-export const soalPerTmUas30 = mergeTmMap(soalPerTmUas, soalPerTmUasPart2);
+export const soalPerTmUts30 = mergeTmMap(soalPerTmUts, soalPerTmUtsPart2, soalTambahanPerTm);
+export const soalPerTmUas30 = mergeTmMap(soalPerTmUas, soalPerTmUasPart2, soalTambahanPerTm);
 
 export const soalPerTm = {
   ...soalPerTmUts30,
