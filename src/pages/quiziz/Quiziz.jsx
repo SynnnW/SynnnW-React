@@ -35,11 +35,11 @@ function buildBerandaCards(jurusan) {
       title: 'MALA',
       sublabel: 'Materi dan Latsol',
       tooltip: 'MALA = Materi dan Latsol (gabungan modul bacaan, praktikum, dan latihan soal)',
-      badge: isGizi ? '2 Matkul · 400 Soal' : '6 Matkul + Anatomy 3D',
+      badge: isGizi ? '3 Matkul · 750 Soal' : '6 Matkul + Anatomy 3D',
       icon: 'fa-book-open',
       to: PATHS.mala,
       desc: isGizi
-        ? 'Satu pintu Materi dan Latsol buat Prodi Gizi Klinik: Ilmu Gizi (200 soal + ilustrasi SVG) dan Anatomi & Fisiologi (200 soal HOTS 3D/2D).'
+        ? 'Satu pintu Materi dan Latsol buat Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat / IKM (350 soal + Materi 8 TM + SVG), Ilmu Gizi (200 soal + SVG), dan ANFIS (200 soal 3D/2D).'
         : 'Satu pintu Materi dan Latsol (Materi kuliah, praktikum, latihan soal per-TM, cetak PDF, plus akses Anatomy Lab 3D untuk IBD).',
       cta: 'Buka MALA',
       featured: true,
@@ -52,7 +52,7 @@ function buildBerandaCards(jurusan) {
       icon: 'fa-box-archive',
       to: PATHS.uasUts,
       desc: isGizi
-        ? 'Kumpulan latihan dan arsip UTS per semester untuk Gizi Klinik — terhubung langsung ke bank soal Ilmu Gizi & ANFIS.'
+        ? 'Kumpulan latihan dan arsip UTS per semester untuk Gizi Klinik — terhubung langsung ke bank soal IKM, Ilmu Gizi & ANFIS.'
         : 'Arsip lengkap persiapan UTS per semester untuk IBD (250 soal), Komdas TM 1–7 (200 soal), KesGlob (150 soal), dan FTK BAB 1–6 (150 soal).',
       cta: 'Masuk UTS',
     },
@@ -60,11 +60,11 @@ function buildBerandaCards(jurusan) {
       id: 'uas',
       title: 'UAS',
       sublabel: 'Pusat Persiapan UAS',
-      badge: isGizi ? 'Bank Soal UAS' : 'Countdown & Kisi-Kisi',
+      badge: isGizi ? '3 Matkul · 750 Soal' : 'Countdown & Kisi-Kisi',
       icon: 'fa-graduation-cap',
       to: PATHS.uas,
       desc: isGizi
-        ? 'Ruang persiapan UAS Gizi Klinik per semester lengkap dengan akses cepat latihan soal Ilmu Gizi & ANFIS.'
+        ? 'Ruang persiapan UAS Semester 1 Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat / IKM (350 soal + Materi & Mengingat), Ilmu Gizi (200 soal), & ANFIS (200 soal).'
         : 'Pantau jadwal countdown UAS 6 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob, B. Inggris), dan simulasi OSCE.',
       cta: 'Masuk UAS',
       featured: true,
@@ -84,9 +84,19 @@ function buildBerandaCards(jurusan) {
 
 const GIZI_MALA_COURSES = [
   {
+    id: 'ikm',
+    title: 'Ilmu Kesehatan Masyarakat (IKM)',
+    badge: '350 Soal · 8 TM · 9 SVG PPT · Materi & Mengingat',
+    desc: '8 TM × 25 Soal Per-TM (200) + 100 Latihan Belajar + 50 Ujian Paling Sulit HOTS, lengkap dengan Materi Bacaan 8 Bab, Quick Recall, & analisis opsi A–E.',
+    icon: 'fa-hospital-user',
+    to: PATHS.ikm,
+    materiTo: PATHS.ikmMateri,
+    hubTo: PATHS.giziKlinik,
+  },
+  {
     id: 'ilmu-gizi',
     title: 'Ilmu Gizi',
-    badge: '200 Soal · 5 Materi · Ilustrasi SVG',
+    badge: '200 Soal · 5 Materi · Ilustrasi SVG · UAS Sem 1',
     desc: 'Air & Mineral Mikro, perhitungan TKPI/DKBM/%BDD & 8 Golongan DBMP, PGS, Label Pangan PerBPOM, serta Triple Burden.',
     icon: 'fa-apple-whole',
     to: PATHS.ilmuGizi,
@@ -95,7 +105,7 @@ const GIZI_MALA_COURSES = [
   {
     id: 'anfis',
     title: 'Anatomi & Fisiologi (ANFIS)',
-    badge: '200 Soal HOTS · 3D & 2D',
+    badge: '200 Soal HOTS · 3D & 2D · UAS Sem 1',
     desc: 'Sistem Indera 1 & 2, Reproduksi, Respirasi, Urinaria, Endokrin, serta Praktikum Usus Besar & Histologi.',
     icon: 'fa-heart-pulse',
     to: PATHS.anfis,
@@ -251,8 +261,8 @@ export default function Quiziz() {
   const semesterMeta = isGizi
     ? {
         1: {
-          badge: '2 Matkul Aktif',
-          desc: 'Ilmu Gizi (200 Soal) & Anatomi Fisiologi / ANFIS (200 Soal HOTS 3D/2D).',
+          badge: '3 Matkul Aktif · 750 Soal',
+          desc: 'Ilmu Kesehatan Masyarakat / IKM (350 Soal + Materi 8 TM), Ilmu Gizi (200 Soal), & ANFIS (200 Soal HOTS 3D/2D).',
         },
       }
     : {
@@ -311,6 +321,11 @@ export default function Quiziz() {
                       <Link to={course.to} className="qz-btn qz-btn-primary">
                         Buka Latsol <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                       </Link>
+                      {course.materiTo && (
+                        <Link to={course.materiTo} className="qz-row-link">
+                          Baca Materi
+                        </Link>
+                      )}
                       <Link to={course.hubTo} className="qz-row-link">
                         Info &amp; Kode
                       </Link>

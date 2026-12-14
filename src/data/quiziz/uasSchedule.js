@@ -147,9 +147,13 @@ export function saveUasSession(session) {
   const clean = session === '2' ? '2' : '1';
   try { localStorage.setItem(UAS_SESSION_LS_KEY, clean); } catch { /* ignore */ }
   if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-    try {
-      window.dispatchEvent(new CustomEvent(UAS_SESSION_CHANGE_EVENT, { detail: { session: clean } }));
-    } catch { /* ignore */ }
+    const emit = () => {
+      try {
+        window.dispatchEvent(new CustomEvent(UAS_SESSION_CHANGE_EVENT, { detail: { session: clean } }));
+      } catch { /* ignore */ }
+    };
+    if (typeof queueMicrotask === 'function') queueMicrotask(emit);
+    else setTimeout(emit, 0);
   }
   return clean;
 }
@@ -347,9 +351,15 @@ export function saveUasCountdownVisible(visible) {
     try {
       window.localStorage.setItem(UAS_CD_VISIBLE_LS_KEY, next ? '1' : '0');
     } catch { /* ignore */ }
-    try {
-      window.dispatchEvent(new CustomEvent(UAS_CD_VISIBILITY_EVENT, { detail: { visible: next } }));
-    } catch { /* ignore */ }
+    if (typeof window.dispatchEvent === 'function') {
+      const emit = () => {
+        try {
+          window.dispatchEvent(new CustomEvent(UAS_CD_VISIBILITY_EVENT, { detail: { visible: next } }));
+        } catch { /* ignore */ }
+      };
+      if (typeof queueMicrotask === 'function') queueMicrotask(emit);
+      else setTimeout(emit, 0);
+    }
   }
   return next;
 }

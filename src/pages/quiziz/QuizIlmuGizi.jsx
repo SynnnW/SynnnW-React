@@ -198,9 +198,9 @@ export default function QuizIlmuGizi() {
         <div className="uas-hero-card">
           <div>
             <span className="uas-hero-kicker">
-              <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Prodi Gizi Klinik · Mata Kuliah Ilmu Gizi
+              <i className="fa-solid fa-apple-whole" aria-hidden="true" /> UAS Semester 1 · Prodi Gizi Klinik · Ilmu Gizi
             </span>
-            <h1 className="uas-hero-title">Bank Soal Ilmu Gizi ({scopedQuestions.length} Soal)</h1>
+            <h1 className="uas-hero-title">Bank Soal UAS Ilmu Gizi ({scopedQuestions.length} Soal)</h1>
             <CollapsibleDesc label="Lihat ringkasan materi & SVG" closeLabel="Tutup ringkasan">
               <p className="uas-hero-lead" style={{ margin: 0 }}>
                 <strong>{visualStats.withDiagram} dari {visualStats.total} soal</strong> dilengkapi ilustrasi SVG vektor interaktif (kompartemen cairan TBW/ICF/ECF, bioavailabilitas mineral mikro, rumus %BDD &amp; 8 golongan DBMP, Tumpeng Gizi Seimbang, Isi Piringku, Tabel ING PerBPOM 10/2026, hingga Triple Burden &amp; defisiensi klinis) dengan bagian yang ditanyakan disorot <strong>kuning (#facc15)</strong>.

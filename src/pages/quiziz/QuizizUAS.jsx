@@ -65,16 +65,20 @@ export default function QuizizUAS() {
   const parsedSem = semParam ? Number(semParam) : null;
   const selectedSemester = Number.isInteger(parsedSem) && parsedSem >= 1 && parsedSem <= 7 ? parsedSem : null;
 
-  const [jurusan, setJurusan] = useState(() => readSelectedJurusan(user) || 'keperawatan');
-  useEffect(() => {
-    setJurusan(readSelectedJurusan(user) || 'keperawatan');
-  }, [user]);
+  const [jurusanTick, setJurusanTick] = useState(0);
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    const onSync = () => setJurusan(readSelectedJurusan(user) || 'keperawatan');
+    const onSync = () => setJurusanTick((t) => t + 1);
     window.addEventListener(QUIZ_PROFILE_EVENT, onSync);
     return () => window.removeEventListener(QUIZ_PROFILE_EVENT, onSync);
-  }, [user]);
+  }, []);
+  const jurusan = useMemo(
+    () => {
+      void jurusanTick;
+      return readSelectedJurusan(user) || 'keperawatan';
+    },
+    [user, jurusanTick]
+  );
 
   const isGizi = jurusan === 'gizi-klinik';
   const jurusanLabel = isGizi ? 'Gizi Klinik' : 'Ilmu Keperawatan';
@@ -136,8 +140,33 @@ export default function QuizizUAS() {
   }, [user]);
 
   useEffect(() => {
-    handleManualCloudSync();
-  }, [handleManualCloudSync]);
+    let active = true;
+    const run = async () => {
+      if (!user || user.isAnonymous || !user.uid) {
+        if (!active) return;
+        setAllTermsRapot(readAllRapotTerms());
+        setCloudSyncStatus({ state: 'guest', mode: 'local', lastSyncedAt: null });
+        return;
+      }
+      if (!active) return;
+      setCloudSyncStatus((prev) => ({ ...prev, state: 'syncing' }));
+      const res = await syncUasRapotFromSupabase(user);
+      if (!active) return;
+      if (res?.allTerms) {
+        setAllTermsRapot({ ...res.allTerms });
+      }
+      setCloudSyncStatus({
+        state: res?.ok ? 'synced' : 'local',
+        mode: res?.mode || 'cloud',
+        lastSyncedAt: new Date().toISOString(),
+      });
+    };
+    const timer = setTimeout(run, 0);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [user]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -355,33 +384,102 @@ export default function QuizizUAS() {
           activeSemesters={[1]}
           semesterMeta={
             isGizi
-              ? { 1: { badge: 'Ilmu Gizi & ANFIS', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik (Ilmu Gizi 200 soal & ANFIS 200 soal).' } }
+              ? { 1: { badge: 'IKM, Ilmu Gizi & ANFIS (750 Soal)', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat (350 soal + Materi & Mengingat), Ilmu Gizi (200 soal + SVG), & ANFIS (200 soal 3D/2D).' } }
               : { 1: { badge: '6 Matkul + OSCE', desc: 'Jadwal countdown resmi, bank soal sesuai kisi-kisi Komdas/FTK/IBD/KDK/KesGlob/B. Inggris, dan brankas nilai.' } }
           }
           selectedSemester={selectedSemester}
           onSelectSemester={handleSelectSemester}
         >
         {isGizi ? (
-          <div className="uas-hero-card">
-            <div>
-              <span className="uas-hero-kicker">
-                <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1
-              </span>
-              <h1 className="uas-hero-title">Persiapan UAS Prodi Gizi Klinik</h1>
-              <p className="uas-hero-lead">
-                Latihan soal HOTS Ilmu Gizi (200 soal) dan Anatomi &amp; Fisiologi / ANFIS (200 soal 3D/2D) sudah siap kamu pakai buat persiapan UAS Semester 1.
-              </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="uas-hero-card">
+              <div>
+                <span className="uas-hero-kicker">
+                  <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1 (750 Soal)
+                </span>
+                <h1 className="uas-hero-title">Persiapan UAS Semester 1 Prodi Gizi Klinik</h1>
+                <p className="uas-hero-lead">
+                  Tiga mata kuliah UAS Semester 1 sudah siap: <strong>Ilmu Kesehatan Masyarakat / IKM</strong> (350 soal: 8×25 Per-TM, 100 Latihan Belajar, 50 Ujian Sulit HOTS + 9 SVG PPT + Materi Bacaan &amp; Mengingat),{' '}
+                  <strong>Ilmu Gizi</strong> (200 soal + SVG Gizi), dan <strong>Anatomi &amp; Fisiologi / ANFIS</strong> (200 soal 3D/2D).
+                </p>
+              </div>
+              <div className="uas-hero-actions">
+                <Link to={PATHS.ikm} className="qz-btn qz-btn-primary">
+                  <i className="fa-solid fa-hospital-user" aria-hidden="true" /> Buka IKM (350 Soal)
+                </Link>
+                <Link to={PATHS.ilmuGizi} className="qz-row-link">
+                  <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Ilmu Gizi (200 Soal)
+                </Link>
+                <Link to={PATHS.anfis} className="qz-row-link">
+                  <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> ANFIS (200 Soal)
+                </Link>
+                <Link to={PATHS.giziKlinik} className="qz-row-link">
+                  <i className="fa-solid fa-key" aria-hidden="true" /> Hub Gizi Klinik
+                </Link>
+              </div>
             </div>
-            <div className="uas-hero-actions">
-              <Link to={PATHS.ilmuGizi} className="qz-btn qz-btn-primary">
-                <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Latihan Ilmu Gizi
-              </Link>
-              <Link to={PATHS.anfis} className="qz-row-link">
-                <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> Latihan ANFIS
-              </Link>
-              <Link to={PATHS.giziKlinik} className="qz-row-link">
-                <i className="fa-solid fa-key" aria-hidden="true" /> Hub Gizi Klinik
-              </Link>
+
+            <div className="anfis-mode-grid">
+              <article className="anfis-mode-card anfis-mode-card--3d">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-hospital-user" />
+                    </span>
+                    <span className="anfis-mode-tag" style={{ background: '#0f172a', color: '#facc15', border: '1px solid #eab308', fontWeight: 700 }}>
+                      BARU · 350 SOAL + MATERI
+                    </span>
+                  </div>
+                  <h2 className="anfis-mode-title">Ilmu Kesehatan Masyarakat (IKM)</h2>
+                  <p className="anfis-mode-desc">
+                    8 TM × 25 Soal Per-TM (200) + 100 Soal Latihan Belajar + 50 Soal Ujian Paling Sulit HOTS C4–C5, dilengkapi 9 diagram SVG PPT, Bacaan Mengingat, 8 Bab Materi Bacaan, dan pembahasan tiap opsi A–E.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <Link to={PATHS.ikm} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                    Mulai Latihan IKM →
+                  </Link>
+                  <Link to={PATHS.ikmMateri} className="qz-row-link">
+                    <i className="fa-solid fa-book-open" aria-hidden="true" /> Materi 8 TM
+                  </Link>
+                </div>
+              </article>
+
+              <article className="anfis-mode-card anfis-mode-card--fast">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-apple-whole" />
+                    </span>
+                    <span className="anfis-mode-tag">UAS SEM 1 · 200 SOAL + SVG</span>
+                  </div>
+                  <h2 className="anfis-mode-title">Ilmu Gizi</h2>
+                  <p className="anfis-mode-desc">
+                    200 soal UAS Semester 1 lintas 5 topik (Air &amp; Mineral Mikro, TKPI/DKBM/%BDD &amp; DBMP, PGS &amp; Isi Piringku, Label ING PerBPOM, Triple Burden &amp; Defisiensi) dengan 80 ilustrasi SVG vektor.
+                  </p>
+                </div>
+                <Link to={PATHS.ilmuGizi} className="qz-btn qz-btn-secondary" style={{ textDecoration: 'none' }}>
+                  Buka Ilmu Gizi (200 Soal) →
+                </Link>
+              </article>
+
+              <article className="anfis-mode-card anfis-mode-card--fast">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-heart-pulse" />
+                    </span>
+                    <span className="anfis-mode-tag">UAS SEM 1 · 200 SOAL 3D/2D</span>
+                  </div>
+                  <h2 className="anfis-mode-title">Anatomi &amp; Fisiologi (ANFIS)</h2>
+                  <p className="anfis-mode-desc">
+                    200 soal HOTS 7 bagian sistem organ &amp; histologi usus besar dengan pilihan Mode 3D Interaktif maupun Mode Cepat 2D.
+                  </p>
+                </div>
+                <Link to={PATHS.anfis} className="qz-btn qz-btn-secondary" style={{ textDecoration: 'none' }}>
+                  Buka ANFIS (200 Soal) →
+                </Link>
+              </article>
             </div>
           </div>
         ) : (

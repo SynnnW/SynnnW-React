@@ -22,35 +22,53 @@ import {
   summarizeAnfisVisuals,
   writeAnfisUnlocked,
 } from '../../lib/anfisAccess';
+import { IKM_AVAILABLE_TM, IKM_TM_META } from '../../data/quiziz/ikm/manifest';
+import { IKM_PER_TM_TOTAL } from '../../data/quiziz/ikm/soalPerTm';
+import { IKM_UAS_TOTAL } from '../../data/quiziz/ikm/uasIkmBank';
 import '../../styles/quizUas.css';
 
 const anfisStats = summarizeAnfisVisuals(ANFIS_200_QUESTIONS);
 const giziStats = summarizeIlmuGiziVisuals(ILMU_GIZI_200_QUESTIONS);
+const ikmTotalSoal = IKM_PER_TM_TOTAL + IKM_UAS_TOTAL;
 
 const GIZI_KLINIK_COURSES = [
   {
+    id: 'ikm',
+    title: 'Ilmu Kesehatan Masyarakat (IKM)',
+    kicker: 'UAS Semester 1 · Prodi Gizi Klinik',
+    badge: `${ikmTotalSoal} Soal · ${IKM_AVAILABLE_TM.length} TM + Materi`,
+    icon: 'fa-hospital-user',
+    to: PATHS.ikm,
+    totalQuestions: ikmTotalSoal,
+    visualNote: '9 diagram SVG PPT interaktif (#facc15), Bacaan Mengingat (Quick Recall), 8 Bab Materi Bacaan & analisis tiap opsi A–E',
+    desc: 'Paket lengkap UAS Semester 1 dari 5 PPT Kuliah IKM: 8 TM × 25 Soal (200 Per-TM), 100 Soal Latihan Belajar, & 50 Soal Ujian Paling Sulit HOTS C4–C5 mencakup Manajemen 6M/POACE, Posyandu/ILP, Puskesmas, RS/PGRS/PAGT, Pemberdayaan, Sistem Rujukan, Wabah/AR–CFR/Surveilens, serta Gizi Masyarakat, 1000 HPK, H.L. Blum & GERMAS.',
+    topics: IKM_AVAILABLE_TM.map((n) => `TM ${n}: ${IKM_TM_META[n].shortTitle}`),
+    isNew: true,
+    tagLabel: 'BARU · 350 SOAL + MATERI',
+  },
+  {
     id: 'ilmu-gizi',
     title: 'Ilmu Gizi',
-    kicker: 'Mata Kuliah · Prodi Gizi Klinik',
+    kicker: 'UAS Semester 1 · Prodi Gizi Klinik',
     badge: `${ILMU_GIZI_200_QUESTIONS.length} Soal · ${ILMU_GIZI_SECTIONS.length} Materi`,
     icon: 'fa-apple-whole',
     to: PATHS.ilmuGizi,
     totalQuestions: ILMU_GIZI_200_QUESTIONS.length,
     visualNote: `${giziStats.withDiagram} soal dilengkapi ilustrasi SVG vektor bertanda kuning (#facc15)`,
-    desc: 'Cakupan lengkap Air & Mineral Mikro, Perhitungan TKPI/DKBM/%BDD & 8 Golongan DBMP, Pedoman Umum Gizi Seimbang (PGS, Tumpeng, Isi Piringku, G4-G1-L5), Informasi Nilai Gizi Label Pangan (PerBPOM 10/2026), serta Triple Burden & Defisiensi Zat Gizi.',
+    desc: 'Bank soal UAS Semester 1 mencakup Air & Mineral Mikro, Perhitungan TKPI/DKBM/%BDD & 8 Golongan DBMP, Pedoman Umum Gizi Seimbang (PGS, Tumpeng, Isi Piringku, G4-G1-L5), Informasi Nilai Gizi Label Pangan (PerBPOM 10/2026), serta Triple Burden & Defisiensi Zat Gizi.',
     topics: ILMU_GIZI_SECTIONS.map((s) => `${s.title} (${s.range[1] - s.range[0] + 1})`),
-    isNew: true,
+    isNew: false,
   },
   {
     id: 'anfis',
     title: 'Anatomi & Fisiologi (ANFIS)',
-    kicker: 'Mata Kuliah · Prodi Gizi Klinik',
+    kicker: 'UAS Semester 1 · Prodi Gizi Klinik',
     badge: `${ANFIS_200_QUESTIONS.length} Soal · ${ANFIS_SECTIONS.length} Bagian`,
     icon: 'fa-heart-pulse',
     to: PATHS.anfis,
     totalQuestions: ANFIS_200_QUESTIONS.length,
     visualNote: `${anfisStats.withDiagram} soal dilengkapi model 3D organ & skema anatomi 2D bertanda kuning (#facc15)`,
-    desc: 'Bank soal HOTS Anatomi & Fisiologi mencakup Sistem Indera 1 & 2, Sistem Reproduksi, Sistem Respirasi, Sistem Urinaria, Sistem Endokrin, serta Praktikum Usus Besar & Histologi dengan pilihan Mode 3D Interaktif atau Mode Cepat 2D.',
+    desc: 'Bank soal HOTS UAS Semester 1 Anatomi & Fisiologi mencakup Sistem Indera 1 & 2, Sistem Reproduksi, Sistem Respirasi, Sistem Urinaria, Sistem Endokrin, serta Praktikum Usus Besar & Histologi dengan pilihan Mode 3D Interaktif atau Mode Cepat 2D.',
     topics: ANFIS_SECTIONS.map((s) => `${s.title} (${s.range[1] - s.range[0] + 1})`),
     isNew: false,
   },
@@ -109,8 +127,8 @@ export default function QuizGiziKlinikHub() {
             <h1 className="uas-hero-title">Bank Soal Khusus Prodi Gizi Klinik</h1>
             <CollapsibleDesc label="Lihat rincian halaman" closeLabel="Tutup rincian">
               <p className="uas-hero-lead" style={{ margin: 0 }}>
-                Seluruh bank soal pada halaman ini dikhususkan untuk mahasiswa <strong>Prodi Gizi Klinik</strong> dan dilindungi{' '}
-                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>2 mata kuliah (400 soal HOTS)</strong> lengkap dengan ilustrasi SVG &amp; visual interaktif.
+                Seluruh bank soal pada halaman ini dikhususkan untuk persiapan <strong>UAS Semester 1 Prodi Gizi Klinik</strong> dan dilindungi{' '}
+                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>3 mata kuliah ({ikmTotalSoal + ILMU_GIZI_200_QUESTIONS.length + ANFIS_200_QUESTIONS.length} soal)</strong>: Ilmu Kesehatan Masyarakat (350 soal + materi &amp; mengingat), Ilmu Gizi (200 soal), dan ANFIS (200 soal) lengkap dengan ilustrasi SVG &amp; visual interaktif.
               </p>
             </CollapsibleDesc>
           </div>
@@ -161,8 +179,8 @@ export default function QuizGiziKlinikHub() {
               </h2>
               <p className="uas-sec-sub">
                 {unlocked
-                  ? 'Kamu dapat langsung membuka latihan soal Ilmu Gizi maupun Anatomi & Fisiologi (ANFIS) di bawah ini.'
-                  : 'Satu kode akses yang sama membuka seluruh bank soal mata kuliah di halaman Prodi Gizi Klinik.'}
+                  ? 'Kamu dapat langsung membuka latihan soal Ilmu Kesehatan Masyarakat (IKM), Ilmu Gizi, maupun Anatomi & Fisiologi (ANFIS) untuk UAS Semester 1 di bawah ini.'
+                  : 'Satu kode akses yang sama membuka seluruh bank soal mata kuliah UAS Semester 1 di halaman Prodi Gizi Klinik.'}
               </p>
             </div>
           </div>
@@ -230,7 +248,7 @@ export default function QuizGiziKlinikHub() {
                             fontWeight: 700,
                           }}
                         >
-                          BARU · SVG GIZI
+                          {course.tagLabel || 'BARU · SVG'}
                         </span>
                       )}
                       <span className="anfis-mode-tag">

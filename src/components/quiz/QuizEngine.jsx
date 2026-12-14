@@ -507,6 +507,18 @@ box-shadow:0 20px 50px rgba(0,0,0,0.4);
 .qz-fb-correct h4 { color:var(--qz-success); }
 .qz-fb-incorrect h4 { color:var(--qz-danger); }
 .qz-feedback p { color:var(--text-dim); font-size:calc(0.92rem * var(--qz-font-scale, 1)); line-height:1.65; margin-top:4px; }
+.qz-opt-exp-wrap { margin-top:12px; padding-top:10px; border-top:1px solid var(--qz-border); }
+.qz-opt-exp-title { font-size:calc(0.76rem * var(--qz-font-scale, 1)); font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--qz-muted); margin-bottom:8px; }
+.qz-opt-exp-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.qz-opt-exp-item { display:grid; grid-template-columns:24px 1fr; gap:8px; align-items:start; padding:7px 9px; border-radius:8px; border:1px solid var(--qz-border); background:color-mix(in srgb, var(--nm-bg, #ffffff) 65%, transparent); font-size:calc(0.84rem * var(--qz-font-scale, 1)); line-height:1.52; color:var(--text-dim); }
+.qz-opt-exp-item.is-right { border-color:color-mix(in srgb, var(--ok) 45%, transparent); background:color-mix(in srgb, var(--ok) 8%, transparent); color:var(--text); }
+.qz-opt-exp-item.is-picked-wrong { border-color:color-mix(in srgb, var(--bad) 45%, transparent); background:color-mix(in srgb, var(--bad) 8%, transparent); }
+.qz-opt-exp-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:6px; font-weight:700; font-size:0.75rem; font-variant-numeric:tabular-nums; border:1px solid var(--qz-border); color:var(--text-dim); flex-shrink:0; margin-top:1px; }
+.qz-opt-exp-item.is-right .qz-opt-exp-badge { border-color:var(--ok); color:var(--ok); }
+.qz-opt-exp-item.is-picked-wrong .qz-opt-exp-badge { border-color:var(--bad); color:var(--bad); }
+.qz-opt-exp-tag { font-weight:700; margin-right:5px; }
+.qz-opt-exp-item.is-right .qz-opt-exp-tag { color:var(--ok); }
+.qz-opt-exp-item.is-picked-wrong .qz-opt-exp-tag { color:var(--bad); }
 
 /* ── Nav buttons ── */
 .qz-nav-btns { display:flex; gap:10px; margin-top:18px; }
@@ -2701,6 +2713,31 @@ export default function QuizEngine({
                                 <p>Jawaban yang benar: <strong>{OPTION_LABELS[refleksiQ.correct]}. {refleksiQ?.options[refleksiQ.correct]}</strong></p>
                               )}
                               <p>{refleksiQ?.explanation}</p>
+                              {Array.isArray(refleksiQ?.optionExplanations) && refleksiQ.optionExplanations.length === refleksiQ.options.length && (
+                                <div className="qz-opt-exp-wrap">
+                                  <div className="qz-opt-exp-title">Analisis Tiap Pilihan Jawaban</div>
+                                  <ul className="qz-opt-exp-list">
+                                    {refleksiQ.optionExplanations.map((expText, idx) => {
+                                      const isRight = idx === refleksiQ.correct;
+                                      const isPickedWrong = idx === refleksiSel && !isRight;
+                                      return (
+                                        <li
+                                          key={idx}
+                                          className={`qz-opt-exp-item${isRight ? ' is-right' : isPickedWrong ? ' is-picked-wrong' : ''}`}
+                                        >
+                                          <span className="qz-opt-exp-badge">{OPTION_LABELS[idx]}</span>
+                                          <div>
+                                            <span className="qz-opt-exp-tag">
+                                              {isRight ? 'Benar:' : isPickedWrong ? 'Pilihanmu (keliru):' : 'Kurang tepat:'}
+                                            </span>
+                                            <span>{expText}</span>
+                                          </div>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              )}
                             </div>
                           )}
                         </div>
@@ -2878,6 +2915,31 @@ export default function QuizEngine({
                             <p>Jawaban yang benar: <strong>{OPTION_LABELS[q.correct]}. {q.options[q.correct]}</strong></p>
                           )}
                           <p>{q.explanation}</p>
+                          {Array.isArray(q.optionExplanations) && q.optionExplanations.length === q.options.length && (
+                            <div className="qz-opt-exp-wrap">
+                              <div className="qz-opt-exp-title">Analisis Tiap Pilihan Jawaban</div>
+                              <ul className="qz-opt-exp-list">
+                                {q.optionExplanations.map((expText, idx) => {
+                                  const isRight = idx === q.correct;
+                                  const isPickedWrong = idx === selectedOpt && !isRight;
+                                  return (
+                                    <li
+                                      key={idx}
+                                      className={`qz-opt-exp-item${isRight ? ' is-right' : isPickedWrong ? ' is-picked-wrong' : ''}`}
+                                    >
+                                      <span className="qz-opt-exp-badge">{OPTION_LABELS[idx]}</span>
+                                      <div>
+                                        <span className="qz-opt-exp-tag">
+                                          {isRight ? 'Benar:' : isPickedWrong ? 'Pilihanmu (keliru):' : 'Kurang tepat:'}
+                                        </span>
+                                        <span>{expText}</span>
+                                      </div>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>

@@ -40,7 +40,9 @@ export function useUasCountdownVisible() {
   }, []);
 
   const toggle = useCallback(() => {
-    setVisibleState((prev) => saveUasCountdownVisible(!prev));
+    const resolved = saveUasCountdownVisible(!getUasCountdownVisible());
+    setVisibleState(resolved);
+    return resolved;
   }, []);
 
   return [visible, toggle, setVisible];

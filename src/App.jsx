@@ -111,6 +111,7 @@ const QuizRiwayat         = lazy(() => import('./pages/quiziz/QuizRiwayat'));
 const QuizAnfisProdiLain  = lazy(() => import('./pages/quiziz/QuizAnfisProdiLain'));
 const QuizGiziKlinikHub   = lazy(() => import('./pages/quiziz/QuizGiziKlinikHub'));
 const QuizIlmuGizi        = lazy(() => import('./pages/quiziz/QuizIlmuGizi'));
+const QuizIKM             = lazy(() => import('./pages/quiziz/QuizIKM'));
 const QuizAI              = lazy(() => import('./pages/quiziz/QuizAI'));
 
 const MascotMount = lazy(() => import('./components/MascotMount'));
@@ -448,12 +449,14 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/gizi-klinik"            element={<QuizGiziKlinikHub />} />
                   <Route path="/quiziz/gizi-klinik/ilmu-gizi"  element={<QuizIlmuGizi />} />
                   <Route path="/quiziz/gizi-klinik/anfis"      element={<QuizAnfisProdiLain />} />
+                  <Route path="/quiziz/gizi-klinik/ikm"        element={<QuizIKM />} />
                   <Route path="/quiziz/materi"             element={<Navigate to="/quiziz?view=materi" replace />} />
                   <Route path="/quiziz/komdas/materi/:babId?"      element={<MateriMatkul slug="komdas" />} />
                   <Route path="/quiziz/ibd/materi/:babId?"         element={<MateriMatkul slug="ibd" />} />
                   <Route path="/quiziz/kesglob/materi/:babId?"     element={<MateriMatkul slug="kesglob" />} />
                   <Route path="/quiziz/kdk/materi/:babId?"         element={<MateriMatkul slug="kdk" />} />
                   <Route path="/quiziz/ftk/materi/:babId?"         element={<MateriMatkul slug="ftk" />} />
+                  <Route path="/quiziz/ikm/materi/:babId?"         element={<MateriMatkul slug="ikm" />} />
                   <Route path="/quiziz/komdas/praktikum/:babId?"   element={<MateriMatkul slug="komdas" mode="praktikum" />} />
                   <Route path="/quiziz/ibd/praktikum/:babId?"      element={<MateriMatkul slug="ibd" mode="praktikum" />} />
                 </Route>

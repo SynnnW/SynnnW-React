@@ -81,12 +81,16 @@ export function shuffleQuestionOptions(question, savedOrder = null, rng = Math.r
     : shuffleIndexOrder(len, rng);
 
   const nextOpts = order.map((oldIdx) => rawOpts[oldIdx]);
+  const nextOptExplanations = Array.isArray(question.optionExplanations) && question.optionExplanations.length === len
+    ? order.map((oldIdx) => question.optionExplanations[oldIdx])
+    : question.optionExplanations;
   const mappedCorrect = order.indexOf(origCorrect);
   const safeCorrect = mappedCorrect >= 0 ? mappedCorrect : 0;
 
   const nextQ = {
     ...question,
     [optsKey]: nextOpts,
+    ...(Array.isArray(nextOptExplanations) ? { optionExplanations: nextOptExplanations } : {}),
     _optionOrder: order,
   };
 

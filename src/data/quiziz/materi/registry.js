@@ -8,6 +8,7 @@ import ibd from '../ibd/materi/manifest';
 import ibdPraktikum from '../ibd/materi/manifest-praktikum';
 import kesglob from '../kesglob/materi/manifest';
 import ftk from '../ftk/materi/manifest';
+import ikm from '../ikm/materi/manifest';
 
 export const MATERI = {
   komdas:  { slug: 'komdas',  title: 'Komunikasi Dasar Keperawatan',   sub: 'Komunikasi terapeutik, budaya & multidisiplin', icon: '💬', manifest: komdas,  praktikum: komdasPraktikum },
@@ -17,6 +18,12 @@ export const MATERI = {
   kdk:     { slug: 'kdk',     title: 'Konsep Dasar Keperawatan',       sub: 'Caring, profesi, etika & advokasi',              icon: '📋', manifest: kdk },
   ftk:     { slug: 'ftk',     title: 'Falsafah dan Teori Keperawatan', sub: 'Buku Teori Keperawatan + PPT Dosen (BAB 1–14)', icon: '🩺', manifest: ftk,
            note: 'Seluruh BAB 1–14 sudah menggabungkan isi Buku Teori Keperawatan dengan materi PPT dosen dan potret tokoh keperawatan lengkap berikut 10 latihan soal di tiap bab.' },
+  ikm:     { slug: 'ikm',     title: 'Ilmu Kesehatan Masyarakat (IKM)', sub: 'Prodi Gizi Klinik · Materi Lengkap 8 TM (5 PPT Kuliah)', icon: '🏥', manifest: ikm,
+           latsolPath: '/quiziz/gizi-klinik/ikm',
+           latsolLabel: 'Latsol IKM (350 Soal)',
+           backPath: '/quiziz/gizi-klinik/ikm',
+           backLabel: '← Kembali ke Hub IKM',
+           note: 'Seluruh 8 bab materi bacaan (TM 1–8) disusun murni dari 5 PPT Kuliah Ilmu Kesehatan Masyarakat Prodi Gizi Klinik (Dessya Putri Ayu, S.KM., M.Kes & Dahlia Indah Amareta, S.KM., M.Kes), terhubung dengan 350 soal & 9 diagram SVG.' },
 };
 
 export const hasBabs = (manifest = []) => manifest.some((g) => g.babs.some((b) => !b.segera));

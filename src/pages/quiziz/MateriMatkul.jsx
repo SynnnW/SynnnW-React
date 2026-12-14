@@ -129,7 +129,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
 
       <aside className={`bim-sidebar${sidebarOpen ? ' open' : ''}`}>
         <div className="bim-sb-head">
-          <button className="bim-sb-back" onClick={() => navigate(PATHS.berandaMateri)}>← Kembali ke daftar materi</button>
+          <button className="bim-sb-back" onClick={() => navigate(cfg.backPath || PATHS.berandaMateri)}>{cfg.backLabel || '← Kembali ke daftar materi'}</button>
           <div className="bim-sb-title">{title}</div>
           <div className="bim-sb-sub">{cfg.sub}</div>
           <input className="bim-search" type="search" placeholder="Cari di materi ini…" value={term}
@@ -179,10 +179,10 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
 
         {!isPrak && (
           <div className="bim-sb-quiz">
-            {subject?.latsol
+            {(subject?.latsol || cfg.latsolPath)
               ? (
-                <button className="bim-sb-quizbtn" onClick={() => navigate(subject.latsol.path)}>
-                  <i className="fa-solid fa-pencil" aria-hidden="true" /> Latsol {subject.short}
+                <button className="bim-sb-quizbtn" onClick={() => navigate(subject?.latsol?.path || cfg.latsolPath)}>
+                  <i className="fa-solid fa-pencil" aria-hidden="true" /> {subject?.latsol ? `Latsol ${subject.short}` : (cfg.latsolLabel || 'Latihan Soal')}
                 </button>
               )
               : <p className="bim-muted" style={{ margin: 0, padding: '0 1rem' }}>Latsol mata kuliah ini belum tersedia.</p>}
@@ -193,7 +193,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
       <main style={{ flex: 1, padding: '2rem 2rem 6rem', maxWidth: 900, margin: '0 auto', width: '100%', overflowX: 'hidden' }}>
         <div className="bim-mobile-bar">
           <button className="bim-mobile-toggler" onClick={() => setSidebarOpen((o) => !o)}>{entry ? entry.label : 'Menu Materi'}</button>
-          <button className="bim-mobile-toggler" onClick={() => navigate(PATHS.berandaMateri)}>← Daftar materi</button>
+          <button className="bim-mobile-toggler" onClick={() => navigate(cfg.backPath || PATHS.berandaMateri)}>{cfg.backLabel || '← Daftar materi'}</button>
         </div>
 
         {!activeId && (
@@ -207,8 +207,8 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
               doneBabs={flat.filter((b) => progress[b.id]).length}
               onStartFirst={flat[0] ? () => go(flat[0].id) : undefined}
               firstLabel={flat[0] ? `Mulai: ${flat[0].badge || flat[0].label}` : 'Mulai Bab Pertama'}
-              onOpenLatsol={!isPrak && subject?.latsol ? () => navigate(subject.latsol.path) : undefined}
-              latsolLabel={subject?.latsol ? `Latsol ${subject.short}` : 'Latihan Soal'}
+              onOpenLatsol={!isPrak && (subject?.latsol || cfg.latsolPath) ? () => navigate(subject?.latsol?.path || cfg.latsolPath) : undefined}
+              latsolLabel={subject?.latsol ? `Latsol ${subject.short}` : (cfg.latsolLabel || 'Latihan Soal')}
               onOpenPrint={canPrint ? () => setPrintOpen(true) : undefined}
             />
 

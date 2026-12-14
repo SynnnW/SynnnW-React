@@ -29,6 +29,8 @@ export const PATHS = {
   anfis: '/quiziz/anfis',
   giziKlinik: '/quiziz/gizi-klinik',
   ilmuGizi: '/quiziz/gizi-klinik/ilmu-gizi',
+  ikm: '/quiziz/gizi-klinik/ikm',
+  ikmMateri: '/quiziz/ikm/materi',
   ai: '/quiziz/ai',
 };
 
@@ -80,6 +82,7 @@ export function activeNav(pathname, search = '') {
   if (slug === 'materi' && !section) return 'mala';
   if (slug === 'anfis' && !section) return 'mala';
   if (slug === 'gizi-klinik') return 'mala';
+  if (slug === 'ikm' && section === 'materi') return 'mala';
   if (!SUBJECT_SLUGS.includes(slug)) return null;
   if (!section) return 'mala';
   return section === 'materi' || section === 'praktikum' ? 'mala' : null;
