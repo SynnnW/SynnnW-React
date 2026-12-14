@@ -77,8 +77,10 @@
     <script>
       (function () {
         try {
-          localStorage.removeItem('synw-theme');
-          var t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var saved = localStorage.getItem('synw-theme');
+          var t = (saved === 'dark' || saved === 'light')
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
       })();

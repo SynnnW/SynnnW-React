@@ -13,7 +13,7 @@ export default function LineReveal({ text, as: Tag = 'h2', className = '', delay
       aria-label={text}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ staggerChildren: reduced ? 0 : stagger, delayChildren: delay }}
     >
       {words.map((w, i) => (

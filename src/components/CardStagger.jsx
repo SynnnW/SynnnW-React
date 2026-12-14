@@ -39,7 +39,7 @@ export default function CardStagger({
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={{ once: true, amount: 'some' }}
     >
       {childArray.map((child, idx) => (
         <motion.div key={idx} variants={itemVariants}>

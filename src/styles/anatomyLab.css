@@ -432,7 +432,8 @@
   margin-bottom: 12px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f1f5f9;
   border: 1px solid rgba(250, 204, 21, 0.28);
   min-width: 0;
   max-width: 100%;
@@ -451,7 +452,8 @@
   margin-bottom: 12px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(30, 41, 59, 0.65);
+  background: rgba(30, 41, 59, 0.88);
+  color: #e2e8f0;
   border: 1px solid rgba(148, 163, 184, 0.22);
   min-width: 0;
   max-width: 100%;
@@ -468,7 +470,8 @@
   gap: 8px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
   border: 1px solid rgba(148, 163, 184, 0.16);
   min-width: 0;
 }
@@ -622,12 +625,56 @@
 .al-exam-dot.is-flagged { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 18%, transparent); }
 
 /* Anatomy Viewer 3D & Explorer Layout */
+.al-explorer-header {
+  margin-bottom: 10px;
+}
+.al-explorer-header .qz-heading {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.al-explorer-header .qz-subtext {
+  margin: 0;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.al-quick-strip-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+}
+.al-quick-strip-label {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--qzg-text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.al-quick-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  flex: 1;
+  padding: 2px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.al-quick-strip::-webkit-scrollbar {
+  display: none;
+}
+.al-quick-strip .al-3d-mini-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .al-explorer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
-  gap: 16px;
+  gap: 14px;
   align-items: start;
-  margin-top: 14px;
+  margin-top: 10px;
   max-width: 100%;
 }
 .al-explorer-grid > * {
@@ -659,8 +706,8 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: min(62vh, 520px);
-  min-height: 340px;
+  height: min(58vh, 480px);
+  min-height: 310px;
   border-radius: var(--qzg-r-lg);
   overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #1a2230, #0b0e14);
@@ -796,6 +843,7 @@
   .al-subparts-grid { grid-template-columns: minmax(0, 1fr); }
   .al-next-prev-nav { grid-template-columns: minmax(0, 1fr); }
   .al-nav-card--next { text-align: left; }
+  .al-quick-strip-card { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 10px; }
   .al-structure { padding: 12px; }
   .al-structure-trigger { flex-direction: column; gap: 8px; }
   .al-structure-badges { justify-content: flex-start; width: 100%; }
@@ -804,6 +852,6 @@
   .al-structure-2d-card { padding: 10px; }
   .al-inspector-card { padding: 12px; }
   .al-system-toolbar { padding: 12px; }
-  .al-3d-canvas { height: 42vh; min-height: 250px; }
+  .al-3d-canvas { height: min(38vh, 290px); min-height: 230px; width: calc(100% - 14px); margin-inline: auto; }
   .al-chip { font-size: .74rem; padding: 5px 10px; }
 }

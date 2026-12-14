@@ -294,19 +294,21 @@ export function PicoInlineLoader() {
  * - Dari 0% sampai 99%: Pico lompat-lompat di tengah layar.
  * - Begitu 100%: Pico lari kemana-mana (kiri-kanan-zig-zag) selama ~480ms, lalu layar terbuka mulus!
  */
-export default function PicoLoaderOverlay({ suspenseActive = false }) {
+export default function PicoLoaderOverlay({ suspenseActive = false, showOnBoot = false }) {
   ensurePicoLoaderStyles();
-  const [visible, setVisible] = useState(true);
-  const [pct, setPct] = useState(0);
+  const [visible, setVisible] = useState(() => Boolean(showOnBoot));
+  const [pct, setPct] = useState(() => (showOnBoot ? 0 : 12));
   const [phase, setPhase] = useState('jumping'); // 'jumping' | 'running' | 'opening'
 
-  // Jika Suspense kembali aktif saat pindah ke halaman berat, munculkan kembali loader Pico
+  // Munculkan loader Pico hanya jika route Suspense benar-benar sedang memuat (>140ms)
   useEffect(() => {
-    if (suspenseActive && !visible) {
+    if (!suspenseActive || visible) return undefined;
+    const t = window.setTimeout(() => {
       setVisible(true);
-      setPct(8);
+      setPct(12);
       setPhase('jumping');
-    }
+    }, 140);
+    return () => window.clearTimeout(t);
   }, [suspenseActive, visible]);
 
   // Naikkan angka 0 -> 100% secara responsif

@@ -253,21 +253,23 @@ export default function Explorer() {
         )}
       </div>
 
-      <span className="qz-eyebrow">ANATOMY STRUCTURED · EXPLORER 3D</span>
-      <h1 className="qz-heading">
-        Anatomy Explorer 3D <span className="al-beta-tag">Beta</span>
-      </h1>
-      <p className="qz-subtext">
-        Model 3D interaktif ({mappedStructures.length} struktur terhubung ke file GLB per-bagian di <code>/anatomy-lab/organs/</code>).
-        Model <strong>Biologi Sel, DNA, Histologi, &amp; Organ High-Detail</strong> dimuat di <strong>Mode Per-Organ / Sel</strong> (bukan di mode Seluruh Tubuh).
-      </p>
+      <div className="al-explorer-header">
+        <span className="qz-eyebrow">ANATOMY STRUCTURED · EXPLORER 3D</span>
+        <h1 className="qz-heading">
+          Anatomy Explorer 3D <span className="al-beta-tag">Beta</span>
+        </h1>
+        <p className="qz-subtext">
+          Model 3D interaktif ({mappedStructures.length} struktur terhubung ke file GLB per-bagian di <code>/anatomy-lab/organs/</code>).
+          Model <strong>Biologi Sel, DNA, Histologi, &amp; Organ High-Detail</strong> dimuat di <strong>Mode Per-Organ / Sel</strong> (bukan di mode Seluruh Tubuh).
+        </p>
+      </div>
 
       {/* Pintasan 1-klik untuk Biologi Sel, DNA, Fisiologi Dinamis, & Organ Terpisah */}
-      <div className="al-inspector-card" style={{ marginBottom: 14, padding: '12px 14px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-          <span className="al-tile-sub" style={{ fontSize: '.76rem', fontWeight: 700, marginRight: 4 }}>
-            Model Sel, DNA &amp; Organ Khusus:
-          </span>
+      <div className="al-inspector-card al-quick-strip-card">
+        <span className="al-quick-strip-label">
+          Model Khusus:
+        </span>
+        <div className="al-quick-strip" role="region" aria-label="Pintasan model sel, DNA, dan organ khusus">
           {QUICK_SHOWCASE_ITEMS.map((item) => (
             <button
               key={item.key}

@@ -42,7 +42,7 @@ export default function TextReveal({
       variants={containerVariants}
       initial="initial"
       whileInView="animate"
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 'some' }}
     >
       {units.map(unit => (
         <motion.span

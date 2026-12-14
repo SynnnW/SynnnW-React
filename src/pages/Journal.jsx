@@ -87,10 +87,10 @@ export default function Journal({ lang: propLang }) {
             href="/journal/karya1"
             className="bn-work bn-feat bn-span-4"
             onClick={e => { e.preventDefault(); open(); }}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="bn-work-glow" style={{ backgroundImage: 'url(/assets/thumbs/journal-fiss.webp)' }} />
             <span className="bn-work-in">

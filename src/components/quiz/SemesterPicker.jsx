@@ -109,8 +109,7 @@ export default function SemesterPicker({
             className="qz-sem-grid"
             role="list"
             aria-label="Daftar Semester 1 sampai 7"
-            step={0.045}
-            inView={false}
+            stagger={0.04}
           >
             {QUIZ_SEMESTERS.map((sem) => {
               const isReady = activeSet.has(sem);

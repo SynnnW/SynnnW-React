@@ -63,7 +63,7 @@
 }
 
 @media (max-width: 1024px) {
-  :root { --nav-h:92px; }
+  :root { --nav-h:82px; }
 }
 
 /* ═══ TOKENS — light: krem hangat ═══ */

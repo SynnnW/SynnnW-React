@@ -204,7 +204,7 @@ export default function Quiziz() {
           <DailyStreakCard user={user} />
 
           <section aria-label="Pintu utama ruang belajar">
-            <StaggerGroup className="qz-nav-grid qz-nav-grid--4" step={0.055}>
+            <StaggerGroup className="qz-nav-grid qz-nav-grid--4" stagger={0.045}>
               {cards.map((card) => (
                 <StaggerCard key={card.id} style={{ display: 'flex' }}>
                   <Link

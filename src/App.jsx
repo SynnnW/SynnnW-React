@@ -186,11 +186,24 @@ export default function App() {
    SCROLL TO TOP — reset scroll setiap pindah halaman
 ══════════════════════════════════════════════════════ */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-    window.__lenis?.scrollTo(0, { immediate: true });
-  }, [pathname]);
+    if (hash) return;
+    // Skip Menfess internal feed/history restore only when returning via browser back/forward
+    const resetTop = () => {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.__lenis?.scrollTo(0, { immediate: true });
+    };
+    resetTop();
+    const raf = window.requestAnimationFrame(resetTop);
+    return () => window.cancelAnimationFrame(raf);
+  }, [pathname, search, hash]);
   return null;
 }
 
@@ -283,7 +296,7 @@ function Layout({ user, loadingAuth }) {
           <AppSplashScreen key="synnnw-global-splash" onDone={finishGlobalSplash} />
         )}
       </AnimatePresence>
-      {!showGlobalSplash && <PicoLoaderOverlay suspenseActive={routeSuspended} />}
+      {!showGlobalSplash && <PicoLoaderOverlay suspenseActive={routeSuspended} showOnBoot={false} />}
 
       {/* FloatingUtils disembunyikan di semua halaman app & quiz */}
       {!isQuizPage && <FloatingUtils />}
@@ -299,10 +312,9 @@ function Layout({ user, loadingAuth }) {
       )}
 
       <main id="main" tabIndex={-1} style={{ paddingTop: isFullscreen ? '0' : 'var(--nav-h, 64px)', outline: 'none' }}>
-        <AnimatePresence mode="sync" initial={false}>
-          <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
-            <Suspense fallback={<PageLoader onActiveChange={setRouteSuspended} />}>
-              <Routes location={location}>
+        <PageTransition key={isAppMode ? '/app' : isMenfess ? '/26menfess' : location.pathname}>
+          <Suspense fallback={<PageLoader onActiveChange={setRouteSuspended} />}>
+            <Routes location={location}>
 
                 {/* ── PUBLIC PAGES ── */}
                 <Route path="/"               element={<Home t={t} lang={lang} toggleLang={toggleLang} user={user} />} />
@@ -485,7 +497,6 @@ function Layout({ user, loadingAuth }) {
               </Routes>
             </Suspense>
           </PageTransition>
-        </AnimatePresence>
       </main>
 
       {!isFullscreen && <Footer t={t} lang={lang} />}

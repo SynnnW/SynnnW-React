@@ -1,6 +1,6 @@
 // MfShell: TopBar + BottomNav (login) + Footer + ScrollManager. Navigasi internal pakai <Link>.
 import { useEffect, useRef, useState, useContext } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { MfAuthContext } from '@/lib/menfess/useMfAuth';
 import { supabase } from '@/supabaseClient';
 import { Icon, Logo, Button, IconButton } from './index';
@@ -39,18 +39,27 @@ export function PageHeader({ title, fallback = '/26menfess', children }) {
   );
 }
 
-/** Scroll ke atas saat ganti route/tab; restore posisi saat Back (POP). */
+/** Scroll ke atas saat ganti route/tab; restore posisi hanya saat Back/Forward (POP). */
 function ScrollManager() {
   const loc = useLocation();
+  const navType = useNavigationType();
   const saved = useRef(new Map());
   const prev = useRef(null);
   useEffect(() => {
     if (prev.current) saved.current.set(prev.current, window.scrollY);
     const k = loc.pathname + loc.search;
-    const y = loc.key !== 'default' && window.history.state?.idx > 0 ? saved.current.get(k) : undefined;
-    window.scrollTo(0, y || 0);
+    const y = navType === 'POP' ? saved.current.get(k) : 0;
+    const target = Number.isFinite(y) ? y : 0;
+    window.scrollTo({ top: target, left: 0, behavior: 'instant' });
+    if (target === 0 && window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+      try {
+        window.__lenis.scrollTo(0, { immediate: true });
+      } catch {
+        // abaikan bila lenis tidak aktif
+      }
+    }
     prev.current = k;
-  }, [loc.pathname, loc.search, loc.key]);
+  }, [loc.pathname, loc.search, loc.key, navType]);
   return null;
 }
 
@@ -254,11 +263,12 @@ export default function MfShell() {
       <a className="mf-sr" href="#mf-main">Lewati ke konten</a>
       <ScrollManager />
       <TopBar onLogout={() => setLogout(true)} base={base} />
-      <div id="mf-main" tabIndex={-1} className={`mf-main${showBottom ? ' has-bottom-nav' : ''}`} style={isAdminRoute ? { maxWidth: 1240 } : undefined}>
+      {showBottom && inAppShell && <BottomNav base={base} />}
+      <div id="mf-main" tabIndex={-1} className={`mf-main${showBottom && !inAppShell ? ' has-bottom-nav' : ''}`} style={isAdminRoute ? { maxWidth: 1240 } : undefined}>
         <Outlet context={{ openLogout: () => setLogout(true) }} />
       </div>
-      <Footer padBottom={showBottom} base={base} />
-      {showBottom && <BottomNav base={base} />}
+      <Footer padBottom={showBottom && !inAppShell} base={base} />
+      {showBottom && !inAppShell && <BottomNav base={base} />}
       <LogoutDialog open={logout} onClose={() => setLogout(false)} />
     </div>
   );

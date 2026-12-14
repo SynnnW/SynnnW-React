@@ -206,36 +206,36 @@
 }
 
 /* ══════════ HERO ══════════ */
-.hm-hero { padding: 14px clamp(10px, 2vw, 28px) 0; }
+.hm-hero { padding: 10px clamp(10px, 2vw, 28px) 0; }
 .hm-hero-card {
   position: relative; isolation: isolate; color: #F0EDE6;
-  min-height: min(86dvh, 760px); border-radius: var(--r-notch);
+  min-height: min(68dvh, 600px); border-radius: var(--r-notch);
   border: 1px solid var(--border2); background: #15171A;
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 36px; align-items: end;
-  padding: clamp(24px, 4vw, 56px);
+  padding: clamp(22px, 3.6vw, 48px);
   margin: 7px; /* ruang untuk tanda potong */
-  animation: hmOpen 1.1s var(--ease-out) backwards;
+  animation: hmOpen .52s var(--ease-out) backwards;
 }
-@keyframes hmOpen { from { clip-path: inset(0 0 100% 0 round 2px); } to { clip-path: inset(0 0 0 0 round 2px 28px 2px 2px); } }
+@keyframes hmOpen { from { opacity: .01; clip-path: inset(0 0 18% 0 round 2px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 2px 28px 2px 2px); } }
 .hm-hero-card.crop::before, .hm-hero-card.crop::after, .hm-hero-card > .crop-b::before, .hm-hero-card > .crop-b::after { border-color: var(--text-dim); }
 .hm-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; z-index: -3; opacity: .9; border-radius: inherit; filter: grayscale(.35) contrast(1.05); }
 .hm-hero-grain { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, rgba(21,23,26,.92) 0%, rgba(21,23,26,.45) 55%, rgba(21,23,26,0) 100%), linear-gradient(0deg, rgba(21,23,26,.78) 0%, rgba(21,23,26,0) 50%); }
 
-.hm-hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 800px; min-width: 0; width: 100%; }
+.hm-hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 800px; min-width: 0; width: 100%; }
 .hm-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #F0EDE6; }
 .hm-eyebrow i { width: 8px; height: 8px; background: var(--accent); display: inline-block; flex-shrink: 0; }
 .hm-eyebrow--plain { color: #F0EDE6; }
 .hm-h1 { font-size: clamp(2.1rem, 5.4vw, 5.2rem); line-height: 1.04; letter-spacing: -0.03em; color: #F6F3EC; font-weight: 500; max-width: 100%; overflow-wrap: break-word; }
 .hm-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; max-width: 100%; }
-.hm-line > span { display: inline-block; transform: translateY(110%); animation: hmRise .95s var(--ease-out) forwards; }
-.hm-line:nth-child(2) > span { animation-delay: .62s; } .hm-line:nth-child(3) > span { animation-delay: .72s; } .hm-line:nth-child(4) > span { animation-delay: .82s; }
-.hm-line:nth-of-type(1) > span { animation-delay: .5s; }
+.hm-line > span { display: inline-block; transform: translateY(105%); animation: hmRise .55s var(--ease-out) forwards; }
+.hm-line:nth-child(2) > span { animation-delay: .12s; } .hm-line:nth-child(3) > span { animation-delay: .18s; } .hm-line:nth-child(4) > span { animation-delay: .24s; }
+.hm-line:nth-of-type(1) > span { animation-delay: .06s; }
 @keyframes hmRise { to { transform: none; } }
 .hm-swipe {
   font-style: italic; padding: 0 .12em; margin-left: -.06em; color: #F6F3EC;
   background: linear-gradient(var(--accent), var(--accent)) no-repeat left center / 0% 100%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  animation: hmSwipe .85s var(--ease-out) 1.35s forwards;
+  animation: hmSwipe .55s var(--ease-out) .42s forwards;
 }
 @keyframes hmSwipe { 0% { background-size: 0% 100%; color: #F6F3EC; } 40% { color: #F6F3EC; } 100% { background-size: 100% 100%; color: #17160F; } }
 .hm-hero-tags { color: rgba(240,237,230,.68); line-height: 1.5; max-width: 100%; }
@@ -361,7 +361,7 @@
 
 /* ══════════ RESPONSIVE ══════════ */
 @media (max-width: 1024px) {
-  .hm-hero-card { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
+  .hm-hero-card { min-height: 0; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
   .hm-hero-right { max-width: none; border-left: 0; border-top: 1px solid rgba(240,237,230,.22); padding: 20px 0 0; }
   .hm-intro { grid-template-columns: minmax(0, 1fr); }
   .hm-svc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

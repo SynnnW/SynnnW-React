@@ -168,16 +168,16 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
             <span className="qz-top-profile-name">Masuk</span>
           </Link>
         )}
-        {typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || sessionStorage.getItem('synnnw_app_splash_seen_v1') === '1') ? (
+        {typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true) ? (
           <Link to="/app" className="qz-top-main qz-top-home" aria-label="Kembali ke SynnnW App" title="Kembali ke SynnnW Studio App">
             <i className="fa-solid fa-table-cells-large" aria-hidden="true" />
             <span>SynnnW App</span>
           </Link>
         ) : (
-          <a href="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
+          <Link to="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
             <i className="fa-solid fa-globe" aria-hidden="true" />
             <span>Website utama</span>
-          </a>
+          </Link>
         )}
         {variant === 'full' && (
           <button
@@ -239,12 +239,11 @@ class PageBoundary extends Component {
 export default function QuizShell({ children, maxWidth = 720, variant = 'full' }) {
   const { pathname, search } = useLocation();
   const { inAppShell } = useAppMode();
-  const { ready: sessionReady, user: sessionUser } = useQuizSession();
+  const { user: sessionUser } = useQuizSession();
   const [searchOpen, setSearchOpen] = useState(false);
   const [kickNotice, setKickNotice] = useState(() => readAdminKickNotice());
   const full = variant === 'full';
   const active = full ? activeNav(pathname, search) : null;
-  const isGuest = sessionReady && !isGoogleQuizUser(sessionUser);
 
   // Sinkronkan kehadiran user ke `users/{uid}` dan pantau perintah Kick/Ban dari Admin
   useEffect(() => {
@@ -345,7 +344,7 @@ export default function QuizShell({ children, maxWidth = 720, variant = 'full' }
         </Suspense>
       )}
       {!inAppShell && (
-        <BeginnerTutorialModal autoOpen={full && pathname === '/quiziz' && !search && isGuest} />
+        <BeginnerTutorialModal autoOpen={false} />
       )}
     </div>
   );

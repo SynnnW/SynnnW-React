@@ -269,7 +269,7 @@ const CSS = `
   min-height: 100dvh;
   padding: 0;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
 }
@@ -288,8 +288,8 @@ const CSS = `
 /* ── Header ── */
 .qz-header {
   display:flex; align-items:center; gap:10px;
-  padding:12px 0 10px; border-bottom:1px solid var(--qz-border);
-  margin-bottom:18px; position:sticky; top:0;
+  min-height:54px; padding:10px 0; border-bottom:1px solid var(--qz-border);
+  margin-bottom:14px; position:sticky; top:0;
   background:var(--qz-bg); z-index:20;
 }
 .qz-header-title {
@@ -448,9 +448,9 @@ box-shadow:0 20px 50px rgba(0,0,0,0.4);
 
 /* ── Quiz sticky bar ── */
 .qz-sticky-bar {
-  position:sticky; top:57px; z-index:15; display:flex; gap:8px;
+  position:sticky; top:54px; z-index:15; display:flex; gap:8px;
   background:color-mix(in srgb, var(--nm-lo) 92%, transparent);
-padding:10px 0;
+  padding:10px 0;
   margin-bottom:16px; border-bottom:1px solid var(--qz-border);
 }
 .qz-stat-pill { flex:1; text-align:center; padding:8px 4px; background:var(--qz-surface); border:1px solid var(--qz-border); border-radius:2px; font-size:0.75rem; }
@@ -658,9 +658,9 @@ padding:10px 0;
 .qz-alert-err { background:color-mix(in srgb, var(--bad) 10%, transparent); border:1px solid color-mix(in srgb, var(--bad) 30%, transparent); color:var(--qz-danger); line-height:1.5; }
 
 /* ── Nav toggle (floating btn di kiri bawah — tidak tabrakan dengan maskot 2D di kanan bawah) ── */
-.qz-nav-toggle { position:fixed; bottom:14px; left:14px; right:auto; z-index:30; background:var(--accent); color:var(--on-accent); border:none; border-radius:999px; padding:10px 15px; min-height:42px; font:700 0.82rem var(--qz-font); cursor:pointer; box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); display:inline-flex; align-items:center; gap:6px; }
+.qz-nav-toggle { position:fixed; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); left:14px; right:auto; z-index:30; background:var(--accent); color:var(--on-accent); border:none; border-radius:999px; padding:10px 15px; min-height:42px; font:700 0.82rem var(--qz-font); cursor:pointer; box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); display:inline-flex; align-items:center; gap:6px; }
 @media (max-width: 540px) {
-  .qz-nav-toggle { bottom:10px; left:10px; padding:8px 12px; min-height:38px; font-size:0.78rem; }
+  .qz-nav-toggle { bottom:calc(12px + env(safe-area-inset-bottom, 0px)); left:10px; padding:8px 12px; min-height:38px; font-size:0.78rem; }
   .qz-q-text { padding:15px 14px; font-size:0.94rem; }
   .qz-option { padding:12px 13px; font-size:0.88rem; }
 }

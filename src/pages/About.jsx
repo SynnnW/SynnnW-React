@@ -349,10 +349,10 @@ export default function About({ lang: propLang }) {
               className={`bn-work bn-cert bn-span-${CERT_SPANS[i] || 2}`}
               onClick={() => setCertModal({ src: c.src, filename: c.filename })}
               onContextMenu={e => e.preventDefault()}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55, delay: (i % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, delay: (i % 3) * 0.04, ease: [0.22, 1, 0.36, 1] }}
               aria-label={c.caption}
             >
               <span className="bn-work-glow" style={{ backgroundImage: `url(${c.thumb})` }} />

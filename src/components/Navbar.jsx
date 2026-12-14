@@ -109,7 +109,7 @@ const NAV_CSS = `
 
   @media (max-width: 1024px) {
     .nv-root {
-      height: var(--nav-h, 92px);
+      height: var(--nav-h, 82px);
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
@@ -120,7 +120,7 @@ const NAV_CSS = `
       -webkit-backdrop-filter: blur(8px);
     }
     .nv-bar {
-      height: 48px;
+      height: 44px;
       padding: 0 var(--gutter);
       display: flex;
       align-items: center;
@@ -130,15 +130,15 @@ const NAV_CSS = `
       min-width: 0;
     }
     .nv-pill { display: none; }
-    .nv-logo-text { font-size: 1.24rem; }
+    .nv-logo-text { font-size: 1.2rem; }
     .nv-logo-st { font-size: .5rem; margin-top: 2px; }
     .nv-right { gap: 6px; }
-    .nv-lang-btn { height: 36px; min-width: 40px; padding: 0 10px; font-size: .66rem; }
-    .nv-cta { min-height: 36px; padding: 0 12px; font-size: .74rem; gap: 6px; }
+    .nv-lang-btn { height: 34px; min-width: 38px; padding: 0 9px; font-size: .66rem; }
+    .nv-cta { min-height: 34px; padding: 0 11px; font-size: .74rem; gap: 6px; }
     .nv-cta--account { padding: 0 10px 0 5px; font-size: .74rem; }
 
     .nv-slidebar {
-      height: 44px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -196,6 +196,15 @@ export default function Navbar({ lang, toggleLang }) {
     const unsub = onAuthStateChanged(auth, u => setUser(u));
     return () => unsub();
   }, []);
+
+  /* ── Reset status navbar saat berpindah halaman ── */
+  useEffect(() => {
+    const el = document.querySelector('.nv-root');
+    if (el) {
+      el.classList.remove('nv-hidden');
+      el.classList.toggle('nv-scrolled', window.scrollY > 24);
+    }
+  }, [location.pathname, location.search]);
 
   /* ── Navbar: sembunyi saat scroll turun di desktop, tampil solid saat scroll ── */
   useEffect(() => {

@@ -1,14 +1,14 @@
 /* src/styles/quizHome.css — beranda Quiziz (kartu Lanjutkan, katalog, filter, status) dan strip workspace matkul.
    Dipakai di dalam QuizShell, jadi token --qz-* (scope [data-area='quiziz']) tersedia. Neumorphism subtle: raised = bisa diklik,
    inset = sumur/kolom, garis putus-putus = belum tersedia. Lime hanya untuk aksi utama dan status aktif. */
-[data-area='quiziz'] .qz-home { display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 28px); }
+[data-area='quiziz'] .qz-home { display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 20px); }
 
 /* ── Beranda: Hero Singkat & Grid Navigasi Utama ── */
 [data-area='quiziz'] .qz-beranda-hero {
   display: flex;
   flex-direction: column;
-  gap: var(--qz-s3);
-  padding: clamp(22px, 3vw, 34px);
+  gap: 10px;
+  padding: clamp(16px, 2.2vw, 24px);
   background: var(--nm-bg);
   border: 1px solid var(--nm-edge);
   border-radius: var(--r-m);
@@ -29,7 +29,7 @@
 [data-area='quiziz'] .qz-beranda-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -58,15 +58,15 @@
 
 [data-area='quiziz'] .qz-nav-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: var(--qz-s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  gap: 14px;
 }
 [data-area='quiziz'] .qz-nav-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--qz-s4);
-  padding: clamp(20px, 2.4vw, 26px);
+  gap: 14px;
+  padding: clamp(16px, 1.8vw, 21px);
   background: var(--nm-bg);
   border: 1px solid var(--nm-edge);
   border-radius: var(--r-m);

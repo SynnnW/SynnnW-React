@@ -215,9 +215,10 @@
 .mf-song-a { font-size:var(--mf-fs-1); color:var(--mf-ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 /* ── Landing ── */
-.mf-hero { display:grid; gap:var(--mf-s-6); align-items:center; padding:var(--mf-s-5) 0 var(--mf-s-6); }
-@media (min-width:860px){ .mf-hero{ grid-template-columns:1.1fr .9fr; padding:var(--mf-s-6) 0 var(--mf-s-7);} }
-.mf-hero-cards { position:relative; height:340px; max-width:340px; margin:0 auto; width:100%; }
+.mf-hero { display:grid; gap:var(--mf-s-4); align-items:center; padding:var(--mf-s-3) 0 var(--mf-s-5); }
+@media (min-width:860px){ .mf-hero{ grid-template-columns:1.1fr .9fr; gap:var(--mf-s-6); padding:var(--mf-s-5) 0 var(--mf-s-6);} }
+.mf-hero-cards { position:relative; height:290px; max-width:320px; margin:0 auto; width:100%; }
+@media (max-width:640px){ .mf-hero-cards{ height:245px; max-width:270px; } }
 .mf-hero-cards .mf-thumb { position:absolute; width:56%; }
 .mf-hero-cards .a { left:2%; top:8%; transform:rotate(-6deg); }
 .mf-hero-cards .b { right:2%; top:0; transform:rotate(5deg); }

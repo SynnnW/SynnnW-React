@@ -116,15 +116,15 @@ const PORTFOLIO_SUBNAV_CSS = `
   .pf-subnav {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 18px var(--gutter, 24px) 0;
+    padding: 10px var(--gutter, 24px) 0;
   }
   .pf-subnav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border: 1px solid var(--border);
     border-radius: var(--r-m, 14px);
     background: color-mix(in srgb, var(--bg2, var(--bg)) 78%, transparent);
@@ -146,6 +146,7 @@ const PORTFOLIO_SUBNAV_CSS = `
   .pf-subnav-link {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     min-height: 34px;
     padding: 0 12px;
     border-radius: 999px;
@@ -156,6 +157,7 @@ const PORTFOLIO_SUBNAV_CSS = `
     letter-spacing: .06em;
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
     color: var(--text-dim);
     transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   }
@@ -167,6 +169,24 @@ const PORTFOLIO_SUBNAV_CSS = `
     background: var(--accent);
     color: var(--on-accent);
     border-color: var(--accent);
+  }
+  @media (max-width: 680px) {
+    .pf-subnav-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+    .pf-subnav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .pf-subnav-links::-webkit-scrollbar {
+      display: none;
+    }
   }
 `;
 
@@ -192,14 +212,14 @@ const Check = () => (
 /* ─────────────────────────────────────────
    REVEAL
 ───────────────────────────────────────── */
-function Reveal({ children, className = '', delay = 0, y = 28 }) {
+function Reveal({ children, className = '', delay = 0, y = 18 }) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-70px' }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

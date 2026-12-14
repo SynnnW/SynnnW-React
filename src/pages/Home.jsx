@@ -12,19 +12,19 @@ const HUB_CSS = `
   .swh-page {
     min-height: calc(100dvh - var(--nav-h, 64px));
     background: var(--nm-bg, var(--bg));
-    padding: clamp(28px, 4.8vw, 60px) clamp(16px, 3vw, 28px) clamp(56px, 7vw, 88px);
+    padding: clamp(16px, 2.8vw, 34px) clamp(14px, 3vw, 28px) clamp(40px, 5vw, 64px);
   }
   .swh-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: clamp(24px, 3.2vw, 38px);
+    gap: clamp(16px, 2.2vw, 24px);
   }
   .swh-hero-split {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
-    gap: clamp(18px, 3vw, 32px);
+    gap: clamp(14px, 2.4vw, 26px);
     align-items: end;
   }
   @media (max-width: 860px) {
@@ -101,9 +101,13 @@ const HUB_CSS = `
     .swh-door--featured {
       grid-column: span 1;
     }
+    .swh-door,
+    .swh-door--featured {
+      min-height: 0;
+    }
   }
   .swh-door {
-    min-height: 244px;
+    min-height: 204px;
     transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
   }
   .swh-door:hover {
@@ -111,7 +115,7 @@ const HUB_CSS = `
     border-color: color-mix(in srgb, var(--accent-text) 50%, var(--nm-edge));
   }
   .swh-door--featured {
-    min-height: 264px;
+    min-height: 216px;
     border-color: color-mix(in srgb, var(--accent-text) 34%, var(--nm-edge));
     box-shadow: var(--nm-raise);
   }
@@ -321,9 +325,9 @@ export default function Home({ lang = 'id', user = null }) {
 
         {/* ── 3 Pintu Utama (Bento Asimetris + Stagger Editorial) ── */}
         <section aria-label="Pilihan fitur utama">
-          <StaggerGroup className="swh-doors" stagger={0.07} delay={0.08}>
+          <StaggerGroup className="swh-doors" stagger={0.05} delay={0.03}>
             {DOORS.map(door => (
-              <StaggerCard key={door.key} y={14} style={{ display: 'flex' }}>
+              <StaggerCard key={door.key} y={10} style={{ display: 'flex' }}>
                 <Link
                   to={door.to}
                   style={{ width: '100%' }}
@@ -353,9 +357,9 @@ export default function Home({ lang = 'id', user = null }) {
         <motion.section
           className="swh-portfolio-bar"
           aria-label="Portofolio SynnnW Studio"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.24, ease: EASE_OUT }}
+          transition={{ duration: 0.28, delay: 0.1, ease: EASE_OUT }}
         >
           <div className="swh-portfolio-copy">
             <strong>{isID ? 'Karya film, desain, jurnal & profil Aldo' : 'Films, design works, journal & Aldo’s profile'}</strong>

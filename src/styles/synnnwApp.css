@@ -826,11 +826,30 @@
 [data-in-app-shell='true'] [data-area='quiziz'] .qz-shell-main {
   padding-top: 12px !important;
 }
+[data-in-app-shell='true'] [data-area='quiziz'] .qz-shell-inner {
+  padding-bottom: 24px !important;
+}
 [data-in-app-shell='true'] .mf-footer a[href='/'] {
   display: none;
 }
+/* Di dalam SynnnW App, jadikan sub-nav Menfess sebagai bar inline di bawah header — bukan bottom bar kedua yang menumpuk */
 [data-in-app-shell='true'] .mf-bottomnav {
-  bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom)) !important;
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  height: 52px;
+  padding-bottom: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--mf-line-2);
+  z-index: 20;
+}
+[data-in-app-shell='true'] .mf-actionbar {
+  bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom));
+}
+[data-in-app-shell='true'] .mf-toasts {
+  bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom) + 12px);
 }
 [data-in-app-shell='true'] .db-page,
 [data-in-app-shell='true'] .da-app {
@@ -855,6 +874,18 @@
     padding-bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom) + 12px);
   }
   .sw-offline-toast {
+    bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom) + 12px);
+  }
+  [data-in-app-shell='true'] .mf-topbar {
+    top: var(--sw-topbar-h);
+  }
+  [data-in-app-shell='true'] .qz-header {
+    top: var(--sw-topbar-h);
+  }
+  [data-in-app-shell='true'] .qz-sticky-bar {
+    top: calc(var(--sw-topbar-h) + 54px);
+  }
+  [data-in-app-shell='true'] .qz-nav-toggle {
     bottom: calc(var(--sw-bottombar-h) + var(--sw-safe-bottom) + 12px);
   }
 }
