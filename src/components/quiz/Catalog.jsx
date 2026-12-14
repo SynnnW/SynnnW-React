@@ -135,7 +135,7 @@ export function UasRow() {
       <div className="qz-row-main">
         <h3 className="qz-row-name">Quiziz UAS &amp; Arsip UTS</h3>
         <ul className="qz-row-status" aria-label="Ketersediaan Quiziz UAS">
-          <li><StatusChip on>Jadwal &amp; Countdown 8 Matkul</StatusChip></li>
+          <li><StatusChip on>Jadwal &amp; Countdown 6 Matkul</StatusChip></li>
           <li><StatusChip on>FTK Kisi-Kisi (TM 6–14)</StatusChip></li>
           <li><StatusChip on>Arsip UTS · 550 Soal</StatusChip></li>
         </ul>

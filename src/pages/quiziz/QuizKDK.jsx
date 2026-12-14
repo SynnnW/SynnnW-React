@@ -54,6 +54,117 @@ const normalizeQ = (q, i) => {
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 const KDK_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'kdk');
 
+const KDK_OFFICIAL_KISI_KISI = [
+  {
+    no: '01',
+    materi: 'Pelayanan Keperawatan dalam Sistem Pelayanan Kesehatan',
+    tmLabel: 'TM 4',
+    practiceTms: [4],
+    lecturers: 'Dr. Ns. Dodi Wijaya · Ns. Anisah Ardiana · Ns. Alfid Tri Afandi · Ns. Ahmad Rifai · Ns. Yulia Kurniawati',
+    items: [
+      'Peran lulusan Ners dalam pelayanan kesehatan',
+      'Sistem klien dalam keperawatan',
+      'Tingkatan pelayanan kesehatan',
+      'Pelayanan kesehatan primer dan sekunder',
+    ],
+  },
+  {
+    no: '02',
+    materi: 'Keperawatan sebagai Profesi',
+    tmLabel: 'TM 5–6',
+    practiceTms: [5, 6],
+    lecturers: 'Dr. Ns. Dodi Wijaya · Zainal Abidin · Ns. Anisah Ardiana · Ns. Nurfika Asmaningrum · Ns. Yulia Kurniawati · Rizeki Dwi Fibriansari · Ns. Dicky E. Kurniawan · Ns. Kholid Rosyidi M.N. · Desy Listyaningrum',
+    items: [
+      'Konsep profesi keperawatan',
+      'Profesionalisme keperawatan sebagai profesi',
+      'Nilai fundamental keperawatan sebagai profesi',
+      'Kompetensi esensial keperawatan sebagai profesi',
+      'Sosialisasi profesional keperawatan sebagai profesi',
+      'Pembelajaran berkelanjutan keperawatan sebagai profesi',
+    ],
+  },
+  {
+    no: '03',
+    materi: 'Konsep Moral dan Etika dalam Keperawatan',
+    tmLabel: 'TM 9',
+    practiceTms: [9],
+    lecturers: 'Ns. Kholid Rosyidi M.N. · Yopi Darmawan · Ns. Alfid Tri Afandi · Elok Faradisa · Ns. Yulia Kurniawati',
+    items: [
+      'Konsep nilai, moral, dan etika',
+      'Nilai-nilai esensial keperawatan',
+      'Delapan prinsip etik keperawatan',
+      'Ethics of Care',
+      'Kode etik keperawatan',
+      'Tahapan penyelesaian dilema etik',
+    ],
+  },
+  {
+    no: '04',
+    materi: 'Aspek Legal dan Hukum dalam Keperawatan',
+    tmLabel: 'TM 10 & LKM 3',
+    practiceTms: [10, 12],
+    lecturers: 'Rizeki Dwi Fibriansari · Ns. Dicky E. Kurniawan · Yopi Darmawan · Desy Listyaningrum',
+    items: [
+      'Legalitas kewenangan perawat (STR dan SIPP)',
+      'Pelimpahan wewenang (delegatif dan mandat)',
+      'Kewenangan dalam keadaan keterbatasan tertentu',
+      'Pertolongan pertama dalam keadaan darurat',
+      'Informed consent',
+      'Perlindungan hukum dan incident report',
+      'Penyelesaian sengketa hukum perdata',
+      'Jenis sanksi dalam praktik keperawatan',
+    ],
+  },
+  {
+    no: '05',
+    materi: 'Advokasi dalam Keperawatan',
+    tmLabel: 'TM 11',
+    practiceTms: [11],
+    lecturers: 'Rizeki Dwi Fibriansari · Ns. Dicky E. Kurniawan · Yopi Darmawan · Ns. Alfid Tri Afandi · Ns. Ahmad Rifai · Ns. Retno Purwandari',
+    items: [
+      'Konsep dan tujuan advokasi keperawatan',
+      'Prinsip etik advokasi',
+      'Prinsip advokasi',
+      'Strategi advokasi tingkat organisasi',
+      'Moral distress dan moral resilience',
+      'Komunikasi advokasi',
+      'Karakteristik perawat advokat efektif',
+    ],
+  },
+  {
+    no: '06',
+    materi: 'Konsep Kehilangan dan Berduka (Loss and Grief)',
+    tmLabel: 'TM 13–14',
+    practiceTms: [13, 14],
+    lecturers: 'Zainal Abidin · Ns. Nurul Arifah · Desy Listyaningrum · Ns. Ikha Nurjihan · Elok Faradisa · Ns. Dwi Yoga Setyorini',
+    items: [
+      'Jenis-jenis kehilangan',
+      'Tahapan berduka Kübler-Ross',
+      'Bentuk respons berduka',
+      'Jenis respons berduka',
+      'Faktor yang memengaruhi proses berduka',
+      'Diagnosis keperawatan pada kehilangan',
+      'Intervensi keperawatan pada pasien berduka',
+    ],
+  },
+  {
+    no: '07',
+    materi: 'Konsep Interprofessional Education & Collaborative Practice (IPE–IPC)',
+    tmLabel: 'TM 15',
+    practiceTms: [15],
+    lecturers: 'Dr. Ns. Dodi Wijaya · Ns. Anisah Ardiana · Ns. Kholid Rosyidi M.N. · Ns. Nurfika Asmaningrum · Ns. Yulia Kurniawati',
+    items: [
+      'Definisi IPE dan IPC',
+      'Konsep kolaborasi',
+      'Domain kompetensi IPEC',
+      'Strategi penerapan IPE-C',
+      'Peran tenaga kesehatan dalam penerapan IPE-C',
+    ],
+  },
+];
+
+const KDK_KISI_BULLET_TOTAL = KDK_OFFICIAL_KISI_KISI.reduce((acc, g) => acc + g.items.length, 0);
+
 export default function QuizKDK() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -61,6 +172,7 @@ export default function QuizKDK() {
   const [selectedTm, setSelectedTm] = useState(null);
   const [activeUasQuiz, setActiveUasQuiz] = useState(null); // { initialType, initialTab }
   const [printPack, setPrintPack] = useState(null); // { key, title, subtitle, questions }
+  const [showKisiDetail, setShowKisiDetail] = useState(false);
 
   const [session, setSession] = useState(getSavedUasSession);
   const [showCountdown, toggleCountdown] = useUasCountdownVisible();
@@ -196,7 +308,7 @@ export default function QuizKDK() {
             available: true,
             color: 'var(--accent-text)',
             gradient: 'var(--accent)',
-            desc: 'Bank soal UAS KDK (35 Sulit + 100 UAS + 50 HOTS C4–C5) sesuai Kisi-Kisi 7 Materi (TM 4, 5–6, 9–15) dengan opsi A–E panjang rata.',
+            desc: 'Bank soal UAS KDK (35 Sulit + 100 UAS + 50 HOTS C4–C5) sesuai Kisi-Kisi Resmi Dosen 7 Materi (TM 4, 5–6, 9–15) dengan opsi A–E panjang rata.',
             materiLabel: 'Baca Materi KDK (TM 1–15 & LKM 1–4)',
             materiUrl: materiPath('kdk'),
             navigateTo: materiPath('kdk'),
@@ -383,41 +495,106 @@ export default function QuizKDK() {
       <CourseWorkspace slug="kdk" active="latsol">
         <AiDisclaimer />
 
-        {/* ── Hero Banner UAS KDK + Live Countdown ── */}
-        <section className="uas-hero" aria-labelledby="kdk-uas-heading" style={{ marginBottom: 16 }}>
-          <div className="uas-hero-top">
-            <span className="uas-kicker">
+        {/* ── Hero Banner UAS KDK + Kisi-Kisi Resmi Dosen + Live Countdown ── */}
+        <section className="uas-hero-card" aria-labelledby="kdk-uas-heading" style={{ marginBottom: 16 }}>
+          <div className="kdk-hero-top">
+            <span className="uas-hero-kicker">
               <i className="fa-solid fa-clipboard-check" aria-hidden="true" />
-              UAS &amp; Per-TM KDK · {KDK_UAS_TOTAL + KDK_PER_TM_TOTAL + uas35HardNormalized.length} Soal Terintegrasi
+              KKA1101 · FKEP UNEJ · {KDK_UAS_TOTAL + KDK_PER_TM_TOTAL + uas35HardNormalized.length} Soal Terintegrasi
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div className="kdk-hero-top-actions">
               <UasCountdownToggleBtn show={showCountdown} onToggle={toggleCountdown} />
               <Link to={PATHS.uas} className="qz-row-link">
-                ← Semua Jadwal UAS
+                ← Jadwal UAS
               </Link>
             </div>
           </div>
 
-          <h2 id="kdk-uas-heading" className="uas-title" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)' }}>
-            Konsep Dasar Keperawatan — Ringkas, 35 Sulit, 100 UAS, 50 HOTS &amp; 14 TM
-          </h2>
-
-          <CollapsibleDesc label="Lihat rincian paket UAS & 14 TM KDK" closeLabel="Tutup rincian">
-            <p className="uas-sub" style={{ marginTop: 4 }}>
-              Diselaraskan dengan <strong>Kisi-Kisi UAS 7 Materi KDK (KKA1101)</strong> — mencakup TM 4 (Yankes), TM 5–6 (Profesi &amp; Kompetensi), TM 9 (Etika/Moral), TM 10 (Aspek Legal UU 17/2023), TM 11 (Advokasi), TM 12 (LKM 3), TM 13/14A (Loss &amp; Grief), serta TM 15 (IPE–IPC). Semua paket UAS beropsi <strong>A–E seragam panjang rata</strong> (kombinasi pendek &amp; panjang) agar tidak dapat ditebak dari panjang jawaban.
+          <div>
+            <h1 id="kdk-uas-heading" className="uas-hero-title" style={{ fontSize: 'clamp(1.28rem, 2.7vw, 1.72rem)' }}>
+              Konsep Dasar Keperawatan — Bank Soal Sesuai Kisi-Kisi Resmi Dosen
+            </h1>
+            <p className="uas-hero-lead" style={{ marginTop: 8, maxWidth: '72ch' }}>
+              Seluruh bank soal (35 Pelengkap Kisi, 35 Sulit, 100 UAS, 50 HOTS, &amp; 14 TM) disusun langsung dari <strong>Kisi-Kisi Resmi UAS KDK</strong>, slide PPT TM 4–15, LKM 1–4, serta Kontrak Kuliah <strong>Ns. Yulia Kurniawati, S.Kep., M.Kep. &amp; Tim Pengampu KDK</strong> — bukan soal karangan acak.
             </p>
-          </CollapsibleDesc>
+          </div>
+
+          {/* ── Panel Kisi-Kisi Resmi Dosen (Ringkas by Default, Expandable ke 7 Materi / 41 Butir) ── */}
+          <div className="kdk-kisi-panel">
+            <div className="kdk-kisi-head">
+              <div className="kdk-kisi-meta">
+                <span className="kdk-kisi-label">
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  Terverifikasi 100% Kisi-Kisi Resmi Dosen Pengampu
+                </span>
+                <p className="kdk-kisi-summary">
+                  <strong>7 Materi Inti</strong> · <strong>{KDK_KISI_BULLET_TOTAL} Butir Kisi-Kisi UAS</strong> · Koordinator: Ns. Yulia Kurniawati, S.Kep., M.Kep. &amp; Tim Dosen FKEP UNEJ · Rujukan UU No. 17/2023 &amp; PP No. 28/2024
+                </p>
+              </div>
+              <button
+                type="button"
+                className={`qz-btn qz-btn-sm ${showKisiDetail ? 'qz-btn-primary' : 'qz-btn-glass'}`}
+                aria-expanded={showKisiDetail}
+                aria-controls="kdk-kisi-resmi-grid"
+                onClick={() => setShowKisiDetail((v) => !v)}
+              >
+                <i className={`fa-solid ${showKisiDetail ? 'fa-chevron-up' : 'fa-list-check'}`} aria-hidden="true" />
+                {showKisiDetail ? 'Sembunyikan Kisi-Kisi' : `Lihat ${KDK_KISI_BULLET_TOTAL} Butir Kisi-Kisi Dosen`}
+              </button>
+            </div>
+
+            {showKisiDetail && (
+              <div id="kdk-kisi-resmi-grid" className="kdk-kisi-body">
+                <div className="kdk-kisi-grid">
+                  {KDK_OFFICIAL_KISI_KISI.map((group) => (
+                    <article key={group.no} className="kdk-kisi-card">
+                      <div className="kdk-kisi-card-top">
+                        <div>
+                          <span className="kdk-kisi-num">MATERI {group.no} · {group.tmLabel}</span>
+                          <h3 className="kdk-kisi-title">{group.materi}</h3>
+                        </div>
+                        <span className="kdk-kisi-count">{group.items.length} butir</span>
+                      </div>
+                      <p className="kdk-kisi-lecturers">
+                        <strong>Pengampu:</strong> {group.lecturers}
+                      </p>
+                      <ul className="kdk-kisi-bullets">
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      <div className="kdk-kisi-card-foot">
+                        {group.practiceTms.map((tmNum) => (
+                          <button
+                            key={tmNum}
+                            type="button"
+                            className="kdk-kisi-jump"
+                            onClick={() => setSelectedTm(tmNum)}
+                          >
+                            Latihan TM {tmNum} →
+                          </button>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <p className="kdk-kisi-ref">
+                  <strong>Pustaka Resmi Kontrak Kuliah (KKA1101):</strong> Kurniawan, D. E., dkk. (2025) <em>Buku Ajar: Konsep Dasar Keperawatan</em> · Berman, Snyder &amp; Frandsen (2022) <em>Kozier &amp; Erb&apos;s Fundamentals of Nursing (11th ed.)</em> · Potter &amp; Perry (2021) <em>Fundamentals of Nursing (10th ed.)</em> · UU RI No. 17/2023 tentang Kesehatan · PP RI No. 28/2024.
+                </p>
+              </div>
+            )}
+          </div>
 
           {KDK_SUBJ && showCountdown && (
-            <div className="uas-cd-card" role="timer" aria-live="polite" style={{ marginTop: 12 }}>
-              <div className="uas-cd-meta">
+            <div className="kdk-cd-wrap" role="timer" aria-live="polite">
+              <div className="kdk-cd-head">
                 <div>
-                  <span className="uas-cd-tag">
+                  <span className="uas-hero-kicker">
                     <i className="fa-regular fa-clock" aria-hidden="true" /> Countdown UAS KDK · {activeSessionMeta.label} ({activeSessionMeta.classes})
                   </span>
-                  <div className="uas-cd-name">
+                  <div className="uas-next-subject" style={{ fontSize: '1rem' }}>
                     {formatExamDate(examDateIso)}
-                    {examTimeLabel ? ` (${examTimeLabel})` : ''}
+                    {examTimeLabel ? ` · ${examTimeLabel}` : ''}
                   </div>
                 </div>
 
@@ -438,20 +615,20 @@ export default function QuizKDK() {
               </div>
 
               {countdown.state === 'upcoming' && (
-                <div className="uas-cd-boxes" aria-label="Hitung mundur menuju UAS KDK">
-                  <div className="uas-cd-unit">
+                <div className="uas-cd-grid" aria-label="Hitung mundur menuju UAS KDK">
+                  <div className="uas-cd-cell kdk-cd-cell">
                     <span className="uas-cd-num">{pad2(countdown.days)}</span>
                     <span className="uas-cd-lbl">Hari</span>
                   </div>
-                  <div className="uas-cd-unit">
+                  <div className="uas-cd-cell kdk-cd-cell">
                     <span className="uas-cd-num">{pad2(countdown.hours)}</span>
                     <span className="uas-cd-lbl">Jam</span>
                   </div>
-                  <div className="uas-cd-unit">
+                  <div className="uas-cd-cell kdk-cd-cell">
                     <span className="uas-cd-num">{pad2(countdown.minutes)}</span>
                     <span className="uas-cd-lbl">Menit</span>
                   </div>
-                  <div className="uas-cd-unit">
+                  <div className="uas-cd-cell kdk-cd-cell">
                     <span className="uas-cd-num">{pad2(countdown.seconds)}</span>
                     <span className="uas-cd-lbl">Detik</span>
                   </div>
@@ -461,13 +638,13 @@ export default function QuizKDK() {
           )}
 
           {/* Tab Switcher: Bacaan Mengingat vs Paket UAS vs Per-TM */}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+          <div className="uas-hero-actions">
             <button
               type="button"
               className={`qz-btn ${tab === 'ringkas' ? 'qz-btn-primary' : 'qz-btn-glass'}`}
               onClick={() => setTab('ringkas')}
             >
-              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Materi UAS)
+              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Materi)
             </button>
             <button
               type="button"
@@ -486,6 +663,13 @@ export default function QuizKDK() {
             <Link to={materiPath('kdk')} className="qz-btn qz-btn-glass">
               <i className="fa-solid fa-book-open" aria-hidden="true" /> Baca Materi &amp; LKM 1–4
             </Link>
+            <a
+              href="/materi-kdk-uas-lengkap.md"
+              download="Materi-KDK-UAS-Lengkap.md"
+              className="qz-btn qz-btn-glass"
+            >
+              <i className="fa-solid fa-file-arrow-down" aria-hidden="true" /> Download Materi (.md)
+            </a>
           </div>
         </section>
 

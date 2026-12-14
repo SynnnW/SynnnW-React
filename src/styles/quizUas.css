@@ -2748,7 +2748,225 @@
   white-space: pre;
 }
 
+/* ── KDK Hero & Panel Kisi-Kisi Resmi Dosen Pengampu (KKA1101) ── */
+[data-area='quiziz'] .kdk-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
+[data-area='quiziz'] .kdk-hero-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
+[data-area='quiziz'] .kdk-kisi-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ok) 6%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--ok) 34%, var(--nm-edge));
+  box-shadow: var(--nm-inset-sm);
+}
 
+[data-area='quiziz'] .kdk-kisi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
+[data-area='quiziz'] .kdk-kisi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+[data-area='quiziz'] .kdk-kisi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+
+[data-area='quiziz'] .kdk-kisi-summary {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .kdk-kisi-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-area='quiziz'] .kdk-kisi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--nm-edge) 90%, transparent);
+}
+
+[data-area='quiziz'] .kdk-kisi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-area='quiziz'] .kdk-kisi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  box-shadow: var(--nm-raise-sm);
+}
+
+[data-area='quiziz'] .kdk-kisi-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-area='quiziz'] .kdk-kisi-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 3px;
+}
+
+[data-area='quiziz'] .kdk-kisi-title {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+[data-area='quiziz'] .kdk-kisi-count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--qzg-text-dim);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--nm-edge);
+}
+
+[data-area='quiziz'] .kdk-kisi-lecturers {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .kdk-kisi-lecturers strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-area='quiziz'] .kdk-kisi-bullets {
+  margin: 2px 0 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+[data-area='quiziz'] .kdk-kisi-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--nm-edge) 70%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[data-area='quiziz'] .kdk-kisi-jump {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+[data-area='quiziz'] .kdk-kisi-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-area='quiziz'] .kdk-kisi-ref {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--nm-bg);
+  border: 1px dashed var(--nm-edge);
+  font-size: .76rem;
+  line-height: 1.55;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .kdk-kisi-ref strong {
+  color: var(--text);
+}
+
+[data-area='quiziz'] .kdk-cd-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--nm-bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--nm-edge));
+}
+
+[data-area='quiziz'] .kdk-cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[data-area='quiziz'] .kdk-cd-cell {
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  box-shadow: var(--nm-inset-sm);
+}
+
+@media (max-width: 760px) {
+  [data-area='quiziz'] .kdk-kisi-grid {
+    grid-template-columns: 1fr;
+  }
+}

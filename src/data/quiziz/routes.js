@@ -5,7 +5,7 @@
 // Kesesuaian dengan router di App.jsx dicek oleh `npm run check:quiziz`.
 
 /** Urutan matkul tetap (sama dengan daftar di beranda). Matkul baru: tambah di sini dan di registry.js. */
-export const SUBJECT_SLUGS = ['bahasainggris', 'pai', 'ftk', 'kdk', 'pancasila', 'kesglob', 'ibd', 'komdas'];
+export const SUBJECT_SLUGS = ['bahasainggris', 'ftk', 'kdk', 'kesglob', 'ibd', 'komdas'];
 
 export const PATHS = {
   beranda: '/quiziz',

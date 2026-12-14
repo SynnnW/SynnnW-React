@@ -98,9 +98,7 @@ const SynnnwAppDashboard = lazy(() => import('./pages/app/SynnnwAppDashboard'));
 /* ── Quiz pages lainnya ── */
 const QuizBahasaInggris   = lazy(() => import('./pages/quiziz/QuizBahasaInggris'));
 const MateriBahasaInggris = lazy(() => import('./pages/quiziz/MateriBahasaInggris'));
-const QuizPAI             = lazy(() => import('./pages/quiziz/QuizPAI'));
 const QuizKDK             = lazy(() => import('./pages/quiziz/QuizKDK'));
-const QuizPancasila       = lazy(() => import('./pages/quiziz/QuizPancasila'));
 const QuizKesglob         = lazy(() => import('./pages/quiziz/QuizKesglob'));
 const QuizIBD             = lazy(() => import('./pages/quiziz/QuizIBD'));
 const OsceHub             = lazy(() => import('./pages/quiziz/osce/OsceHub'));
@@ -135,9 +133,7 @@ const QUIZ_PATHS = [
   '/quiziz/bahasainggris',
   '/quiziz/bahasainggris/materi',
   '/quiziz/ftk',
-  '/quiziz/pai',
   '/quiziz/kdk',
-  '/quiziz/pancasila',
   '/quiziz/kesglob',
   '/quiziz/ibd',
   '/quiziz/komdas',
@@ -444,9 +440,7 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/bahasainggris"         element={<QuizBahasaInggris />} />
                   <Route path="/quiziz/bahasainggris/materi/:babId?"  element={<MateriBahasaInggris />} />
                   <Route path="/quiziz/ftk"                   element={<QuizFTK />} />
-                  <Route path="/quiziz/pai"                   element={<QuizPAI />} />
                   <Route path="/quiziz/kdk"                   element={<QuizKDK />} />
-                  <Route path="/quiziz/pancasila"             element={<QuizPancasila />} />
                   <Route path="/quiziz/kesglob"                element={<QuizKesglob />} />
                   <Route path="/quiziz/ibd"                    element={<QuizIBD />} />
                   <Route path="/quiziz/komdas"                 element={<QuizKomdas />} />

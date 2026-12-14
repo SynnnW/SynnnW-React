@@ -349,14 +349,14 @@ export default function QuizizUAS() {
           subtitle={
             isGizi
               ? 'Pilih semester buat buka latihan soal dan persiapan UAS Prodi Gizi Klinik.'
-              : 'Pilih semester dulu ya buat masuk ke jadwal countdown UAS, kisi-kisi 8 matkul, dan simulasi OSCE.'
+              : 'Pilih semester dulu ya buat masuk ke jadwal countdown UAS, kisi-kisi 6 matkul, dan simulasi OSCE.'
           }
           jurusanLabel={jurusanLabel}
           activeSemesters={[1]}
           semesterMeta={
             isGizi
               ? { 1: { badge: 'Ilmu Gizi & ANFIS', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik (Ilmu Gizi 200 soal & ANFIS 200 soal).' } }
-              : { 1: { badge: '8 Matkul + OSCE', desc: 'Jadwal countdown resmi, bank soal sesuai kisi-kisi Komdas/FTK/IBD/KDK/KesGlob, dan brankas nilai.' } }
+              : { 1: { badge: '6 Matkul + OSCE', desc: 'Jadwal countdown resmi, bank soal sesuai kisi-kisi Komdas/FTK/IBD/KDK/KesGlob/B. Inggris, dan brankas nilai.' } }
           }
           selectedSemester={selectedSemester}
           onSelectSemester={handleSelectSemester}
@@ -400,7 +400,7 @@ export default function QuizizUAS() {
               <CollapsibleDesc label="Lihat ringkasan UAS" closeLabel="Tutup ringkasan">
                 <p className="uas-hero-lead" style={{ margin: 0 }}>
                   Jadwal resmi UAS Desember 2026 lengkap dengan hitung mundur <strong>Sesi 1 (Kelas A &amp; B)</strong> dan{' '}
-                  <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (805 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, <strong>FTK (810 soal + Potret Tokoh)</strong>, <strong>IBD (1.150 soal + 3D/2D)</strong>, dan <strong>KDK (570 soal: 100 UAS + 50 HOTS + 14 TM)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
+                  <strong>Sesi 2 (Kelas C &amp; D)</strong>. <strong>KesGlob (805 soal · TM 1–15)</strong>, <strong>Komdas (850 soal)</strong>, <strong>FTK (810 soal + Potret Tokoh)</strong>, <strong>IBD (1.150 soal + 3D/2D)</strong>, dan <strong>KDK (675 soal sesuai Kisi-Kisi Resmi Dosen · 7 Materi &amp; 41 Butir)</strong> siap dipakai belajar &amp; simulasi. Setelah countdown selesai, catat nilaimu di brankas pribadi &amp; pamerkan ke IG Story!
                 </p>
               </CollapsibleDesc>
             </div>
@@ -462,7 +462,7 @@ export default function QuizizUAS() {
                 <>
                   <div className="uas-next-subject">Semua UAS Terjadwal Selesai</div>
                   <div className="uas-next-date">
-                    PAI &amp; Pancasila (MKU) menunggu jadwal resmi · Catat nilaimu di brankas rapot di bawah!
+                    Semua mata kuliah terjadwal sudah selesai · Catat nilaimu di brankas rapot di bawah!
                   </div>
                 </>
               )}

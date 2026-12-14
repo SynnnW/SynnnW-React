@@ -14,7 +14,7 @@ export const QUIZ_JURUSAN_OPTIONS = [
     id: 'keperawatan',
     label: 'Ilmu Keperawatan',
     shortLabel: 'Keperawatan',
-    kicker: 'FKEP · 8 Matkul Aktif',
+    kicker: 'FKEP · 6 Matkul Aktif',
     desc: 'Latihan soal, rangkuman materi, Anatomy Lab 3D, arsip UTS, dan persiapan UAS khusus Ilmu Keperawatan.',
     icon: 'fa-user-nurse',
   },

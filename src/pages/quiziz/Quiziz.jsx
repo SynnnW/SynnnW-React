@@ -35,7 +35,7 @@ function buildBerandaCards(jurusan) {
       title: 'MALA',
       sublabel: 'Materi dan Latsol',
       tooltip: 'MALA = Materi dan Latsol (gabungan modul bacaan, praktikum, dan latihan soal)',
-      badge: isGizi ? '2 Matkul · 400 Soal' : '8 Matkul + Anatomy 3D',
+      badge: isGizi ? '2 Matkul · 400 Soal' : '6 Matkul + Anatomy 3D',
       icon: 'fa-book-open',
       to: PATHS.mala,
       desc: isGizi
@@ -65,7 +65,7 @@ function buildBerandaCards(jurusan) {
       to: PATHS.uas,
       desc: isGizi
         ? 'Ruang persiapan UAS Gizi Klinik per semester lengkap dengan akses cepat latihan soal Ilmu Gizi & ANFIS.'
-        : 'Pantau jadwal countdown UAS 8 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob), dan simulasi OSCE.',
+        : 'Pantau jadwal countdown UAS 6 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob, B. Inggris), dan simulasi OSCE.',
       cta: 'Masuk UAS',
       featured: true,
     },
@@ -257,8 +257,8 @@ export default function Quiziz() {
       }
     : {
         1: {
-          badge: '8 Matkul + Lab 3D',
-          desc: 'Komdas, FTK, IBD (+ Anatomy Lab 3D), KesGlob, KDK, Bahasa Inggris, PAI, dan Pancasila.',
+          badge: '6 Matkul + Lab 3D',
+          desc: 'Komdas, FTK, IBD (+ Anatomy Lab 3D), KesGlob, KDK, dan Bahasa Inggris.',
         },
       };
 

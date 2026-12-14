@@ -51,7 +51,7 @@ function inferSlugFromPath(pathname = '') {
   const m = pathname.match(/^\/quiziz(?:uas)?\/([a-z0-9-]+)/i);
   if (!m) return '';
   const seg = m[1].toLowerCase();
-  const known = ['komdas', 'ftk', 'ibd', 'kesglob', 'kdk', 'bahasainggris', 'pai', 'pancasila'];
+  const known = ['komdas', 'ftk', 'ibd', 'kesglob', 'kdk', 'bahasainggris'];
   return known.includes(seg) ? seg : '';
 }
 

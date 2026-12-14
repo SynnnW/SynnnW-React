@@ -6,7 +6,7 @@
 // Isi halaman dibungkus error boundary: kegagalan satu halaman tidak menjatuhkan chrome-nya.
 // Landmark <main> sudah ada di App.jsx (#main), jadi wadah konten di sini sengaja <div>, bukan <main> bersarang.
 // QuizEngine dan reader materi masih punya header sendiri; keduanya pindah ke shell ini (variant focus) di Fase 3-4.
-import { Component, Suspense, lazy, useEffect, useState } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ErrorState from './ErrorState';
 import useQuizAuth, { ADMIN_EMAIL } from './useQuizAuth';
@@ -38,9 +38,30 @@ const CommandPalette = lazy(() => import('./CommandPalette'));
 
 const isTyping = (el) => !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
+function BrandMark() {
+  return (
+    <span className="qz-top-badge" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5 13.5h3.4l2.1-5.5 3.1 8 2-4.5H19"
+          stroke="currentColor"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 function TopBar({ variant, active, onSearch, pathname, search }) {
   const user = useQuizAuth();
   const [, setProfileTick] = useState(0);
+  const currentRoute = `${pathname}${search}`;
+  const [menuRoute, setMenuRoute] = useState(null);
+  const menuOpen = menuRoute === currentRoute;
+  const menuRef = useRef(null);
+
   useEffect(() => {
     const onUpdate = () => setProfileTick((n) => n + 1);
     window.addEventListener(QUIZ_PROFILE_EVENT, onUpdate);
@@ -50,6 +71,24 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
       window.removeEventListener(STREAK_EVENT, onUpdate);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onDocDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuRoute(null);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuRoute(null);
+    };
+    document.addEventListener('mousedown', onDocDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
 
   const isSignedIn = isGoogleQuizUser(user);
   const isAdmin = isSignedIn && user.email === ADMIN_EMAIL;
@@ -69,127 +108,183 @@ function TopBar({ variant, active, onSearch, pathname, search }) {
     : '';
   const isProfilActive = pathname === PATHS.profil;
   const isRiwayatActive = pathname === PATHS.riwayat;
+  const isStandalone =
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true);
 
   return (
     <header className="qz-top">
-      <Link to={PATHS.beranda} className="qz-top-logo" aria-label="Quiziz, ke beranda">
-        <i className="fa-solid fa-seedling qz-top-mark" aria-hidden="true" />
-        <span className="qz-top-name">
-          <span className="qz-top-brand-prefix">Synnn<span>W</span> · </span>Quiziz
-        </span>
-      </Link>
+      <div className="qz-top-inner">
+        <Link to={PATHS.beranda} className="qz-top-logo" aria-label="Quiziz, ke beranda">
+          <BrandMark />
+          <span className="qz-top-wordmark">
+            <span className="qz-top-brand-prefix">SynnnW</span>
+            <span className="qz-top-slash" aria-hidden="true">/</span>
+            <span className="qz-top-subbrand">Quiziz</span>
+          </span>
+        </Link>
 
-      {variant === 'full' && (
-        <nav className="qz-top-nav" aria-label="Navigasi Quiziz">
-          {NAV_ITEMS.map((n) => {
-            const isActive = active === n.id;
-            return (
-              <Link key={n.id} to={n.to} className="qz-top-link" aria-current={isActive ? 'page' : undefined}>
-                {isActive && (
-                  <SharedActiveBg
-                    layoutId="qz-top-active"
-                    className="mp-shared-bg"
-                    style={{
-                      borderRadius: 'var(--qzg-r-pill)',
-                      background: 'var(--accent)',
-                      boxShadow: 'var(--nm-raise-sm)',
-                    }}
-                  />
-                )}
-                <span>{n.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+        {variant === 'full' && (
+          <nav className="qz-top-nav" aria-label="Navigasi Quiziz">
+            {NAV_ITEMS.map((n) => {
+              const isActive = active === n.id;
+              return (
+                <Link key={n.id} to={n.to} className="qz-top-link" aria-current={isActive ? 'page' : undefined}>
+                  {isActive && (
+                    <SharedActiveBg
+                      layoutId="qz-top-active"
+                      className="mp-shared-bg qz-top-active-bg"
+                    />
+                  )}
+                  <span>{n.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
 
-      <div className="qz-top-actions">
-        {variant === 'full' && (
-          <button type="button" className="qz-top-search" onClick={onSearch} aria-label="Cari di Quiziz" aria-keyshortcuts="Control+K Meta+K">
-            <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-            <span className="qz-top-search-text">Cari</span>
-            <kbd className="qz-top-kbd" aria-hidden="true">{shortcutLabel()}</kbd>
-          </button>
-        )}
-        {variant === 'full' && (
-          <Link
-            to={PATHS.riwayat}
-            className="qz-top-main"
-            aria-current={isRiwayatActive ? 'page' : undefined}
-            aria-label="Riwayat & Refleksi Latsol"
-            title="Riwayat pengerjaan & refleksi soal salah"
-          >
-            <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />
-            <span>Riwayat</span>
-          </Link>
-        )}
-        {variant === 'full' && <StreakNavPill user={user} />}
-        {isSignedIn ? (
-          <>
-            <Link
-              to={PATHS.profil}
-              data-tour="auth"
-              className="qz-top-main qz-top-profile"
-              aria-current={isProfilActive ? 'page' : undefined}
-              aria-label="Profil Quiziz"
-              title={`Profil Quiziz · ${profile?.displayName || user.email}`}
+        <div className="qz-top-actions">
+          {variant === 'full' && (
+            <button
+              type="button"
+              className="qz-top-search"
+              onClick={onSearch}
+              aria-label="Cari di Quiziz"
+              aria-keyshortcuts="Control+K Meta+K"
             >
-              <span className="qz-top-profile-av">
-                <AvatarWithBorder
-                  photoURL={user.photoURL}
-                  name={profile?.displayName || firstName}
-                  borderId={equippedBorder}
-                  size="xs"
-                />
-              </span>
-              <span className="qz-top-profile-name">{firstName}</span>
-            </Link>
-            {isAdmin && (
-              <Link
-                to="/admin-dashboard"
-                className="qz-top-main qz-top-admin"
-                aria-label="Panel Admin"
-                title={`Admin (${user.email})`}
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <span className="qz-top-search-text">Cari materi atau soal…</span>
+              <kbd className="qz-top-kbd" aria-hidden="true">{shortcutLabel()}</kbd>
+            </button>
+          )}
+
+          {variant === 'full' && <StreakNavPill user={user} />}
+
+          <div className="qz-top-menu-wrap" ref={menuRef}>
+            {isSignedIn ? (
+              <button
+                type="button"
+                data-tour="auth"
+                className={`qz-top-userbtn${isProfilActive || menuOpen ? ' is-active' : ''}`}
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                aria-label="Menu akun dan pintasan Quiziz"
+                onClick={() => setMenuRoute((r) => (r === currentRoute ? null : currentRoute))}
               >
-                <i className="fa-solid fa-shield-halved" aria-hidden="true" />
-                <span>Admin</span>
-              </Link>
+                <span className="qz-top-profile-av">
+                  <AvatarWithBorder
+                    photoURL={user.photoURL}
+                    name={profile?.displayName || firstName}
+                    borderId={equippedBorder}
+                    size="xs"
+                  />
+                </span>
+                <span className="qz-top-profile-name">{firstName}</span>
+                <i
+                  className={`fa-solid fa-chevron-down qz-top-caret${menuOpen ? ' is-open' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+            ) : (
+              <div className="qz-top-guest-group">
+                <Link
+                  to={loginHref}
+                  data-tour="auth"
+                  className="qz-top-login"
+                  aria-label="Masuk ke akun SynnnW"
+                  title="Masuk dengan akun utama SynnnW"
+                >
+                  <span>Masuk</span>
+                </Link>
+                <button
+                  type="button"
+                  className={`qz-top-iconbtn${menuOpen ? ' is-active' : ''}`}
+                  aria-expanded={menuOpen}
+                  aria-haspopup="menu"
+                  aria-label="Menu lainnya"
+                  title="Pintasan & Pengaturan"
+                  onClick={() => setMenuRoute((r) => (r === currentRoute ? null : currentRoute))}
+                >
+                  <i className="fa-solid fa-ellipsis" aria-hidden="true" />
+                </button>
+              </div>
             )}
-          </>
-        ) : (
-          <Link
-            to={loginHref}
-            data-tour="auth"
-            className="qz-top-main qz-top-profile"
-            aria-label="Masuk ke akun SynnnW"
-            title="Masuk dengan akun utama SynnnW"
-          >
-            <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
-            <span className="qz-top-profile-name">Masuk</span>
-          </Link>
-        )}
-        {typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true) ? (
-          <Link to="/app" className="qz-top-main qz-top-home" aria-label="Kembali ke SynnnW App" title="Kembali ke SynnnW Studio App">
-            <i className="fa-solid fa-table-cells-large" aria-hidden="true" />
-            <span>SynnnW App</span>
-          </Link>
-        ) : (
-          <Link to="/" className="qz-top-main qz-top-home" aria-label="Ke website utama" title="Website utama">
-            <i className="fa-solid fa-globe" aria-hidden="true" />
-            <span>Website utama</span>
-          </Link>
-        )}
-        {variant === 'full' && (
-          <button
-            type="button"
-            className="qz-top-help"
-            onClick={() => openBeginnerTutorial(0)}
-            aria-label="Buka tutorial cara pakai untuk pemula"
-            title="Tutorial & Cara Pakai"
-          >
-            <i className="fa-solid fa-circle-question" aria-hidden="true" />
-          </button>
-        )}
+
+            {menuOpen && (
+              <div className="qz-top-menu" role="menu" aria-label="Menu akun dan pintasan">
+                {isSignedIn && (
+                  <div className="qz-top-menu-head">
+                    <strong>{profile?.displayName || firstName}</strong>
+                    <span>{user.email}</span>
+                  </div>
+                )}
+
+                {isSignedIn && (
+                  <Link
+                    to={PATHS.profil}
+                    role="menuitem"
+                    className={`qz-top-menuitem${isProfilActive ? ' is-current' : ''}`}
+                    onClick={() => setMenuRoute(null)}
+                  >
+                    <i className="fa-regular fa-user" aria-hidden="true" />
+                    <span>Profil &amp; Border Avatar</span>
+                  </Link>
+                )}
+
+                {variant === 'full' && (
+                  <Link
+                    to={PATHS.riwayat}
+                    role="menuitem"
+                    className={`qz-top-menuitem${isRiwayatActive ? ' is-current' : ''}`}
+                    onClick={() => setMenuRoute(null)}
+                  >
+                    <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />
+                    <span>Riwayat &amp; Refleksi Latsol</span>
+                  </Link>
+                )}
+
+                {variant === 'full' && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="qz-top-menuitem"
+                    onClick={() => {
+                      setMenuRoute(null);
+                      openBeginnerTutorial(0);
+                    }}
+                  >
+                    <i className="fa-regular fa-circle-question" aria-hidden="true" />
+                    <span>Tutorial &amp; Cara Pakai</span>
+                  </button>
+                )}
+
+                {isAdmin && (
+                  <Link
+                    to="/admin-dashboard"
+                    role="menuitem"
+                    className="qz-top-menuitem"
+                    onClick={() => setMenuRoute(null)}
+                  >
+                    <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+                    <span>Panel Admin</span>
+                  </Link>
+                )}
+
+                <div className="qz-top-menu-sep" role="separator" />
+
+                <Link
+                  to={isStandalone ? '/app' : '/'}
+                  role="menuitem"
+                  className="qz-top-menuitem"
+                  onClick={() => setMenuRoute(null)}
+                >
+                  <i className={isStandalone ? 'fa-solid fa-table-cells-large' : 'fa-solid fa-arrow-up-right-from-square'} aria-hidden="true" />
+                  <span>{isStandalone ? 'Kembali ke SynnnW App' : 'Ke Website Utama'}</span>
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );
@@ -206,16 +301,11 @@ function TabBar({ active }) {
               {isActive && (
                 <SharedActiveBg
                   layoutId="qz-tab-active"
-                  className="mp-shared-bg"
-                  style={{
-                    borderRadius: 'var(--qzg-r-pill)',
-                    background: 'var(--accent)',
-                    boxShadow: 'var(--nm-raise-sm)',
-                  }}
+                  className="mp-shared-bg qz-tab-active-bg"
                 />
               )}
               <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex' }}>
-                <QuizTabIcon id={n.id} size={20} />
+                <QuizTabIcon id={n.id} size={19} />
               </span>
             </span>
             <span>{n.shortLabel || n.label}</span>

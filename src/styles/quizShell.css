@@ -1,10 +1,10 @@
-/* src/styles/quizShell.css — chrome tunggal Quiziz: top bar, tab bar bawah, state galat.
-   Token baru berprefix --qz-* dan ter-scope ke [data-area='quiziz'] (dipasang QuizShell), jadi tidak menyentuh halaman publik.
-   Bahasa visual: neumorphism subtle (raised = bisa diklik, inset = sumur/aktif-tertekan); lime hanya untuk item aktif. */
+/* src/styles/quizShell.css — chrome tunggal Quiziz: top bar modern, tab bar bawah, popover menu, & state galat.
+   Token berprefix --qz-* dan ter-scope ke [data-area='quiziz'] agar tidak menyentuh halaman publik.
+   Bahasa visual: modern subtle neumorphism + hairline transparan presisi (tanpa tumpukan tombol kapsul jadul). */
 [data-area='quiziz'] {
   --qz-s1: 4px; --qz-s2: 8px; --qz-s3: 12px; --qz-s4: 16px; --qz-s5: 24px; --qz-s6: 32px;
-  --qz-topbar-h: 64px;
-  --qz-tabbar-h: 60px;
+  --qz-topbar-h: 60px;
+  --qz-tabbar-h: 58px;
   --qz-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -16,183 +16,423 @@
   height: var(--qz-topbar-h);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--qz-s3);
-  padding: 0 var(--qz-s5);
-  background: var(--qzg-bg);
-  border-bottom: 1px solid var(--qzg-border-1);
-  box-shadow: 0 8px 20px -16px var(--nm-lo);
+  padding: 0 clamp(14px, 2.6vw, 28px);
+  background: color-mix(in srgb, var(--qzg-bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--qzg-border-1) 88%, transparent);
 }
+
+[data-area='quiziz'] .qz-top-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ── Brand mark (Zone 1) ── */
 [data-area='quiziz'] .qz-top-logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--qz-s2);
+  gap: 10px;
   min-height: 44px;
   min-width: 0;
   text-decoration: none;
   flex-shrink: 0;
-}
-[data-area='quiziz'] .qz-top-mark { font-size: 1.1rem; line-height: 1; color: var(--accent-text); flex-shrink: 0; }
-[data-area='quiziz'] .qz-top-name {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.24rem;
-  letter-spacing: -0.02em;
   color: var(--qzg-text);
-  white-space: nowrap;
 }
-[data-area='quiziz'] .qz-top-name span span { color: var(--qzg-primary2); }
 
-/* Navigasi tengah berada di flex flow normal — tidak pernah menumpuk/menutup tombol Profil & aksi kanan di laptop/tablet */
+[data-area='quiziz'] .qz-top-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--qzg-glass-1));
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--qzg-border-1));
+  color: var(--accent-text);
+  box-shadow: var(--nm-inset-sm);
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+[data-area='quiziz'] .qz-top-logo:hover .qz-top-badge {
+  transform: translateY(-1px);
+  border-color: var(--accent-text);
+}
+
+[data-area='quiziz'] .qz-top-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
+
+[data-area='quiziz'] .qz-top-brand-prefix {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--qzg-text);
+}
+
+[data-area='quiziz'] .qz-top-slash {
+  color: var(--qzg-text-faint);
+  font-weight: 400;
+  font-size: 0.88rem;
+}
+
+[data-area='quiziz'] .qz-top-subbrand {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--qzg-text-dim);
+}
+
+/* ── Center navigation (Zone 2) — sleek typographic rail, no chunky oval pill trough ── */
 [data-area='quiziz'] .qz-top-nav {
-  position: static;
-  transform: none;
   display: flex;
   align-items: center;
-  gap: var(--qz-s1);
-  padding: 4px;
+  gap: 4px;
   margin: 0 auto;
-  background: var(--qzg-glass-1);
+  padding: 3px;
+  background: color-mix(in srgb, var(--qzg-glass-1) 70%, transparent);
   border: 1px solid var(--qzg-border-1);
-  border-radius: var(--qzg-r-pill);
+  border-radius: 12px;
   box-shadow: var(--nm-inset-sm);
   flex-shrink: 0;
 }
+
 [data-area='quiziz'] .qz-top-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: var(--qzg-r-pill);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .02em;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--qzg-text-dim);
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--dur-fast) ease;
 }
-[data-area='quiziz'] .qz-top-link > span:not(.mp-shared-bg) { position: relative; z-index: 1; }
-[data-area='quiziz'] .qz-top-link:hover { color: var(--qzg-text); }
+
+[data-area='quiziz'] .qz-top-link > span:not(.mp-shared-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-area='quiziz'] .qz-top-link:hover {
+  color: var(--qzg-text);
+}
+
 [data-area='quiziz'] .qz-top-link[aria-current='page'] {
-  background: transparent;
-  color: var(--on-accent);
+  color: var(--qzg-text);
   font-weight: 700;
 }
 
+[data-area='quiziz'] .qz-top-active-bg {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--qzg-glass-1));
+  border: 1px solid color-mix(in srgb, var(--accent) 46%, var(--qzg-border-1));
+  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* ── Right action cluster (Zone 3) — compact 3-item group ── */
 [data-area='quiziz'] .qz-top-actions {
   display: flex;
   align-items: center;
-  gap: var(--qz-s2);
+  gap: 8px;
   flex-shrink: 0;
   min-width: 0;
 }
-[data-area='quiziz'] .qz-top-main {
+
+/* Search bar trigger */
+[data-area='quiziz'] .qz-top-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--qzg-text-dim);
+  background: color-mix(in srgb, var(--qzg-glass-1) 82%, transparent);
+  border: 1px solid var(--qzg-border-1);
+  border-radius: 10px;
+  box-shadow: var(--nm-inset-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+[data-area='quiziz'] .qz-top-search:hover {
+  color: var(--qzg-text);
+  border-color: color-mix(in srgb, var(--text) 24%, var(--qzg-border-1));
+}
+
+[data-area='quiziz'] .qz-top-search-text {
+  white-space: nowrap;
+}
+
+[data-area='quiziz'] .qz-top-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  color: var(--qzg-text-dim);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border: 1px solid var(--qzg-border-1);
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+/* Streak pill refinement inside topbar */
+[data-area='quiziz'] .qz-top .ds-nav-pill {
+  height: 38px;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+/* Account & Utility Popover trigger */
+[data-area='quiziz'] .qz-top-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-area='quiziz'] .qz-top-guest-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-area='quiziz'] .qz-top-login {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 42px;
-  padding: 0 13px;
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--qzg-text-dim);
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, #000);
   text-decoration: none;
+  white-space: nowrap;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+[data-area='quiziz'] .qz-top-login:hover {
+  opacity: 0.92;
+}
+
+[data-area='quiziz'] .qz-top-login:active {
+  transform: translateY(1px);
+}
+
+[data-area='quiziz'] .qz-top-userbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 10px 0 6px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--qzg-text);
   background: var(--qzg-glass-1);
   border: 1px solid var(--qzg-border-1);
-  border-radius: var(--qzg-r-pill);
   box-shadow: var(--nm-raise-sm);
+  cursor: pointer;
   white-space: nowrap;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+[data-area='quiziz'] .qz-top-userbtn:hover,
+[data-area='quiziz'] .qz-top-userbtn.is-active {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--qzg-border-1));
+}
+
+[data-area='quiziz'] .qz-top-userbtn:active {
+  box-shadow: var(--nm-inset-sm);
+}
+
+[data-area='quiziz'] .qz-top-profile-av {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  transition: color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
-[data-area='quiziz'] .qz-top-main:hover { color: var(--qzg-text); }
-[data-area='quiziz'] .qz-top-main:active { box-shadow: var(--nm-inset-sm); }
-[data-area='quiziz'] .qz-top-profile {
-  color: var(--qzg-text);
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--qzg-border-1));
-}
-[data-area='quiziz'] .qz-top-profile[aria-current='page'] {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
-}
+
 [data-area='quiziz'] .qz-top-profile-name {
-  max-width: 96px;
+  max-width: 88px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Tombol tema: satu bentuk dengan tombol lain di bar, tidak bergantung CSS dashboard (yang tidak dimuat di Quiziz). */
-[data-area='quiziz'] .qz-top .theme-toggle,
-[data-area='quiziz'] .qz-top-help {
+[data-area='quiziz'] .qz-top-caret {
+  font-size: 0.65rem;
+  color: var(--qzg-text-dim);
+  transition: transform var(--dur-fast) ease;
+}
+
+[data-area='quiziz'] .qz-top-caret.is-open {
+  transform: rotate(180deg);
+}
+
+[data-area='quiziz'] .qz-top-iconbtn {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  color: var(--qzg-text);
+  border-radius: 10px;
   background: var(--qzg-glass-1);
   border: 1px solid var(--qzg-border-1);
-  border-radius: 50%;
   box-shadow: var(--nm-raise-sm);
+  color: var(--qzg-text-dim);
+  font-size: 0.92rem;
   cursor: pointer;
-  flex-shrink: 0;
-  font-size: 1rem;
-  transition: color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
-[data-area='quiziz'] .qz-top .theme-toggle:hover,
-[data-area='quiziz'] .qz-top-help:hover { color: var(--accent-text); }
-[data-area='quiziz'] .qz-top .theme-toggle:active,
-[data-area='quiziz'] .qz-top-help:active { box-shadow: var(--nm-inset-sm); }
 
-/* Tombol cari: kolom kecil bergaya inset (kotak cari) di desktop; ikon bulat di layar lebih sempit. */
-[data-area='quiziz'] .qz-top-search {
-  display: inline-flex;
+[data-area='quiziz'] .qz-top-iconbtn:hover,
+[data-area='quiziz'] .qz-top-iconbtn.is-active {
+  color: var(--qzg-text);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--qzg-border-1));
+}
+
+/* Floating popover menu */
+[data-area='quiziz'] .qz-top-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--qzg-bg);
+  border: 1px solid var(--qzg-border-2);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: calc(var(--z-nav) + 10);
+  animation: qzMenuIn 140ms var(--ease-out) both;
+}
+
+@keyframes qzMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+[data-area='quiziz'] .qz-top-menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--qzg-border-1);
+  margin-bottom: 4px;
+}
+
+[data-area='quiziz'] .qz-top-menu-head strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--qzg-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-area='quiziz'] .qz-top-menu-head span {
+  font-size: 0.72rem;
+  color: var(--qzg-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-area='quiziz'] .qz-top-menuitem {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--qz-s2);
-  min-height: 42px;
-  padding: 0 13px;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--qzg-text);
   font: inherit;
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--qzg-text-dim);
-  background: var(--qzg-glass-1);
-  border: 1px solid var(--qzg-border-1);
-  border-radius: var(--qzg-r-pill);
-  box-shadow: var(--nm-inset-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
   cursor: pointer;
-  flex-shrink: 0;
-  transition: color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-}
-[data-area='quiziz'] .qz-top-search:hover { color: var(--qzg-text); }
-[data-area='quiziz'] .qz-top-kbd {
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  padding: 2px 6px;
-  color: var(--qzg-text-dim);
-  border: 1px solid var(--qzg-border-1);
-  border-radius: 6px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
-/* Laptop ringkas & tablet lanskap: rapikan label sekunder (Cari, Admin, Website utama) agar Profil & Nav tidak berdesakan */
-@media (max-width: 1240px) {
-  [data-area='quiziz'] .qz-top { padding: 0 var(--qz-s4); gap: var(--qz-s2); }
+[data-area='quiziz'] .qz-top-menuitem i {
+  width: 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--qzg-text-dim);
+}
+
+[data-area='quiziz'] .qz-top-menuitem:hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+[data-area='quiziz'] .qz-top-menuitem:hover i {
+  color: var(--accent-text);
+}
+
+[data-area='quiziz'] .qz-top-menuitem.is-current {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+[data-area='quiziz'] .qz-top-menuitem.is-current i {
+  color: var(--accent-text);
+}
+
+[data-area='quiziz'] .qz-top-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--qzg-border-1);
+}
+
+/* Focus visibility */
+[data-area='quiziz'] .qz-top :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Compact desktop / laptop (<= 1120px) */
+@media (max-width: 1120px) {
   [data-area='quiziz'] .qz-top-search-text,
-  [data-area='quiziz'] .qz-top-kbd { display: none; }
-  [data-area='quiziz'] .qz-top-search { width: 42px; padding: 0; border-radius: 50%; box-shadow: var(--nm-raise-sm); }
-  [data-area='quiziz'] .qz-top-home,
-  [data-area='quiziz'] .qz-top-admin { width: 42px; padding: 0; border-radius: 50%; }
-  [data-area='quiziz'] .qz-top-home span,
-  [data-area='quiziz'] .qz-top-admin span { display: none; }
-  [data-area='quiziz'] .qz-top-link { padding: 0 10px; }
+  [data-area='quiziz'] .qz-top-kbd {
+    display: none;
+  }
+  [data-area='quiziz'] .qz-top-search {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-area='quiziz'] .qz-top-link {
+    padding: 0 11px;
+  }
 }
 
 /* ── Tab bar bawah (tablet potret & HP) ── */
@@ -203,20 +443,22 @@
   z-index: var(--z-nav);
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
-  padding: 6px var(--qz-s1) calc(6px + var(--qz-safe-bottom));
-  background: var(--qzg-bg);
+  padding: 5px 6px calc(6px + var(--qz-safe-bottom));
+  background: color-mix(in srgb, var(--qzg-bg) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border-top: 1px solid var(--qzg-border-1);
-  box-shadow: 0 -8px 20px -16px var(--nm-lo);
 }
+
 [data-area='quiziz'] .qz-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 48px;
-  border-radius: var(--r-s);
-  font-size: .68rem;
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 0.67rem;
   font-weight: 600;
   color: var(--qzg-text-dim);
   text-decoration: none;
@@ -225,76 +467,131 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 [data-area='quiziz'] .qz-tab-ico {
   position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
+  width: 40px;
   height: 26px;
-  border-radius: var(--qzg-r-pill);
-  font-size: .92rem;
+  border-radius: 9px;
+  font-size: 0.9rem;
   transition: color var(--dur-fast) ease;
 }
-[data-area='quiziz'] .qz-tab-ico > span:not(.mp-shared-bg),
-[data-area='quiziz'] .qz-tab-ico > svg { position: relative; z-index: 1; }
-[data-area='quiziz'] .qz-tab[aria-current='page'] { color: var(--qzg-text); font-weight: 700; }
-[data-area='quiziz'] .qz-tab[aria-current='page'] .qz-tab-ico {
-  background: transparent;
-  color: var(--on-accent);
-}
-[data-area='quiziz'] .qz-tab:active .qz-tab-ico { box-shadow: var(--nm-inset-sm); }
 
-/* Tablet potret & HP (<= 920px): pindahkan navigasi 4 menu ke tab bar bawah agar TopBar lega & Profil tidak pernah ketutupan */
-@media (max-width: 920px) {
-  [data-area='quiziz'] .qz-top { padding: 0 14px; }
-  [data-area='quiziz'] .qz-top-nav { display: none; }
-  [data-area='quiziz'] .qz-tabbar { display: grid; }
+[data-area='quiziz'] .qz-tab-ico > span:not(.mp-shared-bg),
+[data-area='quiziz'] .qz-tab-ico > svg {
+  position: relative;
+  z-index: 1;
+}
+
+[data-area='quiziz'] .qz-tab-active-bg {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 20%, var(--qzg-glass-1));
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+[data-area='quiziz'] .qz-tab[aria-current='page'] {
+  color: var(--qzg-text);
+  font-weight: 700;
+}
+
+[data-area='quiziz'] .qz-tab[aria-current='page'] .qz-tab-ico {
+  color: var(--accent-text);
+}
+
+/* Tablet portrait & mobile (<= 880px): move 5 nav items to bottom tab bar */
+@media (max-width: 880px) {
+  [data-area='quiziz'] .qz-top-nav {
+    display: none;
+  }
+  [data-area='quiziz'] .qz-tabbar {
+    display: grid;
+  }
   [data-area='quiziz'][data-variant='full'] .qz-shell-inner {
     padding-bottom: calc(var(--qz-tabbar-h) + var(--qz-safe-bottom) + var(--qz-s6));
   }
 }
 
-/* HP standar (<= 540px): ringkas nama brand & tombol agar semua tombol termasuk Profil muat rapi tanpa overflow */
+/* Standard mobile (<= 540px) */
 @media (max-width: 540px) {
-  [data-area='quiziz'] { --qz-topbar-h: 56px; }
-  [data-area='quiziz'] .qz-top { padding: 0 10px; gap: 6px; }
-  [data-area='quiziz'] .qz-top-brand-prefix { display: none; }
-  [data-area='quiziz'] .qz-top-name { font-size: 1.08rem; }
-  [data-area='quiziz'] .qz-top-actions { gap: 5px; flex-shrink: 0; }
+  [data-area='quiziz'] {
+    --qz-topbar-h: 54px;
+  }
+  [data-area='quiziz'] .qz-top {
+    padding: 0 12px;
+  }
+  [data-area='quiziz'] .qz-top-brand-prefix,
+  [data-area='quiziz'] .qz-top-slash {
+    display: none;
+  }
+  [data-area='quiziz'] .qz-top-subbrand {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--qzg-text);
+  }
+  [data-area='quiziz'] .qz-top-actions {
+    gap: 6px;
+  }
   [data-area='quiziz'] .qz-top-search,
-  [data-area='quiziz'] .qz-top-home,
-  [data-area='quiziz'] .qz-top-admin,
-  [data-area='quiziz'] .qz-top-help,
-  [data-area='quiziz'] .qz-top .theme-toggle {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px;
+  [data-area='quiziz'] .qz-top-iconbtn {
+    width: 36px;
+    height: 36px;
   }
-  [data-area='quiziz'] .qz-top-profile {
-    min-height: 38px;
-    padding: 0 10px;
+  [data-area='quiziz'] .qz-top .ds-nav-pill {
+    height: 36px;
+    padding: 0 8px;
   }
-  [data-area='quiziz'] .qz-top-profile-name { max-width: 62px; }
-  [data-area='quiziz'] .qz-tab { font-size: .59rem; padding: 0 1px; }
-  [data-area='quiziz'] .qz-tab-ico { width: 32px; height: 24px; font-size: .84rem; }
+  [data-area='quiziz'] .qz-top-login {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+  [data-area='quiziz'] .qz-top-userbtn {
+    height: 36px;
+    padding: 0 8px 0 5px;
+    gap: 5px;
+  }
+  [data-area='quiziz'] .qz-top-profile-name {
+    max-width: 64px;
+  }
+  [data-area='quiziz'] .qz-tab {
+    font-size: 0.61rem;
+  }
 }
 
-/* HP sempit (<= 460px): tombol Profil tetap tampil penuh sebagai ikon bulat; sembunyikan tautan Website utama agar tidak penuh */
-@media (max-width: 460px) {
-  [data-area='quiziz'] .qz-top-home { display: none; }
-  [data-area='quiziz'] .qz-top-profile {
-    width: 38px;
-    min-width: 38px;
-    padding: 0;
-    border-radius: 50%;
+@media (max-width: 400px) {
+  [data-area='quiziz'] .qz-top-profile-name {
+    display: none;
   }
-  [data-area='quiziz'] .qz-top-profile-name { display: none; }
 }
 
 /* ── State galat ── */
-[data-area='quiziz'] .qz-state { display: grid; justify-items: center; gap: var(--qz-s3); max-width: 520px; margin: var(--qz-s6) auto; padding: var(--qz-s6) var(--qz-s5); text-align: center; background: var(--nm-bg); border: 1px solid var(--nm-edge); border-radius: var(--r-m); box-shadow: var(--nm-raise); }
-[data-area='quiziz'] .qz-state-ico { display: grid; place-items: center; width: 56px; height: 56px; font-size: 1.25rem; color: var(--warn); background: var(--nm-bg); border: 1px solid var(--nm-edge); border-radius: 50%; box-shadow: var(--nm-inset-sm); }
+[data-area='quiziz'] .qz-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--qz-s3);
+  max-width: 520px;
+  margin: var(--qz-s6) auto;
+  padding: var(--qz-s6) var(--qz-s5);
+  text-align: center;
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: var(--r-m);
+  box-shadow: var(--nm-raise);
+}
+[data-area='quiziz'] .qz-state-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.25rem;
+  color: var(--warn);
+  background: var(--nm-bg);
+  border: 1px solid var(--nm-edge);
+  border-radius: 50%;
+  box-shadow: var(--nm-inset-sm);
+}
 [data-area='quiziz'] .qz-state-title { margin: 0; font-size: 1.25rem; font-weight: 600; }
 [data-area='quiziz'] .qz-state-text { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--qzg-text-dim); }
 [data-area='quiziz'] .qz-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--qz-s2); margin-top: var(--qz-s2); }
