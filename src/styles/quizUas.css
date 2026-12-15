@@ -3149,3 +3149,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Host wrapper untuk mode QuizEngine layar penuh (Sosioantropologi & matkul sejenis) ── */
+.qz-engine-host {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 26px) clamp(12px, 2.4vw, 32px) 48px;
+  overflow: visible;
+}
+
+.qz-engine-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+

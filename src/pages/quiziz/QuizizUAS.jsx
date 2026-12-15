@@ -395,17 +395,21 @@ export default function QuizizUAS() {
             <div className="uas-hero-card">
               <div>
                 <span className="uas-hero-kicker">
-                  <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1 (750 Soal)
+                  <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1 (900 Soal)
                 </span>
                 <h1 className="uas-hero-title">Persiapan UAS Semester 1 Prodi Gizi Klinik</h1>
                 <p className="uas-hero-lead">
-                  Tiga mata kuliah UAS Semester 1 sudah siap: <strong>Ilmu Kesehatan Masyarakat / IKM</strong> (350 soal: 8×25 Per-TM, 100 Latihan Belajar, 50 Ujian Sulit HOTS + 9 SVG PPT + Materi Bacaan &amp; Mengingat),{' '}
+                  Empat mata kuliah Prodi Gizi Klinik sudah siap: <strong>Sosioantropologi Gizi</strong> (100 Belajar + 50 Latihan HOTS + 92 Slide PPT),{' '}
+                  <strong>Ilmu Kesehatan Masyarakat / IKM</strong> (350 soal + Materi &amp; SVG),{' '}
                   <strong>Ilmu Gizi</strong> (200 soal + SVG Gizi), dan <strong>Anatomi &amp; Fisiologi / ANFIS</strong> (200 soal 3D/2D).
                 </p>
               </div>
               <div className="uas-hero-actions">
-                <Link to={PATHS.ikm} className="qz-btn qz-btn-primary">
-                  <i className="fa-solid fa-hospital-user" aria-hidden="true" /> Buka IKM (350 Soal)
+                <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-primary">
+                  <i className="fa-solid fa-people-group" aria-hidden="true" /> Sosioantropologi (150 Soal)
+                </Link>
+                <Link to={PATHS.ikm} className="qz-row-link">
+                  <i className="fa-solid fa-hospital-user" aria-hidden="true" /> IKM (350 Soal)
                 </Link>
                 <Link to={PATHS.ilmuGizi} className="qz-row-link">
                   <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Ilmu Gizi (200 Soal)
@@ -424,10 +428,35 @@ export default function QuizizUAS() {
                 <div>
                   <div className="anfis-mode-top">
                     <span className="anfis-mode-ico" aria-hidden="true">
-                      <i className="fa-solid fa-hospital-user" />
+                      <i className="fa-solid fa-people-group" />
                     </span>
                     <span className="anfis-mode-tag" style={{ background: '#0f172a', color: '#facc15', border: '1px solid #eab308', fontWeight: 700 }}>
-                      BARU · 350 SOAL + MATERI
+                      BARU · 150 SOAL + 92 SLIDE PPT
+                    </span>
+                  </div>
+                  <h2 className="anfis-mode-title">Sosioantropologi Gizi</h2>
+                  <p className="anfis-mode-desc">
+                    Langsung 100 Soal Belajar + 50 Soal Latihan Sulit HOTS (tanpa Per-TM) dari 5 dek PPT kuliah dengan pengecoh seimbang, analisis opsi A–E, serta galeri lengkap 92 gambar slide PPT.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                    Mulai Sosioantropologi →
+                  </Link>
+                  <Link to={`${PATHS.sosioantropologi}?tab=ppt`} className="qz-row-link">
+                    <i className="fa-regular fa-images" aria-hidden="true" /> 92 Slide PPT
+                  </Link>
+                </div>
+              </article>
+
+              <article className="anfis-mode-card anfis-mode-card--fast">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-hospital-user" />
+                    </span>
+                    <span className="anfis-mode-tag">
+                      350 SOAL + MATERI 8 TM
                     </span>
                   </div>
                   <h2 className="anfis-mode-title">Ilmu Kesehatan Masyarakat (IKM)</h2>
@@ -436,7 +465,7 @@ export default function QuizizUAS() {
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <Link to={PATHS.ikm} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                  <Link to={PATHS.ikm} className="qz-btn qz-btn-secondary" style={{ flex: 1, textDecoration: 'none' }}>
                     Mulai Latihan IKM →
                   </Link>
                   <Link to={PATHS.ikmMateri} className="qz-row-link">

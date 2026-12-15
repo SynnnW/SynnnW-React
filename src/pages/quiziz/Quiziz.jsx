@@ -35,11 +35,11 @@ function buildBerandaCards(jurusan) {
       title: 'MALA',
       sublabel: 'Materi dan Latsol',
       tooltip: 'MALA = Materi dan Latsol (gabungan modul bacaan, praktikum, dan latihan soal)',
-      badge: isGizi ? '3 Matkul · 750 Soal' : '6 Matkul + Anatomy 3D',
+      badge: isGizi ? '4 Matkul · 900 Soal' : '6 Matkul + Anatomy 3D',
       icon: 'fa-book-open',
       to: PATHS.mala,
       desc: isGizi
-        ? 'Satu pintu Materi dan Latsol buat Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat / IKM (350 soal + Materi 8 TM + SVG), Ilmu Gizi (200 soal + SVG), dan ANFIS (200 soal 3D/2D).'
+        ? 'Satu pintu Materi dan Latsol Prodi Gizi Klinik: Sosioantropologi Gizi (150 soal + 92 Slide PPT), IKM (350 soal + Materi), Ilmu Gizi (200 soal + SVG), dan ANFIS (200 soal 3D/2D).'
         : 'Satu pintu Materi dan Latsol (Materi kuliah, praktikum, latihan soal per-TM, cetak PDF, plus akses Anatomy Lab 3D untuk IBD).',
       cta: 'Buka MALA',
       featured: true,
@@ -60,11 +60,11 @@ function buildBerandaCards(jurusan) {
       id: 'uas',
       title: 'UAS',
       sublabel: 'Pusat Persiapan UAS',
-      badge: isGizi ? '3 Matkul · 750 Soal' : 'Countdown & Kisi-Kisi',
+      badge: isGizi ? '4 Matkul · 900 Soal' : 'Countdown & Kisi-Kisi',
       icon: 'fa-graduation-cap',
       to: PATHS.uas,
       desc: isGizi
-        ? 'Ruang persiapan UAS Semester 1 Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat / IKM (350 soal + Materi & Mengingat), Ilmu Gizi (200 soal), & ANFIS (200 soal).'
+        ? 'Ruang persiapan UAS Prodi Gizi Klinik: Sosioantropologi Gizi (150 soal + 92 Slide PPT), IKM (350 soal + Materi), Ilmu Gizi (200 soal), & ANFIS (200 soal).'
         : 'Pantau jadwal countdown UAS 6 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob, B. Inggris), dan simulasi OSCE.',
       cta: 'Masuk UAS',
       featured: true,
@@ -83,6 +83,15 @@ function buildBerandaCards(jurusan) {
 }
 
 const GIZI_MALA_COURSES = [
+  {
+    id: 'sosioantropologi',
+    title: 'Sosioantropologi Gizi',
+    badge: '150 Soal (100 Belajar + 50 Latihan HOTS) · 92 Slide PPT',
+    desc: 'Bank soal 5 PPT kuliah (Tabu Makanan, Nilai Sosial Pangan, Teknologi Pangan, Peranan Keluarga, Perilaku Konsumsi) dengan opsi seimbang & galeri 92 gambar slide PPT.',
+    icon: 'fa-people-group',
+    to: PATHS.sosioantropologi,
+    hubTo: PATHS.giziKlinik,
+  },
   {
     id: 'ikm',
     title: 'Ilmu Kesehatan Masyarakat (IKM)',

@@ -30,12 +30,12 @@ export const MATERI_CSS = `
   border-right: 1px solid var(--border);
   box-shadow: inset -1px 0 0 color-mix(in srgb, var(--text) 3%, transparent);
   display: flex; flex-direction: column;
-  position: sticky; top: 0; height: 100dvh; overflow-y: auto;
+  position: sticky; top: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
 }
 .bim-main {
-  flex: 1; padding: 2rem 2rem 6rem;
+  flex: 1; min-width: 0; padding: 2rem 2rem 6rem;
   max-width: 900px; margin: 0 auto; width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ─── Sidebar inner ─── */

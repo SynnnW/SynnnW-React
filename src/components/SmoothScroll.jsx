@@ -46,12 +46,17 @@ export default function SmoothScroll({ children }) {
       window.__lenis = lenis;
       id = requestAnimationFrame(raf);
     };
+    const clearLenisClasses = () => {
+      root.classList.remove('lenis', 'lenis-smooth', 'lenis-scrolling', 'lenis-stopped');
+    };
     const destroy = () => {
-      if (!lenis) return;
-      cancelAnimationFrame(id);
-      lenis.destroy();
-      lenis = null;
-      delete window.__lenis;
+      if (lenis) {
+        cancelAnimationFrame(id);
+        lenis.destroy();
+        lenis = null;
+        delete window.__lenis;
+      }
+      clearLenisClasses();
     };
     const sync = () => (shouldDisableLenis() ? destroy() : create());
     sync();

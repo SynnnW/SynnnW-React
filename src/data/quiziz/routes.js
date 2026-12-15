@@ -31,6 +31,7 @@ export const PATHS = {
   ilmuGizi: '/quiziz/gizi-klinik/ilmu-gizi',
   ikm: '/quiziz/gizi-klinik/ikm',
   ikmMateri: '/quiziz/ikm/materi',
+  sosioantropologi: '/quiziz/gizi-klinik/sosioantropologi',
   ai: '/quiziz/ai',
 };
 

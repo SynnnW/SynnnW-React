@@ -112,6 +112,7 @@ const QuizAnfisProdiLain  = lazy(() => import('./pages/quiziz/QuizAnfisProdiLain
 const QuizGiziKlinikHub   = lazy(() => import('./pages/quiziz/QuizGiziKlinikHub'));
 const QuizIlmuGizi        = lazy(() => import('./pages/quiziz/QuizIlmuGizi'));
 const QuizIKM             = lazy(() => import('./pages/quiziz/QuizIKM'));
+const QuizSosioantropologi = lazy(() => import('./pages/quiziz/QuizSosioantropologi'));
 const QuizAI              = lazy(() => import('./pages/quiziz/QuizAI'));
 
 const MascotMount = lazy(() => import('./components/MascotMount'));
@@ -450,6 +451,7 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/gizi-klinik/ilmu-gizi"  element={<QuizIlmuGizi />} />
                   <Route path="/quiziz/gizi-klinik/anfis"      element={<QuizAnfisProdiLain />} />
                   <Route path="/quiziz/gizi-klinik/ikm"        element={<QuizIKM />} />
+                  <Route path="/quiziz/gizi-klinik/sosioantropologi" element={<QuizSosioantropologi />} />
                   <Route path="/quiziz/materi"             element={<Navigate to="/quiziz?view=materi" replace />} />
                   <Route path="/quiziz/komdas/materi/:babId?"      element={<MateriMatkul slug="komdas" />} />
                   <Route path="/quiziz/ibd/materi/:babId?"         element={<MateriMatkul slug="ibd" />} />

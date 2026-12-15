@@ -25,13 +25,29 @@ import {
 import { IKM_AVAILABLE_TM, IKM_TM_META } from '../../data/quiziz/ikm/manifest';
 import { IKM_PER_TM_TOTAL } from '../../data/quiziz/ikm/soalPerTm';
 import { IKM_UAS_TOTAL } from '../../data/quiziz/ikm/uasIkmBank';
+import { SOSIO_DECKS, SOSIO_STATS } from '../../data/quiziz/sosioantropologi';
 import '../../styles/quizUas.css';
 
 const anfisStats = summarizeAnfisVisuals(ANFIS_200_QUESTIONS);
 const giziStats = summarizeIlmuGiziVisuals(ILMU_GIZI_200_QUESTIONS);
 const ikmTotalSoal = IKM_PER_TM_TOTAL + IKM_UAS_TOTAL;
+const sosioTotalSoal = SOSIO_STATS.totalQuestions;
 
 const GIZI_KLINIK_COURSES = [
+  {
+    id: 'sosioantropologi',
+    title: 'Sosioantropologi Gizi',
+    kicker: 'Prodi Gizi Klinik · 5 Materi PPT',
+    badge: `${sosioTotalSoal} Soal · ${SOSIO_STATS.totalSlides} Slide PPT`,
+    icon: 'fa-people-group',
+    to: PATHS.sosioantropologi,
+    totalQuestions: sosioTotalSoal,
+    visualNote: `Galeri lengkap ${SOSIO_STATS.totalSlides} gambar slide PPT dari 5 PDF kuliah (zoom 220%) + referensi slide langsung di soal`,
+    desc: 'Tanpa sekat Per-TM: langsung 100 Soal Belajar & 50 Soal Latihan Sulit HOTS (C4–C5) dengan pengecoh akademik yang menjebak, panjang opsi A–E seimbang, dan analisis tiap opsi dari 5 dek PPT (Tabu Makanan, Nilai Sosial Pangan, Teknologi Pangan, Peranan Keluarga, & Transformasi Perilaku Konsumsi).',
+    topics: SOSIO_DECKS.map((d) => `${d.code}: ${d.shortTitle}`),
+    isNew: true,
+    tagLabel: 'BARU · 150 SOAL + 92 SLIDE PPT',
+  },
   {
     id: 'ikm',
     title: 'Ilmu Kesehatan Masyarakat (IKM)',
@@ -127,8 +143,8 @@ export default function QuizGiziKlinikHub() {
             <h1 className="uas-hero-title">Bank Soal Khusus Prodi Gizi Klinik</h1>
             <CollapsibleDesc label="Lihat rincian halaman" closeLabel="Tutup rincian">
               <p className="uas-hero-lead" style={{ margin: 0 }}>
-                Seluruh bank soal pada halaman ini dikhususkan untuk persiapan <strong>UAS Semester 1 Prodi Gizi Klinik</strong> dan dilindungi{' '}
-                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>3 mata kuliah ({ikmTotalSoal + ILMU_GIZI_200_QUESTIONS.length + ANFIS_200_QUESTIONS.length} soal)</strong>: Ilmu Kesehatan Masyarakat (350 soal + materi &amp; mengingat), Ilmu Gizi (200 soal), dan ANFIS (200 soal) lengkap dengan ilustrasi SVG &amp; visual interaktif.
+                Seluruh bank soal pada halaman ini dikhususkan untuk persiapan <strong>Prodi Gizi Klinik</strong> dan dilindungi{' '}
+                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>4 mata kuliah ({sosioTotalSoal + ikmTotalSoal + ILMU_GIZI_200_QUESTIONS.length + ANFIS_200_QUESTIONS.length} soal)</strong>: Sosioantropologi Gizi (150 soal + 92 slide PPT), Ilmu Kesehatan Masyarakat (350 soal + materi), Ilmu Gizi (200 soal), dan ANFIS (200 soal).
               </p>
             </CollapsibleDesc>
           </div>
@@ -179,8 +195,8 @@ export default function QuizGiziKlinikHub() {
               </h2>
               <p className="uas-sec-sub">
                 {unlocked
-                  ? 'Kamu dapat langsung membuka latihan soal Ilmu Kesehatan Masyarakat (IKM), Ilmu Gizi, maupun Anatomi & Fisiologi (ANFIS) untuk UAS Semester 1 di bawah ini.'
-                  : 'Satu kode akses yang sama membuka seluruh bank soal mata kuliah UAS Semester 1 di halaman Prodi Gizi Klinik.'}
+                  ? 'Kamu dapat langsung membuka latihan soal Sosioantropologi Gizi, Ilmu Kesehatan Masyarakat (IKM), Ilmu Gizi, maupun Anatomi & Fisiologi (ANFIS) di bawah ini.'
+                  : 'Satu kode akses yang sama membuka seluruh bank soal mata kuliah di halaman Prodi Gizi Klinik.'}
               </p>
             </div>
           </div>

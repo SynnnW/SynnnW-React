@@ -287,7 +287,7 @@ export default function QuizUTS() {
           activeSemesters={[1]}
           semesterMeta={
             isGizi
-              ? { 1: { badge: 'Ilmu Gizi & ANFIS', desc: 'Akses latihan UTS Prodi Gizi Klinik lewat paket Ilmu Gizi & ANFIS.' } }
+              ? { 1: { badge: '4 Matkul · 900 Soal', desc: 'Akses latihan Prodi Gizi Klinik: Sosioantropologi, IKM, Ilmu Gizi, & ANFIS.' } }
               : { 1: { badge: '750 Soal · 4 Matkul', desc: 'Komdas TM 1–7, IBD 250 soal, Kesehatan Global 150 soal, dan FTK BAB 1–6.' } }
           }
           selectedSemester={selectedSemester}
@@ -301,11 +301,17 @@ export default function QuizUTS() {
               </span>
               <h1 className="uas-hero-title">Persiapan UTS Prodi Gizi Klinik</h1>
               <p className="uas-hero-lead">
-                Semua latihan dan bank soal Semester 1 untuk Prodi Gizi Klinik (Ilmu Gizi 200 soal + ANFIS 200 soal HOTS) bisa langsung kamu buka di bawah ini.
+                Semua latihan dan bank soal Semester 1 untuk Prodi Gizi Klinik (Sosioantropologi 150 soal + 92 Slide PPT, IKM 350 soal, Ilmu Gizi 200 soal, &amp; ANFIS 200 soal HOTS) bisa langsung kamu buka di bawah ini.
               </p>
             </div>
             <div className="uas-hero-actions">
-              <Link to={PATHS.ilmuGizi} className="qz-btn qz-btn-primary">
+              <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-primary">
+                <i className="fa-solid fa-people-group" aria-hidden="true" /> Sosioantropologi Gizi
+              </Link>
+              <Link to={PATHS.ikm} className="qz-row-link">
+                <i className="fa-solid fa-hospital-user" aria-hidden="true" /> Bank Soal IKM
+              </Link>
+              <Link to={PATHS.ilmuGizi} className="qz-row-link">
                 <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Bank Soal Ilmu Gizi
               </Link>
               <Link to={PATHS.anfis} className="qz-row-link">
