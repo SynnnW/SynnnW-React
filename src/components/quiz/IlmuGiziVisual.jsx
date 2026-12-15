@@ -11,6 +11,8 @@
 //   7. label_ing        — Anatomi Kemasan & Tabel Informasi Nilai Gizi (ING) + PerBPOM 10/2026
 //   8. triple_burden    — Triple Burden of Malnutrition, Antropometri (Stunting/Wasting) & Marasmus vs Kwashiorkor
 //   9. mikro_defisiensi — Peta Klinis Defisiensi & Toksisitas Vitamin-Mineral
+import { useState } from 'react';
+import VisualZoomModal from './VisualZoomModal';
 import '../../styles/quizUas.css';
 
 const Y = '#facc15';
@@ -1031,6 +1033,7 @@ const DIAGRAM_COMPONENTS = {
 };
 
 export default function IlmuGiziVisual({ question, isRevealed = false }) {
+  const [zoomOpen, setZoomOpen] = useState(false);
   const v = question?.visual;
   if (!v) return null;
 
@@ -1046,23 +1049,45 @@ export default function IlmuGiziVisual({ question, isRevealed = false }) {
             {isRevealed ? v.label : 'Bagian bertanda kuning menyoroti konsep gizi yang ditanyakan'}
           </span>
         </div>
-        <span
-          style={{
-            fontSize: '.72rem',
-            fontFamily: 'var(--font-mono)',
-            color: '#facc15',
-            padding: '2px 8px',
-            borderRadius: 6,
-            background: 'rgba(250, 204, 21, 0.12)',
-            border: '1px solid rgba(250, 204, 21, 0.3)',
-          }}
-        >
-          SVG ILMU GIZI
-        </span>
+        <div className="anfis-vis-actions">
+          <button
+            type="button"
+            className="anfis-vis-zoom-btn"
+            onClick={() => setZoomOpen(true)}
+            aria-label="Perbesar diagram SVG Ilmu Gizi"
+          >
+            <i className="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true" /> Perbesar
+          </button>
+          <span
+            style={{
+              fontSize: '.72rem',
+              fontFamily: 'var(--font-mono)',
+              color: '#facc15',
+              padding: '2px 8px',
+              borderRadius: 6,
+              background: 'rgba(250, 204, 21, 0.12)',
+              border: '1px solid rgba(250, 204, 21, 0.3)',
+            }}
+          >
+            SVG ILMU GIZI
+          </span>
+        </div>
       </div>
-      <div className="anfis-vis-2d-frame">
+      <div
+        className="anfis-vis-2d-frame anfis-vis-2d-frame--zoomable"
+        onClick={() => setZoomOpen(true)}
+        title="Klik untuk memperbesar diagram"
+      >
         <DiagramComp part={v.part} isRevealed={isRevealed} />
       </div>
+      <VisualZoomModal
+        open={zoomOpen}
+        onClose={() => setZoomOpen(false)}
+        title={isRevealed ? (v.label || 'Diagram SVG Ilmu Gizi') : 'Diagram SVG Ilmu Gizi'}
+        subtitle="Gunakan tombol + / − untuk memperbesar hingga 220% · tekan Esc untuk menutup"
+      >
+        <DiagramComp part={v.part} isRevealed={isRevealed} />
+      </VisualZoomModal>
     </figure>
   );
 }

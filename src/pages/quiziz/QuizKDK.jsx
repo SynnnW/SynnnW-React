@@ -250,7 +250,7 @@ export default function QuizKDK() {
   /* ── Mode 1: QuizEngine Paket UAS KDK (100 Soal UAS / 50 Soal Latihan HOTS) ── */
   if (activeUasQuiz) {
     return (
-      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -408,7 +408,7 @@ export default function QuizKDK() {
     const subjKey = `kdk_tm${String(selectedTm).padStart(2, '0')}`;
     const typeKey = 'tm30';
     return (
-      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <button type="button" className="qz-btn qz-btn-ghost qz-btn-sm" onClick={() => setSelectedTm(null)}>
             ← Kembali ke daftar TM KDK
@@ -491,7 +491,7 @@ export default function QuizKDK() {
   }
 
   return (
-    <QuizShell>
+    <QuizShell maxWidth={1260}>
       <CourseWorkspace slug="kdk" active="latsol">
         <AiDisclaimer />
 

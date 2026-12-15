@@ -326,7 +326,7 @@ class PageBoundary extends Component {
   }
 }
 
-export default function QuizShell({ children, maxWidth = 720, variant = 'full' }) {
+export default function QuizShell({ children, maxWidth = 1180, variant = 'full' }) {
   const { pathname, search } = useLocation();
   const { inAppShell } = useAppMode();
   const { user: sessionUser } = useQuizSession();

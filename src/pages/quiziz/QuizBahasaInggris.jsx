@@ -330,7 +330,7 @@ export default function QuizBahasaInggris() {
     const meta = AGRONURSING_PACKS[activeAgroPack.packId];
     const qs = agroNormalized[activeAgroPack.packId] || [];
     return (
-      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <button type="button" className="qz-btn qz-btn-ghost qz-btn-sm" onClick={clearTm}>
             ← Kembali ke Hub Bahasa Inggris
@@ -729,7 +729,7 @@ export default function QuizBahasaInggris() {
   const isTm3 = tm === 3;
 
   return (
-    <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+    <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
       <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
         <button className="qz-btn qz-btn-ghost qz-btn-sm" onClick={clearTm}>
           ← Kembali ke daftar paket

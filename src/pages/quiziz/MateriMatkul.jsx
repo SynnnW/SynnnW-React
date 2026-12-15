@@ -190,7 +190,7 @@ export default function MateriMatkul({ slug, mode = 'materi' }) {
         )}
       </aside>
 
-      <main style={{ flex: 1, padding: '2rem 2rem 6rem', maxWidth: 900, margin: '0 auto', width: '100%', overflowX: 'hidden' }}>
+      <main style={{ flex: 1, padding: 'clamp(1.25rem, 2.4vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) 6rem', maxWidth: 1060, margin: '0 auto', width: '100%', overflowX: 'hidden' }}>
         <div className="bim-mobile-bar">
           <button className="bim-mobile-toggler" onClick={() => setSidebarOpen((o) => !o)}>{entry ? entry.label : 'Menu Materi'}</button>
           <button className="bim-mobile-toggler" onClick={() => navigate(cfg.backPath || PATHS.berandaMateri)}>{cfg.backLabel || '← Daftar materi'}</button>

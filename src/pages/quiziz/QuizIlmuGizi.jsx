@@ -193,7 +193,7 @@ export default function QuizIlmuGizi() {
 
   // 3) Layar Pemilihan Topik & Mulai Kuis Ilmu Gizi
   return (
-    <QuizShell maxWidth={1080}>
+    <QuizShell maxWidth={1260}>
       <div className="anfis-page">
         <div className="uas-hero-card">
           <div>

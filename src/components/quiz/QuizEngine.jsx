@@ -278,11 +278,15 @@ const CSS = `
 
 .qz-wrap { max-width:560px; margin:0 auto; padding:0 14px 112px; position:relative; z-index:1; transition:max-width 0.25s ease; }
 @media (min-width: 768px) {
-  .qz-wrap { max-width:780px; padding:0 24px 104px; }
-  .qz-wrap.qz-wrap--quiz-active { max-width:1180px; padding:0 28px 112px; }
+  .qz-wrap { max-width:940px; padding:0 24px 104px; }
+  .qz-wrap.qz-wrap--quiz-active { max-width:1060px; padding:0 28px 112px; }
 }
-@media (min-width: 1200px) {
-  .qz-wrap.qz-wrap--quiz-active { max-width:1280px; padding:0 36px 112px; }
+@media (min-width: 960px) {
+  .qz-wrap.qz-wrap--quiz-active { max-width:1280px; padding:0 32px 112px; }
+}
+@media (min-width: 1280px) {
+  .qz-wrap { max-width:1120px; }
+  .qz-wrap.qz-wrap--quiz-active { max-width:1380px; padding:0 36px 112px; }
 }
 
 /* ── Header ── */
@@ -564,6 +568,25 @@ box-shadow:0 20px 50px rgba(0,0,0,0.4);
 .qz-font-badge:hover {
   background:color-mix(in srgb, var(--accent) 12%, transparent);
 }
+.qz-layout-toggle {
+  display:none;
+}
+@media (min-width: 960px) {
+  .qz-layout-toggle {
+    display:inline-flex; align-items:center; gap:5px;
+    margin-left:4px; padding:0 9px; height:28px;
+    background:var(--nm-bg); border:1px solid var(--border2);
+    color:var(--qz-text); border-radius:7px;
+    font:700 0.74rem var(--qz-font); cursor:pointer;
+    white-space:nowrap; box-shadow:var(--nm-raise-sm);
+    transition:all 0.15s ease;
+  }
+  .qz-layout-toggle:hover,
+  .qz-layout-toggle.is-active {
+    border-color:var(--accent-text);
+    color:var(--accent-text);
+  }
+}
 
 /* ── Two-Column Split Layout for Tablet & Laptop (Soal on Left | Divider | ABC on Right) ── */
 .qz-split-board {
@@ -590,29 +613,6 @@ box-shadow:0 20px 50px rgba(0,0,0,0.4);
 }
 
 @media (min-width: 768px) {
-  .qz-split-board {
-    display:grid;
-    grid-template-columns:minmax(0, 1.08fr) minmax(0, 0.92fr);
-    align-items:stretch;
-    gap:0;
-    background:var(--nm-bg);
-    border:1px solid var(--nm-edge);
-    border-radius:var(--r-l, 16px);
-    box-shadow:var(--nm-raise);
-    padding:24px 26px;
-    margin-top:6px;
-  }
-  .qz-split-left {
-    padding-right:26px;
-    border-right:2px solid color-mix(in srgb, var(--accent) 48%, var(--border2));
-  }
-  .qz-split-right {
-    padding-left:26px;
-  }
-  .qz-split-sticky {
-    position:sticky;
-    top:124px;
-  }
   .qz-q-text {
     font-size:calc(1.14rem * var(--qz-font-scale, 1));
     line-height:1.74;
@@ -644,22 +644,67 @@ box-shadow:0 20px 50px rgba(0,0,0,0.4);
     font-size:calc(0.97rem * var(--qz-font-scale, 1));
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
   .qz-split-board {
+    display:grid;
     grid-template-columns:minmax(0, 1.12fr) minmax(0, 0.88fr);
-    padding:28px 32px;
+    align-items:stretch;
+    gap:0;
+    background:var(--nm-bg);
+    border:1px solid var(--nm-edge);
+    border-radius:var(--r-l, 16px);
+    box-shadow:var(--nm-raise);
+    padding:26px 28px;
+    margin-top:6px;
   }
   .qz-split-left {
-    padding-right:32px;
+    padding-right:28px;
+    border-right:2px solid color-mix(in srgb, var(--accent) 48%, var(--border2));
   }
   .qz-split-right {
-    padding-left:32px;
+    padding-left:28px;
+  }
+  .qz-split-sticky {
+    position:sticky;
+    top:124px;
+  }
+  .qz-split-board.qz-split-board--single {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    max-width:1020px;
+    margin:6px auto 0;
+    padding:30px 34px;
+  }
+  .qz-split-board.qz-split-board--single .qz-split-left {
+    padding-right:0;
+    border-right:none;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--qz-border);
+  }
+  .qz-split-board.qz-split-board--single .qz-split-right {
+    padding-left:0;
+  }
+  .qz-split-board.qz-split-board--single .qz-split-sticky {
+    position:static;
+  }
+}
+@media (min-width: 1280px) {
+  .qz-split-board {
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr);
+    padding:30px 34px;
+  }
+  .qz-split-left {
+    padding-right:34px;
+  }
+  .qz-split-right {
+    padding-left:34px;
   }
   .qz-q-text {
-    font-size:calc(1.18rem * var(--qz-font-scale, 1));
+    font-size:calc(1.2rem * var(--qz-font-scale, 1));
   }
   .qz-option {
-    font-size:calc(1.05rem * var(--qz-font-scale, 1));
+    font-size:calc(1.06rem * var(--qz-font-scale, 1));
   }
 }
 
@@ -1014,6 +1059,27 @@ export default function QuizEngine({
   const [currentQ, setCurrentQ]       = useState(0);
   const [checkedSet, setCheckedSet]   = useState({}); // { [idx]: true } hanya setelah "Periksa"
   const [fontScale, setFontScale]     = useState(() => readQuizFontScale());
+  const [singleCol, setSingleCol]     = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('qz_layout_single_col_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleSingleCol = useCallback(() => {
+    setSingleCol((prev) => {
+      const next = !prev;
+      try {
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem('qz_layout_single_col_v1', next ? '1' : '0');
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   const handleStepFont = useCallback((dir) => {
     setFontScale((prev) => {
@@ -1032,8 +1098,8 @@ export default function QuizEngine({
   const isMaxFont = fontScale >= FONT_SCALE_STEPS[FONT_SCALE_STEPS.length - 1];
 
   const renderFontControls = (extraClass = '') => (
-    <div className={`qz-font-ctrl ${extraClass}`.trim()} role="group" aria-label="Pengatur ukuran huruf soal">
-      <span className="qz-font-ctrl-label">Ukuran Teks</span>
+    <div className={`qz-font-ctrl ${extraClass}`.trim()} role="group" aria-label="Pengatur ukuran huruf dan tata letak soal">
+      <span className="qz-font-ctrl-label">Teks</span>
       <button
         type="button"
         className="qz-font-btn"
@@ -1062,6 +1128,16 @@ export default function QuizEngine({
         aria-label="Perbesar ukuran teks soal"
       >
         A+
+      </button>
+      <button
+        type="button"
+        className={`qz-layout-toggle${singleCol ? ' is-active' : ''}`}
+        onClick={handleToggleSingleCol}
+        aria-pressed={singleCol}
+        title={singleCol ? 'Ubah ke tampilan 2 kolom berdampingan' : 'Ubah ke tampilan 1 kolom lebar agar soal & diagram lebih besar'}
+      >
+        <i className={`fa-solid ${singleCol ? 'fa-table-columns' : 'fa-square'}`} aria-hidden="true" />
+        {singleCol ? '2 Kolom' : '1 Kolom'}
       </button>
     </div>
   );
@@ -2666,7 +2742,7 @@ export default function QuizEngine({
                       <div className="qz-stat-pill qz-score"><span>{currentScore}</span><i className="fa-solid fa-star" aria-hidden="true" /></div>
                     </div>
 
-                    <div className="qz-split-board">
+                    <div className={`qz-split-board${singleCol ? ' qz-split-board--single' : ''}`}>
                       {/* KOLOM KIRI: SOAL & PEMBAHASAN */}
                       <div className="qz-split-col qz-split-left">
                         <div className="qz-split-sticky">
@@ -2868,7 +2944,7 @@ export default function QuizEngine({
                 </div>
 
                 {/* TATA LETAK 2 KOLOM (TABLET & LAPTOP): Kiri = Soal & Media | Kanan = Pilihan ABC */}
-                <div className="qz-split-board">
+                <div className={`qz-split-board${singleCol ? ' qz-split-board--single' : ''}`}>
                   {/* KOLOM KIRI: SOAL, BACAAN, VISUAL & PEMBAHASAN */}
                   <div className="qz-split-col qz-split-left">
                     <div className="qz-split-sticky">

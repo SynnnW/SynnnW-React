@@ -8,6 +8,7 @@ import AnatomyViewer3D from '../../pages/anatomy-lab/AnatomyViewer3D';
 import { IBD_VISUAL_MODES } from '../../lib/ibdVisualAccess';
 import { CATALOG_BY_KEY } from '../../lib/anatomy3d/catalog';
 import IbdDiagram2D from './IbdDiagrams2D';
+import VisualZoomModal from './VisualZoomModal';
 import '../../styles/quizUas.css';
 
 export default function IbdVisual({
@@ -25,6 +26,7 @@ export default function IbdVisual({
 
   const defaultTab = has3D ? '3d' : (has2D ? '2d' : (imgSrc ? 'img' : null));
   const [activeTab, setActiveTab] = useState(null);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   if (!defaultTab) return null;
 
@@ -55,6 +57,16 @@ export default function IbdVisual({
         </div>
 
         <div className="ibd-vis-tabs" role="group" aria-label="Pilih jenis tampilan visual">
+          {(currentTab === '2d' || currentTab === 'img') && (
+            <button
+              type="button"
+              className="anfis-vis-zoom-btn"
+              onClick={() => setZoomOpen(true)}
+              aria-label="Perbesar ilustrasi IBD"
+            >
+              <i className="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true" /> Perbesar
+            </button>
+          )}
           {has3D && (
             <button
               type="button"
@@ -107,7 +119,11 @@ export default function IbdVisual({
       )}
 
       {currentTab === '2d' && has2D && (
-        <div className="anfis-vis-2d-frame">
+        <div
+          className="anfis-vis-2d-frame anfis-vis-2d-frame--zoomable"
+          onClick={() => setZoomOpen(true)}
+          title="Klik untuk memperbesar diagram"
+        >
           <IbdDiagram2D
             diagram={v.diagram}
             part={v.part}
@@ -118,7 +134,11 @@ export default function IbdVisual({
       )}
 
       {currentTab === 'img' && imgSrc && (
-        <div className="anfis-vis-2d-frame ibd-img-frame">
+        <div
+          className="anfis-vis-2d-frame ibd-img-frame anfis-vis-2d-frame--zoomable"
+          onClick={() => setZoomOpen(true)}
+          title="Klik untuk memperbesar gambar"
+        >
           <img
             src={imgSrc}
             alt={isRevealed ? (question?.imageCaption || v?.label || 'Gambar modul IBD') : 'Ilustrasi anatomi dan fisiologi IBD'}
@@ -130,6 +150,27 @@ export default function IbdVisual({
           )}
         </div>
       )}
+
+      <VisualZoomModal
+        open={zoomOpen}
+        onClose={() => setZoomOpen(false)}
+        title={isRevealed ? (v?.label || question?.imageCaption || 'Visual IBD') : 'Visual Ilmu Biomedik Dasar'}
+        subtitle="Gunakan tombol + / − untuk memperbesar hingga 220% · tekan Esc untuk menutup"
+      >
+        {currentTab === '2d' && has2D ? (
+          <IbdDiagram2D
+            diagram={v.diagram}
+            part={v.part}
+            showLegend={isRevealed}
+            interactive={isRevealed}
+          />
+        ) : currentTab === 'img' && imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={isRevealed ? (question?.imageCaption || v?.label || 'Gambar modul IBD') : 'Ilustrasi anatomi dan fisiologi IBD'}
+          />
+        ) : null}
+      </VisualZoomModal>
     </figure>
   );
 }

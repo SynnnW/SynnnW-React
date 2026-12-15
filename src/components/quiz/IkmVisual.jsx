@@ -11,6 +11,8 @@
 //   7. wabah_ar_cfr_klb    — Person-Place-Time, Rumus AR & CFR, 4 Kriteria KLB & Surveilens (TM 7)
 //   8. gizi_triple_1000hpk — Triple Burden, Marasmus vs Kwashiorkor, 1000 HPK & Spesifik 30% vs Sensitif 70% (TM 8)
 //   9. hl_blum_germas      — Teori H.L. Blum (1974), 4 Upaya Kesehatan, GERMAS, AKSI Bergizi & MUDAH Anemia (TM 8)
+import { useState } from 'react';
+import VisualZoomModal from './VisualZoomModal';
 import '../../styles/quizUas.css';
 
 const Y = '#facc15';
@@ -800,6 +802,7 @@ const DIAGRAM_COMPONENTS = {
 };
 
 export default function IkmVisual({ question, diagramId, part, label, isRevealed = false }) {
+  const [zoomOpen, setZoomOpen] = useState(false);
   const v = question?.visual || (diagramId ? { diagram: diagramId, part, label } : null);
   if (!v) return null;
 
@@ -815,23 +818,45 @@ export default function IkmVisual({ question, diagramId, part, label, isRevealed
             {isRevealed ? v.label : 'Bagian bertanda kuning menyoroti konsep IKM yang sedang diuji'}
           </span>
         </div>
-        <span
-          style={{
-            fontSize: '.72rem',
-            fontFamily: 'var(--font-mono)',
-            color: '#facc15',
-            padding: '2px 8px',
-            borderRadius: 6,
-            background: 'rgba(250, 204, 21, 0.12)',
-            border: '1px solid rgba(250, 204, 21, 0.3)',
-          }}
-        >
-          SVG IKM · PPT
-        </span>
+        <div className="anfis-vis-actions">
+          <button
+            type="button"
+            className="anfis-vis-zoom-btn"
+            onClick={() => setZoomOpen(true)}
+            aria-label="Perbesar diagram SVG IKM"
+          >
+            <i className="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true" /> Perbesar
+          </button>
+          <span
+            style={{
+              fontSize: '.72rem',
+              fontFamily: 'var(--font-mono)',
+              color: '#facc15',
+              padding: '2px 8px',
+              borderRadius: 6,
+              background: 'rgba(250, 204, 21, 0.12)',
+              border: '1px solid rgba(250, 204, 21, 0.3)',
+            }}
+          >
+            SVG IKM · PPT
+          </span>
+        </div>
       </div>
-      <div className="anfis-vis-2d-frame">
+      <div
+        className="anfis-vis-2d-frame anfis-vis-2d-frame--zoomable"
+        onClick={() => setZoomOpen(true)}
+        title="Klik untuk memperbesar diagram"
+      >
         <DiagramComp part={v.part} isRevealed={isRevealed} />
       </div>
+      <VisualZoomModal
+        open={zoomOpen}
+        onClose={() => setZoomOpen(false)}
+        title={isRevealed ? (v.label || 'Diagram SVG IKM · PPT') : 'Diagram SVG IKM · PPT'}
+        subtitle="Gunakan tombol + / − untuk memperbesar hingga 220% · tekan Esc untuk menutup"
+      >
+        <DiagramComp part={v.part} isRevealed={isRevealed} />
+      </VisualZoomModal>
     </figure>
   );
 }

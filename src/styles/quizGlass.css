@@ -26,7 +26,7 @@
 .qz-ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--qzg-bg); }
 .qz-orb, .qz-grain, .qz-orb-1, .qz-orb-2, .qz-orb-3 { display: none; }
 .qz-shell-main { position: relative; z-index: var(--z-base); padding-top: var(--qz-topbar-h, var(--qzg-nav-h)); }
-.qz-shell-inner { max-width: 720px; margin: 0 auto; padding: 28px 16px 72px; }
+.qz-shell-inner { width: 100%; max-width: 1180px; margin: 0 auto; padding: clamp(20px, 2.4vw, 32px) clamp(14px, 2.4vw, 28px) 72px; }
 
 /* ── Permukaan ── */
 .qz-glass, .qz-card { background: var(--qzg-glass-1); border: 1px solid var(--qzg-border-1); border-radius: var(--qzg-r-lg); box-shadow: var(--nm-raise); position: relative; }

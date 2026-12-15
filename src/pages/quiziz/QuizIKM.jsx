@@ -150,7 +150,7 @@ export default function QuizIKM() {
   /* ── 2) Mode QuizEngine Paket UAS (100 Soal Belajar & 50 Soal Ujian Paling Sulit) ── */
   if (activeUasQuiz) {
     return (
-      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -277,7 +277,7 @@ export default function QuizIKM() {
   if (selectedTm !== null && activeMeta) {
     const subjKey = `ikm_tm${String(selectedTm).padStart(2, '0')}`;
     return (
-      <div className="qz-app" style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div className="qz-app" style={{ width: '100%', maxWidth: 1380, margin: '0 auto', padding: 'clamp(16px, 2vw, 28px) clamp(12px, 2.4vw, 32px)' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -369,7 +369,7 @@ export default function QuizIKM() {
 
   /* ── 4) Layar Utama Hub Ilmu Kesehatan Masyarakat (IKM) ── */
   return (
-    <QuizShell maxWidth={1120}>
+    <QuizShell maxWidth={1280}>
       <div className="anfis-page">
         {/* Hero */}
         <div className="uas-hero-card">

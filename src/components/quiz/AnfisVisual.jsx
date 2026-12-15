@@ -7,11 +7,13 @@ import { useState } from 'react';
 import AnatomyViewer3D from '../../pages/anatomy-lab/AnatomyViewer3D';
 import { ANFIS_MODES } from '../../lib/anfisAccess';
 import AnfisDiagram2D from './AnfisDiagrams2D';
+import VisualZoomModal from './VisualZoomModal';
 import '../../styles/quizUas.css';
 
 export default function AnfisVisual({ question, mode = ANFIS_MODES.FAST, isRevealed = false }) {
   const v = question?.visual;
   const [prefer2D, setPrefer2D] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   if (!v) return null;
 
@@ -27,16 +29,28 @@ export default function AnfisVisual({ question, mode = ANFIS_MODES.FAST, isRevea
             {isRevealed ? v.label : 'Bagian bertanda kuning adalah struktur yang ditanyakan'}
           </span>
         </div>
-        {has3D && (
-          <button
-            type="button"
-            className="anfis-vis-switch"
-            onClick={() => setPrefer2D((p) => !p)}
-          >
-            <i className={`fa-solid ${show3D ? 'fa-vector-square' : 'fa-cube'}`} aria-hidden="true" />
-            {show3D ? 'Lihat Skema 2D' : 'Lihat Model 3D'}
-          </button>
-        )}
+        <div className="anfis-vis-actions">
+          {!show3D && (
+            <button
+              type="button"
+              className="anfis-vis-zoom-btn"
+              onClick={() => setZoomOpen(true)}
+              aria-label="Perbesar diagram anatomi"
+            >
+              <i className="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true" /> Perbesar
+            </button>
+          )}
+          {has3D && (
+            <button
+              type="button"
+              className="anfis-vis-switch"
+              onClick={() => setPrefer2D((p) => !p)}
+            >
+              <i className={`fa-solid ${show3D ? 'fa-vector-square' : 'fa-cube'}`} aria-hidden="true" />
+              {show3D ? 'Lihat Skema 2D' : 'Lihat Model 3D'}
+            </button>
+          )}
+        </div>
       </div>
 
       {show3D ? (
@@ -56,14 +70,33 @@ export default function AnfisVisual({ question, mode = ANFIS_MODES.FAST, isRevea
           />
         </div>
       ) : (
-        <div className="anfis-vis-2d-frame">
-          <AnfisDiagram2D
-            diagram={v.diagram}
-            part={v.part}
-            showLegend={isRevealed}
-            interactive={isRevealed}
-          />
-        </div>
+        <>
+          <div
+            className="anfis-vis-2d-frame anfis-vis-2d-frame--zoomable"
+            onClick={() => setZoomOpen(true)}
+            title="Klik untuk memperbesar diagram"
+          >
+            <AnfisDiagram2D
+              diagram={v.diagram}
+              part={v.part}
+              showLegend={isRevealed}
+              interactive={isRevealed}
+            />
+          </div>
+          <VisualZoomModal
+            open={zoomOpen}
+            onClose={() => setZoomOpen(false)}
+            title={isRevealed ? (v.label || 'Skema Anatomi 2D') : 'Skema Anatomi 2D'}
+            subtitle="Gunakan tombol + / − untuk memperbesar hingga 220% · tekan Esc untuk menutup"
+          >
+            <AnfisDiagram2D
+              diagram={v.diagram}
+              part={v.part}
+              showLegend={isRevealed}
+              interactive={isRevealed}
+            />
+          </VisualZoomModal>
+        </>
       )}
     </figure>
   );

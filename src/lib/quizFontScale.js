@@ -1,6 +1,6 @@
 export const FONT_SCALE_STORAGE_KEY = 'qz_font_scale_v1'
 
-export const FONT_SCALE_STEPS = [0.85, 1.0, 1.15, 1.3, 1.45]
+export const FONT_SCALE_STEPS = [0.85, 1.0, 1.15, 1.3, 1.5, 1.75]
 
 export const DEFAULT_FONT_SCALE = 1.0
 

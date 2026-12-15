@@ -116,7 +116,7 @@ export default function QuizGiziKlinikHub() {
   };
 
   return (
-    <QuizShell maxWidth={1080}>
+    <QuizShell maxWidth={1260}>
       <div className="anfis-page">
         {/* Hero Prodi Gizi Klinik */}
         <div className="uas-hero-card">
