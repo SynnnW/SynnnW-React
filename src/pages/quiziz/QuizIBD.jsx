@@ -21,6 +21,12 @@ import { quizDb } from '../../components/quiz/useQuizAuth';
 import { IBD_QUICK_RECALL, ibdUas35Hard } from '../../data/quiziz/ibd/recallAndUas35';
 import { IBD_UAS_150 } from '../../data/quiziz/ibd/uas150';
 import { IBD_UAS_50 } from '../../data/quiziz/ibd/uas50';
+import {
+  IBD_KISI_RESMI_TM9_14,
+  buildIbdKisiUas150,
+  buildIbdKisiUas50,
+  buildIbdKisiUas30,
+} from '../../data/quiziz/ibd/kisiTm9_14Extras';
 import { SOAL_PER_TM_IBD } from '../../data/quiziz/ibd/soalPerTm';
 import { SOAL_PRAKTIKUM_IBD } from '../../data/quiziz/ibd/soalPraktikum';
 import { IBD_TM_META, IBD_PRAKTIKUM_META } from '../../data/quiziz/ibd/manifest';
@@ -59,13 +65,17 @@ const normalizeQ = (q, idx) => ({
 
 const IBD_UTS_200 = ibdUts200Raw.map(normalizeQ);
 const IBD_UTS_50 = ibdUts50Raw.map(normalizeQ);
+const IBD_KISI_UAS_150 = buildIbdKisiUas150(IBD_UAS_150).map(normalizeQ);
+const IBD_KISI_UAS_50 = buildIbdKisiUas50(IBD_UAS_50).map(normalizeQ);
+const IBD_KISI_UAS_30 = buildIbdKisiUas30(ibdUas35Hard).map(normalizeQ);
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 const IBD_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'ibd');
 
 export default function QuizIBD() {
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') || 'uas'; // 'uas' | 'pertm' | 'praktikum' | 'uts'
-  const [scopeFilter, setScopeFilter] = useState('all'); // 'all' | 'uas' | 'uts'
+  const [scopeFilter, setScopeFilter] = useState('uas'); // 'all' | 'uas' | 'uts'
+  const [showKisiDetail, setShowKisiDetail] = useState(false);
 
   // State pemilihan mode visual (3D preload vs 2D/Fast) dan sesi QuizEngine aktif
   const [visualPickerPacket, setVisualPickerPacket] = useState(null);
@@ -135,7 +145,7 @@ export default function QuizIBD() {
   };
 
   const filteredTm = useMemo(() => {
-    if (scopeFilter === 'uas') return IBD_TM_META.filter((m) => m.scope === 'uas');
+    if (scopeFilter === 'uas') return IBD_TM_META.filter((m) => m.kisiUas);
     if (scopeFilter === 'uts') return IBD_TM_META.filter((m) => m.scope === 'uts');
     return IBD_TM_META;
   }, [scopeFilter]);
@@ -143,40 +153,40 @@ export default function QuizIBD() {
   /* ── Builders Paket Soal ── */
   const buildUasPacket = (type) => {
     if (type === 'uas35') {
-      const qs = ibdUas35Hard.map(normalizeQ);
+      const qs = IBD_KISI_UAS_30;
       return {
         key: 'ibd_uas',
         subjKey: 'ibd_uas',
         typeKey: 'uas35',
-        title: '35 Soal UAS Sulit Ringkas IBD (HOTS · TM 9–15)',
-        abbr: 'IBD · UAS 35',
-        desc: '35 soal HOTS C4–C5 terfokus (5 soal × 7 materi UAS TM 9–15) dengan panjang opsi A–E sama rata, label Bagian Materi, dan visual 3D/2D interaktif.',
+        title: '30 Soal UAS Sulit Ringkas IBD (Kisi-Kisi TM 9–14)',
+        abbr: 'IBD · UAS 30',
+        desc: '30 soal HOTS C4–C5 terfokus murni Kisi-Kisi UAS (5 soal × 6 sistem: Hematologi, Urinari, Pengindraan, Respirasi, Reproduksi, Integumen) lengkap dengan opsi A–E setara & visual 3D/2D.',
         storagePrefix: 'qz_ibd_uas',
         materiUrl: '/quiziz/ibd/materi',
         materiLabel: 'Baca Materi IBD',
-        badgeLabel: 'HOTS RINGKAS · 35 SOAL (TM 9–15)',
+        badgeLabel: 'KISI-KISI HOTS · 30 SOAL (TM 9–14)',
         typeClass: 'qz-type-practice',
-        hardModeMinutes: 40,
+        hardModeMinutes: 35,
         questions: qs,
       };
     }
     const is150 = type === 'uas150';
-    const qs = (is150 ? IBD_UAS_150 : IBD_UAS_50).map(normalizeQ);
+    const qs = is150 ? IBD_KISI_UAS_150 : IBD_KISI_UAS_50;
     return {
       key: 'ibd_uas',
       subjKey: 'ibd_uas',
       typeKey: type,
       title: is150
-        ? 'Bahan Belajar UAS IBD (150 Soal · PPT TM 9–15)'
-        : 'Simulasi Latihan UAS IBD (50 Soal · 50 Menit · TM 9–15)',
+        ? 'Bahan Belajar UAS IBD (150 Soal · Kisi-Kisi TM 9–14)'
+        : 'Simulasi Latihan UAS IBD (50 Soal · 50 Menit · TM 9–14)',
       abbr: 'IBD · UAS',
       desc: is150
-        ? '150 soal materi PPT/teori TM 9–15 (Hematologi-Imunologi, Perkemihan & Cairan-Asam Basa, Penginderaan, Pernapasan, Reproduksi, Integumen, & Integrasi Homeostasis).'
-        : '50 soal studi kasus C4–C5 terintegrasi dari seluruh PPT/teori TM 9–15 dengan waktu 50 menit (Timed) atau Unlimited.',
+        ? '150 soal materi PPT/teori murni Kisi-Kisi UAS TM 9–14: Hematologi (25), Urinari (27), Pengindraan (25), Respirasi (25), Reproduksi (24), dan Integumen (24).'
+        : '50 soal studi kasus C4–C5 terintegrasi murni Kisi-Kisi UAS TM 9–14 (8–9 soal per sistem) dengan waktu 50 menit (Timed) atau Unlimited.',
       storagePrefix: 'qz_ibd_uas',
       materiUrl: '/quiziz/ibd/materi',
       materiLabel: 'Baca Materi IBD',
-      badgeLabel: is150 ? 'BELAJAR · 150 SOAL (TM 9–15)' : 'SIMULASI · 50 SOAL / 50 MENIT',
+      badgeLabel: is150 ? 'KISI-KISI BELAJAR · 150 SOAL (TM 9–14)' : 'KISI-KISI SIMULASI · 50 SOAL / 50 MENIT',
       typeClass: is150 ? 'qz-type-learn' : 'qz-type-practice',
       hardModeMinutes: is150 ? undefined : 50,
       questions: qs,
@@ -602,16 +612,16 @@ export default function QuizIBD() {
             <div className="uas-hero-card">
               <div>
                 <span className="uas-hero-kicker">
-                  <i className="fa-solid fa-dna" aria-hidden="true" /> Ilmu Biomedik Dasar · 1.185 Soal + Visual 3D/2D
+                  <i className="fa-solid fa-dna" aria-hidden="true" /> Ilmu Biomedik Dasar · Kisi-Kisi UAS TM 9–14 (6 Sistem) + 3D/2D
                 </span>
-                <h1 className="uas-hero-title">IBD (Ringkas, 35 Sulit, UAS TM 9–15, 14 TM &amp; 14 Praktikum)</h1>
+                <h1 className="uas-hero-title">IBD — Bank Soal UAS Kisi-Kisi TM 9–14, 14 TM &amp; 14 Praktikum</h1>
                 <CollapsibleDesc label="Lihat rincian cakupan soal IBD" closeLabel="Tutup rincian">
                   <p className="uas-hero-lead" style={{ margin: 0 }}>
-                    Tersedia <strong>Bacaan Mengingat Sebelum Ujian (7 Bab UAS)</strong>, <strong>35 Soal UAS Sulit Ringkas (HOTS)</strong>,{' '}
-                    <strong>150 Soal Belajar UAS</strong> &amp; <strong>50 Soal Simulasi UAS</strong> (murni PPT/teori TM 9–15),{' '}
-                    <strong>420 Soal Per-TM (14 TM × 30 Soal)</strong>, <strong>280 Soal Praktikum Mandiri (14 Modul × 20 Soal, terpisah satu-satu)</strong>,
-                    serta <strong>250 Soal Arsip UTS</strong>. Sebelum mulai, kamu bebas memilih <strong>Mode 3D Interaktif</strong> atau{' '}
-                    <strong>Mode Cepat 2D + Gambar Asli Modul Dosen</strong>.
+                    Seluruh paket UAS sudah diselaraskan 100% dengan <strong>Kisi-Kisi UAS IBD TM 9–14 (6 Sistem)</strong>:
+                    <strong> Hematologi (TM 9)</strong>, <strong>Urinari (TM 10)</strong>, <strong>Pengindraan (TM 11)</strong>,{' '}
+                    <strong>Respirasi (TM 12)</strong>, <strong>Reproduksi (TM 13)</strong>, dan <strong>Integumen (TM 14)</strong> — tersedia dalam{' '}
+                    <strong>30 Soal Sulit Ringkas</strong>, <strong>150 Soal Belajar</strong>, <strong>50 Soal Simulasi HOTS</strong>,{' '}
+                    <strong>420 Soal Per-TM (14 TM × 30 Soal)</strong>, <strong>280 Soal Praktikum Mandiri (14 Lab)</strong>, dan <strong>250 Soal Arsip UTS</strong>.
                   </p>
                 </CollapsibleDesc>
               </div>
@@ -621,14 +631,14 @@ export default function QuizIBD() {
                   className="qz-btn qz-btn-primary"
                   onClick={() => openVisualPicker(buildUasPacket('uas35'))}
                 >
-                  <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 35 Soal Sulit →
+                  <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 30 Soal Sulit TM 9–14 →
                 </button>
                 <button
                   type="button"
                   className="qz-row-link"
                   onClick={() => setTab('ringkas')}
                 >
-                  <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Bab)
+                  <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat
                 </button>
                 <button
                   type="button"
@@ -711,6 +721,79 @@ export default function QuizIBD() {
             )}
           </section>
 
+          {/* ── Panel Kisi-Kisi Resmi UAS IBD (TM 9–14 · 6 Sistem) ── */}
+          <div className="kdk-kisi-panel">
+            <div className="kdk-kisi-head">
+              <div className="kdk-kisi-meta">
+                <span className="kdk-kisi-label">
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  Terverifikasi 100% Kisi-Kisi UAS IBD (TM 9–14)
+                </span>
+                <p className="kdk-kisi-summary">
+                  <strong>6 Sistem Inti:</strong> 1. Hematologi (TM 9) · 2. Urinari (TM 10) · 3. Pengindraan (TM 11) · 4. Respirasi (TM 12) · 5. Reproduksi (TM 13) · 6. Integumen (TM 14) — total <strong>410 soal khusus TM 9–14</strong> (150 Belajar + 50 Simulasi + 30 Ringkas + 180 Per-TM).
+                </p>
+              </div>
+              <button
+                type="button"
+                className={`qz-btn qz-btn-sm ${showKisiDetail ? 'qz-btn-primary' : 'qz-btn-glass'}`}
+                aria-expanded={showKisiDetail}
+                aria-controls="ibd-kisi-resmi-grid"
+                onClick={() => setShowKisiDetail((v) => !v)}
+              >
+                <i className={`fa-solid ${showKisiDetail ? 'fa-chevron-up' : 'fa-list-check'}`} aria-hidden="true" />
+                {showKisiDetail ? 'Sembunyikan Kisi-Kisi' : 'Lihat 6 Bab Kisi-Kisi TM 9–14'}
+              </button>
+            </div>
+
+            {showKisiDetail && (
+              <div id="ibd-kisi-resmi-grid" className="kdk-kisi-body">
+                <div className="kdk-kisi-grid">
+                  {IBD_KISI_RESMI_TM9_14.map((group) => {
+                    const tmMeta = IBD_TM_META.find((m) => m.tm === group.tm);
+                    return (
+                      <article key={group.no} className="kdk-kisi-card">
+                        <div className="kdk-kisi-card-top">
+                          <div>
+                            <span className="kdk-kisi-num">KISI {group.no} · {group.tmLabel}</span>
+                            <h3 className="kdk-kisi-title">{group.materi}</h3>
+                          </div>
+                          <span className="kdk-kisi-count">{group.items.length} fokus</span>
+                        </div>
+                        <ul className="kdk-kisi-bullets">
+                          {group.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                        <div className="kdk-kisi-card-foot">
+                          {tmMeta && (
+                            <button
+                              type="button"
+                              className="kdk-kisi-jump"
+                              onClick={() => openVisualPicker(buildTmPacket(tmMeta))}
+                            >
+                              Latsol {group.tmLabel} (30 Soal) →
+                            </button>
+                          )}
+                          <Link to={babPath('ibd', 'materi', group.materiId)} className="kdk-kisi-jump">
+                            Baca Materi →
+                          </Link>
+                          {group.extraMateriId && (
+                            <Link to={babPath('ibd', 'materi', group.extraMateriId)} className="kdk-kisi-jump">
+                              Materi Cairan &amp; AGD →
+                            </Link>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+                <p className="kdk-kisi-ref">
+                  <strong>Catatan Cakupan:</strong> Seluruh paket di tab <em>UAS TM 9–14</em> (30 Sulit Ringkas, 150 Belajar, dan 50 Simulasi HOTS) sudah difokuskan murni pada 6 sistem kisi-kisi TM 9–14 tanpa campuran TM 15. Materi TM 15 (Integrasi Homeostasis) tetap tersedia sebagai pengayaan opsional di tab <em>Latsol Per TM</em> &amp; <em>Bacaan Mengingat</em>.
+                </p>
+              </div>
+            )}
+          </div>
+
           {/* ── Tabs Mode IBD ── */}
           <div className="uas-tabs" role="tablist" aria-label="Pilih paket soal IBD">
             <button
@@ -720,7 +803,7 @@ export default function QuizIBD() {
               aria-selected={tab === 'ringkas'}
               onClick={() => setTab('ringkas')}
             >
-              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (7 Bab UAS)
+              <i className="fa-solid fa-brain" aria-hidden="true" /> Bacaan Mengingat (UAS)
             </button>
             <button
               type="button"
@@ -729,7 +812,7 @@ export default function QuizIBD() {
               aria-selected={tab === 'uas'}
               onClick={() => setTab('uas')}
             >
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–15 (35 Sulit + 150 + 50)
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (30 Sulit + 150 + 50)
             </button>
             <button
               type="button"
@@ -760,37 +843,37 @@ export default function QuizIBD() {
             </button>
           </div>
 
-          {/* ── TAB 0: BACAAN MENGINGAT SEBELUM UJIAN (7 BAB UAS IBD) ── */}
+          {/* ── TAB 0: BACAAN MENGINGAT SEBELUM UJIAN ── */}
           {tab === 'ringkas' && (
             <QuickRecallPanel
               data={IBD_QUICK_RECALL}
               onStartUas35={() => openVisualPicker(buildUasPacket('uas35'))}
               onPrintUas35={() => openPrint(buildUasPacket('uas35'))}
-              uas35Label="Latihan 35 Soal UAS Sulit"
+              uas35Label="Latihan 30 Soal Sulit TM 9–14"
             />
           )}
 
-          {/* ── TAB 1: UAS TM 9–15 (35 SULIT + 150 BELAJAR + 50 SIMULASI) ── */}
+          {/* ── TAB 1: UAS KISI-KISI TM 9–14 (30 SULIT + 150 BELAJAR + 50 SIMULASI) ── */}
           {tab === 'uas' && (
-            <section className="uas-pack-grid" aria-label="Paket UAS IBD TM 9 sampai 15">
+            <section className="uas-pack-grid" aria-label="Paket UAS IBD Kisi-Kisi TM 9 sampai 14">
               <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
                 <div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                    <span className="uas-pill uas-pill--accent">RINGKAS &amp; SULIT · 35 SOAL HOTS</span>
-                    <span className="uas-pill uas-pill--ok">Opsi A–E Setara + Label Materi + 3D/2D</span>
+                    <span className="uas-pill uas-pill--accent">KISI-KISI RINGKAS &amp; SULIT · 30 SOAL HOTS</span>
+                    <span className="uas-pill uas-pill--ok">5 Soal × 6 Sistem TM 9–14 + 3D/2D</span>
                   </div>
-                  <h3>35 Soal UAS Sulit Ringkas IBD (5 Soal × 7 Bab UAS TM 9–15)</h3>
-                  <CollapsibleDesc label="Lihat cakupan 35 soal sulit IBD" closeLabel="Tutup deskripsi">
+                  <h3>30 Soal UAS Sulit Ringkas IBD (5 Soal × 6 Sistem Kisi-Kisi TM 9–14)</h3>
+                  <CollapsibleDesc label="Lihat cakupan 30 soal sulit IBD" closeLabel="Tutup deskripsi">
                     <p style={{ margin: 0 }}>
-                      35 soal penalaran klinis &amp; fisiologi HOTS C4–C5 (TM 9 Hematologi-Imunologi, TM 10 Perkemihan &amp; Cairan-Asam Basa, TM 11 Indera, TM 12 Pernapasan, TM 13 Reproduksi, TM 14 Integumen, TM 15 Homeostasis) dengan panjang opsi A–E sama rata dan label Bagian Materi di tiap soal.
+                      30 soal penalaran klinis &amp; fisiologi HOTS C4–C5 murni Kisi-Kisi UAS TM 9–14: TM 9 Hematologi, TM 10 Urinari (Perkemihan &amp; Cairan-Asam Basa), TM 11 Pengindraan, TM 12 Respirasi, TM 13 Reproduksi, dan TM 14 Integumen — dengan panjang opsi A–E seimbang dan label Bagian Materi di tiap soal.
                     </p>
                   </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
-                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 35 Soal HOTS</span>
-                  <span><i className="fa-solid fa-scale-balanced" aria-hidden="true" /> Opsi Sama Panjang</span>
+                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 30 Soal HOTS</span>
+                  <span><i className="fa-solid fa-scale-balanced" aria-hidden="true" /> Murni TM 9–14</span>
                   <span><i className="fa-solid fa-cubes" aria-hidden="true" /> Pilih 3D / 2D</span>
-                  <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Khusus 35</span>
+                  <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Khusus</span>
                 </div>
                 <div className="uas-pack-actions">
                   <button
@@ -798,7 +881,7 @@ export default function QuizIBD() {
                     className="qz-btn qz-btn-primary"
                     onClick={() => openVisualPicker(buildUasPacket('uas35'))}
                   >
-                    Pilih Mode Visual &amp; Mulai (35 Soal) →
+                    Pilih Mode Visual &amp; Mulai (30 Soal) →
                   </button>
                   <button
                     type="button"
@@ -812,7 +895,7 @@ export default function QuizIBD() {
                     className="qz-row-link"
                     onClick={() => openPrint(buildUasPacket('uas35'))}
                   >
-                    <i className="fa-solid fa-print" aria-hidden="true" /> Print 35 Soal
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print 30 Soal
                   </button>
                   <button
                     type="button"
@@ -827,20 +910,20 @@ export default function QuizIBD() {
               <article className="uas-pack-card uas-pack-card--featured">
                 <div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                    <span className="uas-pill uas-pill--urgent">BAHAN BELAJAR UTAMA · PPT TM 9–15</span>
+                    <span className="uas-pill uas-pill--urgent">BAHAN BELAJAR UTAMA · KISI-KISI TM 9–14</span>
                     <span className="uas-pill uas-pill--accent">3D + 2D + Gambar PPT</span>
                   </div>
-                  <h3>Bahan Belajar UAS IBD (150 Soal · TM 9–15)</h3>
-                  <CollapsibleDesc label="Lihat cakupan TM 9–15" closeLabel="Tutup deskripsi">
+                  <h3>Bahan Belajar UAS IBD (150 Soal · Kisi-Kisi TM 9–14)</h3>
+                  <CollapsibleDesc label="Lihat cakupan TM 9–14" closeLabel="Tutup deskripsi">
                     <p style={{ margin: 0 }}>
-                      150 soal komprehensif murni dari cakupan PPT teori <strong>TM 9–15</strong> sesuai RPS &amp; LKM TM 15:
-                      Penginderaan Khusus, Endokrin, Pernapasan, Pencernaan, Perkemihan, Reproduksi &amp; Integumen, serta Cairan-Elektrolit-Asam Basa.
-                      Tidak mencampur materi praktikum.
+                      150 soal komprehensif murni 6 sistem <strong>Kisi-Kisi UAS TM 9–14</strong>:
+                      Hematologi (25), Urinari &amp; Cairan-Asam Basa (27), Pengindraan (25), Respirasi (25), Reproduksi (24), dan Integumen (24).
+                      Bebas campuran TM 15 &amp; praktikum.
                     </p>
                   </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
-                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal Teori</span>
+                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 150 Soal TM 9–14</span>
                   <span><i className="fa-solid fa-cubes" aria-hidden="true" /> Pilih 3D / 2D</span>
                   <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× Soal Salah</span>
                   <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Terpisah</span>
@@ -875,19 +958,19 @@ export default function QuizIBD() {
                 <div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                     <span className="uas-pill uas-pill--ok">SIMULASI UJIAN · 50 MENIT</span>
-                    <span className="uas-pill">HOTS C4–C5</span>
+                    <span className="uas-pill">HOTS C4–C5 · TM 9–14</span>
                   </div>
                   <h3>Simulasi Latihan UAS IBD (50 Soal · 50 Menit)</h3>
                   <CollapsibleDesc label="Lihat detail simulasi" closeLabel="Tutup deskripsi">
                     <p style={{ margin: 0 }}>
-                      50 soal studi kasus terintegrasi tingkat sulit (C4–C5) dari seluruh PPT teori <strong>TM 9–15</strong> dengan{' '}
+                      50 soal studi kasus tingkat sulit (C4–C5) murni 6 sistem <strong>Kisi-Kisi UAS TM 9–14</strong> (8–9 soal per sistem) dengan{' '}
                       <strong>0% duplikasi</strong> terhadap paket 150 soal. Lengkap dengan timer 50 menit (Timed Mode) dan analisis visual.
                     </p>
                   </CollapsibleDesc>
                 </div>
                 <div className="uas-pack-meta">
                   <span><i className="fa-solid fa-stopwatch" aria-hidden="true" /> 50 Soal / 50 Menit</span>
-                  <span><i className="fa-solid fa-brain" aria-hidden="true" /> C4–C5 Integratif</span>
+                  <span><i className="fa-solid fa-brain" aria-hidden="true" /> C4–C5 · TM 9–14</span>
                   <span><i className="fa-solid fa-repeat" aria-hidden="true" /> Pengulangan 2× Soal Salah</span>
                   <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Khusus</span>
                 </div>
@@ -927,14 +1010,14 @@ export default function QuizIBD() {
                   <h2 className="uas-sec-title">Latsol Per TM — IBD Teori (14 TM × 30 Soal = 420 Soal)</h2>
                   <CollapsibleDesc label="Lihat keterangan jadwal TM" closeLabel="Tutup keterangan">
                     <p className="uas-sec-sub" style={{ margin: 0 }}>
-                      TM 8 = UTS, TM 16 = UAS. Tersedia lengkap TM 1–7 (UTS) dan TM 9–15 (UAS), masing-masing 30 soal lengkap dengan opsi 3D/2D &amp; gambar modul.
+                      Kisi-Kisi UAS mencakup TM 9–14 (Hematologi, Urinari, Pengindraan, Respirasi, Reproduksi, Integumen). TM 15 tersedia sebagai pengayaan homeostasis, dan TM 1–7 untuk arsip UTS.
                     </p>
                   </CollapsibleDesc>
                 </div>
                 <div className="qz-filters" role="group" aria-label="Filter cakupan TM IBD">
                   {[
+                    { id: 'uas', label: 'Kisi-Kisi UAS (TM 9–14)' },
                     { id: 'all', label: 'Semua (14 TM)' },
-                    { id: 'uas', label: 'UAS (TM 9–15)' },
                     { id: 'uts', label: 'UTS (TM 1–7)' },
                   ].map((f) => (
                     <button
@@ -954,13 +1037,17 @@ export default function QuizIBD() {
                 {filteredTm.map((ch) => (
                   <article
                     key={ch.id}
-                    className={`uas-bab-card${ch.scope === 'uas' ? ' uas-bab-card--uas' : ''}`}
+                    className={`uas-bab-card${ch.kisiUas ? ' uas-bab-card--uas' : ''}`}
                   >
                     <div>
                       <div className="uas-bab-head">
                         <span className="uas-bab-num">{ch.tmLabel}</span>
-                        <span className={`uas-pill${ch.scope === 'uas' ? ' uas-pill--accent' : ''}`}>
-                          {ch.scope === 'uas' ? 'Cakupan UAS (TM 9–15)' : 'Cakupan UTS (TM 1–7)'}
+                        <span className={`uas-pill${ch.kisiUas ? ' uas-pill--accent' : ''}`}>
+                          {ch.kisiUas
+                            ? 'Kisi-Kisi UAS (TM 9–14)'
+                            : ch.scope === 'uas'
+                              ? 'Pengayaan · TM 15'
+                              : 'Cakupan UTS (TM 1–7)'}
                         </span>
                       </div>
                       <h3 className="uas-bab-title" style={{ marginTop: 8 }}>{ch.title}</h3>
