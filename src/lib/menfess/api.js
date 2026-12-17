@@ -3,7 +3,17 @@
 // Tidak ada select('*') — kolom selalu eksplisit.
 // Tidak ada realtime/polling. Gunakan fungsi ini + cache.js.
 
-import { supabase } from '@/supabaseClient';
+import { supabase, isSupabaseConfigured } from '@/supabaseClient';
+
+function withTimeout(promise, ms = 10000, label = 'Permintaan terlalu lama') {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
 
 // ─── PUBLIC (anon + authenticated) ──────────────────────────────────────────
 
@@ -13,17 +23,25 @@ const isMissingCol = (e) => e?.code === '42703' || /column .* does not exist|fon
 
 /** Feed publik: hanya status=posted, via RPC aman (tanpa user_id). */
 export async function fetchPublicFeed({ limit = 12, before = null } = {}) {
-  const { data, error } = await supabase.rpc('menfess_public_feed', {
-    p_limit:  limit,
-    p_before: before,
-  });
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await withTimeout(
+    supabase.rpc('menfess_public_feed', {
+      p_limit:  limit,
+      p_before: before,
+    }),
+    10000
+  );
   if (error) throw error;
   return data ?? [];
 }
 
 /** Pengaturan publik (accepting, closed_message, announcement). */
 export async function fetchPublicSettings() {
-  const { data, error } = await supabase.rpc('menfess_public_settings');
+  if (!isSupabaseConfigured) return { accepting: true, closed_message: null, announcement: null };
+  const { data, error } = await withTimeout(
+    supabase.rpc('menfess_public_settings'),
+    8000
+  );
   if (error) throw error;
   return data ?? { accepting: true, closed_message: null, announcement: null };
 }
@@ -35,17 +53,18 @@ export async function fetchPublicSettings() {
  * Menggunakan view menfess_my_posts (tanpa kolom admin_note).
  */
 export async function fetchMyPosts({ limit = 30, before = null } = {}) {
+  if (!isSupabaseConfigured) return [];
   let q = supabase
     .from('menfess_my_posts')
     .select(MY_COLS + ',font,line_space')
     .order('created_at', { ascending: false })
     .limit(limit);
   if (before) q = q.lt('created_at', before);
-  let { data, error } = await q;
+  let { data, error } = await withTimeout(q, 10000);
   if (error && isMissingCol(error)) { // SQL v4 belum dijalankan
     let q2 = supabase.from('menfess_my_posts').select(MY_COLS).order('created_at', { ascending: false }).limit(limit);
     if (before) q2 = q2.lt('created_at', before);
-    ({ data, error } = await q2);
+    ({ data, error } = await withTimeout(q2, 10000));
   }
   if (error) throw error;
   return data ?? [];
@@ -53,18 +72,21 @@ export async function fetchMyPosts({ limit = 30, before = null } = {}) {
 
 /** Kirim menfess baru. */
 export async function submitPost(payload) {
-  const { data, error } = await supabase
-    .from('menfess_posts')
-    .insert(payload)
-    .select('id,status,created_at')
-    .single();
+  const { data, error } = await withTimeout(
+    supabase
+      .from('menfess_posts')
+      .insert(payload)
+      .select('id,status,created_at')
+      .single(),
+    15000
+  );
   if (error) throw error;
   return data;
 }
 
 /** Tarik menfess (hanya pending/hold/approved). */
 export async function withdrawPost(id) {
-  const { error } = await supabase.rpc('menfess_withdraw', { p_id: id });
+  const { error } = await withTimeout(supabase.rpc('menfess_withdraw', { p_id: id }), 10000);
   if (error) throw error;
 }
 
@@ -72,16 +94,26 @@ export async function withdrawPost(id) {
 
 /** Cek apakah user saat ini adalah admin. */
 export async function checkIsAdmin() {
-  const { data, error } = await supabase.rpc('menfess_is_admin');
-  if (error) return false;
-  return !!data;
+  if (!isSupabaseConfigured) return false;
+  try {
+    const { data, error } = await withTimeout(supabase.rpc('menfess_is_admin'), 5000);
+    if (error) return false;
+    return !!data;
+  } catch {
+    return false;
+  }
 }
 
 /** Cek apakah user saat ini adalah owner. */
 export async function checkIsOwner() {
-  const { data, error } = await supabase.rpc('menfess_is_owner');
-  if (error) return false;
-  return !!data;
+  if (!isSupabaseConfigured) return false;
+  try {
+    const { data, error } = await withTimeout(supabase.rpc('menfess_is_owner'), 5000);
+    if (error) return false;
+    return !!data;
+  } catch {
+    return false;
+  }
 }
 
 /** Counter per status (satu RPC, bukan 6 query). */

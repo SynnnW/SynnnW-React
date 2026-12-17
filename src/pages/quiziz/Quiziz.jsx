@@ -35,11 +35,11 @@ function buildBerandaCards(jurusan) {
       title: 'MALA',
       sublabel: 'Materi dan Latsol',
       tooltip: 'MALA = Materi dan Latsol (gabungan modul bacaan, praktikum, dan latihan soal)',
-      badge: isGizi ? '4 Matkul · 900 Soal' : '6 Matkul + Anatomy 3D',
+      badge: isGizi ? '6 Matkul · 1.100 Soal' : '6 Matkul + Anatomy 3D',
       icon: 'fa-book-open',
       to: PATHS.mala,
       desc: isGizi
-        ? 'Satu pintu Materi dan Latsol Prodi Gizi Klinik: Sosioantropologi Gizi (150 soal + 92 Slide PPT), IKM (350 soal + Materi), Ilmu Gizi (200 soal + SVG), dan ANFIS (200 soal 3D/2D).'
+        ? 'Satu pintu Materi dan Latsol Prodi Gizi Klinik: Ilmu Bahan Makanan (100 soal), Ilmu Komunikasi (100 soal), Sosioantropologi Gizi (150 soal), IKM (350 soal), Ilmu Gizi (200 soal), dan ANFIS (200 soal).'
         : 'Satu pintu Materi dan Latsol (Materi kuliah, praktikum, latihan soal per-TM, cetak PDF, plus akses Anatomy Lab 3D untuk IBD).',
       cta: 'Buka MALA',
       featured: true,
@@ -60,11 +60,11 @@ function buildBerandaCards(jurusan) {
       id: 'uas',
       title: 'UAS',
       sublabel: 'Pusat Persiapan UAS',
-      badge: isGizi ? '4 Matkul · 900 Soal' : 'Countdown & Kisi-Kisi',
+      badge: isGizi ? '6 Matkul · 1.100 Soal' : 'Countdown & Kisi-Kisi',
       icon: 'fa-graduation-cap',
       to: PATHS.uas,
       desc: isGizi
-        ? 'Ruang persiapan UAS Prodi Gizi Klinik: Sosioantropologi Gizi (150 soal + 92 Slide PPT), IKM (350 soal + Materi), Ilmu Gizi (200 soal), & ANFIS (200 soal).'
+        ? 'Ruang persiapan UAS Prodi Gizi Klinik: Ilmu Bahan Makanan (100 soal), Ilmu Komunikasi (100 soal), Sosioantropologi Gizi (150 soal), IKM (350 soal), Ilmu Gizi (200 soal), & ANFIS (200 soal).'
         : 'Pantau jadwal countdown UAS 6 matkul, kerjakan paket sesuai kisi-kisi (Komdas, FTK, IBD, KDK, KesGlob, B. Inggris), dan simulasi OSCE.',
       cta: 'Masuk UAS',
       featured: true,
@@ -83,6 +83,24 @@ function buildBerandaCards(jurusan) {
 }
 
 const GIZI_MALA_COURSES = [
+  {
+    id: 'ilmu-bahan-makanan',
+    title: 'Ilmu Bahan Makanan (IBM)',
+    badge: '100 Soal (70 Belajar + 30 Latihan HOTS) · 8 Materi PPT',
+    desc: 'Bank soal 8 PPT kuliah (Minyak & Lemak, Telur, Gula-Sirup-Penyegar, Ikan, Daging, Bumbu & Rempah, Karakter Susu, Susu Gizi Klinik) dengan opsi singkat–panjang seimbang & analisis tiap pilihan.',
+    icon: 'fa-flask-vial',
+    to: PATHS.ilmuBahanMakanan,
+    hubTo: PATHS.giziKlinik,
+  },
+  {
+    id: 'ilmu-komunikasi',
+    title: 'Ilmu Komunikasi',
+    badge: '100 Soal (70 Belajar + 30 Latihan HOTS) · 6 PPT (131 Slide)',
+    desc: 'Bank soal 6 PPT kuliah (Komunikasi Massa, Psikologi Komunikasi, Berpikir Kritis & Problem Solving, Personal Branding, Strategi Belajar, Komunikasi Organisasi) + penampil PDF slide asli.',
+    icon: 'fa-comments',
+    to: PATHS.ilmuKomunikasi,
+    hubTo: PATHS.giziKlinik,
+  },
   {
     id: 'sosioantropologi',
     title: 'Sosioantropologi Gizi',
@@ -270,8 +288,8 @@ export default function Quiziz() {
   const semesterMeta = isGizi
     ? {
         1: {
-          badge: '3 Matkul Aktif · 750 Soal',
-          desc: 'Ilmu Kesehatan Masyarakat / IKM (350 Soal + Materi 8 TM), Ilmu Gizi (200 Soal), & ANFIS (200 Soal HOTS 3D/2D).',
+          badge: '6 Matkul Aktif · 1.100 Soal',
+          desc: 'Ilmu Bahan Makanan (100 Soal), Ilmu Komunikasi (100 Soal), Sosioantropologi Gizi (150 Soal), IKM (350 Soal), Ilmu Gizi (200 Soal), & ANFIS (200 Soal).',
         },
       }
     : {

@@ -113,6 +113,8 @@ const QuizGiziKlinikHub   = lazy(() => import('./pages/quiziz/QuizGiziKlinikHub'
 const QuizIlmuGizi        = lazy(() => import('./pages/quiziz/QuizIlmuGizi'));
 const QuizIKM             = lazy(() => import('./pages/quiziz/QuizIKM'));
 const QuizSosioantropologi = lazy(() => import('./pages/quiziz/QuizSosioantropologi'));
+const QuizIlmuKomunikasi   = lazy(() => import('./pages/quiziz/QuizIlmuKomunikasi'));
+const QuizIlmuBahanMakanan = lazy(() => import('./pages/quiziz/QuizIlmuBahanMakanan'));
 const QuizAI              = lazy(() => import('./pages/quiziz/QuizAI'));
 
 const MascotMount = lazy(() => import('./components/MascotMount'));
@@ -452,6 +454,8 @@ function Layout({ user, loadingAuth }) {
                   <Route path="/quiziz/gizi-klinik/anfis"      element={<QuizAnfisProdiLain />} />
                   <Route path="/quiziz/gizi-klinik/ikm"        element={<QuizIKM />} />
                   <Route path="/quiziz/gizi-klinik/sosioantropologi" element={<QuizSosioantropologi />} />
+                  <Route path="/quiziz/gizi-klinik/ilmu-komunikasi" element={<QuizIlmuKomunikasi />} />
+                  <Route path="/quiziz/gizi-klinik/ilmu-bahan-makanan" element={<QuizIlmuBahanMakanan />} />
                   <Route path="/quiziz/materi"             element={<Navigate to="/quiziz?view=materi" replace />} />
                   <Route path="/quiziz/komdas/materi/:babId?"      element={<MateriMatkul slug="komdas" />} />
                   <Route path="/quiziz/ibd/materi/:babId?"         element={<MateriMatkul slug="ibd" />} />
@@ -489,6 +493,8 @@ function Layout({ user, loadingAuth }) {
 
                 {/* ── 26MENFESS — menfess anonim FKEP 2026 ── */}
                 <Route path="/26menfess/*" element={<MenfessApp />} />
+                <Route path="/menfess26" element={<Navigate to="/26menfess" replace />} />
+                <Route path="/menfess26/*" element={<Navigate to="/26menfess" replace />} />
 
                 {/* ── 404 — selalu paling bawah ── */}
                 <Route path="*" element={<NotFound lang={lang} />} />

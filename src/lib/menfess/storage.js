@@ -10,7 +10,7 @@ const DB_VER   = 1;
 
 let _db = null;
 
-const IDB_TIMEOUT_MS = 1200;
+const IDB_TIMEOUT_MS = 500;
 
 function withTimeout(promise, fallback = null) {
   return Promise.race([
@@ -120,15 +120,16 @@ export const hybridStorage = {
     return null;
   },
 
-  async setItem(key, value) {
+  setItem(key, value) {
     memStore.set(key, value);
     try { localStorage.setItem(key, value); } catch { /* ignore */ }
-    await idbSet(key, value);
+    // Mirror ke IndexedDB secara non-blocking agar tidak menahan auth lock Supabase
+    void idbSet(key, value);
   },
 
-  async removeItem(key) {
+  removeItem(key) {
     memStore.delete(key);
     try { localStorage.removeItem(key); } catch { /* ignore */ }
-    await idbRemove(key);
+    void idbRemove(key);
   },
 };

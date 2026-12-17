@@ -26,14 +26,53 @@ import { IKM_AVAILABLE_TM, IKM_TM_META } from '../../data/quiziz/ikm/manifest';
 import { IKM_PER_TM_TOTAL } from '../../data/quiziz/ikm/soalPerTm';
 import { IKM_UAS_TOTAL } from '../../data/quiziz/ikm/uasIkmBank';
 import { SOSIO_DECKS, SOSIO_STATS } from '../../data/quiziz/sosioantropologi';
+import { ILKOM_DECKS, ILKOM_STATS } from '../../data/quiziz/ilmuKomunikasi';
+import { IBM_DECKS, IBM_STATS } from '../../data/quiziz/ilmuBahanMakanan';
 import '../../styles/quizUas.css';
 
 const anfisStats = summarizeAnfisVisuals(ANFIS_200_QUESTIONS);
 const giziStats = summarizeIlmuGiziVisuals(ILMU_GIZI_200_QUESTIONS);
 const ikmTotalSoal = IKM_PER_TM_TOTAL + IKM_UAS_TOTAL;
 const sosioTotalSoal = SOSIO_STATS.totalQuestions;
+const ilkomTotalSoal = ILKOM_STATS.totalQuestions;
+const ibmTotalSoal = IBM_STATS.totalQuestions;
+const totalGiziKlinikSoal =
+  ibmTotalSoal +
+  ilkomTotalSoal +
+  sosioTotalSoal +
+  ikmTotalSoal +
+  ILMU_GIZI_200_QUESTIONS.length +
+  ANFIS_200_QUESTIONS.length;
 
 const GIZI_KLINIK_COURSES = [
+  {
+    id: 'ilmu-bahan-makanan',
+    title: 'Ilmu Bahan Makanan (IBM)',
+    kicker: 'Prodi Gizi Klinik · 8 Materi PPT',
+    badge: `${ibmTotalSoal} Soal · ${IBM_STATS.totalDecks} PPT`,
+    icon: 'fa-flask-vial',
+    to: PATHS.ilmuBahanMakanan,
+    totalQuestions: ibmTotalSoal,
+    visualNote: `Ringkasan terstruktur ${IBM_STATS.totalDecks} PPT (${IBM_STATS.totalSlides} slide) + analisis alasan benar/salah di seluruh 5 pilihan`,
+    desc: '70 Soal Belajar rinci dari seluruh 8 PPT perkuliahan + 30 Soal Latihan HOTS (C4–C5) terpisah tanpa duplikasi — mencakup Minyak & Lemak, Karakteristik Telur, Gula-Sirup-Penyegar, Ikan, Daging & PSE/DFD, Bumbu & Rempah, Karakter Susu, serta Susu dalam Gizi Klinik.',
+    topics: IBM_DECKS.map((d) => `PPT ${d.number}: ${d.shortTitle}`),
+    isNew: true,
+    tagLabel: 'BARU · 70 BELAJAR + 30 LATIHAN',
+  },
+  {
+    id: 'ilmu-komunikasi',
+    title: 'Ilmu Komunikasi',
+    kicker: 'Prodi Gizi Klinik · 6 Materi PPT',
+    badge: `${ilkomTotalSoal} Soal · ${ILKOM_STATS.totalSlides} Slide PPT`,
+    icon: 'fa-comments',
+    to: PATHS.ilmuKomunikasi,
+    totalQuestions: ilkomTotalSoal,
+    visualNote: `Penampil PDF slide asli & ringkasan ${ILKOM_STATS.totalDecks} PPT (${ILKOM_STATS.totalSlides} slide) + pembahasan tiap opsi A–E`,
+    desc: '70 Soal Belajar rinci mencakup seluruh 6 dek PPT kuliah + 30 Soal Latihan HOTS (C4–C5) terpisah — meliputi Komunikasi Massa, Psikologi Komunikasi, Berpikir Kritis & Problem Solving, Personal Branding, Strategi Belajar Efektif, dan Komunikasi Organisasi.',
+    topics: ILKOM_DECKS.map((d) => `${d.code}: ${d.shortTitle}`),
+    isNew: true,
+    tagLabel: 'BARU · 70 BELAJAR + 30 LATIHAN',
+  },
   {
     id: 'sosioantropologi',
     title: 'Sosioantropologi Gizi',
@@ -144,7 +183,7 @@ export default function QuizGiziKlinikHub() {
             <CollapsibleDesc label="Lihat rincian halaman" closeLabel="Tutup rincian">
               <p className="uas-hero-lead" style={{ margin: 0 }}>
                 Seluruh bank soal pada halaman ini dikhususkan untuk persiapan <strong>Prodi Gizi Klinik</strong> dan dilindungi{' '}
-                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>4 mata kuliah ({sosioTotalSoal + ikmTotalSoal + ILMU_GIZI_200_QUESTIONS.length + ANFIS_200_QUESTIONS.length} soal)</strong>: Sosioantropologi Gizi (150 soal + 92 slide PPT), Ilmu Kesehatan Masyarakat (350 soal + materi), Ilmu Gizi (200 soal), dan ANFIS (200 soal).
+                <strong>kode akses yang sama</strong>. Saat ini tersedia <strong>6 mata kuliah ({totalGiziKlinikSoal.toLocaleString('id-ID')} soal)</strong>: Ilmu Bahan Makanan (100 soal), Ilmu Komunikasi (100 soal), Sosioantropologi Gizi (150 soal + 92 slide PPT), Ilmu Kesehatan Masyarakat (350 soal + materi), Ilmu Gizi (200 soal), dan ANFIS (200 soal).
               </p>
             </CollapsibleDesc>
           </div>
@@ -195,7 +234,7 @@ export default function QuizGiziKlinikHub() {
               </h2>
               <p className="uas-sec-sub">
                 {unlocked
-                  ? 'Kamu dapat langsung membuka latihan soal Sosioantropologi Gizi, Ilmu Kesehatan Masyarakat (IKM), Ilmu Gizi, maupun Anatomi & Fisiologi (ANFIS) di bawah ini.'
+                  ? 'Kamu dapat langsung membuka latihan soal Ilmu Bahan Makanan (IBM), Ilmu Komunikasi, Sosioantropologi Gizi, Ilmu Kesehatan Masyarakat (IKM), Ilmu Gizi, maupun Anatomi & Fisiologi (ANFIS) di bawah ini.'
                   : 'Satu kode akses yang sama membuka seluruh bank soal mata kuliah di halaman Prodi Gizi Klinik.'}
               </p>
             </div>

@@ -32,6 +32,8 @@ export const PATHS = {
   ikm: '/quiziz/gizi-klinik/ikm',
   ikmMateri: '/quiziz/ikm/materi',
   sosioantropologi: '/quiziz/gizi-klinik/sosioantropologi',
+  ilmuKomunikasi: '/quiziz/gizi-klinik/ilmu-komunikasi',
+  ilmuBahanMakanan: '/quiziz/gizi-klinik/ilmu-bahan-makanan',
   ai: '/quiziz/ai',
 };
 

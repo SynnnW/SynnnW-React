@@ -9,12 +9,13 @@ import MfShell from '@/components/menfess/ui/Shell';
 import { ToastProvider } from '@/components/menfess/ui/Toast';
 import { Button, EmptyState } from '@/components/menfess/ui';
 
-const Landing         = lazy(() => import('./Landing'));
-const Login           = lazy(() => import('./Login'));
-const Rules           = lazy(() => import('./Rules'));
-const Feed            = lazy(() => import('./Feed'));
-const ClientDashboard = lazy(() => import('./ClientDashboard'));
-const AdminDashboard  = lazy(() => import('./AdminDashboard'));
+import Landing         from './Landing';
+import Login           from './Login';
+import Rules           from './Rules';
+import Feed            from './Feed';
+import ClientDashboard from './ClientDashboard';
+
+const AdminDashboard   = lazy(() => import('./AdminDashboard'));
 
 // ─── Font loader (Nunito menggantikan Kanit dari prompt utama) ────────────────
 const FONT_ID = 'mf-fonts';
@@ -71,7 +72,7 @@ function removeMeta(name) { document.querySelector(`meta[name='${name}']`)?.remo
 
 // ─── Guards ───────────────────────────────────────────────────────────────────
 function useMfCtx() {
-  return useContext(MfAuthContext) ?? { user: null, ready: true, isAdmin: false, isOwner: false, isAnon: false };
+  return useContext(MfAuthContext) ?? { user: null, ready: true, rolesReady: true, isAdmin: false, isOwner: false, isAnon: false };
 }
 
 function MfLoader() {
@@ -90,7 +91,7 @@ function RequireAuth({ children }) {
 }
 
 function RequireAdmin({ children }) {
-  const { user, isAdmin, isAnon, ready } = useMfCtx();
+  const { user, isAdmin, isAnon, ready, rolesReady } = useMfCtx();
   const { inAppShell } = useAppMode();
   const base = inAppShell ? '/app/menfess' : '/26menfess';
   const location = useLocation();
@@ -99,6 +100,7 @@ function RequireAdmin({ children }) {
     const dest = location.pathname + location.search;
     return <Navigate to={buildLoginUrl({ next: dest, from: 'menfess' })} replace />;
   }
+  if (!rolesReady) return <MfLoader />;
   if (!isAdmin) {
     const dest = location.pathname + location.search;
     return (
@@ -170,19 +172,27 @@ export default function MenfessApp() {
     <MfAuthContext.Provider value={authState}>
       <MfErrorBoundary>
         <ToastProvider>
-          <Suspense fallback={<div className="mf mf-shell"><MfLoader /></div>}>
-            <Routes>
-              <Route element={<MfShell />}>
-                <Route path="/"       element={<Landing />} />
-                <Route path="/feed"   element={<Feed />} />
-                <Route path="/masuk"  element={<Login />} />
-                <Route path="/aturan" element={<Rules />} />
-                <Route path="/app"    element={<RequireAuth><ClientDashboard /></RequireAuth>} />
-                <Route path="/admin"  element={<RequireAdmin><AdminDashboard /></RequireAdmin>} />
-                <Route path="*"       element={<NotFound />} />
-              </Route>
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route element={<MfShell />}>
+              <Route index          element={<Landing />} />
+              <Route path="/"       element={<Landing />} />
+              <Route path="feed"    element={<Feed />} />
+              <Route path="masuk"   element={<Login />} />
+              <Route path="aturan"  element={<Rules />} />
+              <Route path="app"     element={<RequireAuth><ClientDashboard /></RequireAuth>} />
+              <Route
+                path="admin"
+                element={
+                  <RequireAdmin>
+                    <Suspense fallback={<MfLoader />}>
+                      <AdminDashboard />
+                    </Suspense>
+                  </RequireAdmin>
+                }
+              />
+              <Route path="*"       element={<NotFound />} />
+            </Route>
+          </Routes>
         </ToastProvider>
       </MfErrorBoundary>
     </MfAuthContext.Provider>

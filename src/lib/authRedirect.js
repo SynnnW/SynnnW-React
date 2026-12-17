@@ -46,7 +46,7 @@ export function detectLoginArea(fromParam = '', nextPath = '') {
   if (f === 'admin') return 'admin';
 
   const n = String(nextPath || '').toLowerCase();
-  if (n.startsWith('/26menfess')) return 'menfess';
+  if (n.startsWith('/26menfess') || n.startsWith('/app/menfess') || n.startsWith('/menfess26')) return 'menfess';
   if (n.startsWith('/quiziz')) return 'quiziz';
   if (n.startsWith('/admin-dashboard')) return 'admin';
   return 'main';

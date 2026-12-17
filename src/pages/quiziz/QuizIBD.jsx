@@ -19,6 +19,7 @@ import { UasCountdownToggleBtn, useUasCountdownVisible } from '../../components/
 import { AiDisclaimer } from '../../components/quiz/AiDisclaimer';
 import { quizDb } from '../../components/quiz/useQuizAuth';
 import { IBD_QUICK_RECALL, ibdUas35Hard } from '../../data/quiziz/ibd/recallAndUas35';
+import { IBD_REMIDIAL_35, IBD_REMIDIAL_META } from '../../data/quiziz/ibd/remidial35';
 import { IBD_UAS_150 } from '../../data/quiziz/ibd/uas150';
 import { IBD_UAS_50 } from '../../data/quiziz/ibd/uas50';
 import {
@@ -68,6 +69,7 @@ const IBD_UTS_50 = ibdUts50Raw.map(normalizeQ);
 const IBD_KISI_UAS_150 = buildIbdKisiUas150(IBD_UAS_150).map(normalizeQ);
 const IBD_KISI_UAS_50 = buildIbdKisiUas50(IBD_UAS_50).map(normalizeQ);
 const IBD_KISI_UAS_30 = buildIbdKisiUas30(ibdUas35Hard).map(normalizeQ);
+const IBD_UAS_REMEDIAL_35 = IBD_REMIDIAL_35.map(normalizeQ);
 const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 const IBD_SUBJ = UAS_SUBJECTS.find((s) => s.slug === 'ibd');
 
@@ -152,6 +154,23 @@ export default function QuizIBD() {
 
   /* ── Builders Paket Soal ── */
   const buildUasPacket = (type) => {
+    if (type === 'remedial35') {
+      return {
+        key: 'ibd_uas_remedial',
+        subjKey: 'ibd_uas_remedial',
+        typeKey: 'remedial35',
+        title: 'Khusus UAS Remedial IBD (35 Soal · TM 9–15)',
+        abbr: 'IBD · REMEDIAL 35',
+        desc: '35 soal HOTS C4–C5 yang direkreasi 100% baru khusus persiapan UAS Remedial IBD sesuai Kisi-Kisi UAS & PPT Dosen TM 9–15 (5 soal × 7 TM: Hematologi, Urinari & Cairan-AGD, Penginderaan, Respirasi, Reproduksi, Integumen, dan Integrasi Homeostasis) lengkap dengan opsi A–E setara, kunci merata, serta visual 3D/2D.',
+        storagePrefix: 'qz_ibd_uas_remedial',
+        materiUrl: '/quiziz/ibd/materi',
+        materiLabel: 'Baca Materi IBD',
+        badgeLabel: 'KHUSUS UAS REMEDIAL · 35 SOAL (TM 9–15)',
+        typeClass: 'qz-type-practice',
+        hardModeMinutes: IBD_REMIDIAL_META.recommendedMinutes,
+        questions: IBD_UAS_REMEDIAL_35,
+      };
+    }
     if (type === 'uas35') {
       const qs = IBD_KISI_UAS_30;
       return {
@@ -629,9 +648,16 @@ export default function QuizIBD() {
                 <button
                   type="button"
                   className="qz-btn qz-btn-primary"
+                  onClick={() => openVisualPicker(buildUasPacket('remedial35'))}
+                >
+                  <i className="fa-solid fa-fire" aria-hidden="true" /> Khusus UAS Remedial 35 Soal (TM 9–15) →
+                </button>
+                <button
+                  type="button"
+                  className="qz-row-link"
                   onClick={() => openVisualPicker(buildUasPacket('uas35'))}
                 >
-                  <i className="fa-solid fa-bolt" aria-hidden="true" /> Mulai 30 Soal Sulit TM 9–14 →
+                  <i className="fa-solid fa-bolt" aria-hidden="true" /> 30 Soal Sulit TM 9–14
                 </button>
                 <button
                   type="button"
@@ -812,7 +838,7 @@ export default function QuizIBD() {
               aria-selected={tab === 'uas'}
               onClick={() => setTab('uas')}
             >
-              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS TM 9–14 (30 Sulit + 150 + 50)
+              <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS &amp; Remedial (35 Remedial + 30 + 150 + 50)
             </button>
             <button
               type="button"
@@ -853,9 +879,61 @@ export default function QuizIBD() {
             />
           )}
 
-          {/* ── TAB 1: UAS KISI-KISI TM 9–14 (30 SULIT + 150 BELAJAR + 50 SIMULASI) ── */}
+          {/* ── TAB 1: UAS REMEDIAL 35 + KISI-KISI TM 9–14 (30 SULIT + 150 BELAJAR + 50 SIMULASI) ── */}
           {tab === 'uas' && (
-            <section className="uas-pack-grid" aria-label="Paket UAS IBD Kisi-Kisi TM 9 sampai 14">
+            <section className="uas-pack-grid" aria-label="Paket UAS dan Remedial IBD TM 9 sampai 15">
+              <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
+                <div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    <span className="uas-pill uas-pill--urgent">KHUSUS UAS REMEDIAL · 35 SOAL BARU</span>
+                    <span className="uas-pill uas-pill--ok">5 Soal × 7 TM (TM 9–15) · 100% Direkreasi</span>
+                    <span className="uas-pill uas-pill--accent">HOTS C4–C5 + Visual 3D/2D</span>
+                  </div>
+                  <h3>Khusus UAS Remedial IBD — 35 Soal HOTS Terintegrasi (TM 9–15)</h3>
+                  <CollapsibleDesc label="Lihat rincian 35 soal UAS Remedial (TM 9–15)" closeLabel="Tutup rincian">
+                    <p style={{ margin: '0 0 8px' }}>
+                      Paket khusus persiapan <strong>UAS Remedial IBD</strong> berisi <strong>35 soal yang 100% direkreasi baru</strong> mengikuti pola soal ujian asli dan kisi-kisi PPT dosen TM 9–15 (0% duplikasi terhadap bank soal lainnya). Opsi A–E seimbang anti-tebak panjang, distribusi kunci merata (A=7, B=7, C=7, D=7, E=7), dilengkapi pembahasan per opsi serta visual 3D, skema 2D, dan gambar slide.
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {IBD_REMIDIAL_META.breakdown.map((b) => (
+                        <span key={b.tm} className="uas-pill" style={{ fontSize: '.76rem' }}>
+                          {b.label} ({b.count})
+                        </span>
+                      ))}
+                    </div>
+                  </CollapsibleDesc>
+                </div>
+                <div className="uas-pack-meta">
+                  <span><i className="fa-solid fa-list-ol" aria-hidden="true" /> 35 Soal Baru (TM 9–15)</span>
+                  <span><i className="fa-solid fa-stopwatch" aria-hidden="true" /> Timer {IBD_REMIDIAL_META.recommendedMinutes} Menit / Unlimited</span>
+                  <span><i className="fa-solid fa-cubes" aria-hidden="true" /> Pilih 3D / 2D</span>
+                  <span><i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Remedial</span>
+                </div>
+                <div className="uas-pack-actions">
+                  <button
+                    type="button"
+                    className="qz-btn qz-btn-primary"
+                    onClick={() => openVisualPicker(buildUasPacket('remedial35'))}
+                  >
+                    Pilih Mode Visual &amp; Mulai Remedial (35 Soal) →
+                  </button>
+                  <button
+                    type="button"
+                    className="qz-row-link"
+                    onClick={() => openPrint(buildUasPacket('remedial35'))}
+                  >
+                    <i className="fa-solid fa-print" aria-hidden="true" /> Print 35 Soal
+                  </button>
+                  <button
+                    type="button"
+                    className="qz-row-link"
+                    onClick={() => openRankingDirect(buildUasPacket('remedial35'))}
+                  >
+                    <i className="fa-solid fa-trophy" aria-hidden="true" /> Ranking Remedial
+                  </button>
+                </div>
+              </article>
+
               <article className="uas-pack-card uas-pack-card--featured" style={{ gridColumn: '1 / -1' }}>
                 <div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>

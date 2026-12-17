@@ -384,7 +384,7 @@ export default function QuizizUAS() {
           activeSemesters={[1]}
           semesterMeta={
             isGizi
-              ? { 1: { badge: 'IKM, Ilmu Gizi & ANFIS (750 Soal)', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik: Ilmu Kesehatan Masyarakat (350 soal + Materi & Mengingat), Ilmu Gizi (200 soal + SVG), & ANFIS (200 soal 3D/2D).' } }
+              ? { 1: { badge: '6 Matkul Gizi Klinik (1.100 Soal)', desc: 'Persiapan UAS Semester 1 Prodi Gizi Klinik: Ilmu Bahan Makanan (100 soal), Ilmu Komunikasi (100 soal), Sosioantropologi (150 soal), IKM (350 soal), Ilmu Gizi (200 soal), & ANFIS (200 soal).' } }
               : { 1: { badge: '6 Matkul + OSCE', desc: 'Jadwal countdown resmi, bank soal sesuai kisi-kisi Komdas/FTK/IBD/KDK/KesGlob/B. Inggris, dan brankas nilai.' } }
           }
           selectedSemester={selectedSemester}
@@ -395,27 +395,34 @@ export default function QuizizUAS() {
             <div className="uas-hero-card">
               <div>
                 <span className="uas-hero-kicker">
-                  <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1 (900 Soal)
+                  <i className="fa-solid fa-graduation-cap" aria-hidden="true" /> UAS Gizi Klinik · Semester 1 (1.100 Soal)
                 </span>
                 <h1 className="uas-hero-title">Persiapan UAS Semester 1 Prodi Gizi Klinik</h1>
                 <p className="uas-hero-lead">
-                  Empat mata kuliah Prodi Gizi Klinik sudah siap: <strong>Sosioantropologi Gizi</strong> (100 Belajar + 50 Latihan HOTS + 92 Slide PPT),{' '}
-                  <strong>Ilmu Kesehatan Masyarakat / IKM</strong> (350 soal + Materi &amp; SVG),{' '}
-                  <strong>Ilmu Gizi</strong> (200 soal + SVG Gizi), dan <strong>Anatomi &amp; Fisiologi / ANFIS</strong> (200 soal 3D/2D).
+                  Enam mata kuliah Prodi Gizi Klinik sudah siap: <strong>Ilmu Bahan Makanan</strong> (70 Belajar + 30 Latihan HOTS · 8 PPT),{' '}
+                  <strong>Ilmu Komunikasi</strong> (70 Belajar + 30 Latihan HOTS · 6 PPT),{' '}
+                  <strong>Sosioantropologi Gizi</strong> (150 soal + 92 Slide PPT),{' '}
+                  <strong>IKM</strong> (350 soal + Materi), <strong>Ilmu Gizi</strong> (200 soal), dan <strong>ANFIS</strong> (200 soal 3D/2D).
                 </p>
               </div>
               <div className="uas-hero-actions">
-                <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-primary">
-                  <i className="fa-solid fa-people-group" aria-hidden="true" /> Sosioantropologi (150 Soal)
+                <Link to={PATHS.ilmuBahanMakanan} className="qz-btn qz-btn-primary">
+                  <i className="fa-solid fa-flask-vial" aria-hidden="true" /> Ilmu Bahan Makanan (100)
+                </Link>
+                <Link to={PATHS.ilmuKomunikasi} className="qz-row-link">
+                  <i className="fa-solid fa-comments" aria-hidden="true" /> Ilmu Komunikasi (100)
+                </Link>
+                <Link to={PATHS.sosioantropologi} className="qz-row-link">
+                  <i className="fa-solid fa-people-group" aria-hidden="true" /> Sosioantropologi (150)
                 </Link>
                 <Link to={PATHS.ikm} className="qz-row-link">
-                  <i className="fa-solid fa-hospital-user" aria-hidden="true" /> IKM (350 Soal)
+                  <i className="fa-solid fa-hospital-user" aria-hidden="true" /> IKM (350)
                 </Link>
                 <Link to={PATHS.ilmuGizi} className="qz-row-link">
-                  <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Ilmu Gizi (200 Soal)
+                  <i className="fa-solid fa-apple-whole" aria-hidden="true" /> Ilmu Gizi (200)
                 </Link>
                 <Link to={PATHS.anfis} className="qz-row-link">
-                  <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> ANFIS (200 Soal)
+                  <i className="fa-solid fa-heart-pulse" aria-hidden="true" /> ANFIS (200)
                 </Link>
                 <Link to={PATHS.giziKlinik} className="qz-row-link">
                   <i className="fa-solid fa-key" aria-hidden="true" /> Hub Gizi Klinik
@@ -428,10 +435,60 @@ export default function QuizizUAS() {
                 <div>
                   <div className="anfis-mode-top">
                     <span className="anfis-mode-ico" aria-hidden="true">
-                      <i className="fa-solid fa-people-group" />
+                      <i className="fa-solid fa-flask-vial" />
                     </span>
                     <span className="anfis-mode-tag" style={{ background: '#0f172a', color: '#facc15', border: '1px solid #eab308', fontWeight: 700 }}>
-                      BARU · 150 SOAL + 92 SLIDE PPT
+                      BARU · 70 BELAJAR + 30 LATIHAN
+                    </span>
+                  </div>
+                  <h2 className="anfis-mode-title">Ilmu Bahan Makanan (IBM)</h2>
+                  <p className="anfis-mode-desc">
+                    70 Soal Belajar rinci dari 8 PPT kuliah + 30 Soal Latihan HOTS C4–C5 terpisah (Minyak &amp; Lemak, Telur, Gula-Sirup-Penyegar, Ikan, Daging, Bumbu &amp; Rempah, Karakter Susu, Susu Gizi Klinik) lengkap dengan ringkasan materi.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <Link to={PATHS.ilmuBahanMakanan} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                    Mulai Ilmu Bahan Makanan →
+                  </Link>
+                  <Link to={`${PATHS.ilmuBahanMakanan}?tab=ppt`} className="qz-row-link">
+                    <i className="fa-solid fa-book-open" aria-hidden="true" /> 8 Materi PPT
+                  </Link>
+                </div>
+              </article>
+
+              <article className="anfis-mode-card anfis-mode-card--3d">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-comments" />
+                    </span>
+                    <span className="anfis-mode-tag" style={{ background: '#0f172a', color: '#facc15', border: '1px solid #eab308', fontWeight: 700 }}>
+                      BARU · 70 BELAJAR + 30 LATIHAN
+                    </span>
+                  </div>
+                  <h2 className="anfis-mode-title">Ilmu Komunikasi</h2>
+                  <p className="anfis-mode-desc">
+                    70 Soal Belajar rinci dari 6 PPT (131 slide) + 30 Soal Latihan HOTS C4–C5 terpisah (Komunikasi Massa, Psikologi Komunikasi, Berpikir Kritis &amp; Problem Solving, Personal Branding, Strategi Belajar, Komunikasi Organisasi) plus penampil PDF slide asli.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <Link to={PATHS.ilmuKomunikasi} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                    Mulai Ilmu Komunikasi →
+                  </Link>
+                  <Link to={`${PATHS.ilmuKomunikasi}?tab=ppt`} className="qz-row-link">
+                    <i className="fa-solid fa-file-pdf" aria-hidden="true" /> 6 Slide PPT
+                  </Link>
+                </div>
+              </article>
+
+              <article className="anfis-mode-card anfis-mode-card--fast">
+                <div>
+                  <div className="anfis-mode-top">
+                    <span className="anfis-mode-ico" aria-hidden="true">
+                      <i className="fa-solid fa-people-group" />
+                    </span>
+                    <span className="anfis-mode-tag">
+                      150 SOAL + 92 SLIDE PPT
                     </span>
                   </div>
                   <h2 className="anfis-mode-title">Sosioantropologi Gizi</h2>
@@ -440,7 +497,7 @@ export default function QuizizUAS() {
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-primary" style={{ flex: 1, textDecoration: 'none' }}>
+                  <Link to={PATHS.sosioantropologi} className="qz-btn qz-btn-secondary" style={{ flex: 1, textDecoration: 'none' }}>
                     Mulai Sosioantropologi →
                   </Link>
                   <Link to={`${PATHS.sosioantropologi}?tab=ppt`} className="qz-row-link">
